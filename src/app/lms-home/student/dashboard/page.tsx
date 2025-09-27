@@ -1,23 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
-import { CalendarDays } from "lucide-react";
+import { useState } from "react";
 import {motion} from "framer-motion";
 import CardsSection from "@/components/studentDashboard/CardsSection";
 import PerformanceChart from "@/components/studentDashboard/PerformanceChart";
 import CalendarPreview from "@/components/studentDashboard/CalendarPreview";
 import TodayLectures from "@/components/studentDashboard/TodayLecture";
 import LessonProgress from "@/components/studentDashboard/LessonProgress";
-import YourClasses from "@/components/studentDashboard/YourClasses";
-import ActionDropdown from "@/components/studentDashboard/ActionDropdown";
 import Timetable from "@/components/studentDashboard/TimeTable";
 
 export default function StudentOverviewPage() {
