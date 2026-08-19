@@ -1,7 +1,5 @@
-import Loader from "@/components/loading"
+import PageLoader from "@/components/shared/PageLoader";
 
 export default function Loading() {
-   return (
-      <Loader/>
-    )
+  return <PageLoader />;
 }
