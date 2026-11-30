@@ -14,6 +14,8 @@ import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 
 
+const GENERIC_RESET_MESSAGE = "If an account with this email exists, we’ve sent a password reset link.";
+
 const formSchema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
 });
@@ -31,7 +33,8 @@ export default function ForgotPasswordForm() {
     const [res, error] = await ForgotAction(data);
 
     if (res) {
-      ToastSuccess(res.message);
+      // Fixed wording, never the server's text - the page must not hint at whether the email belongs to an account.
+      ToastSuccess(GENERIC_RESET_MESSAGE);
     }
     if (error) {
       ToastError(error);
