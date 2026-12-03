@@ -17,6 +17,7 @@ import {
   UpdateTutorApplicationStep9Action,
   UpdateTutorApplicationStep10Action,
 } from "@/server/tutor-application";
+import { DescribeOrgTutorInviteAction } from "@/server/organization";
 import {
   StartTutorApplicationPayload,
   TutorApplicationStatus,
@@ -68,6 +69,10 @@ export type TutorApplicationDraftState = {
   emailVerified?: boolean;
   flaggedFields?: string[];
   needsMoreInfoNote?: string;
+  // Applying from an organisation's invite: before the draft exists we only have the link's token; afterwards the server
+  // reports organizationName on every draft read.
+  orgInvite?: { token: string; organizationName: string; email: string };
+  organizationName?: string;
 };
 
 const initialState: TutorApplicationDraftState = {
@@ -89,6 +94,8 @@ const initialState: TutorApplicationDraftState = {
 type TutorApplicationContextType = {
   draft: TutorApplicationDraftState;
   isLoading: boolean;
+  // Set when the ?orgInvite= link is no longer usable.
+  inviteError: string | null;
   isSubmitting: boolean;
   // Services step (intro_services) doesn't hit the API on its own - it just
   // stashes servicesOffered locally, then submitStep1 (personal info) sends
@@ -158,6 +165,7 @@ export function TutorApplicationProvider({ children }: { children: ReactNode }) 
   const [draft, setDraft] = useState<TutorApplicationDraftState>(initialState);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [inviteError, setInviteError] = useState<string | null>(null);
 
   // Resume an in-progress draft - the applicant can't log in between steps
   // (their account is PENDING_APPROVAL until step 10 submits - see
@@ -167,6 +175,25 @@ export function TutorApplicationProvider({ children }: { children: ReactNode }) 
   useEffect(() => {
     queueMicrotask(() => {
       const ref = readDraftRef();
+      const inviteToken = new URLSearchParams(window.location.search).get("orgInvite");
+      if (!ref && inviteToken) {
+        // A fresh application from an organisation's invite: show who invited them and pre-fill the invited email.
+        DescribeOrgTutorInviteAction(inviteToken).then(([res, error]) => {
+          if (res?.data) {
+            const invite = res.data;
+            setDraft((prev) => ({
+              ...prev,
+              orgInvite: { token: inviteToken, organizationName: invite.organizationName, email: invite.email },
+              organizationName: invite.organizationName,
+              step1: { ...prev.step1, email: invite.email, ...(invite.firstName ? { firstName: invite.firstName } : {}) },
+            }));
+          } else {
+            setInviteError(error || res?.message || "This invitation link is not valid any more.");
+          }
+          setIsLoading(false);
+        });
+        return;
+      }
       if (!ref) {
         setIsLoading(false);
         return;
@@ -184,6 +211,7 @@ export function TutorApplicationProvider({ children }: { children: ReactNode }) 
           applicationId: ref.applicationId,
           draftToken: ref.draftToken,
           emailVerified: application.emailVerified,
+          organizationName: application.organizationName,
           // Backend currentStep (1-10) tracks the last completed backend step
           // (see TutorApplicationService.updateStepN); UI steps run 1-12
           // (Services + Personal Info are UI steps 1-2 but count as backend
@@ -325,6 +353,7 @@ export function TutorApplicationProvider({ children }: { children: ReactNode }) 
       const payload: StartTutorApplicationPayload = {
         ...data,
         servicesOffered: draft.step1.servicesOffered || [],
+        ...(draft.orgInvite ? { orgInviteToken: draft.orgInvite.token } : {}),
       };
       const [res, error] = await StartTutorApplicationAction(payload);
       if (!res || error || !res.data) {
@@ -443,6 +472,7 @@ export function TutorApplicationProvider({ children }: { children: ReactNode }) 
   return (
     <TutorApplicationContext.Provider
       value={{
+        inviteError,
         draft,
         isLoading,
         isSubmitting,

@@ -27,13 +27,15 @@ export default function PaymentReferralStep({ onNext, errors }: StepProps) {
   const [referringTutorLabel, setReferringTutorLabel] = useState("");
 
   const isBankTransfer = payoutMethod === PayoutMethod.BANK_TRANSFER_NIGERIA;
+  // An organisation's tutor is paid by that organisation, so STC collects no payout details.
+  const orgName = draft.organizationName;
 
   useEffect(() => {
     const handleValidation = () => {
       const stepErrors: Record<string, string> = {};
 
-      if (!payoutMethod) stepErrors.payoutMethod = "Please select a preferred payout method";
-      if (isBankTransfer) {
+      if (!payoutMethod && !orgName) stepErrors.payoutMethod = "Please select a preferred payout method";
+      if (isBankTransfer && !orgName) {
         if (!bankName.trim()) stepErrors.bankName = "Bank name is required";
         if (!accountNumber.trim()) stepErrors.accountNumber = "Account number is required";
         if (!accountName.trim()) stepErrors.accountName = "Account holder name is required";
@@ -45,10 +47,10 @@ export default function PaymentReferralStep({ onNext, errors }: StepProps) {
 
       if (Object.keys(stepErrors).length === 0) {
         onNext(stepErrors, {
-          payoutMethod: payoutMethod as PayoutMethod,
-          bankName: isBankTransfer ? bankName : undefined,
-          accountNumber: isBankTransfer ? accountNumber : undefined,
-          accountName: isBankTransfer ? accountName : undefined,
+          payoutMethod: orgName ? undefined : (payoutMethod as PayoutMethod),
+          bankName: isBankTransfer && !orgName ? bankName : undefined,
+          accountNumber: isBankTransfer && !orgName ? accountNumber : undefined,
+          accountName: isBankTransfer && !orgName ? accountName : undefined,
           wasReferred: wasReferred as boolean,
           referringTutorId: wasReferred ? referringTutorId : undefined,
         });
@@ -59,7 +61,7 @@ export default function PaymentReferralStep({ onNext, errors }: StepProps) {
 
     window.addEventListener("validateStep", handleValidation);
     return () => window.removeEventListener("validateStep", handleValidation);
-  }, [payoutMethod, bankName, accountNumber, accountName, wasReferred, referringTutorId, isBankTransfer, onNext]);
+  }, [payoutMethod, bankName, accountNumber, accountName, wasReferred, referringTutorId, isBankTransfer, onNext, orgName]);
 
   return (
     <div className="space-y-6 w-full">
@@ -68,6 +70,12 @@ export default function PaymentReferralStep({ onNext, errors }: StepProps) {
           <CardTitle>Payment</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          {orgName ? (
+            <p className="rounded-md bg-blue-50 p-3 text-sm text-gray-700">
+              You are applying to tutor with <strong>{orgName}</strong>. They pay you directly, so STC doesn&apos;t need your payout details.
+            </p>
+          ) : (
+          <>
           <div className="space-y-2">
             <Label htmlFor="payoutMethod">Preferred Payout Method *</Label>
             <Select value={payoutMethod} onValueChange={(v) => setPayoutMethod(v as PayoutMethod)}>
@@ -103,6 +111,8 @@ export default function PaymentReferralStep({ onNext, errors }: StepProps) {
                 {errors.accountName && <p className="text-red-600 text-sm">{errors.accountName}</p>}
               </div>
             </div>
+          )}
+          </>
           )}
         </CardContent>
       </Card>

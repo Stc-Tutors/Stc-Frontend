@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useUser } from "@/contexts/user-context";
 import { formatDate } from "@/lib/datetime";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { formatMoney } from "@/lib/money";
@@ -46,7 +47,29 @@ const STATUS_COLORS: Record<PayoutRequestStatus, string> = {
 };
 
 /* ------------------- Dashboard Page ------------------- */
-export default function DashboardPage() {
+// A tutor who works for an organisation on STC is paid by that organisation, not through STC (no rates, bank details or payouts
+// here - the backend refuses them too). Their hours are still on My Hours, which is what the organisation pays from.
+export default function YourAccountPage() {
+  const { user } = useUser();
+  if (user?.organization) {
+    return (
+      <Card className="mx-auto mt-6 max-w-2xl">
+        <CardHeader>
+          <CardTitle>Your pay</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-2 text-sm text-gray-700">
+          <p>You tutor with an organisation on STC, and that organisation pays you directly. STC payouts, rates and bank details don&apos;t apply to you.</p>
+          <p>
+            Your hours are recorded under <a href="/lms-home/tutor/hours" className="font-medium text-[#0a7ac2] hover:underline">My Hours</a> - use them to agree your pay with your organisation.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+  return <StcPayAccount />;
+}
+
+function StcPayAccount() {
   const [profile, setProfile] = useState<TutorPayoutProfile | null>(null);
   const [requests, setRequests] = useState<PayoutRequest[]>([]);
   const [rates, setRates] = useState<TutorRate[]>([]);
