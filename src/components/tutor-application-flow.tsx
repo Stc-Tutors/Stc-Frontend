@@ -67,6 +67,7 @@ export default function TutorApplicationFlow() {
     submitResubmit,
     goToStep,
     checkEmailVerified,
+    inviteError,
   } = useTutorApplication();
   const [checking, setChecking] = useState(false);
   const [resending, setResending] = useState(false);
@@ -221,6 +222,13 @@ export default function TutorApplicationFlow() {
               {isEditingFlagged ? "Update Your Application" : "Tutor Registration"}
             </h1>
           </div>
+          {draft.organizationName && (
+            <p className="mb-4 rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-sm text-gray-700">
+              You&apos;re applying to tutor with <strong>{draft.organizationName}</strong>. They review your application first, then STC completes its usual checks.
+              {draft.orgInvite && <> Use the email this invitation was sent to: <strong>{draft.orgInvite.email}</strong>.</>}
+            </p>
+          )}
+          {inviteError && <p className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{inviteError}</p>}
           <div className="space-y-2">
             <div className="flex justify-between flex-wrap gap-2 text-sm text-gray-600">
               <span>

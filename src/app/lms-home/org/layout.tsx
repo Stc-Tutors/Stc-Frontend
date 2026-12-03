@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, BookOpen, FileText, Home, LayoutTemplate, LogOut, Menu, PieChart, UserRound, Users, X } from "lucide-react";
+import { Bell, BookOpen, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, PieChart, Shuffle, UserRound, Users, X } from "lucide-react";
 import BrandLogo from "@/components/shared/BrandLogo";
 import LogoutButton from "@/components/shared/LogoutButton";
 import NotificationBell from "@/components/notification-bell";
@@ -16,6 +16,8 @@ const links = [
   { label: "Modules & share", icon: PieChart, href: "/lms-home/org/modules" },
   { label: "Statements", icon: FileText, href: "/lms-home/org/statement" },
   { label: "Learners", icon: Users, href: "/lms-home/org/learners" },
+  { label: "Tutors", icon: GraduationCap, href: "/lms-home/org/tutors" },
+  { label: "Allocations", icon: Shuffle, href: "/lms-home/org/allocations" },
   { label: "Profile", icon: UserRound, href: "/lms-home/org/profile" },
   { label: "Notifications", icon: Bell, href: "/lms-home/org/notification" },
 ];

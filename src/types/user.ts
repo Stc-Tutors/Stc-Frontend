@@ -28,6 +28,8 @@ export interface User {
   email?: string;
   role: UserRole;
   status?: UserStatus;
+  // The organisation storefront this account belongs to (its owner, one of its tutors, or a family that joined from its page).
+  organization?: string;
   emailVerified?: boolean;
   phone?: string;
   address?: string;

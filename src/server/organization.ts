@@ -10,6 +10,10 @@ import type {
   OrgModuleKey,
   OrgModuleMenu,
   OrgStatement,
+  OrgAllocationRow,
+  OrgAssignResult,
+  OrgTutorInvite,
+  OrgTutorOverview,
   PublicOrgPage,
   ShareBreakdown,
 } from "@/types/organization";
@@ -58,6 +62,10 @@ export async function RegisterOrganizationAction(data: {
   return call("/organizations/register", "POST", data);
 }
 
+export async function DescribeOrgTutorInviteAction(token: string): Result<{ organizationName: string; email: string; firstName?: string }> {
+  return call(`/organizations/tutor-invite/${encodeURIComponent(token)}`);
+}
+
 // ---- the owner's dashboard ----
 
 export async function GetMyOrganizationAction(): Result<MyOrganization> {
@@ -86,4 +94,30 @@ export async function GetOrgLearnersAction(): Result<{ fullInfo: boolean; learne
 
 export async function GetOrgStatementAction(month?: string): Result<OrgStatement> {
   return call<OrgStatement>(`/organizations/me/statement${month ? `?month=${encodeURIComponent(month)}` : ""}`);
+}
+
+// ---- the organisation's own tutors ----
+
+export async function GetOrgTutorsAction(): Result<OrgTutorOverview> {
+  return call<OrgTutorOverview>("/organizations/me/tutors");
+}
+
+export async function InviteOrgTutorAction(email: string, firstName?: string): Result<OrgTutorInvite> {
+  return call<OrgTutorInvite>("/organizations/me/tutor-invites", "POST", { email, ...(firstName ? { firstName } : {}) });
+}
+
+export async function RevokeOrgTutorInviteAction(id: string): Result<OrgTutorInvite> {
+  return call<OrgTutorInvite>(`/organizations/me/tutor-invites/${id}/revoke`, "PATCH");
+}
+
+export async function DecideOrgTutorApplicationAction(id: string, approve: boolean, note?: string): Result<unknown> {
+  return call(`/organizations/me/tutor-applications/${id}/decision`, "PATCH", { approve, note });
+}
+
+export async function GetOrgAllocationsAction(): Result<{ waiting: OrgAllocationRow[]; inProgress: OrgAllocationRow[] }> {
+  return call("/organizations/me/allocations");
+}
+
+export async function OrgAssignTutorAction(subjectEnrollmentIds: string[], tutorId: string): Result<OrgAssignResult[]> {
+  return call<OrgAssignResult[]>("/organizations/me/allocations/assign", "POST", { subjectEnrollmentIds, tutorId });
 }

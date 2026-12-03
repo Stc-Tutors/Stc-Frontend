@@ -191,6 +191,8 @@ export interface TeachingExperienceEntry {
 export interface TutorApplication {
   // Only set by the draft read: false until the applicant has clicked the emailed verification link.
   emailVerified?: boolean;
+  // Only set by the draft read: the organisation that invited this applicant (it pays them, so no payout details are collected).
+  organizationName?: string;
   id: string;
   user: TutorApplicationApplicant | string;
   qualifications: string;
@@ -389,6 +391,8 @@ export interface StartTutorApplicationPayload {
   preferredLanguages: string[];
   dateOfBirth: string;
   headshotFile?: UploadedFile;
+  // From an organisation's invite link (?orgInvite=...).
+  orgInviteToken?: string;
 }
 
 export interface StartTutorApplicationResponse {
@@ -491,7 +495,8 @@ export interface TutorApplicationStep8Payload {
 }
 
 export interface TutorApplicationStep9Payload {
-  payoutMethod: PayoutMethod;
+  // Left out for an organisation's tutor (paid by the organisation).
+  payoutMethod?: PayoutMethod;
   bankName?: string;
   accountNumber?: string;
   accountName?: string;

@@ -166,3 +166,64 @@ export function previewShare(menu: Pick<OrgModuleMenu, "basePercent" | "capPerce
   const stcSharePercent = round2(Math.min(uncappedPercent, menu.capPercent, 100));
   return { lines, uncappedPercent, stcSharePercent, orgSharePercent: round2(100 - stcSharePercent), capped: uncappedPercent > stcSharePercent };
 }
+
+// ---- the organisation's own tutors ----
+
+export interface OrgTutorInvite {
+  id: string;
+  email: string;
+  firstName?: string;
+  status: "PENDING" | "USED" | "REVOKED";
+  expiresAt: string;
+  createdAt: string;
+}
+
+export interface OrgTutorApplicationRow {
+  id: string;
+  applicant: { firstName: string; lastName: string; email?: string } | null;
+  status: string;
+  orgReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
+  orgReviewNote?: string;
+  stage: string;
+  submittedAt: string | null;
+  qualifications?: string;
+  yearsOfExperience?: number;
+  countryOfResidence?: string;
+  preferredLanguages?: string[];
+  teaching: { service: string; subjects: string[]; levels: string[] }[];
+}
+
+export interface OrgTutorRow {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email?: string;
+  avatarUrl?: string;
+  ready: boolean;
+  blockedReason: string | null;
+  subjects: string[];
+}
+
+export interface OrgTutorOverview {
+  organizationStatus: OrganizationStatus;
+  invites: OrgTutorInvite[];
+  applications: OrgTutorApplicationRow[];
+  tutors: OrgTutorRow[];
+}
+
+export interface OrgAllocationRow {
+  id: string;
+  student: string;
+  subject: string;
+  serviceType?: string;
+  isGroup: boolean;
+  status: string;
+  tutor?: string;
+  createdAt: string;
+}
+
+export interface OrgAssignResult {
+  subjectEnrollmentId: string;
+  success: boolean;
+  message: string;
+}
