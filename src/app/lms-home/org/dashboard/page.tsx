@@ -1,0 +1,91 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, ExternalLink, FileText, LayoutTemplate, Loader2, PieChart } from "lucide-react";
+import { useMyOrganization } from "@/components/org/useMyOrganization";
+import OrgStatusBanner from "@/components/org/OrgStatusBanner";
+
+export default function OrgDashboardPage() {
+  const { data, error, loading } = useMyOrganization();
+  if (loading && !data) return <Loader2 className="mx-auto mt-20 size-8 animate-spin text-gray-400" aria-label="Loading" />;
+  if (error || !data) return <p className="text-red-600">{error}</p>;
+  const { organization: org, currentShare, pendingContent, pendingModules, history } = data;
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm text-gray-500">{org.kind === "INDIVIDUAL" ? "Independent tutor" : "Organisation"}</p>
+          <h1 className="text-2xl font-bold text-gray-900">{org.name}</h1>
+        </div>
+        {org.status === "APPROVED" && Object.keys(org.liveContent ?? {}).length > 0 && (
+          <a href={`/go/${org.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0a7ac2] hover:underline">
+            View your live page <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+        )}
+      </div>
+
+      <OrgStatusBanner org={org} />
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">
+          <p className="text-sm text-white/75">You keep</p>
+          <p className="text-5xl font-bold tabular-nums">{currentShare.orgSharePercent}%</p>
+          <p className="mt-2 text-sm text-white/75">STC&apos;s share: {org.stcSharePercent}% of each payment from your families.</p>
+        </div>
+        <div className="space-y-3 rounded-2xl border bg-white p-6 md:col-span-2">
+          <h2 className="font-semibold text-gray-900">Waiting for STC</h2>
+          {!pendingContent && !pendingModules && <p className="text-sm text-gray-500">Nothing waiting for review.</p>}
+          {pendingContent && (
+            <Link href="/lms-home/org/page-editor" className="flex items-center justify-between rounded-lg border p-3 hover:bg-gray-50">
+              <span className="flex items-center gap-2 text-sm">
+                <LayoutTemplate className="size-4 text-amber-600" aria-hidden="true" /> Page changes sent {new Date(pendingContent.updatedAt).toLocaleDateString()}
+              </span>
+              <ArrowRight className="size-4 text-gray-400" aria-hidden="true" />
+            </Link>
+          )}
+          {pendingModules && (
+            <Link href="/lms-home/org/modules" className="flex items-center justify-between rounded-lg border p-3 hover:bg-gray-50">
+              <span className="flex items-center gap-2 text-sm">
+                <PieChart className="size-4 text-amber-600" aria-hidden="true" /> Module change: STC&apos;s share {org.stcSharePercent}% → {String((pendingModules.proposed as { stcSharePercent?: number }).stcSharePercent)}%
+              </span>
+              <ArrowRight className="size-4 text-gray-400" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[
+          { href: "/lms-home/org/page-editor", icon: LayoutTemplate, title: "Edit your page", text: "Every change is reviewed by STC before it goes live." },
+          { href: "/lms-home/org/modules", icon: PieChart, title: "Choose modules", text: "Pick what you want from STC and see your share update." },
+          { href: "/lms-home/org/statement", icon: FileText, title: "Monthly statement", text: "What your families paid and how it splits." },
+        ].map(({ href, icon: Icon, title, text }) => (
+          <Link key={href} href={href} className="group rounded-2xl border bg-white p-5 transition-shadow hover:shadow-md">
+            <Icon className="mb-3 size-6 text-[#1c2574]" aria-hidden="true" />
+            <p className="font-semibold text-gray-900">{title}</p>
+            <p className="mt-1 text-sm text-gray-600">{text}</p>
+          </Link>
+        ))}
+      </div>
+
+      {history.length > 0 && (
+        <div className="rounded-2xl border bg-white p-6">
+          <h2 className="mb-3 font-semibold text-gray-900">Recent decisions</h2>
+          <ul className="divide-y text-sm">
+            {history.map((h) => (
+              <li key={h.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
+                <span>
+                  {h.type === "CONTENT" ? "Page changes" : "Module change"} -{" "}
+                  <span className={h.status === "APPROVED" ? "text-emerald-700" : h.status === "REJECTED" ? "text-red-700" : "text-gray-500"}>{h.status.toLowerCase()}</span>
+                  {h.reviewNote ? <span className="text-gray-500"> · {h.reviewNote}</span> : null}
+                </span>
+                <span className="text-gray-400">{new Date(h.updatedAt).toLocaleDateString()}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

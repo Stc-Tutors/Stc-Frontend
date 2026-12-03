@@ -1,0 +1,168 @@
+// Mirrors stcbe's src/core/interfaces/organization.ts - organisations/individuals running their own tutoring service on STC.
+
+export type OrganizationKind = "ORGANIZATION" | "INDIVIDUAL";
+export type OrganizationStatus = "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
+export type OrgChangeType = "CONTENT" | "MODULES";
+export type OrgChangeStatus = "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN";
+
+export type OrgModuleKey =
+  | "STC_TUTORS"
+  | "STC_MARKETING"
+  | "FULL_STUDENT_INFO"
+  | "STUDENT_MANAGEMENT"
+  | "CLASS_RECORDINGS"
+  | "STC_EXAMS"
+  | "OWN_BRANDING"
+  | "CERTIFICATES"
+  | "PRIORITY_SUPPORT";
+
+export interface OrgModuleOption {
+  key: OrgModuleKey;
+  label: string;
+  description: string;
+  percent: number;
+  enabled: boolean;
+}
+
+export interface OrgModuleMenu {
+  basePercent: number;
+  capPercent: number;
+  baseIncludes: string[];
+  modules: OrgModuleOption[];
+}
+
+export interface OrgLandingItem {
+  title: string;
+  description?: string;
+}
+export interface OrgTestimonial {
+  name: string;
+  role?: string;
+  quote: string;
+}
+export interface OrgFaq {
+  question: string;
+  answer: string;
+}
+
+export interface OrgLandingContent {
+  heroHeading?: string;
+  heroSubheading?: string;
+  heroImageUrl?: string;
+  ctaLabel?: string;
+  aboutHeading?: string;
+  aboutBody?: string;
+  services?: OrgLandingItem[];
+  features?: OrgLandingItem[];
+  testimonials?: OrgTestimonial[];
+  faqs?: OrgFaq[];
+  contactEmail?: string;
+  contactPhone?: string;
+  whatsapp?: string;
+  address?: string;
+  logoUrl?: string;
+  primaryColor?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+}
+
+export interface Organization {
+  id: string;
+  name: string;
+  slug: string;
+  kind: OrganizationKind;
+  status: OrganizationStatus;
+  contactEmail: string;
+  phone?: string;
+  country?: string;
+  description?: string;
+  liveContent: OrgLandingContent;
+  activeModules: OrgModuleKey[];
+  stcSharePercent: number;
+  shareEffectiveFrom?: string;
+  reviewNote?: string;
+  createdAt: string;
+}
+
+export interface ShareLine {
+  key: OrgModuleKey | "BASE";
+  label: string;
+  percent: number;
+}
+
+export interface ShareBreakdown {
+  lines: ShareLine[];
+  uncappedPercent: number;
+  stcSharePercent: number;
+  orgSharePercent: number;
+  capped: boolean;
+}
+
+export interface OrgChangeRequest {
+  id: string;
+  organization: string;
+  type: OrgChangeType;
+  status: OrgChangeStatus;
+  previous: Record<string, unknown>;
+  proposed: Record<string, unknown>;
+  reviewNote?: string;
+  reviewedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MyOrganization {
+  organization: Organization;
+  settings: OrgModuleMenu;
+  currentShare: ShareBreakdown;
+  pendingContent: OrgChangeRequest | null;
+  pendingModules: OrgChangeRequest | null;
+  history: OrgChangeRequest[];
+}
+
+export interface OrgStatementTotals {
+  currency: string;
+  gross: number;
+  stcShare: number;
+  orgShare: number;
+  payments: number;
+}
+
+export interface OrgStatement {
+  period: { label: string; from: string; to: string };
+  totals: OrgStatementTotals[];
+  currentSharePercent: number;
+}
+
+export interface OrgLearner {
+  id: string;
+  firstName: string;
+  lastName: string;
+  role: "PARENT" | "STUDENT";
+  joinedAt: string;
+  emailVerified: boolean;
+  email?: string;
+  phone?: string;
+}
+
+export interface PublicOrgPage {
+  id: string;
+  name: string;
+  slug: string;
+  kind: OrganizationKind;
+  content: OrgLandingContent;
+}
+
+// Same maths as stcbe's org-share.ts computeShare, for the live preview while ticking boxes. The server recalculates on submit
+// and again on approval - this number is never trusted.
+export function previewShare(menu: Pick<OrgModuleMenu, "basePercent" | "capPercent" | "modules">, picked: OrgModuleKey[]): ShareBreakdown {
+  const lines: ShareLine[] = [{ key: "BASE", label: "Base package", percent: menu.basePercent }];
+  for (const key of Array.from(new Set(picked))) {
+    const m = menu.modules.find((o) => o.key === key);
+    if (m) lines.push({ key, label: m.label, percent: m.percent });
+  }
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const uncappedPercent = round2(lines.reduce((s, l) => s + l.percent, 0));
+  const stcSharePercent = round2(Math.min(uncappedPercent, menu.capPercent, 100));
+  return { lines, uncappedPercent, stcSharePercent, orgSharePercent: round2(100 - stcSharePercent), capped: uncappedPercent > stcSharePercent };
+}

@@ -76,6 +76,8 @@ export default function RegisterForm() {
   const searchParams = useSearchParams();
   const service = searchParams.get("service");
   const ref = searchParams.get("ref");
+  // Set when the family came from an organisation's /go/<slug> page - links the new account to that organisation.
+  const orgSlug = searchParams.get("org");
   // Set when a parent arrives from a "confirm my child's account" email: they must register as a Parent, then come back to that link.
   const nextParam = searchParams.get("next");
   const next = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
@@ -103,7 +105,7 @@ export default function RegisterForm() {
       data.role === UserRole.STUDENT
         ? { dateOfBirth, ...(dobAge !== null && dobAge < 18 ? { parentEmail: parentEmail?.trim() } : {}) }
         : {};
-    const [res, error] = await RegisterAction({ ...rest, ...studentFields, ...(referralCode ? { ref: referralCode } : {}) });
+    const [res, error] = await RegisterAction({ ...rest, ...studentFields, ...(referralCode ? { ref: referralCode } : {}), ...(orgSlug ? { organizationSlug: orgSlug } : {}) });
 
     if (res) {
       ToastSuccess(res.message);

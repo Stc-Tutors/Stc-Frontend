@@ -10,7 +10,9 @@ export type UploadFolder =
   | "assignments/attachments"
   | "submissions/attachments"
   | "careers/resumes"
-  | "avatars";
+  | "avatars"
+  // Images for an organisation's own /go/<slug> page (owner dashboard).
+  | "org-content";
 
 // Metadata captured at upload time - see stcbe's IUploadedFile. Cloudinary's
 // upload response has all of this already; discarding everything but the

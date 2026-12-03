@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
+import { GetOrgStatementAction } from "@/server/organization";
+import type { OrgStatement } from "@/types/organization";
+
+const thisMonth = () => new Date().toISOString().slice(0, 7);
+const money = (currency: string, n: number) => {
+  try {
+    return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(n);
+  } catch {
+    return `${currency} ${n.toLocaleString()}`;
+  }
+};
+
+export default function OrgStatementPage() {
+  const [month, setMonth] = useState(thisMonth());
+  const [data, setData] = useState<OrgStatement | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(async () => {
+      setLoading(true);
+      const [res, err] = await GetOrgStatementAction(month);
+      if (cancelled) return;
+      setData(res?.data ?? null);
+      setError(res?.data ? null : err || res?.message || "Could not load the statement");
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [month]);
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Monthly statement</h1>
+          <p className="text-sm text-gray-600">Payments from families linked to you. Each payment is split at the share that applied on the day it was paid. STC pays your share outside the platform.</p>
+        </div>
+        <label className="text-sm">
+          <span className="mr-2 text-gray-600">Month</span>
+          <input type="month" value={month} max={thisMonth()} onChange={(e) => e.target.value && setMonth(e.target.value)} className="rounded-md border px-2 py-1.5" />
+        </label>
+      </div>
+
+      {loading ? (
+        <Loader2 className="mx-auto mt-10 size-8 animate-spin text-gray-400" aria-label="Loading" />
+      ) : error ? (
+        <p className="text-red-600">{error}</p>
+      ) : !data || data.totals.length === 0 ? (
+        <p className="rounded-2xl border bg-white p-8 text-center text-gray-500">No payments from your families in this month.</p>
+      ) : (
+        <div className="overflow-x-auto rounded-2xl border bg-white">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 text-left text-gray-600">
+              <tr>
+                <th className="px-4 py-3 font-medium">Currency</th>
+                <th className="px-4 py-3 text-right font-medium">Payments</th>
+                <th className="px-4 py-3 text-right font-medium">Families paid</th>
+                <th className="px-4 py-3 text-right font-medium">STC&apos;s share</th>
+                <th className="px-4 py-3 text-right font-medium">Your share</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.totals.map((t) => (
+                <tr key={t.currency} className="border-t">
+                  <td className="px-4 py-3 font-medium">{t.currency}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{t.payments}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{money(t.currency, t.gross)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{money(t.currency, t.stcShare)}</td>
+                  <td className="px-4 py-3 text-right font-semibold tabular-nums text-emerald-700">{money(t.currency, t.orgShare)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
