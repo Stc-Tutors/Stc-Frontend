@@ -22,6 +22,7 @@ const ROLE_SECTION_PREFIX: Record<string, UserRole[]> = {
   "/lms-home/student": [UserRole.STUDENT],
   "/lms-home/tutor": [UserRole.TUTOR],
   "/lms-home/parent": [UserRole.PARENT],
+  "/lms-home/org": [UserRole.ORG_OWNER],
   // UserRole.HOD included so a legacy dedicated-HOD account (no Tutor/Admin
   // base role) can reach its own ROLE_DASHBOARD target below instead of
   // redirect-looping against this very prefix.
@@ -39,6 +40,7 @@ const ROLE_DASHBOARD: Record<UserRole, string> = {
   // from the separate Super Admin app; within this app they're treated as admins.
   [UserRole.SUPER_ADMIN]: "/lms-home/admin/dashboard",
   [UserRole.ALMIGHTY_ADMIN]: "/lms-home/admin/dashboard",
+  [UserRole.ORG_OWNER]: "/lms-home/org/dashboard",
 };
 
 // role's section base, e.g. "/lms-home/student" - every ROLE_DASHBOARD entry
@@ -104,6 +106,8 @@ const publicPaths = [
   "/sw.js",
   // The app downloads page is public.
   "/downloads",
+  // "Run your tutoring service on STC" signup for organisations and individuals.
+  "/organisations",
 ];
 
 async function getRoleFromToken(token: string): Promise<UserRole | null> {

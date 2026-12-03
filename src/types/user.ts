@@ -7,6 +7,8 @@ export enum UserRole {
   TUTOR_ADMIN = "TUTOR_ADMIN",
   SUPER_ADMIN = "SUPER_ADMIN",
   ALMIGHTY_ADMIN = "ALMIGHTY_ADMIN",
+  // Runs their own tutoring service on STC (organisation or individual) - dashboard at /lms-home/org.
+  ORG_OWNER = "ORG_OWNER",
 }
 
 export enum UserStatus {
@@ -90,4 +92,6 @@ export interface IUserSignup {
   // STUDENT signups: drives the under-16 / 16-17 / 18+ rules on the server.
   dateOfBirth?: string;
   parentEmail?: string;
+  // Slug of the organisation storefront (/go/<slug>) the family signed up from - links the account to that organisation.
+  organizationSlug?: string;
 }

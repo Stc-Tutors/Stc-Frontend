@@ -14,6 +14,8 @@ import { IntakeGate } from "@/components/intake-closed";
 import PromoBanner from "./PromoBanner";
 import { promoExpired } from "@/lib/campaign-promo";
 import { WhatsAppFloat } from "./WhatsAppButtons";
+import { GetPublicOrgPageAction } from "@/server/organization";
+import OrgStorefront from "@/components/org/OrgStorefront";
 
 type Params = Promise<{ slug: string }>;
 
@@ -40,11 +42,30 @@ function excerpt(text: string, max = 155) {
   return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
+// Organisation storefronts share /go/<slug> with campaign pages (the slugs never clash - both sides check the other when one
+// is created). An approved organisation's page wins; anything else falls through to the campaign page as before.
+const loadOrg = cache(async (slug: string) => {
+  const [res] = await GetPublicOrgPageAction(slug);
+  return res?.data ?? null;
+});
+
 // Link previews matter here - these pages are shared mostly on WhatsApp - so
 // the title/description/image are the admin's own marketing copy, never the
 // slug or the internal admin title.
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
+  const org = await loadOrg(slug);
+  if (org) {
+    const title = org.content.seoTitle || `${org.name} | Tutoring on STC Tutors`;
+    const description = org.content.seoDescription || org.content.heroSubheading || `Learn with ${org.name} on STC Tutors.`;
+    const image = org.content.heroImageUrl;
+    return {
+      title: { absolute: title },
+      description,
+      openGraph: { title, description, type: "website", images: image ? [image] : undefined },
+      twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
+    };
+  }
   const page = await loadPage(slug);
   if (!page) return {};
 
@@ -143,6 +164,14 @@ function HowItWorks({ page }: { page: LandingPageData }) {
 
 export default async function CampaignLandingPage({ params }: { params: Params }) {
   const { slug } = await params;
+  const org = await loadOrg(slug);
+  if (org) {
+    return (
+      <main className="min-h-screen">
+        <OrgStorefront name={org.name} content={org.content} signupHref={`/auth/register?org=${encodeURIComponent(org.slug)}`} />
+      </main>
+    );
+  }
   const page = await loadPage(slug);
   if (!page) notFound();
 
