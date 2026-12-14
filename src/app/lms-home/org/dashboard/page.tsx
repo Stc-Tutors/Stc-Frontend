@@ -32,6 +32,10 @@ export default function OrgDashboardPage() {
           <p className="text-sm text-white/75">You keep</p>
           <p className="text-5xl font-bold tabular-nums">{currentShare.orgSharePercent}%</p>
           <p className="mt-2 text-sm text-white/75">STC&apos;s share: {org.stcSharePercent}% of each payment from your families.</p>
+          <p className="mt-3 border-t border-white/15 pt-3 text-sm text-white/75">
+            Marketplace: your families can buy{" "}
+            {{ ORG_ONLY: "only your own tutors' courses", STC_ONLY: "only STC's courses", BOTH: "your tutors' courses and STC's" }[org.marketplaceScope ?? "ORG_ONLY"]}. STC sets this - ask us to change it.
+          </p>
         </div>
         <div className="space-y-3 rounded-2xl border bg-white p-6 md:col-span-2">
           <h2 className="font-semibold text-gray-900">Waiting for STC</h2>

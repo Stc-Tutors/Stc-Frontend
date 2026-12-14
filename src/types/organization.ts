@@ -80,6 +80,8 @@ export interface Organization {
   activeModules: OrgModuleKey[];
   stcSharePercent: number;
   shareEffectiveFrom?: string;
+  // Whose courses the organisation's families can buy in the Marketplace - set by STC. Missing means ORG_ONLY.
+  marketplaceScope?: "ORG_ONLY" | "STC_ONLY" | "BOTH";
   reviewNote?: string;
   createdAt: string;
 }
