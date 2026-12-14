@@ -13,7 +13,7 @@ const DEFAULT_COMMUNITY: CommunityContent = {
     "Be part of a dynamic network of students, expert tutors, and industry professionals working together to inspire growth, foster collaboration, and unlock future-ready skills.",
   buttonText: "Start Learning",
   buttonLink: "https://docs.google.com/forms/d/e/1FAIpQLSeVT8PHj3bAWD_Wcony7JFiHeY4TeV1P7giBN_w9UZZZ5bl9A/viewform",
-  images: ["/image/community1.jpeg", "/image/community5.jpg", "/image/community3.jpg", "/image/community7.jpeg"],
+  images: ["/image/tutor3.jpg", "/image/community5.jpg", "/image/community3.jpg", "/image/tutor4.jpg"],
 };
 
 const CommunitySection = () => {

@@ -763,7 +763,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
             <label
               key={c.id}
               className={`flex items-center justify-between gap-2 border rounded-md px-3 py-2 text-sm cursor-pointer ${
-                chosenCourseId === c.id ? "border-blue-500 bg-blue-50" : "border-gray-200"
+                chosenCourseId === c.id ? "border-stc-royal bg-stc-cyan-soft" : "border-gray-200"
               }`}
             >
               <span className="flex items-center gap-2">
@@ -986,7 +986,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
             )}
             <div className="space-y-1.5">
               {canGoBackInTree && (
-                <button type="button" onClick={handleBackInTree} className="text-xs text-blue-600 hover:underline">← Back</button>
+                <button type="button" onClick={handleBackInTree} className="text-xs text-stc-accent hover:underline">← Back</button>
               )}
               {isLoading || isLoadingFlowTreeStep ? (
                 <div className="space-y-1.5" role="status" aria-label="Loading options">
@@ -997,7 +997,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
                 <p className="text-sm text-gray-500">Nothing available here yet - please contact us.</p>
               ) : (
                 flowTreeOptions.map((n) => (
-                  <button key={n.id} type="button" onClick={() => handlePickFlowTreeNode(n)} className={`w-full text-left border rounded-md px-3 py-2.5 text-sm ${flowTreeLeaf?.id === n.id ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:bg-gray-50"}`}>{n.name}</button>
+                  <button key={n.id} type="button" onClick={() => handlePickFlowTreeNode(n)} className={`w-full text-left border rounded-md px-3 py-2.5 text-sm ${flowTreeLeaf?.id === n.id ? "border-stc-royal bg-stc-cyan-soft" : "border-gray-200 hover:bg-gray-50"}`}>{n.name}</button>
                 ))
               )}
             </div>

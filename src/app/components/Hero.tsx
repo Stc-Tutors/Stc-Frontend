@@ -11,7 +11,7 @@ const DEFAULT_HERO: HeroContent = {
   highlightText: "Learners,",
   headlineSuffix: "Anywhere, Anytime",
   body: "Unlock academic success, professional growth, and digital skills through expert-led tutoring, tech training, personal development, and career support, all delivered virtually at your convenience.",
-  imageUrl: "/image/kids.jpeg",
+  imageUrl: "/image/tutor1.jpg",
   primaryButtonText: "Get Started",
   primaryButtonLink: "/services",
   secondaryButtonText: "Login",

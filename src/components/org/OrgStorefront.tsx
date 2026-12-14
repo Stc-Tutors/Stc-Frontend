@@ -5,8 +5,8 @@ import type { OrgLandingContent } from "@/types/organization";
 import OrgMotion from "./OrgMotion";
 import { orgBody, orgDisplay } from "./fonts";
 
-const STC_NAVY = "#1c2574";
-const AMBER = "#D97706";
+const STC_ROYAL = "#1800ad"; // STC brand default when the organisation has not picked a colour
+const STC_CYAN = "#25d0ff";
 
 // Readable text colour on a brand fill (WCAG relative luminance).
 function onColor(hex: string): string {
@@ -21,7 +21,7 @@ function onColor(hex: string): string {
 
 function CtaButton({ label, href, large }: { label: string; href?: string; large?: boolean }) {
   const cls = `inline-flex items-center gap-2 rounded-full font-semibold ${large ? "px-7 py-4 text-lg" : "px-6 py-3"}`;
-  const style = { backgroundColor: AMBER, color: "#111827" };
+  const style = { backgroundColor: STC_CYAN, color: "#0e0066" };
   if (!href) {
     return (
       <span className={cls} style={style}>
@@ -49,7 +49,7 @@ export interface OrgStorefrontProps {
 // The organisation's public page - also used, unchanged, as the live preview in its dashboard editor.
 // Everything the organisation typed is rendered as text, never as HTML.
 export default function OrgStorefront({ name, content: c, signupHref, preview }: OrgStorefrontProps) {
-  const primary = c.primaryColor && /^#[0-9a-fA-F]{6}$/.test(c.primaryColor) ? c.primaryColor : STC_NAVY;
+  const primary = c.primaryColor && /^#[0-9a-fA-F]{6}$/.test(c.primaryColor) ? c.primaryColor : STC_ROYAL;
   const onPrimary = onColor(primary);
   const cta = c.ctaLabel || "Get started";
   const heading = c.heroHeading || name;
@@ -57,7 +57,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
   const hasContact = c.contactEmail || c.contactPhone || c.whatsapp || c.address;
 
   return (
-    <OrgMotion still={preview} className={`${orgDisplay.variable} ${orgBody.variable} bg-[#FAFAF7] text-slate-800 [font-family:var(--font-org-body)]`}>
+    <OrgMotion still={preview} className={`${orgDisplay.variable} ${orgBody.variable} bg-stc-bg text-stc-ink [font-family:var(--font-org-body)]`}>
       {/* Hero: asymmetric - big type on the left, image bleeding off the right edge */}
       <section className="relative overflow-hidden" style={{ backgroundColor: primary, color: onPrimary }}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-24">

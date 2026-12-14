@@ -233,7 +233,7 @@ export default function OrgPageEditor() {
               <div className="space-y-1.5">
                 <Label htmlFor="f-color">Brand colour</Label>
                 <div className="flex items-center gap-3">
-                  <input id="f-color" type="color" value={draft.primaryColor || "#1c2574"} onChange={(e) => set("primaryColor", e.target.value)} className="h-10 w-14 cursor-pointer rounded border" />
+                  <input id="f-color" type="color" value={draft.primaryColor || "#1800ad"} onChange={(e) => set("primaryColor", e.target.value)} className="h-10 w-14 cursor-pointer rounded border" />
                   <span className="font-mono text-sm text-gray-600">{draft.primaryColor || "STC navy (default)"}</span>
                   {draft.primaryColor && (
                     <button type="button" onClick={() => set("primaryColor", undefined)} className="text-sm text-red-600 hover:underline">

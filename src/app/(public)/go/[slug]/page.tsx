@@ -2,7 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Check, Plus } from "lucide-react";
 import { GetCampaignLandingPageAction } from "@/server/campaign-landing-page";
 import { GetClassGroupsAction } from "@/server/class-group";
 import { GetPageSectionsAction } from "@/server/content";
@@ -139,16 +139,16 @@ function HowItWorks({ page }: { page: LandingPageData }) {
 
   return (
     <div>
-      <h2 className="text-lg font-semibold text-gray-900 mb-4">How it works</h2>
+      <h2 className="text-lg font-semibold text-stc-ink mb-4">How it works</h2>
       <div className="space-y-4">
         {steps.map((step, i) => (
           <div key={i} className="flex gap-3">
-            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-[#1c2574] text-white text-sm font-semibold flex items-center justify-center">{i + 1}</div>
+            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-stc-royal text-white text-sm font-semibold flex items-center justify-center">{i + 1}</div>
             <div>
-              <p className="font-medium text-gray-900">{step.title}</p>
-              <p className="text-sm text-gray-600">{step.description}</p>
+              <p className="font-medium text-stc-ink">{step.title}</p>
+              <p className="text-sm text-stc-muted">{step.description}</p>
               {i === lastIndex && showScheduleOnLast && (
-                <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1c2574]">
+                <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-stc-accent">
                   <CalendarDays className="size-4" aria-hidden="true" />
                   {page.scheduleNote}
                 </p>
@@ -157,7 +157,7 @@ function HowItWorks({ page }: { page: LandingPageData }) {
           </div>
         ))}
       </div>
-      {showTrackHint && <p className="mt-4 text-sm text-gray-600 bg-blue-50 border border-blue-100 rounded-md px-3 py-2">{trackText}</p>}
+      {showTrackHint && <p className="mt-4 text-sm text-stc-muted bg-stc-cyan-soft border border-stc-border rounded-md px-3 py-2">{trackText}</p>}
     </div>
   );
 }
@@ -193,17 +193,17 @@ export default async function CampaignLandingPage({ params }: { params: Params }
   const hasStats = !!page.stats && page.stats.length > 0;
 
   return (
-    <main className="min-h-screen bg-gray-50">
-      <section className="bg-[#1c2574] text-white">
+    <main className="min-h-screen bg-stc-bg">
+      <section className="bg-stc-royal text-white">
         <div className={`max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14 grid gap-8 items-center ${page.heroImageUrl ? "md:grid-cols-2" : ""}`}>
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold leading-tight mb-3">{page.heading || cohortName}</h1>
+            <h1 className="text-4xl md:text-5xl font-bold leading-[1.05] mb-4">{page.heading || cohortName}</h1>
             {page.subheading && <p className="text-lg text-white/85">{page.subheading}</p>}
           </div>
           {page.heroImageUrl && (
             // Fixed aspect ratio reserves the space up front (no layout shift);
             // max-h keeps a tall image from pushing the form off a phone screen.
-            <div className="relative w-full aspect-[16/10] max-h-72 md:max-h-80 rounded-lg overflow-hidden bg-white/10">
+            <div className="relative w-full aspect-[16/10] max-h-72 md:max-h-80 rounded-2xl overflow-hidden bg-white/10">
               <Image src={page.heroImageUrl} alt={page.heading} fill priority sizes="(min-width: 768px) 512px, 100vw" className="object-cover" />
             </div>
           )}
@@ -225,7 +225,7 @@ export default async function CampaignLandingPage({ params }: { params: Params }
         {page.scheduleNote && (
           <div className="border-t border-white/10 bg-white/5">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-center gap-2 text-center text-sm font-medium">
-              <CalendarDays className="size-5 shrink-0 text-amber-300" aria-hidden="true" />
+              <CalendarDays className="size-5 shrink-0 text-stc-cyan" aria-hidden="true" />
               <span>{page.scheduleNote}</span>
             </div>
           </div>
@@ -242,16 +242,16 @@ export default async function CampaignLandingPage({ params }: { params: Params }
         </div>
 
         <div className="md:col-span-3 space-y-10">
-          <div className="prose prose-sm max-w-none text-gray-700" dangerouslySetInnerHTML={{ __html: sanitizeRichText(page.body) }} />
+          <div className="prose prose-sm max-w-none text-stc-muted" dangerouslySetInnerHTML={{ __html: sanitizeRichText(page.body) }} />
 
           {page.benefits.length > 0 && (
             <div>
-              <h2 className="text-lg font-semibold text-gray-900 mb-3">What&apos;s included</h2>
+              <h2 className="text-lg font-semibold text-stc-ink mb-3">What&apos;s included</h2>
               <div className="grid sm:grid-cols-2 gap-3">
                 {page.benefits.map((b, i) => (
-                  <div key={i} className="flex items-start gap-2 bg-white border border-gray-100 rounded-lg px-3 py-2.5 text-sm">
-                    <span className="text-green-600 mt-0.5">✓</span>
-                    <span className="text-gray-700">{b}</span>
+                  <div key={i} className="flex items-start gap-2 bg-stc-surface border border-stc-border rounded-xl px-3 py-2.5 text-sm">
+                    <Check className="mt-0.5 size-4 shrink-0 text-stc-accent" aria-hidden="true" />
+                    <span className="text-stc-muted">{b}</span>
                   </div>
                 ))}
               </div>
@@ -262,14 +262,14 @@ export default async function CampaignLandingPage({ params }: { params: Params }
 
           {page.testimonials && page.testimonials.length > 0 && (
             <div>
-              <h2 className="text-lg font-semibold text-gray-900 mb-3">{page.registrantType === "STUDENT" ? "What students say" : "What parents say"}</h2>
+              <h2 className="text-lg font-semibold text-stc-ink mb-3">{page.registrantType === "STUDENT" ? "What students say" : "What parents say"}</h2>
               <div className="grid sm:grid-cols-2 gap-3">
                 {page.testimonials.map((t, i) => (
-                  <figure key={i} className="bg-white border border-gray-100 rounded-lg p-4">
-                    <blockquote className="text-sm text-gray-700">&ldquo;{t.quote}&rdquo;</blockquote>
-                    <figcaption className="mt-3 text-xs font-medium text-gray-900">
+                  <figure key={i} className="bg-stc-surface border border-stc-border rounded-xl p-4">
+                    <blockquote className="text-sm text-stc-muted">&ldquo;{t.quote}&rdquo;</blockquote>
+                    <figcaption className="mt-3 text-xs font-medium text-stc-ink">
                       {t.name}
-                      {t.location && <span className="font-normal text-gray-500"> · {t.location}</span>}
+                      {t.location && <span className="font-normal text-stc-muted"> · {t.location}</span>}
                     </figcaption>
                   </figure>
                 ))}
@@ -279,15 +279,15 @@ export default async function CampaignLandingPage({ params }: { params: Params }
 
           {page.faqs && page.faqs.length > 0 && (
             <div>
-              <h2 className="text-lg font-semibold text-gray-900 mb-3">Frequently asked questions</h2>
-              <div className="divide-y divide-gray-200 border border-gray-200 rounded-lg bg-white">
+              <h2 className="text-lg font-semibold text-stc-ink mb-3">Frequently asked questions</h2>
+              <div className="divide-y divide-stc-border border border-stc-border rounded-lg bg-white">
                 {page.faqs.map((faq, i) => (
                   <details key={i} className="group p-4">
-                    <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-medium text-gray-900">
+                    <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-medium text-stc-ink">
                       {faq.question}
-                      <span className="text-gray-500 group-open:rotate-45 transition-transform">+</span>
+                      <Plus className="size-4 shrink-0 text-stc-accent group-open:rotate-45 transition-transform" aria-hidden="true" />
                     </summary>
-                    <p className="mt-2 text-sm text-gray-600">{faq.answer}</p>
+                    <p className="mt-2 text-sm text-stc-muted">{faq.answer}</p>
                   </details>
                 ))}
               </div>

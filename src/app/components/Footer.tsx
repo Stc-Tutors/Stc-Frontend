@@ -48,13 +48,13 @@ export default function Footer() {
   const pill = "inline-flex min-h-11 items-center rounded-full px-6 font-semibold transition-colors duration-200";
 
   return (
-    <footer className="bg-stc-deep px-6 pb-10 pt-20 text-white">
+    <footer className="bg-stc-deep px-6 pb-6 pt-10 text-white">
       <div className="mx-auto max-w-7xl">
         {/* Closing line + account actions */}
-        <div className="grid gap-10 border-b border-white/15 pb-14 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-6 border-b border-white/15 pb-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <Image src="/image/logo_white.png" alt="STC Tutors" width={147} height={26} className="h-7 w-auto" />
-            <p className="mt-8 font-display text-4xl font-bold leading-[1.08] sm:text-5xl">
+            <p className="mt-4 font-display text-2xl font-bold leading-tight sm:text-3xl">
               Learning that goes <span className="text-stc-cyan">wherever you are.</span>
             </p>
           </div>
@@ -81,10 +81,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.companyHeading}</h2>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">
               {withOrgSignupLink(content.companyLinks, (l) => l).map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-white/80 transition-colors hover:text-white">
@@ -97,7 +97,7 @@ export default function Footer() {
 
           <div className="lg:col-span-3">
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">Follow us</h2>
-            <ul className="mt-5 flex flex-wrap gap-3">
+            <ul className="mt-3 flex flex-wrap gap-2">
               {content.socialLinks.map((social) => (
                 <li key={social.platform + social.url}>
                   <a
@@ -117,7 +117,7 @@ export default function Footer() {
           {content.partners.length > 0 && (
             <div className="lg:col-span-4">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.partnersHeading}</h2>
-              <div className="mt-5 flex flex-wrap items-center gap-4">
+              <div className="mt-3 flex flex-wrap items-center gap-4">
                 {content.partners.map((partner) => (
                   <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white p-2 transition-opacity hover:opacity-85">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -129,7 +129,7 @@ export default function Footer() {
           )}
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/15 pt-8 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-t border-white/15 pt-5 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
           <div>
             <p>
               © {new Date().getFullYear()} {content.copyrightName}. {content.rightsText}
