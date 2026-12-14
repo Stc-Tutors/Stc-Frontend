@@ -223,13 +223,13 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
     return (
       <Card>
         <CardContent className="py-10 text-center space-y-4">
-          <MailCheck className="mx-auto size-10 text-[#0a7ac2]" aria-hidden />
+          <MailCheck className="mx-auto size-10 text-stc-accent" aria-hidden />
           <h2 className="text-lg font-semibold">Almost there</h2>
           <p className="text-sm text-gray-600 max-w-md mx-auto">
             Because you&apos;re under 18, we&apos;ve emailed {consentPendingFor} to confirm your account. Once they have, sign in to
             finish enrolling.
           </p>
-          <Link href={ROUTES.AUTH.LOGIN} className="inline-block underline underline-offset-4 text-sm text-[#0a7ac2]">
+          <Link href={ROUTES.AUTH.LOGIN} className="inline-block underline underline-offset-4 text-sm text-stc-accent">
             Go to sign in
           </Link>
         </CardContent>
@@ -245,7 +245,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
           Already have one?{" "}
           <Link
             href={service ? `${ROUTES.AUTH.LOGIN}?service=${encodeURIComponent(service)}` : ROUTES.AUTH.LOGIN}
-            className="underline underline-offset-4 text-[#0a7ac2]"
+            className="underline underline-offset-4 text-stc-accent"
           >
             Sign in
           </Link>
@@ -273,11 +273,11 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                           role="radio"
                           aria-checked={selected}
                           onClick={() => field.onChange(value)}
-                          className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7ac2] ${
-                            selected ? "border-[#0a7ac2] bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                          className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stc-cyan ${
+                            selected ? "border-stc-royal bg-blue-50" : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
-                          <Icon className={`size-5 shrink-0 ${selected ? "text-[#0a7ac2]" : "text-gray-500"}`} aria-hidden />
+                          <Icon className={`size-5 shrink-0 ${selected ? "text-stc-accent" : "text-gray-500"}`} aria-hidden />
                           <span>
                             <span className="block text-sm font-medium text-gray-900">{label}</span>
                             <span className="block text-xs text-gray-500">{hint}</span>
@@ -430,7 +430,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                 )}
               />
             ) : (
-              <button type="button" onClick={() => setShowReferral(true)} className="text-sm text-[#0a7ac2] underline underline-offset-4">
+              <button type="button" onClick={() => setShowReferral(true)} className="text-sm text-stc-accent underline underline-offset-4">
                 Have a referral code?
               </button>
             )}
@@ -446,11 +446,11 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                     </FormControl>
                     <span>
                       I agree to the{" "}
-                      <Link href="/terms" target="_blank" className="underline underline-offset-4 text-[#0a7ac2]">
+                      <Link href="/terms" target="_blank" className="underline underline-offset-4 text-stc-accent">
                         Terms &amp; Conditions
                       </Link>{" "}
                       and{" "}
-                      <Link href="/privacy" target="_blank" className="underline underline-offset-4 text-[#0a7ac2]">
+                      <Link href="/privacy" target="_blank" className="underline underline-offset-4 text-stc-accent">
                         Privacy Policy
                       </Link>
                     </span>
@@ -472,7 +472,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
               </p>
             )}
 
-            <Button type="submit" disabled={form.formState.isSubmitting} className="w-full sm:w-auto bg-[#0a7ac2] hover:bg-[#08629c] text-white">
+            <Button type="submit" disabled={form.formState.isSubmitting} className="w-full sm:w-auto bg-stc-royal hover:bg-[#08629c] text-white">
               {form.formState.isSubmitting ? <Loader2 className="mr-2 size-4 animate-spin" aria-hidden /> : null}
               Continue
               <ChevronRight className="ml-1 size-4" aria-hidden />
@@ -526,14 +526,14 @@ function TermsCatchUp({ onAccepted }: { onAccepted: () => void }) {
               <Checkbox checked={agreed} onCheckedChange={(c) => setAgreed(c === true)} className="mt-0.5" />
               <span>
                 I agree to the{" "}
-                <Link href="/terms" target="_blank" className="underline underline-offset-4 text-[#0a7ac2]">
+                <Link href="/terms" target="_blank" className="underline underline-offset-4 text-stc-accent">
                   Terms &amp; Conditions
                 </Link>
               </span>
             </label>
             <Button
               disabled={!agreed || saving}
-              className="bg-[#0a7ac2] hover:bg-[#08629c] text-white"
+              className="bg-stc-royal hover:bg-[#08629c] text-white"
               onClick={async () => {
                 setSaving(true);
                 const terms = await agreeToTerms();

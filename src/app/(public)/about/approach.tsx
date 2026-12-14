@@ -25,28 +25,28 @@ const Approach = () => {
   const content = usePageSection(PageSectionKey.ABOUT_APPROACH, DEFAULT_APPROACH);
 
   return (
-    <section className="py-16 bg-gray-100">
-      <div className="container mx-auto px-6 md:px-12 lg:px-20">
+    <section data-reveal className="bg-stc-bg px-6 py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white p-8 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-orange-700 flex items-center gap-2">
+          <div className="rounded-3xl border border-stc-border bg-stc-surface p-8 lg:p-10">
+            <h3 className="text-lg font-semibold text-stc-accent flex items-center gap-2">
               {content.approachIcon && <SiteIcon value={content.approachIcon} size={22} />}
               Our Values and Approach
             </h3>
-            <h2 className="text-2xl font-bold text-gray-900 mt-2">{content.approachTitle}</h2>
-            <ul className="list-disc pl-4">
+            <h2 className="mt-3 text-3xl font-bold leading-tight text-stc-ink">{content.approachTitle}</h2>
+            <ul className="mt-5 list-disc space-y-2 pl-5 text-stc-muted marker:text-stc-cyan">
               {content.approachItems.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-white p-8 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-orange-700 flex items-center gap-2">
+          <div className="rounded-3xl border border-stc-border bg-stc-surface p-8 lg:p-10">
+            <h3 className="text-lg font-semibold text-stc-accent flex items-center gap-2">
               {content.whyChooseIcon && <SiteIcon value={content.whyChooseIcon} size={22} />}
               {content.whyChooseTitle}
             </h3>
-            <ul className="list-disc pl-5">
+            <ul className="mt-5 list-disc space-y-2 pl-5 text-stc-muted marker:text-stc-cyan">
               {content.whyChooseItems.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}

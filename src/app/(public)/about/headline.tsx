@@ -17,12 +17,16 @@ const Headline = () => {
   const content = usePageSection(PageSectionKey.ABOUT_HEADLINE, DEFAULT_HEADLINE);
 
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-4xl mx-auto px-4">
-        <div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">{content.title}</h1>
+    <section className="bg-stc-surface px-6 pb-20 pt-16 lg:pb-28 lg:pt-24">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">About us</p>
+          <h1 className="text-4xl font-bold leading-[1.05] text-stc-ink sm:text-5xl lg:text-6xl">{content.title}</h1>
+          <span aria-hidden className="mt-8 block h-1.5 w-24 rounded-full bg-stc-cyan" />
+        </div>
+        <div className="space-y-6 text-lg leading-relaxed text-stc-muted lg:col-span-6 lg:col-start-7 lg:pt-12" data-reveal-stagger>
           {content.paragraphs.map((p, i) => (
-            <p key={i} className="mt-6 text-gray-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeRichText(p) }} />
+            <p key={i} className={i === 0 ? "text-xl text-stc-ink" : undefined} dangerouslySetInnerHTML={{ __html: sanitizeRichText(p) }} />
           ))}
         </div>
       </div>

@@ -1,11 +1,10 @@
 "use client";
-import Image from "next/image";
-import "./Hero.css";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { BookOpenCheck, Briefcase, GraduationCap, Laptop } from "lucide-react";
 import { usePageSection } from "@/hooks/use-page-section";
 import { HeroContent, PageSectionKey } from "@/types/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
+import { Hero07 } from "@/components/ui/hero-07";
+import SplitText from "@/components/SplitText";
 
 const DEFAULT_HERO: HeroContent = {
   headline: "Empowering",
@@ -16,120 +15,62 @@ const DEFAULT_HERO: HeroContent = {
   primaryButtonText: "Get Started",
   primaryButtonLink: "/services",
   secondaryButtonText: "Login",
-  secondaryButtonLink: "/services",
+  secondaryButtonLink: "/auth/login",
 };
+
+const OFFERS = [
+  { icon: GraduationCap, label: "Academic tutoring" },
+  { icon: BookOpenCheck, label: "Exam preparation" },
+  { icon: Laptop, label: "Tech training" },
+  { icon: Briefcase, label: "Career support" },
+];
+
+// Words rise out of a mask on load (React Bits SplitText, GSAP SplitText underneath); each part of the
+// CMS headline starts a beat after the one before.
+const rise = (delay: number) => ({
+  splitType: "words" as const,
+  mask: true,
+  trigger: "load" as const,
+  tag: "span" as const,
+  textAlign: "left" as const,
+  delay: 70,
+  duration: 0.9,
+  ease: "power4.out",
+  from: { yPercent: 110 },
+  to: { yPercent: 0, delay },
+});
 
 const Hero = () => {
   const content = usePageSection(PageSectionKey.HERO, DEFAULT_HERO);
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    }
-  };
-
   return (
-    <motion.section
-      className="hero"
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-    >
-      {/* Left Side - Image */}
-      <motion.div
-        className="imageContainer"
-        variants={itemVariants}
-      >
-        <Image
-          src={content.imageUrl}
-          alt="Student learning online"
-          width={500}
-          height={500}
-          className="heroImage"
-          priority
-        />
-
-        {/* Floating Labels
-        <motion.span 
-          className={`${styles.label} ${styles.labelTop}`}
-          initial={{ x: -20, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.5 }}
-        >
-          Online
-        </motion.span>
-        <motion.span 
-          className={`${styles.label} ${styles.labelMiddle}`}
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 1, duration: 0.5 }}
-        >
-          Offline
-        </motion.span>
-        <motion.span 
-          className={`${styles.label} ${styles.labelBottom}`}
-          initial={{ x: 20, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
-        >
-          One-on-One
-        </motion.span> */}
-      </motion.div>
-
-      {/* Right Side - Text */}
-      <motion.div
-        className="textContainer"
-        variants={itemVariants}
-      >
-        <motion.h1 variants={itemVariants}>
-          {content.headline}{" "}
-          {content.highlightText && <span className="highlight">{content.highlightText}</span>}{" "}
-          {content.headlineSuffix}
-        </motion.h1>
-        <motion.p variants={itemVariants} dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.body) }} />
-        <motion.div
-          className="buttons"
-          variants={itemVariants}
-        >
-          <Link href={content.primaryButtonLink}>
-            <motion.button
-              className="primaryButton"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {content.primaryButtonText}
-            </motion.button>
-          </Link>
-
-          <Link href={content.secondaryButtonLink}>
-            <motion.button
-              className="secondaryButton"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}>
-              {content.secondaryButtonText}
-            </motion.button>
-          </Link>
-        </motion.div>
-      </motion.div>
-    </motion.section>
+    <Hero07
+      tagline="Live online tutoring for every stage of learning"
+      landscapeImage={content.imageUrl}
+      landscapeAlt="Learners in a tutoring session"
+      title={
+        <h1 className="flex flex-wrap gap-x-[0.25em]">
+          <SplitText text={content.headline} {...rise(0)} />
+          {content.highlightText && <SplitText text={content.highlightText} className="text-stc-accent" {...rise(0.15)} />}
+          {content.headlineSuffix && <SplitText text={content.headlineSuffix} {...rise(0.3)} />}
+        </h1>
+      }
+      description={<p dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.body) }} />}
+      primaryCTA={content.primaryButtonText ? { text: content.primaryButtonText, link: content.primaryButtonLink } : undefined}
+      secondaryCTA={content.secondaryButtonText ? { text: content.secondaryButtonText, link: content.secondaryButtonLink } : undefined}
+      aside={
+        <ul className="grid grid-cols-2 gap-2 sm:max-w-sm lg:grid-cols-1">
+          {OFFERS.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-3 text-sm font-medium text-stc-ink">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stc-cyan-soft text-stc-accent">
+                <Icon className="size-4" aria-hidden />
+              </span>
+              {label}
+            </li>
+          ))}
+        </ul>
+      }
+    />
   );
 };
 

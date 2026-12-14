@@ -13,11 +13,11 @@ export default async function BlogPage() {
 
   return (
     <main className="max-w-5xl mx-auto px-6 py-16">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">Blog</h1>
-      <p className="text-gray-500 mb-10">News, tips, and stories from STC Tutors.</p>
+      <h1 className="text-3xl font-bold text-stc-ink mb-2">Blog</h1>
+      <p className="text-stc-muted mb-10">News, tips, and stories from STC Tutors.</p>
 
       {posts.length === 0 ? (
-        <p className="text-gray-500">No posts yet - check back soon.</p>
+        <p className="text-stc-muted">No posts yet - check back soon.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {posts.map((post) => (
@@ -32,10 +32,10 @@ export default async function BlogPage() {
               )}
               <div className="p-5">
                 {post.publishedAt && (
-                  <p className="text-xs text-gray-500 mb-1">{formatDate(post.publishedAt)}</p>
+                  <p className="text-xs text-stc-muted mb-1">{formatDate(post.publishedAt)}</p>
                 )}
-                <h2 className="text-lg font-semibold text-gray-900">{post.title}</h2>
-                <p className="text-sm text-gray-500 mt-1 line-clamp-3">{post.excerpt}</p>
+                <h2 className="text-lg font-semibold text-stc-ink">{post.title}</h2>
+                <p className="text-sm text-stc-muted mt-1 line-clamp-3">{post.excerpt}</p>
               </div>
             </Link>
           ))}

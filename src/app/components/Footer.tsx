@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { FaFacebook, FaGlobe, FaInstagram, FaLinkedin, FaTiktok } from "react-icons/fa";
-import { ROUTES, lmsDashboardPath } from "@/config/routes";
+import { lmsDashboardPath } from "@/config/routes";
 import { usePageSection } from "@/hooks/use-page-section";
 import { useUser } from "@/contexts/user-context";
 import { FooterContent, PageSectionKey } from "@/types/content";
@@ -42,93 +41,53 @@ const DEFAULT_FOOTER: FooterContent = {
   poweredByText: "Powered by STATCOMM TC LIMITED",
 };
 
-const SOCIAL_ICON: Record<string, { Icon: typeof FaGlobe; bg: string; hoverBg: string }> = {
-  facebook: { Icon: FaFacebook, bg: "bg-blue-600", hoverBg: "hover:bg-blue-500" },
-  tiktok: { Icon: FaTiktok, bg: "bg-blue-400", hoverBg: "hover:bg-blue-300" },
-  instagram: { Icon: FaInstagram, bg: "bg-pink-500", hoverBg: "hover:bg-pink-400" },
-  linkedin: { Icon: FaLinkedin, bg: "bg-blue-700", hoverBg: "hover:bg-blue-600" },
-};
-
 export default function Footer() {
   const content = usePageSection(PageSectionKey.FOOTER, DEFAULT_FOOTER);
   const { user, logout } = useUser();
 
+  const pill = "inline-flex min-h-11 items-center rounded-full px-6 font-semibold transition-colors duration-200";
+
   return (
-    <footer className="bg-[#0a7ac2] text-white p-5">
-      {/* Top Section: Social Icons, Logo, Login/Signup */}
-      <div className="flex flex-col md:flex-row justify-between items-center gap-3 mb-3">
-        {/* Social Icons */}
-        <div className="flex space-x-3">
-          {content.socialLinks.map((social) => {
-            const icon = SOCIAL_ICON[social.platform.toLowerCase()] ?? { Icon: FaGlobe, bg: "bg-blue-600", hoverBg: "hover:bg-blue-500" };
-            return (
-              <a
-                key={social.platform + social.url}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${social.platform} (opens in a new tab)`}
-                className={`w-8 h-8 flex items-center justify-center rounded-full ${icon.bg} ${icon.hoverBg} cursor-pointer`}
-              >
-                <SiteIcon value={social.icon || social.platform} size={16} fallback="globe" />
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Logo Image */}
-        <div>
-          <Image
-            src="/image/image.png"
-            alt="STC Logo"
-            width={100}
-            height={67}
-          />
-        </div>
-
-        {/* Account links */}
-        <div className="flex items-center space-x-3">
-          {user ? (
-            <>
-              <Link href={lmsDashboardPath(user.role)}>
-                <span className="bg-white text-[#0a7ac2] px-3 py-1.5 rounded-md text-sm hover:bg-blue-100 transition">
+    <footer className="bg-stc-deep px-6 pb-10 pt-20 text-white">
+      <div className="mx-auto max-w-7xl">
+        {/* Closing line + account actions */}
+        <div className="grid gap-10 border-b border-white/15 pb-14 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Image src="/image/logo_white.png" alt="STC Tutors" width={147} height={26} className="h-7 w-auto" />
+            <p className="mt-8 font-display text-4xl font-bold leading-[1.08] sm:text-5xl">
+              Learning that goes <span className="text-stc-cyan">wherever you are.</span>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+            {user ? (
+              <>
+                <Link href={lmsDashboardPath(user.role)} className={`${pill} bg-stc-cyan text-stc-deep hover:bg-white`}>
                   {content.dashboardText}
-                </span>
-              </Link>
-              <button type="button" onClick={logout}>
-                <span className="border border-white px-3 py-1.5 rounded-md text-sm hover:bg-white/10 transition">
+                </Link>
+                <button type="button" onClick={logout} className={`${pill} border border-white/30 hover:bg-white/10`}>
                   {content.logoutText}
-                </span>
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href={content.loginLink} className="text-sm hover:text-blue-100 transition">
-                {content.loginText}
-              </Link>
-              <Link href="/enroll">
-                <span className="bg-white text-[#0a7ac2] px-3 py-1.5 rounded-md text-sm hover:bg-blue-100 transition">
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/enroll" className={`${pill} bg-stc-cyan text-stc-deep hover:bg-white`}>
                   {content.registerText}
-                </span>
-              </Link>
-            </>
-          )}
+                </Link>
+                <Link href={content.loginLink} className={`${pill} border border-white/30 hover:bg-white/10`}>
+                  {content.loginText}
+                </Link>
+              </>
+            )}
+          </div>
         </div>
-      </div>
 
-      {/* Footer Links Section */}
-      <div className="container mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {/* Company Column */}
-          <div>
-            <h2 className="text-sm font-semibold mb-2 border-b border-white/20 pb-1">{content.companyHeading}</h2>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.companyHeading}</h2>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
               {withOrgSignupLink(content.companyLinks, (l) => l).map((item) => (
                 <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="hover:text-blue-100 transition-colors"
-                  >
+                  <Link href={item.href} className="text-white/80 transition-colors hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -136,40 +95,53 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Partners Section */}
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">Follow us</h2>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {content.socialLinks.map((social) => (
+                <li key={social.platform + social.url}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.platform} (opens in a new tab)`}
+                    className="flex size-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-stc-cyan hover:bg-stc-cyan hover:text-stc-deep"
+                  >
+                    <SiteIcon value={social.icon || social.platform} size={17} fallback="globe" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {content.partners.length > 0 && (
-            <div>
-              <h2 className="text-sm font-semibold mb-2 border-b border-white/20 pb-1">{content.partnersHeading}</h2>
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="lg:col-span-4">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.partnersHeading}</h2>
+              <div className="mt-5 flex flex-wrap items-center gap-4">
                 {content.partners.map((partner) => (
-                  <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer">
+                  <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white p-2 transition-opacity hover:opacity-85">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={partner.logoUrl} alt={partner.name} className="h-8 w-auto hover:opacity-80 transition" />
+                    <img src={partner.logoUrl} alt={partner.name} className="h-8 w-auto" />
                   </a>
                 ))}
               </div>
             </div>
           )}
         </div>
-      </div>
 
-      {/* Copyright Section */}
-      <div className="mt-3 pt-2 border-t border-white/20 text-center text-sm text-white">
-        <p>
-          © {new Date().getFullYear()} {content.copyrightName}. {content.rightsText}
-        </p>
-        <p className="mt-1 flex items-center justify-center gap-4">
-          <Link href="/terms" className="underline-offset-2 hover:underline">
-            {content.termsText}
-          </Link>
-          <Link href="/privacy" className="underline-offset-2 hover:underline">
-            {content.privacyText}
-          </Link>
-          <Link href="/downloads" className="underline-offset-2 hover:underline">
-            Download the app
-          </Link>
-        </p>
-        {content.poweredByText && <p className="mt-1">{content.poweredByText}</p>}
+        <div className="flex flex-col gap-4 border-t border-white/15 pt-8 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p>
+              © {new Date().getFullYear()} {content.copyrightName}. {content.rightsText}
+            </p>
+            {content.poweredByText && <p className="mt-1">{content.poweredByText}</p>}
+          </div>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li><Link href="/terms" className="hover:text-white">{content.termsText}</Link></li>
+            <li><Link href="/privacy" className="hover:text-white">{content.privacyText}</Link></li>
+            <li><Link href="/downloads" className="hover:text-white">Download the app</Link></li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

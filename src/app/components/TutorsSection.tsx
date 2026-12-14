@@ -1,8 +1,7 @@
 "use client";
-import { motion } from 'framer-motion';
+import { ArrowRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import './TutorsSection.css';
 
 import { useRouter } from 'next/navigation';
 import { GetFeaturedTutorsAction } from '@/server/content';
@@ -71,100 +70,90 @@ const TutorsSection = () => {
   };
 
   return (
-    <section className="section">
-      <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="content"
-        >
-          <div className="textContent">
-            <p className="bigheading">{content.eyebrow}</p>
-            <h1 className="heading">{content.heading}</h1>
-            <p className="subheading">{content.body}</p>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="tutorcta" onClick={() => router.push(content.buttonLink)}
+    <section className="bg-stc-bg px-6 py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end" data-reveal>
+          <div className="lg:col-span-7">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">{content.eyebrow}</p>
+            <h2 className="text-4xl font-bold leading-[1.08] text-stc-ink sm:text-5xl">{content.heading}</h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-lg leading-relaxed text-stc-muted">{content.body}</p>
+            <button
+              type="button"
+              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover"
+              onClick={() => router.push(content.buttonLink)}
             >
               {content.buttonText}
-            </motion.button>
+              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+            </button>
           </div>
+        </div>
 
-          {tutors.length > 0 && (
-          <div className="carouselContainer">
-            <div
-              ref={carouselRef}
-              className="carousel"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`
-              }}
-            >
-              {tutors.map((tutor) => (
-                <motion.div
-                  key={tutor.id}
-                  whileHover={{ y: -5 }}
-                  className="tutorCard"
-                >
-                  <div className="tutorImage">
-                    <Image
-                      src={tutor.image}
-                      alt={tutor.name}
-                      width={280}
-                      height={350}
-                      className="image"
-                    />
+        {tutors.length > 0 && (
+          <div className="relative mt-16">
+            <div className="overflow-hidden">
+              <div
+                ref={carouselRef}
+                className="flex transition-transform duration-500 ease-out [--card:100%] motion-reduce:transition-none md:[--card:50%] lg:[--card:33.3333%]"
+                // Move by one card (not one full track width) - cards are 1/1, 1/2 or 1/3 of the track per breakpoint.
+                style={{ transform: `translateX(calc(-${currentIndex} * var(--card)))` }}
+              >
+                {tutors.map((tutor) => (
+                  <div key={tutor.id} className="w-full shrink-0 px-2 md:w-1/2 lg:w-1/3">
+                    <article className="group overflow-hidden rounded-2xl border border-stc-border bg-stc-surface">
+                      <div className="relative aspect-[4/5] overflow-hidden">
+                        <Image
+                          src={tutor.image}
+                          alt={tutor.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                        />
+                        <span className="absolute left-4 top-4 rounded-full bg-stc-cyan px-3 py-1 text-xs font-semibold text-stc-deep">{tutor.subject}</span>
+                      </div>
+                      <div className="p-6">
+                        <h3 className="text-xl font-semibold text-stc-ink">{tutor.name}</h3>
+                        <div className="mt-2 flex items-center gap-1" aria-label={`Rated ${tutor.rating} out of 5`}>
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} aria-hidden className={`size-4 ${i < Math.floor(tutor.rating) ? "fill-amber-400 text-amber-400" : "text-stc-border"}`} />
+                          ))}
+                          <span className="ml-2 text-sm font-semibold text-stc-muted">{tutor.rating}</span>
+                        </div>
+                        <p className="mt-2 text-sm text-stc-muted">{tutor.experience}</p>
+                      </div>
+                    </article>
                   </div>
-                  <div className="tutorInfo">
-                    <h2>{tutor.name}</h2>
-                    <p className="subject">{tutor.subject}</p>
-                    <div className="rating">
-                      {[...Array(5)].map((_, i) => (
-                        <span
-                          key={i}
-                          className={i < Math.floor(tutor.rating) ? "starFilled" : "starEmpty"}
-                        >
-                          ★
-                        </span>
-                      ))}
-                      <span className="ratingValue">{tutor.rating}</span>
-                    </div>
-                    <p className="experience">{tutor.experience}</p>
-                  </div>
-                </motion.div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            <button
-              onClick={prevSlide}
-              className="carouselButton prevButton"
-              aria-label="Previous tutor"
-            >
-              &lt;
-            </button>
-            <button
-              onClick={nextSlide}
-              className="carouselButton nextButton"
-              aria-label="Next tutor"
-            >
-              &gt;
-            </button>
-
-            <div className="dots">
-              {tutors.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => goToSlide(index)}
-                  className={`dot ${index === currentIndex ? "activeDot" : ''}`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
+            <div className="mt-8 flex items-center justify-between gap-6">
+              <div className="flex gap-2">
+                {tutors.map((_, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => goToSlide(index)}
+                    className="flex size-11 items-center justify-center"
+                    aria-label={`Go to slide ${index + 1}`}
+                    aria-current={index === currentIndex}
+                  >
+                    <span className={`h-1.5 rounded-full transition-all duration-300 ${index === currentIndex ? "w-8 bg-stc-royal" : "w-3 bg-stc-border"}`} />
+                  </button>
+                ))}
+              </div>
+              <div className="flex gap-3">
+                <button type="button" onClick={prevSlide} className="flex size-12 items-center justify-center rounded-full border border-stc-border text-stc-ink transition-colors hover:border-stc-royal hover:bg-stc-royal hover:text-white" aria-label="Previous tutor">
+                  <ChevronLeft className="size-5" aria-hidden />
+                </button>
+                <button type="button" onClick={nextSlide} className="flex size-12 items-center justify-center rounded-full border border-stc-border text-stc-ink transition-colors hover:border-stc-royal hover:bg-stc-royal hover:text-white" aria-label="Next tutor">
+                  <ChevronRight className="size-5" aria-hidden />
+                </button>
+              </div>
             </div>
           </div>
-          )}
-        </motion.div>
+        )}
       </div>
     </section>
   );

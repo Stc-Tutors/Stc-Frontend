@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { usePageSection } from "@/hooks/use-page-section";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import { FaqContent, FaqItem, PageSectionKey } from "@/types/content";
@@ -21,18 +22,23 @@ export function FaqBlock({ heading, intro, items, className }: { heading: string
   };
 
   return (
-    <section className={className ?? "py-16 px-6 md:px-12 lg:px-20"}>
-      <div className="max-w-3xl mx-auto">
-        <h2 className="text-3xl font-bold text-center text-gray-900">{heading}</h2>
-        {intro && <p className="mt-2 text-center text-gray-600">{intro}</p>}
-        <div className="mt-8 divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white">
+    <section className={className ?? "bg-stc-surface px-6 py-24 lg:py-28"}>
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4" data-reveal>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">FAQ</p>
+          <h2 className="text-4xl font-bold leading-[1.08] text-stc-ink">{heading}</h2>
+          {intro && <p className="mt-4 text-lg text-stc-muted">{intro}</p>}
+        </div>
+        <div className="divide-y divide-stc-border border-y border-stc-border lg:col-span-7 lg:col-start-6" data-reveal>
           {shown.map((item, i) => (
-            <details key={i} className="group p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-900">
+            <details key={i} className="group py-2">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-medium text-stc-ink [&::-webkit-details-marker]:hidden">
                 {item.question}
-                <span aria-hidden className="text-[#0a7ac2] transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stc-cyan-soft text-stc-accent transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">
+                  <Plus className="size-4" />
+                </span>
               </summary>
-              <div className="mt-3 text-gray-700" dangerouslySetInnerHTML={{ __html: sanitizeRichText(item.answer) }} />
+              <div className="pb-5 pr-12 leading-relaxed text-stc-muted" dangerouslySetInnerHTML={{ __html: sanitizeRichText(item.answer) }} />
             </details>
           ))}
         </div>

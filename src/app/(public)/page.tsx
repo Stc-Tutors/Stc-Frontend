@@ -18,8 +18,8 @@ export default function HomePage() {
         <HomeSlideshow />
         <Hero />
         <CommunitySection />
-        <TutorsSection />
         <Features />
+        <TutorsSection />
         <Testimonials />
         <OrgTeaser />
         <PageFaq sectionKey={PageSectionKey.FAQ_HOME} />

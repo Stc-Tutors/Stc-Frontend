@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const About = () => {
   return (
-    <section className="py-16 bg-white">
+    <section data-reveal className="bg-stc-surface py-16">
       <div className="max-w-xl mx-auto px-4">
         <div className="flex justify-center">
           {/* Left Side: Image + Stats */}

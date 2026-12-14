@@ -34,7 +34,7 @@ export default function RegisterCTA({ serviceType, label = "Register Now", class
       onClick={handleClick}
       disabled={isLoading}
       className={cn(
-        "inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition h-auto",
+        "inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors hover:bg-stc-royal-hover h-auto",
         className
       )}
     >

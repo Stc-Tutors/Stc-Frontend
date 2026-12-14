@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { GetServicesAction } from "@/server/service-catalog";
 import { GetServicePageBySlugAction } from "@/server/content";
 import { ServiceCatalogStatus } from "@/types/service-catalog";
@@ -58,36 +59,26 @@ const AcademicSession = () => {
   }, []);
 
   return (
-    <section className="bg-white py-16 px-4">
-      <div className="max-w-6xl mx-auto space-y-24">
+    <section className="bg-stc-bg px-6 py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl space-y-20 lg:space-y-28">
         {services.map((service, index) => (
-          <div
-            key={service.slug}
-            className={`grid md:grid-cols-2 gap-12 ${index % 2 === 0 ? '' : 'md:[&>div:first-child]:order-2'}`}
-          >
-            {/* Text Content */}
-            <div className="flex flex-col justify-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">{service.title}</h2>
-              <p className="text-xl text-gray-600 mb-6">{service.description}</p>
+          <article key={service.slug} data-reveal className="grid items-center gap-10 lg:grid-cols-12">
+            <div className={`lg:col-span-5 ${index % 2 === 0 ? "" : "lg:order-2 lg:col-start-8"}`}>
+              <span className="font-display text-sm font-semibold tabular-nums text-stc-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h2 className="mt-3 text-3xl font-bold leading-tight text-stc-ink sm:text-4xl">{service.title}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-stc-muted">{service.description}</p>
               <Link
                 href={`/services/${service.slug}`}
-                className="flex items-center text-[#0a7ac2] font-medium hover:text-indigo-300 transition-colors w-fit"
+                className="group mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-stc-accent transition-colors hover:text-stc-royal-hover"
               >
-                Learn More <span className="ml-2">→</span>
+                Learn more <span className="sr-only">about {service.title}</span>
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
               </Link>
             </div>
-
-            {/* Image - Alternates sides */}
-            <div className="relative h-80 rounded-lg overflow-hidden">
-              <Image
-                src={service.image}
-                alt={service.title}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
+            <div className={`relative aspect-[16/10] overflow-hidden rounded-3xl lg:col-span-6 ${index % 2 === 0 ? "lg:col-start-7" : "lg:order-1"}`}>
+              <Image src={service.image} alt="" fill className="object-cover transition-transform duration-700 hover:scale-105 motion-reduce:transition-none" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

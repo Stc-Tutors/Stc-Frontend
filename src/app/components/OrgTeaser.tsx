@@ -40,25 +40,25 @@ const OrgTeaser = () => {
   );
 
   return (
-    <section ref={root} aria-labelledby="org-teaser-heading" className="bg-[#FAFAF7] px-6 py-20 md:px-8">
+    <section ref={root} aria-labelledby="org-teaser-heading" className="bg-stc-surface px-6 py-20 md:px-8">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-12 md:items-center">
         <div className="md:col-span-6" data-org-reveal>
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#0a7ac2]">For organisations and independent tutors</p>
-          <h2 id="org-teaser-heading" className="text-3xl font-bold leading-tight tracking-tight text-[#1c2574] sm:text-4xl md:text-5xl [text-wrap:balance]">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-stc-accent">For organisations and independent tutors</p>
+          <h2 id="org-teaser-heading" className="text-3xl font-bold leading-tight tracking-tight text-stc-ink sm:text-4xl md:text-5xl [text-wrap:balance]">
             Run your tutoring service on STC
           </h2>
-          <p className="mt-5 max-w-lg text-lg text-slate-600">
+          <p className="mt-5 max-w-lg text-lg text-stc-muted">
             Keep your name and your families. We provide the classroom, scheduling, payments and support.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={ORG_SIGNUP_LINK.href}
-              className="group inline-flex min-h-12 items-center gap-2 rounded-md bg-[#1c2574] px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-[#151c5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a7ac2]"
+              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan"
             >
               Sign up your organisation
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-md border border-[#1c2574]/20 px-6 py-3 font-semibold text-[#1c2574] transition-colors duration-200 hover:bg-[#1c2574]/5">
+            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-stc-border px-6 py-3 font-semibold text-stc-ink transition-colors duration-200 hover:border-stc-royal">
               Talk to us first
             </Link>
           </div>
@@ -66,13 +66,13 @@ const OrgTeaser = () => {
 
         <ol className="space-y-4 md:col-span-6 md:pl-8">
           {STEPS.map(({ icon: Icon, title, body }) => (
-            <li key={title} data-org-step className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5 transition-shadow duration-200 hover:shadow-md">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-[#0a7ac2]/10 text-[#0a7ac2]">
+            <li key={title} data-org-step className="flex gap-4 rounded-xl border border-stc-border bg-stc-bg p-5 transition-shadow duration-200 hover:shadow-md">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-stc-cyan-soft text-stc-accent">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="font-semibold text-[#1c2574]">{title}</h3>
-                <p className="mt-1 text-sm text-slate-600">{body}</p>
+                <h3 className="font-semibold text-stc-ink">{title}</h3>
+                <p className="mt-1 text-sm text-stc-muted">{body}</p>
               </div>
             </li>
           ))}

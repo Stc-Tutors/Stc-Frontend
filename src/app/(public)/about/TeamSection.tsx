@@ -65,11 +65,12 @@ export default function TeamSection() {
   }, []);
 
   return (
-    <section className="py-16 px-4 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-12">We Are Your Bridge to Educational Excellence</h2>
+    <section className="bg-stc-surface px-6 py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">Our team</p>
+        <h2 className="mb-14 max-w-2xl text-4xl font-bold leading-[1.08] text-stc-ink sm:text-5xl">We are your bridge to educational excellence</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3" data-reveal-stagger>
           {team.map((member) => (
             <TeamMember
               key={member.id}

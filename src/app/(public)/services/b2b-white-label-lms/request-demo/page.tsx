@@ -88,7 +88,7 @@ export default function RequestDemoPage() {
         <p className="text-gray-600 mb-8">
           Someone from our team will reach out to {contactEmail} to schedule your demo.
         </p>
-        <Link href="/services/b2b-white-label-lms" className="text-blue-600 hover:underline">
+        <Link href="/services/b2b-white-label-lms" className="text-stc-accent hover:underline">
           ← Back to White-Label LMS
         </Link>
       </main>
@@ -170,7 +170,7 @@ export default function RequestDemoPage() {
 
         {submitError && <p className="text-red-600 text-sm">{submitError}</p>}
 
-        <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-700">
+        <Button type="submit" disabled={isSubmitting} className="w-full bg-stc-royal hover:bg-stc-royal-hover">
           {isSubmitting ? "Submitting..." : "Submit Request"}
         </Button>
       </form>

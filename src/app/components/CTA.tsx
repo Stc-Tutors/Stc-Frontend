@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { Send, Trophy } from "lucide-react";
 import { usePageSection } from "@/hooks/use-page-section";
 import { SendContactMessageAction } from "@/server/contact";
 import { CTAContent, PageSectionKey } from "@/types/content";
@@ -50,83 +51,67 @@ const CTA = () => {
     setStatus({ ok: true, text: content.successText ?? DEFAULT_CTA.successText! });
   };
 
+  const field =
+    "w-full rounded-xl border border-stc-border bg-stc-surface px-4 py-3 text-stc-ink placeholder:text-stc-muted/70 transition-colors focus:border-stc-royal focus:outline-none focus:ring-2 focus:ring-stc-cyan/60";
+
   return (
-    <section className="py-16 px-8 bg-gray-100">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-8">
-        {/* Left Side: Image & Floating Elements */}
-        <div className="relative flex-1">
-          <Image
-            src={content.imageUrl}
-            alt="Student with Phone"
-            width={500}
-            height={500}
-            className="w-full rounded-lg"
-          />
-
-          {/* Floating Trophy */}
-          <div className="absolute top-10 left-[-10%] bg-white p-4 rounded-lg shadow-lg">
-            🏆
+    <section className="bg-stc-surface px-6 py-24 lg:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-12">
+        <div className="relative lg:col-span-5" data-reveal>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+            <Image src={content.imageUrl} alt="" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
           </div>
-
-          {/* Floating Grade Card */}
-          <div className="absolute bottom-5 left-[-10%] bg-white p-4 rounded-lg shadow-lg text-sm">
-            {content.overallGrade && <p>{content.overallGrade}</p>}
-            {content.grades.map((grade) => (
-              <p key={grade.subject}>
-                {grade.subject} - {grade.score}
-              </p>
-            ))}
+          <div className="absolute -right-3 top-8 flex size-14 items-center justify-center rounded-2xl bg-stc-cyan text-stc-deep shadow-lg sm:-right-6">
+            <Trophy className="size-6" aria-hidden />
+          </div>
+          <div className="absolute -bottom-6 left-4 min-w-44 rounded-2xl bg-stc-royal p-5 text-white shadow-xl sm:-left-6">
+            {content.overallGrade && <p className="font-display text-4xl font-bold text-stc-cyan">{content.overallGrade}</p>}
+            <ul className="mt-2 space-y-1 text-sm">
+              {content.grades.map((grade) => (
+                <li key={grade.subject} className="flex justify-between gap-6">
+                  <span className="text-white/80">{grade.subject}</span>
+                  <span className="font-semibold tabular-nums">{grade.score}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Right Side: Contact Form */}
-        <div className="flex-1 bg-white p-6 md:p-8 rounded-lg shadow-lg">
-          <h2 className="text-2xl font-semibold text-[#0a7ac2]">{content.headline}</h2>
-          <p className="mt-2 mb-4">{content.subtext}</p>
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder={content.namePlaceholder}
-              required
-              className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              placeholder={content.emailPlaceholder}
-              required
-              className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <input
-              type="text"
-              name="subject"
-              value={form.subject}
-              onChange={(e) => setForm({ ...form, subject: e.target.value })}
-              placeholder={content.subjectPlaceholder}
-              className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <textarea
-              name="message"
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              placeholder={content.messagePlaceholder}
-              rows={4}
-              required
-              className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-            ></textarea>
-            <button
-              type="submit"
-              disabled={isSending}
-              className="w-full bg-[#0a7ac2] text-white py-3 rounded-md text-lg hover:bg-[#1c2574] transition disabled:opacity-60"
-            >
-              {isSending ? "Sending..." : content.submitText}
-            </button>
-            {status && <p className={`text-sm ${status.ok ? "text-green-600" : "text-red-600"}`}>{status.text}</p>}
+        <div className="lg:col-span-6 lg:col-start-7" data-reveal>
+          <h2 className="text-4xl font-bold leading-[1.08] text-stc-ink sm:text-5xl">{content.headline}</h2>
+          <p className="mt-4 text-lg text-stc-muted">{content.subtext}</p>
+          <form className="mt-9 grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
+            <label className="grid gap-1.5 text-sm font-medium text-stc-ink">
+              Name
+              <input type="text" name="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={content.namePlaceholder} required className={field} />
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium text-stc-ink">
+              Email
+              <input type="email" name="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={content.emailPlaceholder} required className={field} />
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium text-stc-ink sm:col-span-2">
+              Subject
+              <input type="text" name="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} placeholder={content.subjectPlaceholder} className={field} />
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium text-stc-ink sm:col-span-2">
+              Message
+              <textarea name="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={content.messagePlaceholder} rows={4} required className={field} />
+            </label>
+            <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+              <button
+                type="submit"
+                disabled={isSending}
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-8 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover disabled:opacity-60"
+              >
+                {isSending ? "Sending..." : content.submitText}
+                <Send className="size-4" aria-hidden />
+              </button>
+              {status && (
+                <p role="status" className={`text-sm ${status.ok ? "text-green-700" : "text-red-700"}`}>
+                  {status.text}
+                </p>
+              )}
+            </div>
           </form>
         </div>
       </div>

@@ -14,17 +14,14 @@ const History = () => {
   const content = usePageSection(PageSectionKey.ABOUT_HISTORY, DEFAULT_HISTORY);
 
   return (
-    <section className="py-16 bg-gray-100">
-      <div className="container mx-auto px-6 md:px-12 lg:px-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-4xl font-bold text-gray-900">{content.heading}</h2>
-            <p className="mt-6 text-gray-700 italic leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.body) }} />
-          </div>
-
-          <div className="relative">
-            <Image src={content.imageUrl} alt="Tutoring session" width={600} height={400} className="rounded-lg shadow-lg" />
-          </div>
+    <section data-reveal className="bg-stc-royal px-6 py-20 text-white lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2 className="text-4xl font-bold leading-[1.08] sm:text-5xl">{content.heading}</h2>
+          <p className="mt-6 text-lg leading-relaxed text-white/85" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.body) }} />
+        </div>
+        <div className="relative aspect-[3/2] overflow-hidden rounded-3xl lg:col-span-6 lg:col-start-7">
+          <Image src={content.imageUrl} alt="Tutoring session" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
         </div>
       </div>
     </section>

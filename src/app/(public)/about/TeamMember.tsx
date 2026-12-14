@@ -22,9 +22,9 @@ export default function TeamMember({
   socialLinks = {}
 }: TeamMemberProps) {
   return (
-    <div className="text-center p-6 bg-white rounded-lg shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group">
+    <div className="group rounded-3xl border border-stc-border bg-stc-bg p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-stc-royal motion-reduce:transition-none">
       {/* Avatar with hover effect */}
-      <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-2 border-white group-hover:border-indigo-100 transition-colors duration-300 relative">
+      <div className="size-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-white group-hover:border-stc-cyan transition-colors duration-300 relative">
         {imageUrl ? (
           <Image
             src={imageUrl}
@@ -34,8 +34,8 @@ export default function TeamMember({
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         ) : (
-          <div className="w-full h-full bg-indigo-100 flex items-center justify-center">
-            <span className="text-2xl font-bold text-indigo-600">
+          <div className="w-full h-full bg-stc-cyan-soft flex items-center justify-center">
+            <span className="text-2xl font-bold text-stc-accent">
               {name.charAt(0)}
             </span>
           </div>
@@ -44,7 +44,7 @@ export default function TeamMember({
 
       {/* Member Info */}
       <h3 className="text-lg font-bold mb-1">{name}</h3>
-      <p className="text-indigo-600 mb-4">{role}</p>
+      <p className="text-stc-accent mb-4">{role}</p>
 
       {/* Social Links - Appear on hover */}
       <div className="flex justify-center space-x-3 transition-opacity duration-300">
@@ -53,7 +53,7 @@ export default function TeamMember({
             href={socialLinks.linkedin} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-blue-400 hover:text-blue-600 transition-colors"
+            className="text-stc-muted hover:text-stc-accent transition-colors"
             aria-label={`${name}'s LinkedIn`}
           >
             <FaLinkedin size={18} />
@@ -64,7 +64,7 @@ export default function TeamMember({
             href={socialLinks.twitter} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-blue-300 hover:text-blue-400 transition-colors"
+            className="text-stc-muted hover:text-stc-accent transition-colors"
             aria-label={`${name}'s Twitter`}
           >
             <FaTwitter size={18} />
@@ -75,7 +75,7 @@ export default function TeamMember({
             href={socialLinks.github} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-gray-500 hover:text-gray-700 transition-colors"
+            className="text-stc-muted hover:text-stc-accent transition-colors"
             aria-label={`${name}'s GitHub`}
           >
             <FaGithub size={18} />
@@ -86,7 +86,7 @@ export default function TeamMember({
             href={socialLinks.behance} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-gray-500 hover:text-gray-700 transition-colors"
+            className="text-stc-muted hover:text-stc-accent transition-colors"
             aria-label={`${name}'s Behance`}
           >
             <FaBehance size={18} />
@@ -97,7 +97,7 @@ export default function TeamMember({
             href={socialLinks.instagram} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-pink-400 hover:bg-white-400 transition-colors"
+            className="text-stc-muted hover:text-stc-accent transition-colors"
             aria-label={`${name}'s Instagram`}
           >
             <FaInstagram size={18} />

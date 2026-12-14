@@ -32,7 +32,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
   return (
     <main className="max-w-3xl mx-auto px-6 py-16">
-      <Link href="/blog" className="text-sm text-blue-600 hover:underline">
+      <Link href="/blog" className="text-sm text-stc-accent hover:underline">
         &larr; Back to blog
       </Link>
 
@@ -41,13 +41,13 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         <img src={post.coverImageUrl} alt={post.title} className="w-full h-72 object-cover rounded-xl mt-6" />
       )}
 
-      <h1 className="text-3xl font-bold text-gray-900 mt-6">{post.title}</h1>
-      <p className="text-sm text-gray-500 mt-2">
+      <h1 className="text-3xl font-bold text-stc-ink mt-6">{post.title}</h1>
+      <p className="text-sm text-stc-muted mt-2">
         {post.author && <>{post.author} · </>}
         {post.publishedAt && formatDate(post.publishedAt)}
       </p>
 
-      <div className="prose max-w-none mt-8 whitespace-pre-wrap text-gray-700 leading-relaxed">{post.body}</div>
+      <div className="prose max-w-none mt-8 whitespace-pre-wrap text-stc-muted leading-relaxed">{post.body}</div>
     </main>
   );
 }

@@ -3,7 +3,7 @@
 
 // const MeetOurCEO = () => {
 //   return (
-//     <section className="py-16 bg-gray-100">
+//     <section data-reveal className="py-16 bg-stc-bg">
 //       <div className="container mx-auto px-6 md:px-12 lg:px-20">
 //         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 //           {/* Left Side: CEO Image */}
@@ -23,10 +23,10 @@
 
 //           {/* Right Side: CEO Message */}
 //           <div>
-//             <h2 className="text-3xl font-bold text-gray-900">
+//             <h2 className="text-3xl font-bold text-stc-ink">
 //               We Are Your Bridge to Educational Excellence
 //             </h2>
-//             <p className="mt-4 text-gray-700 leading-relaxed">
+//             <p className="mt-4 text-stc-muted leading-relaxed">
 //               As the management of STC Edu. Consult, I am passionate about 
 //               transforming the educational landscape by making high-quality 
 //               tutoring accessible to everyone, regardless of their geographical 

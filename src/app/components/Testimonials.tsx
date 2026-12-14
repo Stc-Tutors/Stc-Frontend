@@ -1,8 +1,8 @@
 "use client";
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import './Testimonials.css';
 import { GetTestimonialsAction } from '@/server/content';
 import { usePageSection } from '@/hooks/use-page-section';
 import { PageSectionKey, Testimonial, TestimonialsIntroContent } from '@/types/content';
@@ -58,85 +58,56 @@ const Testimonials = () => {
     setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
   };
 
+  const current = testimonials[currentIndex] ?? testimonials[0];
+
   return (
-    <section className="Testimonialsection">
-      <div className="Testimonialcontainer">
-        {/* Centered Header */}
-        <div className="Testimonialheader">
-          <h2 className="Testimonialtitle">{intro.title}</h2>
-          <p className="Testimonialsubtitle">{intro.subtitle}</p>
-        </div>
-
-        {/* Carousel */}
-        <div className="Testimonialcarousel">
-          <button 
-            onClick={prevTestimonial}
-            className="navButton"
-            aria-label="Previous testimonial"
-          >
-            &lt;
-          </button>
-
-          <div className="testimonialWrapper">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={testimonial.id}
-                className="testimonialCard"
-                initial={{ opacity: 0 }}
-                animate={{ 
-                  opacity: index === currentIndex ? 1 : 0,
-                  scale: index === currentIndex ? 1 : 0.9
-                }}
-                transition={{ duration: 0.5 }}
-                style={{ 
-                  display: index === currentIndex ? 'flex' : 'none',
-                }}
-              >
-                <div className="profileImage">
-                  <Image
-                    src={testimonial.imageUrl || "/image/testimonial4.jpg"}
-                    alt={testimonial.author}
-                    width={100}
-                    height={100}
-                    className="image"
-                    style={{
-                      width: "100%",
-                      height: "auto"
-                    }}
-                  />
-                </div>
-                <div className="testimonialContent">
-                  <blockquote className="quote">
-                    {testimonial.quote}
-                  </blockquote>
-                  <div className="authorInfo">
-                    <p className="author">{testimonial.author}</p>
-                    <p className="program">{testimonial.program}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+    <section className="bg-stc-deep px-6 py-24 text-white lg:py-32" aria-roledescription="carousel" aria-label={intro.title}>
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
+        <div className="flex flex-col justify-between gap-10 lg:col-span-4" data-reveal>
+          <div>
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{intro.title}</p>
+            <h2 className="text-4xl font-bold leading-[1.08] sm:text-5xl">{intro.subtitle}</h2>
           </div>
-
-          <button 
-            onClick={nextTestimonial}
-            className="navButton"
-            aria-label="Next testimonial"
-          >
-            &gt;
-          </button>
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={prevTestimonial} className="flex size-12 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-stc-cyan hover:bg-stc-cyan hover:text-stc-deep" aria-label="Previous testimonial">
+              <ChevronLeft className="size-5" aria-hidden />
+            </button>
+            <button type="button" onClick={nextTestimonial} className="flex size-12 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-stc-cyan hover:bg-stc-cyan hover:text-stc-deep" aria-label="Next testimonial">
+              <ChevronRight className="size-5" aria-hidden />
+            </button>
+            <span className="ml-3 font-display text-sm tabular-nums text-white/70" aria-live="polite">
+              {String(currentIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+            </span>
+          </div>
         </div>
 
-        {/* Pagination Dots */}
-        <div className="pagination">
-          {testimonials.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`dot ${index === currentIndex ? "activeDot" : ''}`}
-              aria-label={`View testimonial ${index + 1}`}
-            />
-          ))}
+        <div className="lg:col-span-7 lg:col-start-6" data-reveal>
+          <Quote className="size-12 text-stc-cyan" aria-hidden />
+          <AnimatePresence mode="wait">
+            {current && (
+              <motion.figure
+                key={current.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-6"
+              >
+                <blockquote className="font-display text-2xl font-medium leading-snug sm:text-3xl lg:text-4xl">
+                  {current.quote}
+                </blockquote>
+                <figcaption className="mt-10 flex items-center gap-4">
+                  <span className="relative size-14 overflow-hidden rounded-full ring-2 ring-stc-cyan">
+                    <Image src={current.imageUrl || "/image/testimonial4.jpg"} alt="" fill sizes="56px" className="object-cover" />
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{current.author}</span>
+                    <span className="block text-sm text-white/70">{current.program}</span>
+                  </span>
+                </figcaption>
+              </motion.figure>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>

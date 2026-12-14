@@ -20,7 +20,7 @@ import { FaqBlock } from "@/components/faq-section";
 // swapping between the two is visually seamless.
 function LinkCTA({ href, label, className }: { href: string; label: string; className?: string }) {
   return (
-    <Button asChild className={cn("bg-blue-600 text-white hover:bg-blue-700 h-auto px-6 py-3", className)}>
+    <Button asChild className={cn("h-auto min-h-12 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white hover:bg-stc-royal-hover", className)}>
       <a href={href}>{label}</a>
     </Button>
   );
@@ -151,22 +151,22 @@ export default function ServicePage({
   if (status && status !== ServiceCatalogStatus.ACTIVE) {
     return (
       <main className="flex flex-col items-center justify-center py-24 px-6 text-center min-h-[50vh]">
-        <h1 className="text-4xl font-bold text-gray-900 mb-3">{content.heroHeading}</h1>
-        <p className="text-2xl font-semibold text-[#0a7ac2] mb-4">Coming Soon</p>
-        <p className="text-gray-600 max-w-md mb-8">
+        <h1 className="text-4xl font-bold text-stc-ink mb-3">{content.heroHeading}</h1>
+        <p className="text-2xl font-semibold text-stc-accent mb-4">Coming Soon</p>
+        <p className="text-stc-muted max-w-md mb-8">
           We&apos;re still putting the finishing touches on this program. Check back soon, or explore our other
           services in the meantime.
         </p>
         <div className="flex gap-4 flex-wrap">
           <button
             onClick={() => router.back()}
-            className="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300 transition"
+            className="bg-gray-200 text-stc-ink px-6 py-3 rounded-lg hover:bg-gray-300 transition"
           >
             ← Back
           </button>
           <button
             onClick={() => router.push("/services")}
-            className="bg-[#0a7ac2] text-white px-6 py-3 rounded-lg hover:bg-[#1c2574] transition"
+            className="bg-stc-royal text-white px-6 py-3 rounded-lg hover:bg-stc-royal-hover transition"
           >
             Browse Services
           </button>
@@ -176,28 +176,31 @@ export default function ServicePage({
   }
 
   return (
-    <main className="container mx-auto px-6 py-10">
+    <main className="mx-auto w-full max-w-7xl px-6 py-12 lg:py-16">
       {/* Hero */}
-      <section className="text-center mb-12">
-        <div className="relative h-64 w-full md:h-96 bg-gray-200 rounded-lg overflow-hidden">
-          {content.heroImageUrl && (
-            <Image src={content.heroImageUrl} alt={content.heroHeading || "Service"} fill className="object-cover" />
-          )}
-        </div>
-        <h1 className="text-4xl font-bold mt-6">{content.heroHeading}</h1>
-        {content.heroSubtitle && <p className="text-xl text-gray-600 mt-2">{content.heroSubtitle}</p>}
-        <div className="mt-6">
+      <section className="mb-16 grid items-center gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">Service</p>
+          <h1 className="text-4xl font-bold leading-[1.05] text-stc-ink sm:text-5xl lg:text-6xl">{content.heroHeading}</h1>
+          {content.heroSubtitle && <p className="mt-5 text-xl leading-relaxed text-stc-muted">{content.heroSubtitle}</p>}
+        <div className="mt-8">
           {content.ctaHref ? (
             <LinkCTA href={content.ctaHref} label={content.ctaLabel || "Get in Touch"} />
           ) : (
             <RegisterCTA serviceType={ctaServiceType} label={content.ctaLabel || "Register Now"} />
           )}
         </div>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-stc-cyan-soft lg:col-span-6 lg:col-start-7">
+          {content.heroImageUrl && (
+            <Image src={content.heroImageUrl} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          )}
+        </div>
       </section>
 
       {/* Overview */}
       {content.overview && (
-        <section className="mb-12 max-w-3xl mx-auto">
+        <section data-reveal className="mb-12 max-w-3xl mx-auto">
           <h2 className="text-2xl font-semibold mb-4">Overview</h2>
           {/* Overview used to be plain text with blank-line-separated
               paragraphs; it's now rich HTML from the admin's formatting
@@ -205,10 +208,10 @@ export default function ServicePage({
               overviews rendering with their old paragraph spacing instead of
               collapsing into one line, without needing a data migration. */}
           {/<[a-z][\s\S]*>/i.test(content.overview) ? (
-            <div className="text-gray-700 space-y-2" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.overview) }} />
+            <div className="text-stc-muted space-y-2" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.overview) }} />
           ) : (
             content.overview.split("\n\n").map((p, i) => (
-              <p key={i} className="mb-2 text-gray-700">
+              <p key={i} className="mb-2 text-stc-muted">
                 {p}
               </p>
             ))
@@ -218,7 +221,7 @@ export default function ServicePage({
 
       {/* Video */}
       {embedUrl && (
-        <section className="mb-12 max-w-3xl mx-auto">
+        <section data-reveal className="mb-12 max-w-3xl mx-auto">
           <div className="relative w-full aspect-video rounded-lg overflow-hidden">
             <iframe
               src={embedUrl}
@@ -233,7 +236,7 @@ export default function ServicePage({
 
       {/* Key Features */}
       {content.keyFeatures.length > 0 && (
-        <section className="mb-12">
+        <section data-reveal className="mb-12">
           <h2 className="text-2xl font-semibold mb-6 text-center">Key Features</h2>
           {/* flex+justify-center instead of a fixed-column grid so a row with
               fewer cards than the column count (e.g. 2 features) centers as a
@@ -243,12 +246,12 @@ export default function ServicePage({
             {content.keyFeatures.map((f, i) => (
               <div key={i} className="w-40 sm:w-48 md:w-56 text-center p-4 border rounded-lg">
                 {f.icon && (
-                  <div className="mb-2 flex justify-center text-[#0a7ac2]">
+                  <div className="mb-2 flex justify-center text-stc-accent">
                     <SiteIcon value={f.icon} size={40} />
                   </div>
                 )}
                 <h3 className="font-medium">{f.title}</h3>
-                {f.description && <p className="text-sm text-gray-600 mt-1">{f.description}</p>}
+                {f.description && <p className="text-sm text-stc-muted mt-1">{f.description}</p>}
               </div>
             ))}
           </div>
@@ -257,14 +260,14 @@ export default function ServicePage({
 
       {/* Courses / bundles */}
       {content.courses && content.courses.length > 0 && (
-        <section className="mb-12">
+        <section data-reveal className="mb-12">
           <h2 className="text-2xl font-semibold mb-6">Courses</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {content.courses.map((course, i) => (
               <div key={i} className="border rounded-lg p-6 bg-white shadow-md">
-                <h3 className="text-xl font-bold text-[#1c2574]">{course.name}</h3>
+                <h3 className="text-xl font-bold text-stc-ink">{course.name}</h3>
                 {course.items && course.items.length > 0 && (
-                  <ul className="list-disc list-inside mt-2 space-y-1 text-gray-700">
+                  <ul className="list-disc list-inside mt-2 space-y-1 text-stc-muted">
                     {course.items.map((item, j) => (
                       <li key={j}>{item}</li>
                     ))}
@@ -278,7 +281,7 @@ export default function ServicePage({
 
       {/* Benefits */}
       {content.benefits.length > 0 && (
-        <section className="mb-12">
+        <section data-reveal className="mb-12">
           <h2 className="text-2xl font-semibold mb-8 text-center">Benefits</h2>
           {/* Same flex+justify-center reasoning as Key Features - a grid
               leaves 1-2 benefits stuck on the left instead of centered. */}
@@ -295,16 +298,16 @@ export default function ServicePage({
 
       {/* Pricing / plans */}
       {content.pricing && content.pricing.length > 0 && (
-        <section className="mb-12">
+        <section data-reveal className="mb-12">
           <h2 className="text-2xl font-semibold mb-6 text-center">Pricing</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {content.pricing.map((plan, i) => (
               <div key={i} className="border rounded-lg p-6 bg-white shadow-md text-center">
-                <h3 className="text-xl font-bold text-[#1c2574]">{plan.name}</h3>
+                <h3 className="text-xl font-bold text-stc-ink">{plan.name}</h3>
                 <p className="text-2xl font-bold mt-2">{plan.price}</p>
-                {plan.billingNote && <p className="text-sm text-gray-500">{plan.billingNote}</p>}
+                {plan.billingNote && <p className="text-sm text-stc-muted">{plan.billingNote}</p>}
                 {plan.features && plan.features.length > 0 && (
-                  <ul className="text-left list-disc list-inside mt-4 space-y-1 text-gray-700">
+                  <ul className="text-left list-disc list-inside mt-4 space-y-1 text-stc-muted">
                     {plan.features.map((f, j) => (
                       <li key={j}>{f}</li>
                     ))}
@@ -318,9 +321,9 @@ export default function ServicePage({
 
       {/* Who This Is For */}
       {content.whoFor && content.whoFor.length > 0 && (
-        <section className="mb-12 max-w-3xl mx-auto">
+        <section data-reveal className="mb-12 max-w-3xl mx-auto">
           <h2 className="text-2xl font-semibold mb-4">Who This Is For</h2>
-          <ul className="list-disc list-inside space-y-2 text-gray-700">
+          <ul className="list-disc list-inside space-y-2 text-stc-muted">
             {content.whoFor.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
@@ -330,7 +333,7 @@ export default function ServicePage({
 
       {/* How It Works */}
       {content.howItWorks.length > 0 && (
-        <section className="mb-12">
+        <section data-reveal className="mb-12">
           <h2 className="text-2xl font-semibold mb-4">How It Works</h2>
           <ol className="list-decimal list-inside space-y-2">
             {content.howItWorks.map((s, i) => (
@@ -344,11 +347,11 @@ export default function ServicePage({
 
       {/* Testimonials */}
       {content.testimonials.length > 0 && (
-        <section className="mb-12">
+        <section data-reveal className="mb-12">
           <h2 className="text-2xl font-semibold mb-4">{content.testimonialsHeading || "Testimonials"}</h2>
           <div className="space-y-6">
             {content.testimonials.map((t, i) => (
-              <blockquote key={i} className="p-4 border-l-4 border-blue-500 bg-gray-50">
+              <blockquote key={i} className="p-4 border-l-4 border-stc-cyan bg-stc-bg">
                 <p className="italic">&ldquo;{t.quote}&rdquo;</p>
                 <footer className="mt-2 text-right font-semibold">— {t.author}</footer>
               </blockquote>
@@ -361,8 +364,8 @@ export default function ServicePage({
       <FaqBlock heading="Frequently asked questions" items={content.faqs ?? []} className="mb-12" />
 
       {/* Closing CTA banner - visually distinct from the hero, different copy */}
-      <section className="mb-12">
-        <div className="max-w-2xl mx-auto text-center bg-[#1c2574] text-white rounded-xl p-8 shadow-lg">
+      <section data-reveal className="mb-12">
+        <div className="max-w-2xl mx-auto text-center bg-stc-royal text-white rounded-xl p-8 shadow-lg">
           <h2 className="text-2xl font-bold mb-3">{content.closingHeading || "Ready to Get Started?"}</h2>
           <p className="mb-6 text-gray-200">
             {content.closingBody || `Join STC Tutors today and take the next step with ${content.heroHeading || "this program"}.`}
@@ -378,13 +381,13 @@ export default function ServicePage({
               <LinkCTA
                 href={content.ctaHref}
                 label={content.secondaryCtaLabel || "Get in Touch"}
-                className="bg-white text-[#1c2574] hover:bg-gray-100"
+                className="bg-white text-stc-ink hover:bg-stc-bg"
               />
             ) : (
               <RegisterCTA
                 serviceType={ctaServiceType}
                 label={content.secondaryCtaLabel || "Enroll Now"}
-                className="bg-white text-[#1c2574] hover:bg-gray-100"
+                className="bg-white text-stc-ink hover:bg-stc-bg"
               />
             )}
           </div>

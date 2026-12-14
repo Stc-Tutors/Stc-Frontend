@@ -86,7 +86,7 @@ export default function B2BWhiteLabelLMS() {
   }, []);
 
   if (offering === undefined) {
-    return <p className="text-center py-20 text-gray-500">Loading...</p>;
+    return <p className="text-center py-20 text-stc-muted">Loading...</p>;
   }
 
   // No document yet (nobody's touched the White Label tab since the
@@ -95,22 +95,22 @@ export default function B2BWhiteLabelLMS() {
   if (offering && offering.status !== ServiceCatalogStatus.ACTIVE) {
     return (
       <main className="flex flex-col items-center justify-center py-24 px-6 text-center min-h-[50vh]">
-        <h1 className="text-4xl font-bold text-gray-900 mb-3">{DEFAULTS.heroHeading}</h1>
-        <p className="text-2xl font-semibold text-[#0a7ac2] mb-4">Coming Soon</p>
-        <p className="text-gray-600 max-w-md mb-8">
+        <h1 className="text-4xl font-bold text-stc-ink mb-3">{DEFAULTS.heroHeading}</h1>
+        <p className="text-2xl font-semibold text-stc-accent mb-4">Coming Soon</p>
+        <p className="text-stc-muted max-w-md mb-8">
           We&apos;re still putting the finishing touches on this program. Check back soon, or explore our other
           services in the meantime.
         </p>
         <div className="flex gap-4">
           <button
             onClick={() => router.back()}
-            className="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300 transition"
+            className="bg-gray-200 text-stc-ink px-6 py-3 rounded-lg hover:bg-gray-300 transition"
           >
             ← Back
           </button>
           <button
             onClick={() => router.push("/services")}
-            className="bg-[#0a7ac2] text-white px-6 py-3 rounded-lg hover:bg-[#1c2574] transition"
+            className="bg-stc-royal text-white px-6 py-3 rounded-lg hover:bg-stc-royal-hover transition"
           >
             Browse Services
           </button>

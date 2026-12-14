@@ -38,19 +38,19 @@ export default async function EnrollCompletePage() {
           </p>
 
           {!enrolled && (
-            <Link href="/enroll" className="inline-block bg-[#0a7ac2] hover:bg-[#08629c] text-white text-sm font-medium px-4 py-2 rounded-md">
+            <Link href="/enroll" className="inline-block bg-stc-royal hover:bg-[#08629c] text-white text-sm font-medium px-4 py-2 rounded-md">
               Continue enrolling
             </Link>
           )}
 
           {verified ? (
-            <Link href={lmsDashboardPath(user.role)} className="block underline underline-offset-4 text-sm text-[#0a7ac2]">
+            <Link href={lmsDashboardPath(user.role)} className="block underline underline-offset-4 text-sm text-stc-accent">
               Go to your dashboard
             </Link>
           ) : (
             <div className="rounded-lg border border-blue-100 bg-blue-50 p-4 space-y-3">
               <div className="flex items-start gap-3">
-                <MailCheck className="size-5 mt-0.5 shrink-0 text-[#0a7ac2]" aria-hidden />
+                <MailCheck className="size-5 mt-0.5 shrink-0 text-stc-accent" aria-hidden />
                 <p className="text-sm text-gray-800">
                   <span className="font-medium">One last thing: verify your email.</span> We sent a link to{" "}
                   <span className="font-medium">{user.email}</span>. Your dashboard (classes, tutor, messages) opens once it&apos;s

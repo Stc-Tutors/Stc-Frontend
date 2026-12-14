@@ -48,9 +48,9 @@ function ShareCalculator({ menu }: { menu: OrgModuleMenu }) {
           return (
             <label
               key={m.key}
-              className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors duration-150 ${on ? "border-[#1c2574] bg-[#1c2574]/5" : "border-slate-200 hover:border-slate-300"}`}
+              className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors duration-150 ${on ? "border-stc-royal bg-stc-royal/5" : "border-slate-200 hover:border-slate-300"}`}
             >
-              <input type="checkbox" checked={on} onChange={() => toggle(m.key)} className="mt-1 size-4 accent-[#1c2574]" />
+              <input type="checkbox" checked={on} onChange={() => toggle(m.key)} className="mt-1 size-4 accent-stc-royal" />
               <span className="flex-1">
                 <span className="flex items-center justify-between gap-3 font-medium">
                   {m.label}
@@ -64,7 +64,7 @@ function ShareCalculator({ menu }: { menu: OrgModuleMenu }) {
       </fieldset>
 
       <div className="mt-6 grid grid-cols-2 gap-3" aria-live="polite">
-        <div className="rounded-2xl bg-[#1c2574] p-5 text-white">
+        <div className="rounded-2xl bg-stc-royal p-5 text-white">
           <p className="text-sm text-white/75">You keep</p>
           <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{share.orgSharePercent}%</p>
         </div>
@@ -160,7 +160,7 @@ export default function OrgJoinForm({ menu }: { menu: OrgModuleMenu | null }) {
           We&apos;ve emailed <strong>{form.email}</strong> a link to verify your address. Once verified you can sign in and start building your page while we review your
           application. We&apos;ll email you as soon as it&apos;s approved.
         </p>
-        <Link href="/auth/login" className="mt-6 inline-flex rounded-full bg-[#1c2574] px-6 py-3 font-semibold text-white hover:bg-[#151c5a]">
+        <Link href="/auth/login" className="mt-6 inline-flex rounded-full bg-stc-royal px-6 py-3 font-semibold text-white hover:bg-[#151c5a]">
           Go to sign in
         </Link>
       </div>
@@ -186,7 +186,7 @@ export default function OrgJoinForm({ menu }: { menu: OrgModuleMenu | null }) {
                 type="button"
                 onClick={() => setKind(value)}
                 aria-pressed={kind === value}
-                className={`flex min-h-12 items-center gap-2 rounded-xl border px-4 py-3 text-left font-medium transition-colors duration-150 ${kind === value ? "border-[#1c2574] bg-[#1c2574]/5 text-[#1c2574]" : "border-slate-200 hover:border-slate-300"}`}
+                className={`flex min-h-12 items-center gap-2 rounded-xl border px-4 py-3 text-left font-medium transition-colors duration-150 ${kind === value ? "border-stc-royal bg-stc-royal/5 text-stc-ink" : "border-slate-200 hover:border-slate-300"}`}
               >
                 <Icon className="size-5" aria-hidden="true" /> {label}
               </button>

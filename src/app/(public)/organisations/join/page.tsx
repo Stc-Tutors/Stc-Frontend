@@ -15,7 +15,7 @@ export default async function OrgJoinPage() {
 
   return (
     <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-screen bg-[#FAFAF7] text-slate-800 [font-family:var(--font-org-body)]`}>
-      <section className="bg-[#1c2574] text-white">
+      <section data-reveal className="bg-stc-royal text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-28 pt-16 md:grid-cols-12 md:pt-24">
           <div className="md:col-span-8" data-reveal>
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-amber-300">For tutoring organisations and independent tutors</p>

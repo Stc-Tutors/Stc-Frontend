@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { Outfit, Rubik } from "next/font/google";
 import Navbar from "../components/Navbar";
+import SmoothMotion from "@/components/public/smooth-motion";
 import { GetPageSectionsAction } from "@/server/content";
 import { HeadSeoContent, PageSectionKey } from "@/types/content";
+
+// Marketing-site type: Outfit for headings, Rubik for body (see the .stc-public rules in globals.css).
+const outfit = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-outfit", display: "swap" });
+const rubik = Rubik({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-rubik", display: "swap" });
 
 const DEFAULT_HEAD_SEO: HeadSeoContent = {
   siteTitle: "STC Tutors",
@@ -30,9 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
     return (
-        <>
+        <div className={`${outfit.variable} ${rubik.variable} stc-public flex min-h-screen flex-1 flex-col`}>
+            <SmoothMotion />
             <Navbar />
             {children}
-        </>
+        </div>
     );
 }

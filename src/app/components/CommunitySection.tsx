@@ -1,7 +1,6 @@
 "use client";
-import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import './CommunitySection.css';
 import { usePageSection } from '@/hooks/use-page-section';
 import { CommunityContent, PageSectionKey } from '@/types/content';
 import { sanitizeRichText } from '@/lib/sanitize-html';
@@ -23,56 +22,49 @@ const CommunitySection = () => {
   const [colOne, colTwo] = [images.slice(0, 2), images.slice(2, 4)];
 
   return (
-    <section className="community">
-      <div className="container">
-        <div className="contentWrapper">
-          {/* Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="textContent"
+    <section className="bg-stc-surface px-6 py-24 lg:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5" data-reveal>
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">{content.eyebrow}</p>
+          <h2 className="text-4xl font-bold leading-[1.08] text-stc-ink sm:text-5xl">
+            {content.title}{" "}
+            {content.highlightText && (
+              <span className="relative inline-block text-stc-accent">
+                {content.highlightText}
+                <span aria-hidden className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-stc-cyan" />
+              </span>
+            )}
+          </h2>
+          <div className="mt-6 max-w-lg text-lg leading-relaxed text-stc-muted" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.description) }} />
+          <a
+            href={content.buttonLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-9 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover"
           >
-            <p className="eyebrow">{content.eyebrow}</p>
-            <h2 className="title">
-              {content.title}<br />
-              {content.highlightText && <span className="highlight">{content.highlightText}</span>}
-            </h2>
-            <p className="description" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.description) }} />
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="communitycta"
-              onClick={() => window.open(content.buttonLink, "_blank")}
-            >
-              {content.buttonText}
-            </motion.button>
-          </motion.div>
+            {content.buttonText}
+            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
 
-          {/* Image Grid */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="imageGrid"
-          >
-            <div className="imageColumn">
-              {colOne.map((src) => (
-                <div className="imageWrapper" key={src}>
-                  <Image src={src} alt="Community" width={250} height={300} className="image" />
+        {/* Offset two-column collage */}
+        <div className="grid grid-cols-2 gap-4 lg:col-span-6 lg:col-start-7" data-reveal-stagger>
+          {[colOne, colTwo].map((col, c) => (
+            <div key={c} className={`flex flex-col gap-4 ${c === 1 ? "pt-12" : ""}`}>
+              {col.map((src, i) => (
+                <div key={src} className={`group relative overflow-hidden rounded-2xl ${i === 0 ? "aspect-[4/5]" : "aspect-square"}`}>
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                  />
                 </div>
               ))}
             </div>
-            <div className="imageColumn">
-              {colTwo.map((src) => (
-                <div className="imageWrapper" key={src}>
-                  <Image src={src} alt="Community" width={250} height={300} className="image" />
-                </div>
-              ))}
-            </div>
-          </motion.div>
+          ))}
         </div>
       </div>
     </section>

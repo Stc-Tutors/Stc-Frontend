@@ -261,3 +261,58 @@ main table :is(td, th) span.rounded-full { white-space: nowrap; }
 @media (max-width: 1023px) {
   main::after { content: ""; display: block; height: 4.5rem; }
 }
+
+/* ---------- Public marketing site (STC brand, 2026-12 redesign) ----------
+   Brand: royal #1800AD (main) + cyan #25D0FF. Cyan is never text on a light surface (1.8:1) - only on royal/deep
+   fills, as a fill under dark text, or as decoration. Headings Outfit, body Rubik (loaded in (public)/layout.tsx). */
+:root {
+  --stc-royal: #1800ad;          /* fills, buttons, headings on light - white text 12.8:1 */
+  --stc-royal-hover: #13008a;
+  --stc-deep: #0e0066;           /* dark bands, footer */
+  --stc-cyan: #25d0ff;           /* accent on royal/deep - 7:1 */
+  --stc-cyan-soft: #e6f9ff;
+  --stc-bg: #f7f8ff;
+  --stc-surface: #ffffff;
+  --stc-ink: #0f1035;
+  --stc-muted: #4a4f6a;
+  --stc-border: #e3e5f5;
+  --stc-accent-text: #1800ad;    /* brand-coloured text (eyebrows, links) */
+}
+.dark {
+  --stc-bg: #0b0a24;
+  --stc-surface: #14123a;
+  --stc-ink: #eef0ff;
+  --stc-muted: #b4b8d6;
+  --stc-border: #2a2858;
+  --stc-cyan-soft: #10224a;
+  --stc-accent-text: #25d0ff;
+}
+@theme inline {
+  --color-stc-royal: var(--stc-royal);
+  --color-stc-royal-hover: var(--stc-royal-hover);
+  --color-stc-deep: var(--stc-deep);
+  --color-stc-cyan: var(--stc-cyan);
+  --color-stc-cyan-soft: var(--stc-cyan-soft);
+  --color-stc-bg: var(--stc-bg);
+  --color-stc-surface: var(--stc-surface);
+  --color-stc-ink: var(--stc-ink);
+  --color-stc-muted: var(--stc-muted);
+  --color-stc-border: var(--stc-border);
+  --color-stc-accent: var(--stc-accent-text);
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+}
+.stc-public {
+  font-family: var(--font-body);
+  color: var(--stc-ink);
+  background: var(--stc-bg);
+}
+.stc-public :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.stc-public a:focus-visible,
+.stc-public button:focus-visible {
+  outline: 2px solid var(--stc-cyan);
+  outline-offset: 3px;
+}

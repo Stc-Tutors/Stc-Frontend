@@ -65,10 +65,10 @@ const Contact = () => {
   };
 
   return (
-    <section className="bg-white py-20 px-6 md:px-12 lg:px-20">
+    <section className="bg-stc-surface px-6 pb-20 pt-16 lg:pb-28 lg:pt-24">
       <div className="max-w-7xl mx-auto">
         <motion.h1
-          className="text-4xl font-bold text-center text-gray-900 mb-4"
+          className="mb-5 text-5xl font-bold leading-[1.05] text-stc-ink lg:text-7xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -77,7 +77,7 @@ const Contact = () => {
         </motion.h1>
 
         <motion.p
-          className="text-center text-gray-600 max-w-xl mx-auto mb-12"
+          className="mb-14 max-w-xl text-lg text-stc-muted"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
@@ -95,26 +95,26 @@ const Contact = () => {
           >
             {content.phones.map((phone) => (
               <div key={phone} className="flex items-center gap-4">
-                <Phone className="text-[#0a7ac2]" />
-                <span className="text-gray-700">{phone}</span>
+                <Phone className="text-stc-accent" />
+                <span className="text-stc-muted">{phone}</span>
               </div>
             ))}
             {content.emails.map((email) => (
               <div key={email} className="flex items-center gap-4">
-                <Mail className="text-[#0a7ac2]" />
-                <span className="text-gray-700">{email}</span>
+                <Mail className="text-stc-accent" />
+                <span className="text-stc-muted">{email}</span>
               </div>
             ))}
             {content.address && (
               <div className="flex items-center gap-4">
-                <MapPin className="text-[#0a7ac2]" />
-                <span className="text-gray-700">{content.address}</span>
+                <MapPin className="text-stc-accent" />
+                <span className="text-stc-muted">{content.address}</span>
               </div>
             )}
             {content.hours && (
               <div className="flex items-center gap-4">
-                <Clock className="text-[#0a7ac2]" />
-                <span className="text-gray-700">{content.hours}</span>
+                <Clock className="text-stc-accent" />
+                <span className="text-stc-muted">{content.hours}</span>
               </div>
             )}
 
@@ -128,7 +128,7 @@ const Contact = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.platform}
-              className="text-[#0a7ac2] hover:text-indigo-800 transition-colors p-2 rounded-full hover:bg-indigo-50"
+              className="text-stc-accent hover:text-stc-royal-hover transition-colors p-2 rounded-full hover:bg-stc-cyan-soft"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -142,7 +142,7 @@ const Contact = () => {
           {/* Right: Form */}
           <motion.form
             onSubmit={handleSubmit}
-            className="space-y-4 bg-gray-50 p-6 rounded-xl shadow-lg"
+            className="space-y-4 rounded-3xl border border-stc-border bg-stc-bg p-6 sm:p-8"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -196,7 +196,7 @@ const Contact = () => {
             <button
               type="submit"
               disabled={isSending}
-              className="bg-[#0a7ac2] text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition disabled:opacity-60"
+              className="inline-flex min-h-12 items-center rounded-full bg-stc-royal px-8 py-3 font-semibold text-white transition-colors hover:bg-stc-royal-hover disabled:opacity-60"
             >
               {isSending ? "Sending..." : "Send Message"}
             </button>
