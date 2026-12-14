@@ -6,6 +6,7 @@ import { ROUTES, lmsDashboardPath } from "@/config/routes";
 import { usePageSection } from "@/hooks/use-page-section";
 import { useUser } from "@/contexts/user-context";
 import { FooterContent, PageSectionKey } from "@/types/content";
+import { ORG_SIGNUP_LINK, withOrgSignupLink } from "@/lib/org-signup-link";
 import { SiteIcon } from "@/lib/site-icon";
 
 const DEFAULT_FOOTER: FooterContent = {
@@ -23,6 +24,7 @@ const DEFAULT_FOOTER: FooterContent = {
     { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
+    ORG_SIGNUP_LINK,
   ],
   partners: [
     { name: "Apps & Scripts", logoUrl: "/image/apps&scripts.jpg", url: "https://appsandscripts.tech" },
@@ -121,7 +123,7 @@ export default function Footer() {
           <div>
             <h2 className="text-sm font-semibold mb-2 border-b border-white/20 pb-1">{content.companyHeading}</h2>
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {content.companyLinks.map((item) => (
+              {withOrgSignupLink(content.companyLinks, (l) => l).map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
