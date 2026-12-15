@@ -5,6 +5,7 @@ import { HeroContent, PageSectionKey } from "@/types/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import { Hero07 } from "@/components/ui/hero-07";
 import SplitText from "@/components/SplitText";
+import { STC_MOTTO } from "@/lib/motto";
 
 const DEFAULT_HERO: HeroContent = {
   headline: "Empowering",
@@ -45,7 +46,7 @@ const Hero = () => {
 
   return (
     <Hero07
-      tagline="Live online tutoring for every stage of learning"
+      tagline={STC_MOTTO}
       landscapeImage={ready ? content.imageUrl : ""}
       landscapeAlt="Learners in a tutoring session"
       title={

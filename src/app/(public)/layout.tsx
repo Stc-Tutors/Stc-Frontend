@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Rubik } from "next/font/google";
 import Navbar from "../components/Navbar";
 import SmoothMotion from "@/components/public/smooth-motion";
+import { STC_SITE_DESCRIPTION } from "@/lib/motto";
 import { GetPageSectionsAction } from "@/server/content";
 import { HeadSeoContent, PageSectionKey } from "@/types/content";
 
@@ -11,7 +12,7 @@ const rubik = Rubik({ subsets: ["latin"], weight: ["400", "500", "600"], variabl
 
 const DEFAULT_HEAD_SEO: HeadSeoContent = {
   siteTitle: "STC Tutors",
-  description: "Personalized online tutoring platform",
+  description: STC_SITE_DESCRIPTION,
 };
 
 // Scoped to the (public) marketing route group only - the authenticated LMS

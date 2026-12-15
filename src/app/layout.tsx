@@ -11,6 +11,7 @@ import AppBadgeSync from "@/components/app-badge-sync";
 import RealtimeSync from "@/components/realtime-sync";
 import ContactUsWidget from "@/components/contact-us-widget";
 import DisplayPrefsScript from "@/components/shared/display-prefs-script";
+import { STC_SITE_DESCRIPTION } from "@/lib/motto";
 
 
 export const metadata = {
@@ -19,7 +20,7 @@ export const metadata = {
   // "./" resolves against metadataBase per page, so every page names its own canonical URL (apex/www and query-string variants collapse).
   alternates: { canonical: "./" },
   title: "STC Tutors",
-  description: "Personalized online tutoring platform",
+  description: STC_SITE_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

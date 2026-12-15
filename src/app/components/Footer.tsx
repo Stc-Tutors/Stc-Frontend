@@ -7,6 +7,7 @@ import { useUser } from "@/contexts/user-context";
 import { FooterContent, PageSectionKey } from "@/types/content";
 import { MARKETPLACE_LINK, ORG_SIGNUP_LINK, withPinnedSiteLinks } from "@/lib/org-signup-link";
 import { SiteIcon } from "@/lib/site-icon";
+import { STC_MOTTO_LEAD, STC_MOTTO_TAIL } from "@/lib/motto";
 
 const DEFAULT_FOOTER: FooterContent = {
   copyrightName: "STC Tutors",
@@ -56,7 +57,7 @@ export default function Footer() {
           <div className="lg:col-span-7">
             <Image src="/image/logo_white.png" alt="STC Tutors" width={147} height={26} className="h-7 w-auto" />
             <p className="mt-4 font-display text-2xl font-bold leading-tight sm:text-3xl">
-              Learning that goes <span className="text-stc-cyan">wherever you are.</span>
+              {STC_MOTTO_LEAD} - <span className="text-stc-cyan">{STC_MOTTO_TAIL}.</span>
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">

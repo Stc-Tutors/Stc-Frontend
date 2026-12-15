@@ -4,6 +4,7 @@ import { MoveLeft } from "lucide-react"
 import Link from "next/link"
 import { Suspense, type ReactNode } from "react"
 import Loader from "../loading"
+import { STC_MOTTO } from "@/lib/motto"
 
 interface AuthLayoutProps {
   title: string
@@ -43,6 +44,7 @@ export default function AuthLayout({ title, subtitle, children, onBack, showBack
             <div className="">{children}</div>
           </Suspense>
         </div>
+        <p className="mt-6 text-center text-sm font-medium text-gray-500">{STC_MOTTO}</p>
       </div>
     </div>
   )
