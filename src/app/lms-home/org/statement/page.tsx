@@ -40,7 +40,7 @@ export default function OrgStatementPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Monthly statement</h1>
-          <p className="text-sm text-gray-600">Payments from families linked to you. Each payment is split at the share that applied on the day it was paid. STC pays your share outside the platform.</p>
+          <p className="text-sm text-gray-600">Payments from families linked to you. Each payment is split at the share that applied on the day it was paid{data?.pricing?.model === "REVENUE_SHARE" ? ", with VAT on STC's share kept back" : ""}. STC pays your share outside the platform.</p>
         </div>
         <label className="text-sm">
           <span className="mr-2 text-gray-600">Month</span>
@@ -63,6 +63,7 @@ export default function OrgStatementPage() {
                 <th className="px-4 py-3 text-right font-medium">Payments</th>
                 <th className="px-4 py-3 text-right font-medium">Families paid</th>
                 <th className="px-4 py-3 text-right font-medium">STC&apos;s share</th>
+                <th className="px-4 py-3 text-right font-medium">VAT</th>
                 <th className="px-4 py-3 text-right font-medium">Your share</th>
               </tr>
             </thead>
@@ -70,9 +71,13 @@ export default function OrgStatementPage() {
               {data.totals.map((t) => (
                 <tr key={t.currency} className="border-t">
                   <td className="px-4 py-3 font-medium">{t.currency}</td>
-                  <td className="px-4 py-3 text-right tabular-nums">{t.payments}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">
+                    {t.payments}
+                    {t.stcReferredPayments > 0 && <span className="block text-xs text-gray-500">{t.stcReferredPayments} from STC-referred families</span>}
+                  </td>
                   <td className="px-4 py-3 text-right tabular-nums">{money(t.currency, t.gross)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{money(t.currency, t.stcShare)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{money(t.currency, t.vat ?? 0)}</td>
                   <td className="px-4 py-3 text-right font-semibold tabular-nums text-emerald-700">{money(t.currency, t.orgShare)}</td>
                 </tr>
               ))}

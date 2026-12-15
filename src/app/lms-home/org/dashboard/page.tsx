@@ -35,9 +35,22 @@ export default function OrgDashboardPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">
-          <p className="text-sm text-white/75">You keep</p>
-          <p className="text-5xl font-bold tabular-nums">{currentShare.orgSharePercent}%</p>
-          <p className="mt-2 text-sm text-white/75">STC&apos;s share: {org.stcSharePercent}% of each payment from your families.</p>
+          {data.pricing?.model === "REVENUE_SHARE" && data.pricing.rates && !org.agreement ? (
+            <>
+              <p className="text-sm text-white/75">Revenue share · you keep</p>
+              <p className="text-5xl font-bold tabular-nums">{100 - data.pricing.rates.ownNgnPercent}%</p>
+              <p className="mt-2 text-sm text-white/75">
+                of naira payments from your own families ({100 - data.pricing.rates.ownOtherPercent}% in other currencies, {100 - data.pricing.rates.stcReferredPercent}% from families STC refers to you). STC keeps at least ₦
+                {data.pricing.rates.minimumFeeNgn.toLocaleString()} a payment, plus {data.pricing.vatPercent}% VAT on its share.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-sm text-white/75">You keep</p>
+              <p className="text-5xl font-bold tabular-nums">{currentShare.orgSharePercent}%</p>
+              <p className="mt-2 text-sm text-white/75">STC&apos;s share: {org.stcSharePercent}% of each payment from your families.</p>
+            </>
+          )}
           <p className="mt-3 border-t border-white/15 pt-3 text-sm text-white/75">
             Marketplace: your families can buy{" "}
             {{ ORG_ONLY: "only your own tutors' courses", STC_ONLY: "only STC's courses", BOTH: "your tutors' courses and STC's" }[org.marketplaceScope ?? "ORG_ONLY"]}. STC sets this - ask us to change it.

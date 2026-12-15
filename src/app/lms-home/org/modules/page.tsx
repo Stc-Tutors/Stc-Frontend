@@ -57,7 +57,42 @@ export default function OrgModulesPage() {
       </div>
       <OrgStatusBanner org={org} />
 
-      {data.agreement ? (
+      {data.pricing?.model === "REVENUE_SHARE" && !data.agreement ? (
+        <div className="space-y-3 rounded-2xl border bg-white p-6">
+          <p className="flex items-center gap-2 font-semibold text-gray-900">
+            <Check className="size-5 text-emerald-600" aria-hidden="true" /> You are on revenue share - there are no modules to choose
+          </p>
+          {data.pricing.rates && (
+            <table className="w-full max-w-xl text-sm">
+              <thead className="text-left text-gray-600">
+                <tr>
+                  <th className="py-2 font-medium">Where the family came from</th>
+                  <th className="py-2 text-right font-medium">Paid in naira</th>
+                  <th className="py-2 text-right font-medium">Other currencies</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-t">
+                  <td className="py-2">Your own page or link</td>
+                  <td className="py-2 text-right tabular-nums">STC {data.pricing.rates.ownNgnPercent}% · you {100 - data.pricing.rates.ownNgnPercent}%</td>
+                  <td className="py-2 text-right tabular-nums">STC {data.pricing.rates.ownOtherPercent}% · you {100 - data.pricing.rates.ownOtherPercent}%</td>
+                </tr>
+                <tr className="border-t">
+                  <td className="py-2">Referred by STC</td>
+                  <td className="py-2 text-right tabular-nums">STC {data.pricing.rates.stcReferredPercent}% · you {100 - data.pricing.rates.stcReferredPercent}%</td>
+                  <td className="py-2 text-right tabular-nums">STC {data.pricing.rates.stcReferredPercent}% · you {100 - data.pricing.rates.stcReferredPercent}%</td>
+                </tr>
+              </tbody>
+            </table>
+          )}
+          <p className="text-sm text-gray-600">
+            STC&apos;s share covers card, payment and currency conversion fees. STC keeps at least ₦{data.pricing.rates?.minimumFeeNgn.toLocaleString()} on any one payment, and adds {data.pricing.vatPercent}% VAT to its share.
+          </p>
+          <p className="text-sm text-gray-600">
+            Included: {settings.modules.filter((m) => org.activeModules.includes(m.key)).map((m) => m.label).join(", ")}. Own branding and priority support come with the higher monthly plans.
+          </p>
+        </div>
+      ) : data.agreement ? (
         <div className="space-y-2 rounded-2xl border bg-white p-6">
           <p className="flex items-center gap-2 font-semibold text-gray-900">
             <Lock className="size-5 text-[#1c2574]" aria-hidden="true" /> Your modules are set by your agreement with STC

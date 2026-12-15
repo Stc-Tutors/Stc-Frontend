@@ -25,7 +25,7 @@ export default function OrgLearnersPage() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Learners</h1>
-        <p className="text-sm text-gray-600">Families who signed up from your page.</p>
+        <p className="text-sm text-gray-600">Families who signed up from your page, and families STC referred to you (their contact details always stay hidden).</p>
       </div>
       {!data.fullInfo && (
         <div className="flex items-start gap-3 rounded-xl border bg-white p-4 text-sm text-gray-700">
@@ -57,6 +57,7 @@ export default function OrgLearnersPage() {
                 <tr key={l.id} className="border-t">
                   <td className="px-4 py-3 font-medium">
                     {l.firstName} {l.lastName}
+                    {l.source === "STC" && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-xs font-normal text-sky-700">Referred by STC</span>}
                   </td>
                   <td className="px-4 py-3">{l.role === "PARENT" ? "Parent" : "Student"}</td>
                   <td className="px-4 py-3">{l.email ?? "-"}</td>

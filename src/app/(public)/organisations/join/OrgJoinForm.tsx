@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Building2, Check, CheckCircle2, Loader2, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PasswordInput } from "@/components/ui/custom/password-input";
 import { passwordSchema } from "@/lib/password-policy";
 import { CheckOrgSlugAction, RegisterOrganizationAction } from "@/server/organization";
-import { previewShare, type OrganizationKind, type OrgModuleKey, type OrgModuleMenu } from "@/types/organization";
+import type { OrganizationKind } from "@/types/organization";
 
 const slugify = (v: string) =>
   v
@@ -18,67 +18,55 @@ const slugify = (v: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 48);
 
-function ShareCalculator({ menu }: { menu: OrgModuleMenu }) {
-  const [picked, setPicked] = useState<OrgModuleKey[]>([]);
-  const share = useMemo(() => previewShare(menu, picked), [menu, picked]);
-  const toggle = (k: OrgModuleKey) => setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
+// New organisations join on revenue share (stcbe org-share.ts REVENUE_SHARE / VAT_PERCENT - keep these numbers in step).
+const RATES = { ownNgn: 15, ownOther: 18, stcReferred: 30, minimumNgn: 300, vat: 7.5 };
+const INCLUDED = [
+  "Your page at /go/your-name",
+  "LMS, dashboards and scheduling",
+  "Payments in many currencies",
+  "Monthly statements",
+  "Full contact details of your own families",
+  "Tutor vetting by STC",
+  "Joint certificates with STC",
+  "Standard support",
+];
 
+function RevenueShareCard() {
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
       <h2 className="text-2xl font-semibold [font-family:var(--font-org-display)]">What you get, and what you keep</h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Tick the extras to see the split. This is only an estimate - you choose your modules properly from your dashboard after approval.
+      <p className="mt-2 text-sm text-slate-600">No sign-up fee and nothing to pay upfront. STC keeps a share of each payment, depending on who found the family and the currency they pay in.</p>
+
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <div className="rounded-2xl bg-stc-royal p-5 text-white">
+          <p className="text-sm text-white/75">You keep, in naira</p>
+          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{100 - RATES.ownNgn}%</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 p-5">
+          <p className="text-sm text-slate-500">You keep, other currencies</p>
+          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{100 - RATES.ownOther}%</p>
+        </div>
+      </div>
+      <p className="mt-3 text-sm text-slate-600">
+        For your own families, who join from your page or link. For families STC refers to you, you keep {100 - RATES.stcReferred}%. STC&apos;s share covers card and conversion fees, is at least ₦{RATES.minimumNgn} a payment, and has {RATES.vat}% VAT added.
       </p>
 
       <div className="mt-6 rounded-2xl bg-slate-50 p-5">
-        <p className="font-semibold">Base package · {menu.basePercent}% to STC</p>
+        <p className="font-semibold">Included</p>
         <ul className="mt-3 grid gap-1.5 text-sm text-slate-600 sm:grid-cols-2">
-          {menu.baseIncludes.map((b) => (
+          {INCLUDED.map((b) => (
             <li key={b} className="flex items-start gap-2">
               <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden="true" /> {b}
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-xs text-slate-500">STC tutors, the in-app classroom, recordings and proctored exams are charged only when you use them.</p>
       </div>
-
-      <fieldset className="mt-6 space-y-2" data-reveal-stagger>
-        <legend className="mb-2 font-semibold">Extras</legend>
-        {menu.modules.map((m) => {
-          const on = picked.includes(m.key);
-          return (
-            <label
-              key={m.key}
-              className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors duration-150 ${on ? "border-stc-royal bg-stc-royal/5" : "border-slate-200 hover:border-slate-300"}`}
-            >
-              <input type="checkbox" checked={on} onChange={() => toggle(m.key)} className="mt-1 size-4 accent-stc-royal" />
-              <span className="flex-1">
-                <span className="flex items-center justify-between gap-3 font-medium">
-                  {m.label}
-                  <span className="text-sm tabular-nums text-slate-500">+{m.percent}%</span>
-                </span>
-                <span className="block text-sm text-slate-600">{m.description}</span>
-              </span>
-            </label>
-          );
-        })}
-      </fieldset>
-
-      <div className="mt-6 grid grid-cols-2 gap-3" aria-live="polite">
-        <div className="rounded-2xl bg-stc-royal p-5 text-white">
-          <p className="text-sm text-white/75">You keep</p>
-          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{share.orgSharePercent}%</p>
-        </div>
-        <div className="rounded-2xl border border-slate-200 p-5">
-          <p className="text-sm text-slate-500">STC&apos;s share</p>
-          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{share.stcSharePercent}%</p>
-        </div>
-      </div>
-      {share.capped && <p className="mt-3 text-sm text-slate-600">STC&apos;s share never goes above {menu.capPercent}%, however many extras you pick.</p>}
     </div>
   );
 }
 
-export default function OrgJoinForm({ menu }: { menu: OrgModuleMenu | null }) {
+export default function OrgJoinForm() {
   const [kind, setKind] = useState<OrganizationKind>("ORGANIZATION");
   const [form, setForm] = useState({ name: "", slug: "", firstName: "", lastName: "", email: "", phone: "", country: "", description: "", password: "", confirm: "" });
   const [slugTouched, setSlugTouched] = useState(false);
@@ -274,7 +262,7 @@ export default function OrgJoinForm({ menu }: { menu: OrgModuleMenu | null }) {
         </p>
       </form>
 
-      <div className="lg:col-span-5">{menu ? <ShareCalculator menu={menu} /> : null}</div>
+      <div className="lg:col-span-5"><RevenueShareCard /></div>
     </div>
   );
 }

@@ -82,6 +82,9 @@ export interface Organization {
   shareEffectiveFrom?: string;
   // Whose courses the organisation's families can buy in the Marketplace - set by STC. Missing means ORG_ONLY.
   marketplaceScope?: "ORG_ONLY" | "STC_ONLY" | "BOTH";
+  // How the organisation pays STC. Missing = MODULES (joined on the module menu before revenue share).
+  pricingModel?: OrgPricingModel;
+  pricingModelChangedAt?: string;
   // The custom agreement with STC in force, if any. While set, the share and modules come from it.
   agreement?: string;
   // The stay on STC: ends on termEndsAt unless STC renews it, then winds down until booked lessons are done.
@@ -124,6 +127,7 @@ export interface MyOrganization {
   organization: Organization;
   settings: OrgModuleMenu;
   currentShare: ShareBreakdown;
+  pricing?: OrgPricingSummary;
   pendingContent: OrgChangeRequest | null;
   pendingModules: OrgChangeRequest | null;
   history: OrgChangeRequest[];
@@ -157,14 +161,27 @@ export interface OrgStatementTotals {
   currency: string;
   gross: number;
   stcShare: number;
+  // VAT on STC's share, kept back from the organisation (revenue share only; 0 otherwise).
+  vat: number;
   orgShare: number;
   payments: number;
+  stcReferredPayments: number;
+}
+
+export type OrgPricingModel = "MODULES" | "REVENUE_SHARE";
+
+// stcbe org-share.ts REVENUE_SHARE.
+export interface OrgPricingSummary {
+  model: OrgPricingModel;
+  rates?: { ownNgnPercent: number; ownOtherPercent: number; stcReferredPercent: number; minimumFeeNgn: number };
+  vatPercent?: number;
 }
 
 export interface OrgStatement {
   period: { label: string; from: string; to: string };
   totals: OrgStatementTotals[];
   currentSharePercent: number;
+  pricing?: OrgPricingSummary;
 }
 
 export interface OrgLearner {
@@ -174,6 +191,8 @@ export interface OrgLearner {
   role: "PARENT" | "STUDENT";
   joinedAt: string;
   emailVerified: boolean;
+  // STC: a family STC referred to you (contact details always masked).
+  source?: "ORG" | "STC";
   email?: string;
   phone?: string;
 }

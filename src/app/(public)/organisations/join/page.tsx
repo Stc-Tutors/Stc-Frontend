@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { GetOrgModuleMenuAction } from "@/server/organization";
 import OrgJoinForm from "./OrgJoinForm";
 import { orgBody, orgDisplay } from "@/components/org/fonts";
 import OrgMotion from "@/components/org/OrgMotion";
 
 export const metadata: Metadata = {
   title: "Run your tutoring service on STC Tutors",
-  description: "Organisations and independent tutors: get your own page, classes, scheduling and payments on STC Tutors. Pick what you need and see your revenue share instantly.",
+  description: "Organisations and independent tutors: get your own page, classes, scheduling and payments on STC Tutors. No sign-up fee: you keep 85% of what your own families pay in naira.",
 };
 
-export default async function OrgJoinPage() {
-  const [menuRes] = await GetOrgModuleMenuAction();
-  const menu = menuRes?.data ?? null;
-
+export default function OrgJoinPage() {
   return (
     <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-screen bg-[#FAFAF7] text-slate-800 [font-family:var(--font-org-body)]`}>
       <section data-reveal className="bg-stc-royal text-white">
@@ -23,13 +19,13 @@ export default async function OrgJoinPage() {
               Run your tutoring service on STC.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-              Your own page, classes, scheduling and payment collection - on the platform STC already runs. Choose the extras you want and see straight away what you keep.
+              Your own page, classes, scheduling and payment collection - on the platform STC already runs. No sign-up fee: you keep 85% of what your own families pay in naira, 82% in other currencies.
             </p>
           </div>
         </div>
       </section>
       <div className="mx-auto -mt-16 max-w-6xl px-5 pb-24">
-        <OrgJoinForm menu={menu} />
+        <OrgJoinForm />
       </div>
     </OrgMotion>
   );

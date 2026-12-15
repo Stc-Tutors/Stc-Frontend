@@ -13,7 +13,7 @@ import DisplayControls from "@/components/shared/display-controls";
 const links = [
   { label: "Overview", icon: Home, href: "/lms-home/org/dashboard" },
   { label: "Your page", icon: LayoutTemplate, href: "/lms-home/org/page-editor" },
-  { label: "Modules & share", icon: PieChart, href: "/lms-home/org/modules" },
+  { label: "Pricing & share", icon: PieChart, href: "/lms-home/org/modules" },
   { label: "Statements", icon: FileText, href: "/lms-home/org/statement" },
   { label: "Learners", icon: Users, href: "/lms-home/org/learners" },
   { label: "Tutors", icon: GraduationCap, href: "/lms-home/org/tutors" },
