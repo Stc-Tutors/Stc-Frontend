@@ -6,7 +6,7 @@ import { sanitizeRichText } from "@/lib/sanitize-html";
 
 const DEFAULT_HISTORY: AboutHistoryContent = {
   heading: "History & Mission",
-  body: "Founded in 2024, STC Tutors began as a mission-driven virtual education platform. We aim to equip students across multiple education systems, including Nigeria, the UK, the USA, and Canada, with the skills to succeed academically, professionally, and personally. What started as a lean academic tutoring initiative has expanded into a multi-disciplinary online academy.",
+  body: "Founded in 2024, STC Tutors began as a mission-driven virtual education platform. We aim to equip students across many education systems around the world with the skills to succeed academically, professionally, and personally. What started as a lean academic tutoring initiative has expanded into a multi-disciplinary online academy.",
   imageUrl: "/image/about.jpg",
 };
 

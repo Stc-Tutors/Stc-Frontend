@@ -9,7 +9,7 @@ const DEFAULT_APPROACH: AboutApproachContent = {
     "Learner-centric: Custom paths tailored to grade level, age, and personal goals.",
     "Quality-guaranteed: All instructors are thoroughly vetted, trained, and re-vetted by STC.",
     "Privacy-first: Student-tutor connections happen through secure, admin-managed tools.",
-    "Global-ready: Present in Nigeria, UK, US, Canada, designed for global standards.",
+    "Global-ready: learners and tutors in many countries, designed for global standards.",
   ],
   whyChooseTitle: "Why Choose Us?",
   whyChooseItems: [

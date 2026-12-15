@@ -25,7 +25,7 @@ import PageFaq from "@/components/faq-section";
 // Purely decorative - a quick visual read of the platform before the text
 // sections below, same spirit as the emoji/trophy chrome on CTA.tsx.
 const STATS = [
-  { icon: Globe2, value: "5+ Countries", label: "Nigeria, UK, USA, Canada & more" },
+  { icon: Globe2, value: "5+ Countries", label: "Learners and tutors worldwide" },
   { icon: Users, value: "100% Remote", label: "Work from anywhere in the world" },
   { icon: Clock, value: "Flexible Hours", label: "Set a schedule that fits your life" },
   { icon: GraduationCap, value: "Growing Team", label: "Tutors and staff across every vertical" },
@@ -38,7 +38,7 @@ const BULLET_ICONS = [Sparkles, ShieldCheck, Wallet, Globe2, Users, Clock, Gradu
 // Mirrors Stc-SuperAdmin's DEFAULT_CAREERS_INTRO (page-sections-tab.tsx) - keep in sync.
 const DEFAULT_INTRO: CareersIntroContent = {
   heading: "Join the STC Tutors Team",
-  body: "STC Tutors is a global online tutoring platform connecting students in Nigeria, Africa, the UK, the USA, Canada and beyond with expert tutors and staff. We're always looking for talented people to grow with us - as a tutor or across our wider team.",
+  body: "STC Tutors is a global online tutoring platform connecting students around the world with expert tutors and staff. We're always looking for talented people to grow with us - as a tutor or across our wider team.",
   aboutHeading: "Who we are",
   aboutBody: "STC Tutors is a fully virtual education company serving learners worldwide. Our team works remotely across time zones to deliver tutoring, tech training, and personal development programs to students of all ages.",
   lookingForHeading: "The tutors and staff we look for",
