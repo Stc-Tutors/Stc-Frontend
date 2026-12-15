@@ -6,6 +6,7 @@ import { Building2, Check, CheckCircle2, Loader2, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { CountrySelect } from "@/components/ui/country-select";
 import { PasswordInput } from "@/components/ui/custom/password-input";
 import { passwordSchema } from "@/lib/password-policy";
 import { CheckOrgSlugAction, GetOrgPlanCatalogueAction, RegisterOrganizationAction } from "@/server/organization";
@@ -21,7 +22,7 @@ const slugify = (v: string) =>
 // New organisations join on revenue share (stcbe org-share.ts REVENUE_SHARE / VAT_PERCENT - keep these numbers in step).
 const RATES = { ownNgn: 15, ownOther: 18, stcReferred: 30, minimumNgn: 300, vat: 7.5 };
 const INCLUDED = [
-  "Your page at /go/your-name",
+  "Your page at /o/your-name",
   "LMS, dashboards and scheduling",
   "Payments in many currencies",
   "Monthly statements",
@@ -109,6 +110,7 @@ export default function OrgJoinForm() {
     if (!form.lastName.trim()) e.lastName = "Enter your last name";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Enter a valid email";
     if (form.phone.replace(/\D/g, "").length < 7) e.phone = "Enter a valid phone number";
+    if (!form.country) e.country = "Choose your country";
     const pw = passwordSchema.safeParse(form.password);
     if (!pw.success) e.password = pw.error.issues[0]?.message ?? "Choose a stronger password";
     if (form.confirm !== form.password) e.confirm = "The passwords do not match";
@@ -216,7 +218,7 @@ export default function OrgJoinForm() {
         <div className="space-y-1.5">
           <Label htmlFor="org-slug">Your page address</Label>
           <div className="flex items-center overflow-hidden rounded-md border border-input focus-within:ring-2 focus-within:ring-ring">
-            <span className="bg-slate-50 px-3 py-2 text-sm text-slate-500">stctutors.com/go/</span>
+            <span className="bg-slate-50 px-3 py-2 text-sm text-slate-500">stctutors.com/o/</span>
             <input
               id="org-slug"
               value={form.slug}
@@ -252,7 +254,17 @@ export default function OrgJoinForm() {
           {field("email", "Email", { type: "email", autoComplete: "email" })}
           {field("phone", "Phone", { type: "tel", autoComplete: "tel" })}
         </div>
-        {field("country", "Country (optional)", { autoComplete: "country-name", onBlur: (e) => void loadPlans(e.currentTarget.value) })}
+        <div className="space-y-1.5">
+          <Label>Country</Label>
+          <CountrySelect
+            value={form.country}
+            onChange={(name) => {
+              setForm((f) => ({ ...f, country: name }));
+              void loadPlans(name);
+            }}
+          />
+          {errors.country ? <p className="text-sm text-red-600">{errors.country}</p> : <p className="text-xs text-slate-500">Plan prices are shown in your country&apos;s currency where STC has set one.</p>}
+        </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="org-plan">How you want to pay STC</Label>

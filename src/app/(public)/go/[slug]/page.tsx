@@ -1,6 +1,6 @@
 import { cache } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import { CalendarDays, Check, Plus } from "lucide-react";
 import { GetCampaignLandingPageAction } from "@/server/campaign-landing-page";
@@ -15,7 +15,6 @@ import PromoBanner from "./PromoBanner";
 import { promoExpired } from "@/lib/campaign-promo";
 import { WhatsAppFloat } from "./WhatsAppButtons";
 import { GetPublicOrgPageAction } from "@/server/organization";
-import OrgStorefront from "@/components/org/OrgStorefront";
 
 type Params = Promise<{ slug: string }>;
 
@@ -42,8 +41,8 @@ function excerpt(text: string, max = 155) {
   return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
-// Organisation storefronts share /go/<slug> with campaign pages (the slugs never clash - both sides check the other when one
-// is created). An approved organisation's page wins; anything else falls through to the campaign page as before.
+// Organisation pages live at /o/<slug>; an organisation slug reached here is redirected there. Slugs never clash with campaign
+// pages (both sides check the other when one is created).
 const loadOrg = cache(async (slug: string) => {
   const [res] = await GetPublicOrgPageAction(slug);
   return res?.data ?? null;
@@ -164,14 +163,9 @@ function HowItWorks({ page }: { page: LandingPageData }) {
 
 export default async function CampaignLandingPage({ params }: { params: Params }) {
   const { slug } = await params;
+  // Organisations moved to /o/<slug> - old links still work.
   const org = await loadOrg(slug);
-  if (org) {
-    return (
-      <main className="min-h-screen">
-        <OrgStorefront name={org.name} content={org.content} signupHref={`/auth/register?org=${encodeURIComponent(org.slug)}`} />
-      </main>
-    );
-  }
+  if (org) permanentRedirect(`/o/${encodeURIComponent(org.slug)}`);
   const page = await loadPage(slug);
   if (!page) notFound();
 

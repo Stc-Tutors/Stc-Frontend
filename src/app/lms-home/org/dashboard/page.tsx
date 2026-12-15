@@ -21,7 +21,7 @@ export default function OrgDashboardPage() {
           <h1 className="text-2xl font-bold text-gray-900">{org.name}</h1>
         </div>
         {org.status === "APPROVED" && Object.keys(org.liveContent ?? {}).length > 0 && (
-          <a href={`/go/${org.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0a7ac2] hover:underline">
+          <a href={`/o/${org.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0a7ac2] hover:underline">
             View your live page <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         )}

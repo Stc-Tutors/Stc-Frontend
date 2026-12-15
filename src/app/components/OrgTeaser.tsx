@@ -11,9 +11,9 @@ import { ORG_SIGNUP_LINK } from "@/lib/org-signup-link";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STEPS = [
-  { icon: LayoutTemplate, title: "Your own page", body: "Families find you at your own address: stctutors.com/go/your-name." },
+  { icon: LayoutTemplate, title: "Your own page", body: "Families find you at your own address: stctutors.com/o/your-name." },
   { icon: Users, title: "Your tutors, your families", body: "Bring your own tutors. STC vets them and runs scheduling, classes and payments." },
-  { icon: BadgeCheck, title: "Pay only for what you use", body: "STC's share starts at 25% and only grows with the extras you switch on. See the numbers before you sign up." },
+  { icon: BadgeCheck, title: "Keep what you earn", body: "Keep 85% of what your families pay, with nothing upfront - or a fixed monthly plan where STC takes no share." },
 ];
 
 // Home page invitation to organisations and independent tutors to run their tutoring service on STC.
@@ -55,7 +55,7 @@ const OrgTeaser = () => {
               href={ORG_SIGNUP_LINK.href}
               className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan"
             >
-              Sign up your organisation
+              See how it works
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </Link>
             <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-stc-border px-6 py-3 font-semibold text-stc-ink transition-colors duration-200 hover:border-stc-royal">

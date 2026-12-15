@@ -25,6 +25,12 @@ export default function OrgJoinPage() {
         </div>
       </section>
       <div className="mx-auto -mt-16 max-w-6xl px-5 pb-24">
+        <p className="mb-4 text-sm text-white/90">
+          New to the programme?{" "}
+          <a href="/organisations" className="font-semibold underline">
+            Read how it works and compare the plans
+          </a>
+        </p>
         <OrgJoinForm />
       </div>
     </OrgMotion>

@@ -108,6 +108,8 @@ const publicPaths = [
   "/downloads",
   // "Run your tutoring service on STC" signup for organisations and individuals.
   "/organisations",
+  // Organisations' own pages (/o/<slug>). Trailing slash so it can't open up other paths starting with "/o".
+  "/o/",
 ];
 
 async function getRoleFromToken(token: string): Promise<UserRole | null> {

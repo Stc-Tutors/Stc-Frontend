@@ -159,7 +159,7 @@ export default function OrgPageEditor() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Your page</h1>
-          <p className="text-sm text-gray-600">stctutors.com/go/{data.organization.slug} · every change is reviewed by STC before it goes live.</p>
+          <p className="text-sm text-gray-600">stctutors.com/o/{data.organization.slug} · every change is reviewed by STC before it goes live.</p>
         </div>
         <button type="button" onClick={() => setShowPreview((v) => !v)} className="inline-flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm hover:bg-gray-50">
           <Eye className="size-4" aria-hidden="true" /> {showPreview ? "Back to editing" : "Preview"}
