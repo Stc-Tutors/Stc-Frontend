@@ -2,6 +2,7 @@
 
 import fetchAPI, { type ApiResponse } from "@/lib/fetch";
 import type {
+  OrgAgreement,
   MyOrganization,
   OrgChangeRequest,
   OrganizationKind,
@@ -120,4 +121,12 @@ export async function GetOrgAllocationsAction(): Result<{ waiting: OrgAllocation
 
 export async function OrgAssignTutorAction(subjectEnrollmentIds: string[], tutorId: string): Result<OrgAssignResult[]> {
   return call<OrgAssignResult[]>("/organizations/me/allocations/assign", "POST", { subjectEnrollmentIds, tutorId });
+}
+
+export async function GetMyOrgAgreementsAction(): Result<OrgAgreement[]> {
+  return call("/organizations/me/agreements");
+}
+
+export async function RespondToOrgAgreementAction(id: string, accept: boolean, note?: string): Result<OrgAgreement> {
+  return call(`/organizations/me/agreements/${encodeURIComponent(id)}/response`, "PATCH", { approve: accept, note });
 }

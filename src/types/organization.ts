@@ -82,6 +82,8 @@ export interface Organization {
   shareEffectiveFrom?: string;
   // Whose courses the organisation's families can buy in the Marketplace - set by STC. Missing means ORG_ONLY.
   marketplaceScope?: "ORG_ONLY" | "STC_ONLY" | "BOTH";
+  // The custom agreement with STC in force, if any. While set, the share and modules come from it.
+  agreement?: string;
   reviewNote?: string;
   createdAt: string;
 }
@@ -120,6 +122,30 @@ export interface MyOrganization {
   pendingContent: OrgChangeRequest | null;
   pendingModules: OrgChangeRequest | null;
   history: OrgChangeRequest[];
+  // The custom agreement in force - while set, modules can't be changed from the dashboard.
+  agreement: OrgAgreement | null;
+}
+
+export type OrgAgreementStatus = "AWAITING_ACCEPTANCE" | "ACCEPTED" | "DECLINED" | "WITHDRAWN" | "ENDED";
+
+// Terms STC and the organisation agreed outside the platform, which the platform enforces once the owner accepts.
+export interface OrgAgreement {
+  id: string;
+  reference: string;
+  stcSharePercent: number;
+  modules: OrgModuleKey[];
+  startsAt: string;
+  endsAt?: string;
+  summary?: string;
+  document?: { url: string; fileName: string };
+  status: OrgAgreementStatus;
+  respondedAt?: string;
+  declineNote?: string;
+  appliedAt?: string;
+  endedAt?: string;
+  endReason?: "EXPIRED" | "REPLACED" | "TERMINATED";
+  endNote?: string;
+  createdAt: string;
 }
 
 export interface OrgStatementTotals {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Loader2, Send, Undo2 } from "lucide-react";
+import { ArrowRight, Check, Loader2, Lock, Send, Undo2 } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { SubmitOrgModulesAction, WithdrawOrgChangeAction } from "@/server/organization";
 import { useMyOrganization } from "@/components/org/useMyOrganization";
@@ -57,6 +57,22 @@ export default function OrgModulesPage() {
       </div>
       <OrgStatusBanner org={org} />
 
+      {data.agreement ? (
+        <div className="space-y-2 rounded-2xl border bg-white p-6">
+          <p className="flex items-center gap-2 font-semibold text-gray-900">
+            <Lock className="size-5 text-[#1c2574]" aria-hidden="true" /> Your modules are set by your agreement with STC
+          </p>
+          <p className="text-sm text-gray-600">
+            Agreement {data.agreement.reference}: STC&apos;s share is {data.agreement.stcSharePercent}% (you keep {Math.round((100 - data.agreement.stcSharePercent) * 100) / 100}%)
+            {data.agreement.endsAt ? ` until ${new Date(data.agreement.endsAt).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}` : ""}.
+          </p>
+          <p className="text-sm text-gray-600">
+            Included: {data.agreement.modules.length ? settings.modules.filter((m) => data.agreement!.modules.includes(m.key)).map((m) => m.label).join(", ") : "the base package only"}.
+          </p>
+          <p className="text-sm text-gray-600">To change your modules or terms, contact STC. You can see the full agreement on your dashboard.</p>
+        </div>
+      ) : (
+        <>
       {pendingModules && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <span>A change is waiting for STC: share {org.stcSharePercent}% → {String((pendingModules.proposed as { stcSharePercent?: number }).stcSharePercent)}%. Sending again replaces it.</span>
@@ -140,6 +156,8 @@ export default function OrgModulesPage() {
           </div>
         </aside>
       </div>
+        </>
+      )}
     </div>
   );
 }

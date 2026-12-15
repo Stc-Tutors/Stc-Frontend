@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, FileText, LayoutTemplate, Loader2, PieChart } from "lucide-react";
 import { useMyOrganization } from "@/components/org/useMyOrganization";
 import OrgStatusBanner from "@/components/org/OrgStatusBanner";
+import OrgAgreementCard from "@/components/org/OrgAgreementCard";
 
 export default function OrgDashboardPage() {
-  const { data, error, loading } = useMyOrganization();
+  const { data, error, loading, reload } = useMyOrganization();
   if (loading && !data) return <Loader2 className="mx-auto mt-20 size-8 animate-spin text-gray-400" aria-label="Loading" />;
   if (error || !data) return <p className="text-red-600">{error}</p>;
   const { organization: org, currentShare, pendingContent, pendingModules, history } = data;
@@ -26,6 +27,8 @@ export default function OrgDashboardPage() {
       </div>
 
       <OrgStatusBanner org={org} />
+
+      <OrgAgreementCard inForceId={org.agreement} modules={data.settings.modules} onChanged={reload} />
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">
