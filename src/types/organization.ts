@@ -1,7 +1,7 @@
 // Mirrors stcbe's src/core/interfaces/organization.ts - organisations/individuals running their own tutoring service on STC.
 
 export type OrganizationKind = "ORGANIZATION" | "INDIVIDUAL";
-export type OrganizationStatus = "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
+export type OrganizationStatus = "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED" | "WINDING_DOWN" | "ENDED";
 export type OrgChangeType = "CONTENT" | "MODULES";
 export type OrgChangeStatus = "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN";
 
@@ -84,6 +84,10 @@ export interface Organization {
   marketplaceScope?: "ORG_ONLY" | "STC_ONLY" | "BOTH";
   // The custom agreement with STC in force, if any. While set, the share and modules come from it.
   agreement?: string;
+  // The stay on STC: ends on termEndsAt unless STC renews it, then winds down until booked lessons are done.
+  termEndsAt?: string;
+  windDownStartedAt?: string;
+  endedAt?: string;
   reviewNote?: string;
   createdAt: string;
 }
