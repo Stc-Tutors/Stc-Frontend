@@ -1,7 +1,7 @@
 "use client";
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { usePageSection } from '@/hooks/use-page-section';
+import { usePageSectionStatus } from '@/hooks/use-page-section';
 import { CommunityContent, PageSectionKey } from '@/types/content';
 import { sanitizeRichText } from '@/lib/sanitize-html';
 
@@ -17,7 +17,7 @@ const DEFAULT_COMMUNITY: CommunityContent = {
 };
 
 const CommunitySection = () => {
-  const content = usePageSection(PageSectionKey.COMMUNITY, DEFAULT_COMMUNITY);
+  const { content, ready } = usePageSectionStatus(PageSectionKey.COMMUNITY, DEFAULT_COMMUNITY);
   const images = content.images.length > 0 ? content.images : DEFAULT_COMMUNITY.images;
   const [colOne, colTwo] = [images.slice(0, 2), images.slice(2, 4)];
 
@@ -53,14 +53,14 @@ const CommunitySection = () => {
           {[colOne, colTwo].map((col, c) => (
             <div key={c} className={`flex flex-col gap-4 ${c === 1 ? "pt-12" : ""}`}>
               {col.map((src, i) => (
-                <div key={src} className={`group relative overflow-hidden rounded-2xl ${i === 0 ? "aspect-[4/5]" : "aspect-square"}`}>
-                  <Image
+                <div key={src} className={`group relative overflow-hidden rounded-2xl bg-stc-cyan-soft ${i === 0 ? "aspect-[4/5]" : "aspect-square"}`}>
+                  {ready && <Image
                     src={src}
                     alt=""
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-                  />
+                  />}
                 </div>
               ))}
             </div>

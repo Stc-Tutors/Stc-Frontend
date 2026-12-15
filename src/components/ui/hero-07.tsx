@@ -49,27 +49,29 @@ export function Hero07({ tagline, title, description, landscapeImage, landscapeA
 
   return (
     <section className="relative isolate w-full overflow-hidden bg-stc-bg" data-no-reveal>
-      {landscapeImage && (
-        <motion.div
-          className="relative w-full overflow-hidden"
-          variants={mediaItem}
-          initial={animate ? "hidden" : false}
-          animate={animate ? "visible" : undefined}
-        >
-          <div className="relative overflow-hidden mask-b-from-75% mask-b-to-100%">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+      <motion.div
+        className="relative w-full overflow-hidden"
+        variants={mediaItem}
+        initial={animate ? "hidden" : false}
+        animate={animate ? "visible" : undefined}
+      >
+        <div className="relative h-[34vh] overflow-hidden bg-stc-cyan-soft mask-b-from-75% mask-b-to-100% sm:h-[42vh] lg:h-[50vh]">
+          {/* Empty src = saved Site Content still loading: keep the box, no picture yet (no default-then-swap flash). */}
+          {landscapeImage && (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
+              key={landscapeImage}
               src={landscapeImage}
               alt={landscapeAlt}
               decoding="async"
               fetchPriority="high"
-              className="h-[34vh] w-full object-cover object-[center_35%] sm:h-[42vh] lg:h-[50vh]"
+              className="h-full w-full object-cover object-[center_35%] animate-in fade-in duration-500"
             />
-            {/* Royal wash at the bottom edge ties the photo into the page colour. */}
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-stc-royal/10 mix-blend-multiply" />
-          </div>
-        </motion.div>
-      )}
+          )}
+          {/* Royal wash at the bottom edge ties the photo into the page colour. */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-stc-royal/10 mix-blend-multiply" />
+        </div>
+      </motion.div>
 
       <motion.div
         className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 pb-20 pt-6 sm:pb-24 lg:grid-cols-12 lg:pb-28"

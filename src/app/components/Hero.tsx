@@ -1,6 +1,6 @@
 "use client";
 import { BookOpenCheck, Briefcase, GraduationCap, Laptop } from "lucide-react";
-import { usePageSection } from "@/hooks/use-page-section";
+import { usePageSectionStatus } from "@/hooks/use-page-section";
 import { HeroContent, PageSectionKey } from "@/types/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import { Hero07 } from "@/components/ui/hero-07";
@@ -41,12 +41,12 @@ const rise = (delay: number) => ({
 });
 
 const Hero = () => {
-  const content = usePageSection(PageSectionKey.HERO, DEFAULT_HERO);
+  const { content, ready } = usePageSectionStatus(PageSectionKey.HERO, DEFAULT_HERO);
 
   return (
     <Hero07
       tagline="Live online tutoring for every stage of learning"
-      landscapeImage={content.imageUrl}
+      landscapeImage={ready ? content.imageUrl : ""}
       landscapeAlt="Learners in a tutoring session"
       title={
         <h1 className="flex flex-wrap gap-x-[0.25em]">
