@@ -350,3 +350,42 @@ export interface OrgAssignResult {
   success: boolean;
   message: string;
 }
+
+// ---- the organisation's own courses ----
+
+export type OrgCourseStatus = "DRAFT" | "PENDING_REVIEW" | "RECOMMENDED" | "PUBLISHED" | "ARCHIVED";
+export type OrgCourseDeliveryMode = "EXTERNAL" | "LIVEKIT";
+
+export interface OrgCountryPrice {
+  country: string;
+  currency: string;
+  amount: number;
+}
+
+export interface OrgCourseFields {
+  title: string;
+  subtitle?: string;
+  description: string;
+  serviceType?: string | null;
+  taxonomyNodeId?: string | null;
+  category: string;
+  language?: string;
+  price: number;
+  countryPrices?: OrgCountryPrice[];
+  capacity?: number | null;
+  defaultDeliveryMode?: OrgCourseDeliveryMode;
+  curriculumOutline?: { title: string; description?: string }[];
+  learningOutcomes?: string[];
+  targetAudience?: string[];
+  requirements?: string[];
+}
+
+export interface OrgCourse extends OrgCourseFields {
+  id: string;
+  status: OrgCourseStatus;
+  currency?: string;
+  tutor?: { id?: string; _id?: string; firstName?: string; lastName?: string } | string | null;
+  rejectionReason?: string;
+  pendingRevision?: { changes: Partial<OrgCourseFields>; submittedAt: string };
+  updatedAt?: string;
+}

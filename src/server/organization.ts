@@ -3,6 +3,8 @@
 import fetchAPI, { type ApiResponse } from "@/lib/fetch";
 import type {
   OrgAgreement,
+  OrgCourse,
+  OrgCourseFields,
   MyOrganization,
   Organization,
   OrgChangeRequest,
@@ -166,4 +168,30 @@ export async function CancelScheduledOrgPlanAction(): Result<OrgPlanOverview> {
 
 export async function PayOrgPlanInvoiceAction(invoiceId: string): Result<{ access_code: string; authorization_url: string; reference: string; gateway: "paystack" | "flutterwave" }> {
   return call(`/organizations/me/plan/invoices/${encodeURIComponent(invoiceId)}/pay`, "POST");
+}
+
+// ---- the organisation's own courses ----
+
+export async function GetOrgCoursesAction(): Result<OrgCourse[]> {
+  return call("/organizations/me/courses");
+}
+
+export async function CreateOrgCourseAction(data: Partial<OrgCourseFields> & { tutorId?: string | null }): Result<OrgCourse> {
+  return call("/organizations/me/courses", "POST", data);
+}
+
+export async function UpdateOrgCourseAction(id: string, data: Partial<OrgCourseFields> & { tutorId?: string | null }): Result<OrgCourse> {
+  return call(`/organizations/me/courses/${encodeURIComponent(id)}`, "PUT", data);
+}
+
+export async function SubmitOrgCourseAction(id: string): Result<OrgCourse> {
+  return call(`/organizations/me/courses/${encodeURIComponent(id)}/submit`, "POST");
+}
+
+export async function WithdrawOrgCourseRevisionAction(id: string): Result<OrgCourse> {
+  return call(`/organizations/me/courses/${encodeURIComponent(id)}/revision`, "DELETE");
+}
+
+export async function ArchiveOrgCourseAction(id: string): Result<OrgCourse> {
+  return call(`/organizations/me/courses/${encodeURIComponent(id)}/archive`, "PATCH");
 }

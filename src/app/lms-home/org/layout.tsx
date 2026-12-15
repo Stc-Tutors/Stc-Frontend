@@ -17,6 +17,7 @@ const links = [
   { label: "Statements", icon: FileText, href: "/lms-home/org/statement" },
   { label: "Learners", icon: Users, href: "/lms-home/org/learners" },
   { label: "Tutors", icon: GraduationCap, href: "/lms-home/org/tutors" },
+  { label: "Courses", icon: BookOpen, href: "/lms-home/org/courses" },
   { label: "Allocations", icon: Shuffle, href: "/lms-home/org/allocations" },
   { label: "Profile", icon: UserRound, href: "/lms-home/org/profile" },
   { label: "Notifications", icon: Bell, href: "/lms-home/org/notification" },
