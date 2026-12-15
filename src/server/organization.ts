@@ -4,6 +4,7 @@ import fetchAPI, { type ApiResponse } from "@/lib/fetch";
 import type {
   OrgAgreement,
   MyOrganization,
+  Organization,
   OrgChangeRequest,
   OrganizationKind,
   OrgLandingContent,
@@ -21,7 +22,7 @@ import type {
 
 type Result<T> = Promise<[ApiResponse<T> | null, string | null]>;
 
-async function call<T>(url: string, method: "GET" | "POST" | "PUT" | "PATCH" = "GET", body?: unknown): Result<T> {
+async function call<T>(url: string, method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" = "GET", body?: unknown): Result<T> {
   const [res, error] = await fetchAPI({
     url,
     request: { method, headers: { "Content-Type": "application/json" }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) },
@@ -129,4 +130,12 @@ export async function GetMyOrgAgreementsAction(): Result<OrgAgreement[]> {
 
 export async function RespondToOrgAgreementAction(id: string, accept: boolean, note?: string): Result<OrgAgreement> {
   return call(`/organizations/me/agreements/${encodeURIComponent(id)}/response`, "PATCH", { approve: accept, note });
+}
+
+export async function GiveOrgLeaveNoticeAction(reason?: string): Result<Organization> {
+  return call("/organizations/me/leave-notice", "POST", { reason });
+}
+
+export async function WithdrawOrgLeaveNoticeAction(): Result<Organization> {
+  return call("/organizations/me/leave-notice", "DELETE");
 }

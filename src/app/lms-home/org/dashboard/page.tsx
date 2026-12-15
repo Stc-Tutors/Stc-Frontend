@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, FileText, LayoutTemplate, Loader2, PieChart }
 import { useMyOrganization } from "@/components/org/useMyOrganization";
 import OrgStatusBanner from "@/components/org/OrgStatusBanner";
 import OrgAgreementCard from "@/components/org/OrgAgreementCard";
+import OrgLeaveNotice from "@/components/org/OrgLeaveNotice";
 
 export default function OrgDashboardPage() {
   const { data, error, loading, reload } = useMyOrganization();
@@ -29,6 +30,8 @@ export default function OrgDashboardPage() {
       <OrgStatusBanner org={org} />
 
       <OrgAgreementCard inForceId={org.agreement} modules={data.settings.modules} onChanged={reload} />
+
+      <OrgLeaveNotice org={org} onChanged={reload} />
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">

@@ -86,6 +86,7 @@ export interface Organization {
   agreement?: string;
   // The stay on STC: ends on termEndsAt unless STC renews it, then winds down until booked lessons are done.
   termEndsAt?: string;
+  leaveNoticeAt?: string;
   windDownStartedAt?: string;
   endedAt?: string;
   reviewNote?: string;

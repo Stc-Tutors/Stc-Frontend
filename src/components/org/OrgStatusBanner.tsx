@@ -9,14 +9,14 @@ export default function OrgStatusBanner({ org }: { org: Organization }) {
     APPROVED: {
       Icon: CheckCircle2,
       cls: "border-emerald-200 bg-emerald-50 text-emerald-900",
-      text: `You're approved. Your page is at stctutors.com/go/${org.slug}.${org.termEndsAt ? ` Your stay on STC runs until ${day(org.termEndsAt)} - contact STC to renew it.` : ""}`,
+      text: `You're approved. Your page is at stctutors.com/go/${org.slug}.${org.termEndsAt ? (org.leaveNoticeAt ? ` You gave notice: your organisation starts closing on STC on ${day(org.termEndsAt)}.` : ` Your programme runs to ${day(org.termEndsAt)} and then continues automatically unless you give notice.`) : ""}`,
     },
     REJECTED: { Icon: XCircle, cls: "border-red-200 bg-red-50 text-red-900", text: `Your application was not approved.${org.reviewNote ? ` Reason: ${org.reviewNote}` : ""}` },
     SUSPENDED: { Icon: AlertTriangle, cls: "border-red-200 bg-red-50 text-red-900", text: `Your organisation is suspended and your page is offline.${org.reviewNote ? ` Reason: ${org.reviewNote}` : ""}` },
     WINDING_DOWN: {
       Icon: LogOut,
       cls: "border-orange-200 bg-orange-50 text-orange-900",
-      text: "Your organisation is closing on STC. Your page is offline and families can't sign up, enrol or pay for anything new. Classes already booked still go ahead. Contact STC if you want to renew.",
+      text: "Your organisation is closing on STC. Your page is offline and families can't sign up, enrol or pay for anything new. Classes already booked still go ahead. Contact STC if you want to stay.",
     },
     ENDED: { Icon: LogOut, cls: "border-gray-200 bg-gray-50 text-gray-800", text: `Your organisation left STC on ${day(org.endedAt)}. Your dashboard and statements stay available to read.` },
   }[org.status];
