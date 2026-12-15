@@ -3,6 +3,7 @@
 import fetchAPI, { type ApiResponse } from "@/lib/fetch";
 import type {
   OrgAgreement,
+  OrgBranding,
   OrgCourse,
   OrgCourseFields,
   MyOrganization,
@@ -77,6 +78,11 @@ export async function DescribeOrgTutorInviteAction(token: string): Result<{ orga
 }
 
 // ---- the owner's dashboard ----
+
+// Any signed-in account: its organisation's LMS look, or null.
+export async function GetMyOrgBrandingAction(): Result<OrgBranding | null> {
+  return call<OrgBranding | null>("/organizations/my-branding");
+}
 
 export async function GetMyOrganizationAction(): Result<MyOrganization> {
   return call<MyOrganization>("/organizations/me");

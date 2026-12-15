@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Mail, MapPin, MessageCircle, Phone, Quote, Sparkles } from "lucide-react";
-import type { OrgLandingContent } from "@/types/organization";
+import type { OrgCornerStyle, OrgLandingContent } from "@/types/organization";
 import OrgMotion from "./OrgMotion";
-import { orgBody, orgDisplay } from "./fonts";
+import { headingFontClass, orgBody } from "./fonts";
 
 const STC_ROYAL = "#1800ad"; // STC brand default when the organisation has not picked a colour
 const STC_CYAN = "#25d0ff";
@@ -19,9 +19,18 @@ function onColor(hex: string): string {
   return lum > 0.4 ? "#0f172a" : "#ffffff";
 }
 
-function CtaButton({ label, href, large }: { label: string; href?: string; large?: boolean }) {
-  const cls = `inline-flex items-center gap-2 rounded-full font-semibold ${large ? "px-7 py-4 text-lg" : "px-6 py-3"}`;
-  const style = { backgroundColor: STC_CYAN, color: "#0e0066" };
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+// Button / card / image rounding for each corner style.
+const CORNERS: Record<OrgCornerStyle, { button: string; card: string; image: string }> = {
+  ROUNDED: { button: "rounded-full", card: "rounded-2xl", image: "rounded-[2rem]" },
+  SOFT: { button: "rounded-lg", card: "rounded-xl", image: "rounded-2xl" },
+  SQUARE: { button: "rounded-sm", card: "rounded-sm", image: "rounded-md" },
+};
+
+function CtaButton({ label, href, large, accent, corner }: { label: string; href?: string; large?: boolean; accent: string; corner: string }) {
+  const cls = `inline-flex items-center gap-2 ${corner} font-semibold ${large ? "px-7 py-4 text-lg" : "px-6 py-3"}`;
+  const style = { backgroundColor: accent, color: accent === STC_CYAN ? "#0e0066" : onColor(accent) };
   if (!href) {
     return (
       <span className={cls} style={style}>
@@ -49,15 +58,20 @@ export interface OrgStorefrontProps {
 // The organisation's public page - also used, unchanged, as the live preview in its dashboard editor.
 // Everything the organisation typed is rendered as text, never as HTML.
 export default function OrgStorefront({ name, content: c, signupHref, preview }: OrgStorefrontProps) {
-  const primary = c.primaryColor && /^#[0-9a-fA-F]{6}$/.test(c.primaryColor) ? c.primaryColor : STC_ROYAL;
+  const primary = c.primaryColor && HEX.test(c.primaryColor) ? c.primaryColor : STC_ROYAL;
   const onPrimary = onColor(primary);
+  // Accent: buttons always; numbers, icons and the FAQ "+" only when the organisation picked one (STC cyan is too light on white).
+  const hasAccent = !!c.accentColor && HEX.test(c.accentColor);
+  const accent = hasAccent ? c.accentColor! : STC_CYAN;
+  const highlight = hasAccent ? accent : primary;
+  const corners = CORNERS[c.cornerStyle ?? "ROUNDED"] ?? CORNERS.ROUNDED;
   const cta = c.ctaLabel || "Get started";
   const heading = c.heroHeading || name;
 
   const hasContact = c.contactEmail || c.contactPhone || c.whatsapp || c.address;
 
   return (
-    <OrgMotion still={preview} className={`${orgDisplay.variable} ${orgBody.variable} bg-stc-bg text-stc-ink [font-family:var(--font-org-body)]`}>
+    <OrgMotion still={preview} className={`${headingFontClass(c.headingFont)} ${orgBody.variable} bg-stc-bg text-stc-ink [font-family:var(--font-org-body)]`}>
       {/* Hero: asymmetric - big type on the left, image bleeding off the right edge */}
       <section className="relative overflow-hidden" style={{ backgroundColor: primary, color: onPrimary }}>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-24">
@@ -74,7 +88,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
             </h1>
             {c.heroSubheading && <p className="mt-6 max-w-xl text-lg leading-relaxed opacity-90">{c.heroSubheading}</p>}
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <CtaButton large label={cta} href={preview ? undefined : signupHref} />
+              <CtaButton large label={cta} href={preview ? undefined : signupHref} accent={accent} corner={corners.button} />
               <span className="inline-flex items-center gap-1.5 text-sm opacity-80">
                 <BadgeCheck className="size-4" aria-hidden="true" /> Classes delivered on STC Tutors
               </span>
@@ -82,7 +96,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
           </div>
           {c.heroImageUrl && (
             <div className="md:col-span-5 md:-mr-24" data-reveal>
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-black/10">
+              <div className={`relative aspect-[4/5] w-full overflow-hidden ${corners.image} shadow-2xl ring-1 ring-black/10`}>
                 <Image src={c.heroImageUrl} alt="" fill priority={!preview} sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />
               </div>
             </div>
@@ -114,7 +128,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
             <ol className="divide-y divide-slate-200" data-reveal-stagger>
               {c.services.map((s, i) => (
                 <li key={i} className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
-                  <span className="text-sm font-semibold tabular-nums md:col-span-1" style={{ color: primary }}>
+                  <span className="text-sm font-semibold tabular-nums md:col-span-1" style={{ color: highlight }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-xl font-semibold [font-family:var(--font-org-display)] md:col-span-4">{s.title}</h3>
@@ -136,9 +150,9 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
             {c.features.map((f, i) => (
               <div
                 key={i}
-                className={`rounded-2xl border border-slate-200 bg-white p-6 transition-shadow duration-200 hover:shadow-lg ${i === 0 ? "lg:col-span-2 lg:row-span-2 lg:p-10" : ""}`}
+                className={`${corners.card} border border-slate-200 bg-white p-6 transition-shadow duration-200 hover:shadow-lg ${i === 0 ? "lg:col-span-2 lg:row-span-2 lg:p-10" : ""}`}
               >
-                <Sparkles className={`${i === 0 ? "size-8" : "size-6"} mb-4`} style={{ color: primary }} aria-hidden="true" />
+                <Sparkles className={`${i === 0 ? "size-8" : "size-6"} mb-4`} style={{ color: highlight }} aria-hidden="true" />
                 <h3 className={`${i === 0 ? "text-2xl" : "text-lg"} font-semibold [font-family:var(--font-org-display)]`}>{f.title}</h3>
                 {f.description && <p className="mt-2 leading-relaxed text-slate-600">{f.description}</p>}
               </div>
@@ -153,7 +167,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
           <div className="mx-auto max-w-6xl px-5 py-20">
             <div className="grid gap-6 md:grid-cols-2" data-reveal-stagger>
               {c.testimonials.map((t, i) => (
-                <figure key={i} className={`rounded-2xl bg-white/10 p-8 ring-1 ring-white/15 ${i % 2 === 1 ? "md:translate-y-10" : ""}`}>
+                <figure key={i} className={`${corners.card} bg-white/10 p-8 ring-1 ring-white/15 ${i % 2 === 1 ? "md:translate-y-10" : ""}`}>
                   <Quote className="mb-4 size-7 opacity-70" aria-hidden="true" />
                   <blockquote className="text-lg leading-relaxed">{t.quote}</blockquote>
                   <figcaption className="mt-6 text-sm">
@@ -175,10 +189,10 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
           </h2>
           <div className="space-y-3 md:col-span-8" data-reveal-stagger>
             {c.faqs.map((f, i) => (
-              <details key={i} className="group rounded-xl border border-slate-200 bg-white p-5 open:shadow-sm">
+              <details key={i} className={`group ${corners.card} border border-slate-200 bg-white p-5 open:shadow-sm`}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {f.question}
-                  <span className="text-xl leading-none transition-transform duration-200 group-open:rotate-45" style={{ color: primary }} aria-hidden="true">
+                  <span className="text-xl leading-none transition-transform duration-200 group-open:rotate-45" style={{ color: highlight }} aria-hidden="true">
                     +
                   </span>
                 </summary>
@@ -197,29 +211,29 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
               Ready to start with {name}?
             </h2>
             <div className="mt-8">
-              <CtaButton large label={cta} href={preview ? undefined : signupHref} />
+              <CtaButton large label={cta} href={preview ? undefined : signupHref} accent={accent} corner={corners.button} />
             </div>
           </div>
           {hasContact && (
             <address className="space-y-3 not-italic text-slate-700 md:col-span-4 md:col-start-9" data-reveal>
               {c.contactEmail && (
                 <a href={`mailto:${c.contactEmail}`} className="flex items-center gap-3 hover:underline">
-                  <Mail className="size-5 shrink-0" style={{ color: primary }} aria-hidden="true" /> {c.contactEmail}
+                  <Mail className="size-5 shrink-0" style={{ color: highlight }} aria-hidden="true" /> {c.contactEmail}
                 </a>
               )}
               {c.contactPhone && (
                 <a href={`tel:${c.contactPhone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-3 hover:underline">
-                  <Phone className="size-5 shrink-0" style={{ color: primary }} aria-hidden="true" /> {c.contactPhone}
+                  <Phone className="size-5 shrink-0" style={{ color: highlight }} aria-hidden="true" /> {c.contactPhone}
                 </a>
               )}
               {c.whatsapp && (
                 <a href={`https://wa.me/${c.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:underline">
-                  <MessageCircle className="size-5 shrink-0" style={{ color: primary }} aria-hidden="true" /> WhatsApp {c.whatsapp}
+                  <MessageCircle className="size-5 shrink-0" style={{ color: highlight }} aria-hidden="true" /> WhatsApp {c.whatsapp}
                 </a>
               )}
               {c.address && (
                 <p className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 size-5 shrink-0" style={{ color: primary }} aria-hidden="true" /> {c.address}
+                  <MapPin className="mt-0.5 size-5 shrink-0" style={{ color: highlight }} aria-hidden="true" /> {c.address}
                 </p>
               )}
             </address>

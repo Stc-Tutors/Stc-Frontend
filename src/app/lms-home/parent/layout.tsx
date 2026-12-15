@@ -35,6 +35,8 @@ import {
   Hourglass,
 } from "lucide-react";
 import BrandLogo from "@/components/shared/BrandLogo";
+import OrgBrandStrip from "@/components/org/OrgBrandStrip";
+import { brandActiveStyle, useOrgBranding } from "@/components/org/useOrgBranding";
 import LogoutButton from "@/components/shared/LogoutButton";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import NotificationBell from "@/components/notification-bell";
@@ -85,6 +87,7 @@ const TOUR_TARGETS: Record<string, string> = {
 
 export default function LMSLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const orgBranding = useOrgBranding();
   const { total: unreadTotal, countFor } = useSectionBadges();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [sidebarCollapsed, toggleSidebarCollapsed] = useSidebarCollapsed();
@@ -134,6 +137,7 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
             key={label}
             href={href}
             data-tour={TOUR_TARGETS[label]}
+            style={pathname === href ? brandActiveStyle(orgBranding) : undefined}
             className={`flex items-center justify-between px-4 py-2 rounded-lg transition-transform duration-200 ${
                 pathname === href
                 ? "bg-blue-100 text-gray-700 hover:text-[#0a7ac2] font-medium -translate-x-1"
@@ -182,6 +186,7 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
+        <OrgBrandStrip />
         <header className="sticky top-0 h-16 bg-white shadow-sm px-3 sm:px-6 flex items-center justify-between gap-2">
           {/* Hamburger (mobile only) */}
           <DesktopSidebarToggle collapsed={sidebarCollapsed} onToggle={toggleSidebarCollapsed} />

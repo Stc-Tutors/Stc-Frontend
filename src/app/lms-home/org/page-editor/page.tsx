@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Eye, ImagePlus, Loader2, Plus, Send, Trash2, Undo2 } from "lucide-react";
+import Link from "next/link";
+import { Eye, ImagePlus, Loader2, Palette, Plus, Send, Trash2, Undo2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,7 +13,33 @@ import { useMyOrganization } from "@/components/org/useMyOrganization";
 import OrgStatusBanner from "@/components/org/OrgStatusBanner";
 import OrgStorefront from "@/components/org/OrgStorefront";
 import { CONTENT_LABELS, changedFields } from "@/components/org/content-fields";
-import type { OrgFaq, OrgLandingContent, OrgLandingItem, OrgTestimonial } from "@/types/organization";
+import { HEADING_FONTS } from "@/components/org/fonts";
+import type { OrgCornerStyle, OrgFaq, OrgLandingContent, OrgLandingItem, OrgTestimonial } from "@/types/organization";
+
+const CORNER_OPTIONS: { key: OrgCornerStyle; label: string; shape: string }[] = [
+  { key: "ROUNDED", label: "Rounded", shape: "rounded-full" },
+  { key: "SOFT", label: "Soft", shape: "rounded-lg" },
+  { key: "SQUARE", label: "Square", shape: "rounded-sm" },
+];
+
+// Shown wherever branding is edited or previewed while the organisation does not have the module: what it has set is kept,
+// but visitors, families and emails see STC's look until the module is added.
+function BrandingModuleNotice() {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+      <span className="flex items-start gap-2">
+        <Palette className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <span>
+          Your logo, colours, font and corner style are saved, and shown in this preview, but visitors, your families and their emails
+          see STC&apos;s look until you add the <strong>Your own branding</strong> module.
+        </span>
+      </span>
+      <Link href="/lms-home/org/modules" className="font-medium underline underline-offset-2 hover:no-underline">
+        Add the module
+      </Link>
+    </div>
+  );
+}
 
 type ListKey = "services" | "features" | "testimonials" | "faqs";
 
@@ -92,6 +119,22 @@ export default function OrgPageEditor() {
     </div>
   );
 
+  const colour = (k: "primaryColor" | "accentColor", label: string, hint: string, fallback: string, fallbackLabel: string) => (
+    <div className="space-y-1.5">
+      <Label htmlFor={`f-${k}`}>{label}</Label>
+      <p className="text-xs text-gray-500">{hint}</p>
+      <div className="flex items-center gap-3">
+        <input id={`f-${k}`} type="color" value={draft[k] || fallback} onChange={(e) => set(k, e.target.value)} className="h-10 w-14 cursor-pointer rounded border" />
+        <span className="font-mono text-sm text-gray-600">{draft[k] || fallbackLabel}</span>
+        {draft[k] && (
+          <button type="button" onClick={() => set(k, undefined)} className="text-sm text-red-600 hover:underline">
+            Reset
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
   const list = <T extends OrgLandingItem | OrgTestimonial | OrgFaq>(k: ListKey, label: string, blank: T, fields: { key: keyof T; label: string; area?: boolean; max: number }[]) => {
     const items = ((draft[k] as T[] | undefined) ?? []) as T[];
     const update = (next: T[]) => set(k, next as never);
@@ -167,6 +210,7 @@ export default function OrgPageEditor() {
       </div>
 
       <OrgStatusBanner org={data.organization} />
+      {!hasBranding && <BrandingModuleNotice />}
 
       {data.pendingContent && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -179,7 +223,7 @@ export default function OrgPageEditor() {
 
       {showPreview ? (
         <div className="overflow-hidden rounded-2xl border shadow-sm">
-          <OrgStorefront name={data.organization.name} content={hasBranding ? draft : { ...draft, logoUrl: undefined, primaryColor: undefined }} preview />
+          <OrgStorefront name={data.organization.name} content={draft} preview />
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
@@ -224,24 +268,50 @@ export default function OrgPageEditor() {
             </section>
             <section className="space-y-4 rounded-2xl border bg-white p-5">
               <h2 className="font-semibold">Branding</h2>
-              {!hasBranding && (
-                <p className="rounded-lg bg-gray-50 p-3 text-sm text-gray-600">
-                  Your logo and colour are saved but only shown once you have the <strong>Your own branding</strong> module. Until then your page uses STC&apos;s colours.
-                </p>
-              )}
+              <p className="text-sm text-gray-600">Used on your page, in your families&apos; dashboard and on the emails they get from STC.</p>
               <ImageField label="Logo" value={draft.logoUrl} onChange={(url) => set("logoUrl", url)} />
-              <div className="space-y-1.5">
-                <Label htmlFor="f-color">Brand colour</Label>
-                <div className="flex items-center gap-3">
-                  <input id="f-color" type="color" value={draft.primaryColor || "#1800ad"} onChange={(e) => set("primaryColor", e.target.value)} className="h-10 w-14 cursor-pointer rounded border" />
-                  <span className="font-mono text-sm text-gray-600">{draft.primaryColor || "STC navy (default)"}</span>
-                  {draft.primaryColor && (
-                    <button type="button" onClick={() => set("primaryColor", undefined)} className="text-sm text-red-600 hover:underline">
-                      Reset
-                    </button>
-                  )}
+              {colour("primaryColor", "Main colour", "Big blocks: the top of the page, testimonials, the dashboard strip", "#1800ad", "STC navy (default)")}
+              {colour("accentColor", "Accent colour", "Buttons, numbers and icons", "#25d0ff", "STC cyan (default)")}
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium">Heading font</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {HEADING_FONTS.map((f) => {
+                    const active = (draft.headingFont ?? "MODERN") === f.key;
+                    return (
+                      <button
+                        key={f.key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => set("headingFont", f.key === "MODERN" ? undefined : f.key)}
+                        className={`${f.className} rounded-lg border p-3 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? "border-[#1800ad] bg-[#1800ad]/5" : "hover:bg-gray-50"}`}
+                      >
+                        <span className="block text-lg font-semibold [font-family:var(--font-org-display)]">{f.label}</span>
+                        <span className="block text-xs text-gray-600">{f.hint}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-              </div>
+              </fieldset>
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium">Buttons and cards</legend>
+                <div className="flex flex-wrap gap-2">
+                  {CORNER_OPTIONS.map((o) => {
+                    const active = (draft.cornerStyle ?? "ROUNDED") === o.key;
+                    return (
+                      <button
+                        key={o.key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => set("cornerStyle", o.key === "ROUNDED" ? undefined : o.key)}
+                        className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? "border-[#1800ad] bg-[#1800ad]/5 font-medium" : "hover:bg-gray-50"}`}
+                      >
+                        <span className={`h-5 w-9 ${o.shape} bg-[#1800ad]`} aria-hidden="true" />
+                        {o.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
             </section>
             <section className="space-y-4 rounded-2xl border bg-white p-5">
               <h2 className="font-semibold">Search and link previews</h2>

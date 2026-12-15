@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, BookOpen, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, PieChart, Shuffle, UserRound, Users, X } from "lucide-react";
 import BrandLogo from "@/components/shared/BrandLogo";
+import OrgBrandStrip from "@/components/org/OrgBrandStrip";
+import { brandActiveStyle, useOrgBranding } from "@/components/org/useOrgBranding";
 import LogoutButton from "@/components/shared/LogoutButton";
 import NotificationBell from "@/components/notification-bell";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
@@ -26,6 +28,7 @@ const links = [
 // Dashboard for an organisation / independent tutor running their own tutoring service on STC (UserRole.ORG_OWNER).
 export default function OrgLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const orgBranding = useOrgBranding();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     queueMicrotask(() => setOpen(false));
@@ -52,6 +55,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
                 key={href}
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
+                style={pathname === href ? brandActiveStyle(orgBranding) : undefined}
                 className={`flex items-center gap-3 rounded-lg px-4 py-2 transition-colors ${pathname === href ? "bg-blue-100 font-medium text-gray-800" : "text-gray-700 hover:bg-blue-50 hover:text-[#0a7ac2]"}`}
               >
                 <Icon className="size-5" aria-hidden="true" /> {label}
@@ -70,6 +74,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        <OrgBrandStrip />
         <header className="sticky top-0 flex h-16 items-center justify-between gap-2 bg-white px-3 shadow-sm sm:px-6">
           <button aria-label="Open menu" className="rounded-md p-2 hover:bg-blue-100 lg:hidden" onClick={() => setOpen(true)}>
             <Menu className="size-6 text-gray-700" />

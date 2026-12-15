@@ -3,6 +3,8 @@
 export type OrganizationKind = "ORGANIZATION" | "INDIVIDUAL";
 export type OrganizationStatus = "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED" | "WINDING_DOWN" | "ENDED";
 export type OrgChangeType = "CONTENT" | "MODULES";
+export type OrgHeadingFont = "MODERN" | "CLASSIC" | "FRIENDLY" | "BOLD";
+export type OrgCornerStyle = "ROUNDED" | "SOFT" | "SQUARE";
 export type OrgChangeStatus = "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN";
 
 export type OrgModuleKey =
@@ -60,8 +62,12 @@ export interface OrgLandingContent {
   contactPhone?: string;
   whatsapp?: string;
   address?: string;
+  // Branding - shown on the public page, the families' LMS and their emails only while the organisation has OWN_BRANDING.
   logoUrl?: string;
   primaryColor?: string;
+  accentColor?: string;
+  headingFont?: OrgHeadingFont;
+  cornerStyle?: OrgCornerStyle;
   seoTitle?: string;
   seoDescription?: string;
 }
@@ -389,4 +395,14 @@ export interface OrgCourse extends OrgCourseFields {
   rejectionReason?: string;
   pendingRevision?: { changes: Partial<OrgCourseFields>; submittedAt: string };
   updatedAt?: string;
+}
+
+// The signed-in account's organisation look inside the LMS (GET /organizations/my-branding); null = STC's own look.
+export interface OrgBranding {
+  name: string;
+  logoUrl?: string;
+  primaryColor?: string;
+  accentColor?: string;
+  headingFont?: OrgHeadingFont;
+  cornerStyle?: OrgCornerStyle;
 }

@@ -18,6 +18,9 @@ export const CONTENT_LABELS: Record<keyof OrgLandingContent, string> = {
   address: "Address",
   logoUrl: "Logo",
   primaryColor: "Brand colour",
+  accentColor: "Accent colour",
+  headingFont: "Heading font",
+  cornerStyle: "Corner style",
   seoTitle: "Search/share title",
   seoDescription: "Search/share description",
 };
