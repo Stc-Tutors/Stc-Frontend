@@ -33,7 +33,8 @@ function toDisplayTutor(t: FeaturedTutor): DisplayTutor {
     id: t.id,
     name,
     subject,
-    image: user?.avatarUrl || "/image/tutor1.jpg",
+    // No avatar: initials (below), never someone else's stock photo standing in for a real tutor.
+    image: user?.avatarUrl || "",
     experience: t.yearsOfExperience ? `${t.yearsOfExperience}+ years experience` : "Experienced tutor",
     rating: t.rating.totalRatings > 0 ? t.rating.averageRating : 5,
   };
@@ -103,13 +104,19 @@ const TutorsSection = () => {
                   <div key={tutor.id} className="w-full shrink-0 px-2 md:w-1/2 lg:w-1/3">
                     <article className="group overflow-hidden rounded-2xl border border-stc-border bg-stc-surface">
                       <div className="relative aspect-[4/5] overflow-hidden">
+                        {tutor.image ? (
                         <Image
-                          src={tutor.image}
-                          alt={tutor.name}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-                        />
+                            src={tutor.image}
+                            alt={tutor.name}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                          />
+                        ) : (
+                          <div aria-hidden className="flex h-full w-full items-center justify-center bg-stc-royal font-display text-6xl font-bold text-stc-cyan">
+                            {tutor.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("")}
+                          </div>
+                        )}
                         <span className="absolute left-4 top-4 rounded-full bg-stc-cyan px-3 py-1 text-xs font-semibold text-stc-deep">{tutor.subject}</span>
                       </div>
                       <div className="p-6">

@@ -20,24 +20,24 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     id: "default-1",
     quote: "“After six months of tutoring, my grades jumped from D to B+ in Mathematics. The tutors here really know how to explain complex topics simply”",
     author: "Aminat Ayobo",
-    program: "IJMB | 365",
-    imageUrl: "/image/testimonial4.jpg"
+    program: "IJMB | 365"
   },
   {
     id: "default-2",
     quote: "“The Project Management course changed my career path completely. Within three months, I secured a better position. Worth every penny.”",
     author: "John Adams",
-    program: "JUPEB | 329",
-    imageUrl: "/image/testimonial2.jpg"
+    program: "JUPEB | 329"
   },
   {
     id: "default-3",
     quote: "“The career counseling gave me clear direction and a solid plan for my future. Now I'm confidently pursuing my goals”",
     author: "Oji Clara",
-    program: "IJMB | 365",
-    imageUrl: "/image/testimonial3.jpg"
+    program: "IJMB | 365"
   }
 ];
+
+const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
 const Testimonials = () => {
   const intro = usePageSection(PageSectionKey.TESTIMONIALS_INTRO, DEFAULT_TESTIMONIALS_INTRO);
@@ -97,8 +97,13 @@ const Testimonials = () => {
                   {current.quote}
                 </blockquote>
                 <figcaption className="mt-10 flex items-center gap-4">
-                  <span className="relative size-14 overflow-hidden rounded-full ring-2 ring-stc-cyan">
-                    <Image src={current.imageUrl || "/image/testimonial4.jpg"} alt="" fill sizes="56px" className="object-cover" />
+                  {/* No photo saved: initials, never a stand-in stock face. */}
+                  <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-stc-cyan font-display text-lg font-bold text-stc-deep ring-2 ring-stc-cyan">
+                    {current.imageUrl ? (
+                      <Image src={current.imageUrl} alt="" fill sizes="56px" className="object-cover" />
+                    ) : (
+                      <span aria-hidden>{initials(current.author)}</span>
+                    )}
                   </span>
                   <span>
                     <span className="block font-semibold">{current.author}</span>

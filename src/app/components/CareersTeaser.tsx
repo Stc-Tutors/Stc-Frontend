@@ -12,7 +12,7 @@ const DEFAULT_CAREERS_TEASER: CareersTeaserContent = {
   buttonLink: "/auth/apply-tutor",
   secondaryButtonText: "View Other Openings",
   secondaryButtonLink: "/careers",
-  imageUrl: "/image/happy.jpg",
+  imageUrl: "/image/home/tutor-teaching-online.jpg",
 };
 
 const CareersTeaser = () => {

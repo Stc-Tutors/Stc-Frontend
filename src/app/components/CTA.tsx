@@ -7,7 +7,7 @@ import { SendContactMessageAction } from "@/server/contact";
 import { CTAContent, PageSectionKey } from "@/types/content";
 
 const DEFAULT_CTA: CTAContent = {
-  imageUrl: "/image/happy.jpg",
+  imageUrl: "/image/home/graduates-celebrating.jpg",
   headline: "Unlock your potential with skilled instructors.",
   subtext: "Book a class with us today",
   overallGrade: "A+",
