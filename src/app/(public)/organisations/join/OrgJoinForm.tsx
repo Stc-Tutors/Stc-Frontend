@@ -8,8 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PasswordInput } from "@/components/ui/custom/password-input";
 import { passwordSchema } from "@/lib/password-policy";
-import { CheckOrgSlugAction, RegisterOrganizationAction } from "@/server/organization";
-import type { OrganizationKind } from "@/types/organization";
+import { CheckOrgSlugAction, GetOrgPlanCatalogueAction, RegisterOrganizationAction } from "@/server/organization";
+import type { OrganizationKind, OrgPlanBilling, OrgPlanCatalogue, OrgPlanKey } from "@/types/organization";
 
 const slugify = (v: string) =>
   v
@@ -61,6 +61,7 @@ function RevenueShareCard() {
           ))}
         </ul>
         <p className="mt-3 text-xs text-slate-500">STC tutors, the in-app classroom, recordings and proctored exams are charged only when you use them.</p>
+        <p className="mt-2 text-xs text-slate-500">Prefer a fixed fee? Monthly plans start at ₦20,000 (priced in your currency where available) - choose one in the form.</p>
       </div>
     </div>
   );
@@ -115,13 +116,41 @@ export default function OrgJoinForm() {
     return Object.keys(e).length === 0;
   };
 
+  // How they want to pay STC: revenue share, or a monthly plan priced for their country (invoiced once STC approves them).
+  const [plan, setPlan] = useState<OrgPlanKey | "">("");
+  const [billing, setBilling] = useState<OrgPlanBilling>("MONTHLY");
+  const [catalogue, setCatalogue] = useState<OrgPlanCatalogue | null>(null);
+  const [pricedFor, setPricedFor] = useState<string | null>(null);
+  const loadPlans = async (country: string) => {
+    const key = country.trim().toLowerCase();
+    if (pricedFor === key) return;
+    setPricedFor(key);
+    const [res] = await GetOrgPlanCatalogueAction(country.trim() || undefined);
+    if (res?.data) setCatalogue(res.data);
+  };
+  useEffect(() => {
+    queueMicrotask(() => void loadPlans(""));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const priceWords = (monthly: number | null, annual: number | null) => {
+    const n = billing === "ANNUAL" ? annual : monthly;
+    if (n === null || !catalogue) return "";
+    return ` - ${catalogue.currency} ${n.toLocaleString()} ${billing === "ANNUAL" ? "a year" : "a month"}`;
+  };
+
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     setServerError(null);
     if (!validate()) return;
     setSubmitting(true);
     const data = { ...form, confirm: undefined };
-    const [res, error] = await RegisterOrganizationAction({ ...data, kind, country: data.country || undefined, description: data.description || undefined });
+    const [res, error] = await RegisterOrganizationAction({
+      ...data,
+      kind,
+      country: data.country || undefined,
+      description: data.description || undefined,
+      ...(plan ? { plan, billing } : {}),
+    });
     setSubmitting(false);
     if (res?.success) setDone(true);
     else setServerError(error || res?.message || "Something went wrong - please try again");
@@ -223,7 +252,34 @@ export default function OrgJoinForm() {
           {field("email", "Email", { type: "email", autoComplete: "email" })}
           {field("phone", "Phone", { type: "tel", autoComplete: "tel" })}
         </div>
-        {field("country", "Country (optional)", { autoComplete: "country-name" })}
+        {field("country", "Country (optional)", { autoComplete: "country-name", onBlur: (e) => void loadPlans(e.currentTarget.value) })}
+
+        <div className="space-y-1.5">
+          <Label htmlFor="org-plan">How you want to pay STC</Label>
+          <select id="org-plan" value={plan} onChange={(e) => setPlan(e.target.value as OrgPlanKey | "")} className="min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
+            <option value="">Revenue share - no fixed fee</option>
+            {catalogue?.plans
+              .filter((p) => p.key !== "ENTERPRISE" && p.monthly !== null)
+              .map((p) => (
+                <option key={p.key} value={p.key}>
+                  {p.label} plan{priceWords(p.monthly, p.annual)} + VAT
+                </option>
+              ))}
+          </select>
+          {plan && (
+            <div className="flex flex-wrap gap-4 text-sm">
+              {(["MONTHLY", "ANNUAL"] as OrgPlanBilling[]).map((b) => (
+                <label key={b} className="flex items-center gap-2">
+                  <input type="radio" name="org-billing" checked={billing === b} onChange={() => setBilling(b)} className="accent-stc-royal" />
+                  {b === "MONTHLY" ? "Pay monthly" : `Pay yearly (${catalogue?.annualMonths ?? 10} months for 12)`}
+                </label>
+              ))}
+            </div>
+          )}
+          <p className="text-xs text-slate-500">
+            {plan ? "Your first invoice is sent once STC approves you; the plan starts the day you pay it. Until then you are on revenue share." : "You can move to a monthly plan any time from your dashboard."} Enterprise is agreed with STC.
+          </p>
+        </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="org-description">Tell us about your tutoring service (optional)</Label>

@@ -6,6 +6,7 @@ import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { SubmitOrgModulesAction, WithdrawOrgChangeAction } from "@/server/organization";
 import { useMyOrganization } from "@/components/org/useMyOrganization";
 import OrgStatusBanner from "@/components/org/OrgStatusBanner";
+import OrgPlanPanel from "@/components/org/OrgPlanPanel";
 import { previewShare, type OrgModuleKey } from "@/types/organization";
 
 export default function OrgModulesPage() {
@@ -52,12 +53,14 @@ export default function OrgModulesPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Modules & revenue share</h1>
-        <p className="text-sm text-gray-600">Choose what you want from STC. A new share applies, once STC approves it, to payments made from that day on.</p>
+        <h1 className="text-2xl font-bold text-gray-900">Pricing & share</h1>
+        <p className="text-sm text-gray-600">How you pay STC: revenue share (a share of each payment) or a monthly plan (a fixed fee).</p>
       </div>
       <OrgStatusBanner org={org} />
 
-      {data.pricing?.model === "REVENUE_SHARE" && !data.agreement ? (
+      {!data.agreement && (org.status === "APPROVED" || org.status === "SUSPENDED") && <OrgPlanPanel onChanged={reload} />}
+
+      {data.pricing?.model === "FLAT_PLAN" && !data.agreement ? null : data.pricing?.model === "REVENUE_SHARE" && !data.agreement ? (
         <div className="space-y-3 rounded-2xl border bg-white p-6">
           <p className="flex items-center gap-2 font-semibold text-gray-900">
             <Check className="size-5 text-emerald-600" aria-hidden="true" /> You are on revenue share - there are no modules to choose

@@ -35,7 +35,18 @@ export default function OrgDashboardPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">
-          {data.pricing?.model === "REVENUE_SHARE" && data.pricing.rates && !org.agreement ? (
+          {data.pricing?.model === "FLAT_PLAN" && !org.agreement ? (
+            <>
+              <p className="text-sm text-white/75">Monthly plan · you keep</p>
+              <p className="text-5xl font-bold tabular-nums">100%</p>
+              <p className="mt-2 text-sm text-white/75">
+                of what your own families pay, less the payment fee. Families STC refers to you carry STC&apos;s {data.pricing.rates?.stcReferredPercent ?? 30}% share.{" "}
+                <Link href="/lms-home/org/modules" className="underline">
+                  Your plan and invoices
+                </Link>
+              </p>
+            </>
+          ) : data.pricing?.model === "REVENUE_SHARE" && data.pricing.rates && !org.agreement ? (
             <>
               <p className="text-sm text-white/75">Revenue share · you keep</p>
               <p className="text-5xl font-bold tabular-nums">{100 - data.pricing.rates.ownNgnPercent}%</p>

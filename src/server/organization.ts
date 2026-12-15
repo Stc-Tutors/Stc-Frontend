@@ -12,6 +12,10 @@ import type {
   OrgModuleKey,
   OrgModuleMenu,
   OrgStatement,
+  OrgPlanBilling,
+  OrgPlanCatalogue,
+  OrgPlanKey,
+  OrgPlanOverview,
   OrgAllocationRow,
   OrgAssignResult,
   OrgTutorInvite,
@@ -60,6 +64,8 @@ export async function RegisterOrganizationAction(data: {
   phone: string;
   country?: string;
   description?: string;
+  plan?: OrgPlanKey;
+  billing?: OrgPlanBilling;
 }): Result<{ organizationId: string }> {
   return call("/organizations/register", "POST", data);
 }
@@ -138,4 +144,26 @@ export async function GiveOrgLeaveNoticeAction(reason?: string): Result<Organiza
 
 export async function WithdrawOrgLeaveNoticeAction(): Result<Organization> {
   return call("/organizations/me/leave-notice", "DELETE");
+}
+
+// ---- monthly plans ----
+
+export async function GetOrgPlanCatalogueAction(country?: string): Result<OrgPlanCatalogue> {
+  return call(`/organizations/plans${country ? `?country=${encodeURIComponent(country)}` : ""}`);
+}
+
+export async function GetMyOrgPlanAction(): Result<OrgPlanOverview> {
+  return call("/organizations/me/plan");
+}
+
+export async function ChooseOrgPlanAction(plan: OrgPlanKey | "REVENUE_SHARE", billing: OrgPlanBilling): Result<OrgPlanOverview> {
+  return call("/organizations/me/plan", "POST", { plan, billing });
+}
+
+export async function CancelScheduledOrgPlanAction(): Result<OrgPlanOverview> {
+  return call("/organizations/me/plan/scheduled", "DELETE");
+}
+
+export async function PayOrgPlanInvoiceAction(invoiceId: string): Result<{ access_code: string; authorization_url: string; reference: string; gateway: "paystack" | "flutterwave" }> {
+  return call(`/organizations/me/plan/invoices/${encodeURIComponent(invoiceId)}/pay`, "POST");
 }

@@ -168,7 +168,78 @@ export interface OrgStatementTotals {
   stcReferredPayments: number;
 }
 
-export type OrgPricingModel = "MODULES" | "REVENUE_SHARE";
+export type OrgPricingModel = "MODULES" | "REVENUE_SHARE" | "FLAT_PLAN";
+
+export type OrgPlanKey = "SOLO" | "STARTER" | "GROWTH" | "BUSINESS" | "PREMIUM" | "ENTERPRISE";
+export type OrgPlanBilling = "MONTHLY" | "ANNUAL";
+
+// One plan priced in the organisation's currency (stcbe org-plans.ts OrgPlansService.catalogue).
+export interface OrgPlanOption {
+  key: OrgPlanKey;
+  label: string;
+  bestFor: string;
+  limits: { students: number | null; tutors: number | null; courses: number | null; admins: number | null };
+  headsOfDepartment: boolean;
+  ownBranding: boolean;
+  prioritySupport: boolean;
+  monthly: number | null;
+  annual: number | null;
+  fromPrice: number | null;
+  selfServe: boolean;
+}
+
+export interface OrgPlanCatalogue {
+  currency: string;
+  annualMonths: number;
+  vatPercent: number;
+  periodDays: number;
+  overagePerStudent: number | null;
+  plans: OrgPlanOption[];
+}
+
+export interface OrgSubscription {
+  plan: OrgPlanKey;
+  billing: OrgPlanBilling;
+  currency: string;
+  periodPrice: number;
+  periodStart: string;
+  periodEnd: string;
+  scheduledChange?: { to: OrgPlanKey | "REVENUE_SHARE"; billing?: OrgPlanBilling; requestedAt: string };
+  suspendedForNonPayment?: boolean;
+}
+
+export interface OrgPlanInvoice {
+  id: string;
+  number: string;
+  kind: "START" | "RENEWAL" | "UPGRADE" | "OVERAGE";
+  plan: OrgPlanKey;
+  billing: OrgPlanBilling;
+  currency: string;
+  periodStart?: string;
+  periodEnd?: string;
+  lines: { label: string; amount: number }[];
+  subtotal: number;
+  vatPercent: number;
+  vat: number;
+  total: number;
+  status: "PENDING" | "PAID" | "VOID";
+  dueAt: string;
+  paidAt?: string;
+  paidVia?: "GATEWAY" | "MANUAL";
+  manualNote?: string;
+  voidReason?: string;
+}
+
+export interface OrgPlanOverview {
+  pricingModel: OrgPricingModel;
+  subscription: OrgSubscription | null;
+  enterprisePrice: { currency: string; monthly: number } | null;
+  requestedPlan: { plan: OrgPlanKey; billing: OrgPlanBilling } | null;
+  usage: { activeStudents: number; tutors: number } | null;
+  catalogue: OrgPlanCatalogue;
+  invoices: OrgPlanInvoice[];
+  invoiceToPay?: OrgPlanInvoice;
+}
 
 // stcbe org-share.ts REVENUE_SHARE.
 export interface OrgPricingSummary {
