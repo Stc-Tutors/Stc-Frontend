@@ -172,7 +172,7 @@ export default function OrgJoinForm() {
 
   if (done) {
     return (
-      <div className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm" data-reveal>
+      <div className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
         <CheckCircle2 className="mx-auto size-12 text-emerald-600" aria-hidden="true" />
         <h2 className="mt-4 text-2xl font-semibold [font-family:var(--font-org-display)]">Thanks - you&apos;re signed up</h2>
         <p className="mt-3 text-slate-600">
@@ -188,7 +188,7 @@ export default function OrgJoinForm() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
-      <form onSubmit={submit} noValidate className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:col-span-7" data-reveal>
+      <form onSubmit={submit} noValidate className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:col-span-7">
         <h2 className="text-2xl font-semibold [font-family:var(--font-org-display)]">Apply to join</h2>
 
         <fieldset>
