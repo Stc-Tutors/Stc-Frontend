@@ -1,5 +1,6 @@
 "use client";
 
+import { CountrySelect } from "@/components/ui/country-select";
 import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
 import InlineLoader from "@/components/shared/InlineLoader";
@@ -185,7 +186,7 @@ export default function ChildProfilePage() {
           </div>
           <div className="space-y-1.5">
             <Label>Country of Residence</Label>
-            <Input value={form.countryOfResidence ?? ""} onChange={(e) => set("countryOfResidence", e.target.value)} />
+            <CountrySelect value={form.countryOfResidence ?? ""} onChange={(v) => set("countryOfResidence", v)} />
           </div>
           <div className="space-y-1.5">
             <Label>Phone</Label>

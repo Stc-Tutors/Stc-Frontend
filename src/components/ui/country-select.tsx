@@ -1,87 +1,47 @@
-"use client"
-import { useComboboxName } from "@/lib/use-combobox-name";
+"use client";
 
-import * as React from "react"
-import { Check, ChevronDown } from "lucide-react"
-import allCountries from "world-countries"
-import { cn } from "@/lib/utils"
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-} from "@/components/ui/command"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react";
+import { SearchableCombobox } from "@/components/ui/searchable-combobox";
+import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { TaxonomyOptionKind, type ITaxonomyOption } from "@/types/service-catalog";
 
-export type CountryOption = {
-  name: string
-  flag: string
-  dialCode: string
-  code: string
+// The platform's one country list: Taxonomy > Country, managed by STC (admin Taxonomy Options). Registration, profiles,
+// prices per country, currency assignment and reports all store and match these values, so every country picker uses it
+// rather than a world list - a country picked here always lines up with the rest of the platform.
+
+let cache: Promise<ITaxonomyOption[]> | null = null;
+export function loadPlatformCountries(): Promise<ITaxonomyOption[]> {
+  if (!cache) {
+    cache = GetTaxonomyOptionsAction(TaxonomyOptionKind.COUNTRY).then(([res]) => {
+      if (!res?.data) cache = null; // try again next time rather than remembering a failure
+      return res?.data ?? [];
+    });
+  }
+  return cache;
 }
 
-const countries: CountryOption[] = allCountries.map((c) => ({
-  name: c.name.common,
-  code: c.cca2.toLowerCase(),
-  flag: String.fromCodePoint(...[...c.flag].map((ch) => ch.codePointAt(0)!)),
-  dialCode: c.idd.root + (c.idd.suffixes?.[0] || ""),
-}))
+export function usePlatformCountries(): ITaxonomyOption[] | null {
+  const [list, setList] = useState<ITaxonomyOption[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadPlatformCountries().then((l) => live && setList(l));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return list;
+}
 
 interface CountrySelectProps {
-  value?: string
-  onChange: (value: string, dialCode: string, flag: string) => void
+  value?: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
 }
 
-export function CountrySelect({ value, onChange }: CountrySelectProps) {
-  const nameRef = useComboboxName<HTMLButtonElement>("Select country");
-  const [open, setOpen] = React.useState(false)
-  const selected = countries.find((c) => c.name === value)
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button ref={nameRef} variant="outline" role="combobox" className="w-full justify-between">
-          {selected ? (
-            <span className="flex items-center gap-2">
-              <span className="text-xl">{selected.flag}</span>
-              {selected.name}
-            </span>
-          ) : (
-            "Select country"
-          )}
-          <ChevronDown className="ml-2 h-4 w-4 opacity-50" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-[300px] max-w-[calc(100vw-2rem)] p-0">
-        <Command>
-          <CommandInput placeholder="Search countries..." />
-          <CommandEmpty>No country found.</CommandEmpty>
-          <CommandGroup className="max-h-[300px] overflow-y-auto">
-            {countries.map((country) => (
-              <CommandItem
-                key={country.name}
-                value={country.name}
-                onSelect={() => {
-                  onChange(country.name, country.dialCode, country.flag)
-                  setOpen(false)
-                }}
-              >
-                <span className="mr-2 text-lg">{country.flag}</span>
-                {country.name}
-                {value === country.name && (
-                  <Check className="ml-auto h-4 w-4 text-green-600" />
-                )}
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        </Command>
-      </PopoverContent>
-    </Popover>
-  )
+export function CountrySelect({ value, onChange, placeholder }: CountrySelectProps) {
+  const list = usePlatformCountries();
+  const options = (list ?? []).map((c) => ({ value: c.value, label: c.label }));
+  // A value saved before the list was enforced stays visible (flagged) instead of the field looking empty.
+  if (value && list && !options.some((o) => o.value === value)) options.unshift({ value, label: `${value} (not on STC's list - choose again)` });
+  return <SearchableCombobox options={options} value={value ?? ""} onChange={onChange} placeholder={list === null ? "Loading countries..." : placeholder ?? "Select country"} />;
 }
