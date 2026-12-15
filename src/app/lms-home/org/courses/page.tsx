@@ -9,10 +9,13 @@ import { CountrySelect } from "@/components/ui/country-select";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import CurriculumDrilldown from "@/components/curriculum-drilldown";
 import { GetServicesAction } from "@/server/service-catalog";
+import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { TaxonomyOptionKind, type ITaxonomyOption } from "@/types/service-catalog";
 import {
   ArchiveOrgCourseAction,
   CreateOrgCourseAction,
   GetOrgCoursesAction,
+  GetMyOrganizationAction,
   GetOrgTutorsAction,
   SubmitOrgCourseAction,
   UpdateOrgCourseAction,
@@ -36,7 +39,13 @@ const tutorIdOf = (t: OrgCourse["tutor"]) => (typeof t === "string" ? t : t?.id 
 const tutorName = (t: OrgCourse["tutor"]) => (t && typeof t === "object" ? `${t.firstName ?? ""} ${t.lastName ?? ""}`.trim() : "");
 const toLines = (v?: string[]) => (v ?? []).join("\n");
 const fromLines = (v: string) => v.split("\n").map((l) => l.trim()).filter(Boolean);
-const naira = (n: number) => `₦${Number(n || 0).toLocaleString()}`;
+const money = (n: number, currency = "NGN") => {
+  try {
+    return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 2 }).format(Number(n || 0));
+  } catch {
+    return `${currency} ${Number(n || 0).toLocaleString()}`;
+  }
+};
 
 type PriceRow = { country: string; currency: string; amount: string };
 
@@ -51,6 +60,7 @@ interface FormState {
   category: string;
   language: string;
   price: string;
+  currency: string;
   countryPrices: PriceRow[];
   capacity: string;
   defaultDeliveryMode: OrgCourseDeliveryMode;
@@ -61,7 +71,7 @@ interface FormState {
   tutorId: string;
 }
 
-function formFrom(c?: OrgCourse): FormState {
+function formFrom(c?: OrgCourse, defaultCurrency = "NGN"): FormState {
   return {
     title: c?.title ?? "",
     subtitle: c?.subtitle ?? "",
@@ -73,6 +83,7 @@ function formFrom(c?: OrgCourse): FormState {
     category: c?.category ?? "",
     language: c?.language ?? "English",
     price: c ? String(c.price ?? 0) : "",
+    currency: c?.currency ?? defaultCurrency,
     countryPrices: (c?.countryPrices ?? []).map((p) => ({ country: p.country, currency: p.currency, amount: String(p.amount) })),
     capacity: c?.capacity ? String(c.capacity) : "",
     defaultDeliveryMode: c?.defaultDeliveryMode ?? "LIVEKIT",
@@ -84,9 +95,14 @@ function formFrom(c?: OrgCourse): FormState {
   };
 }
 
-function CourseForm({ course, services, tutors, onClose, onSaved }: { course?: OrgCourse; services: IService[]; tutors: OrgTutorRow[]; onClose: () => void; onSaved: () => void }) {
-  const [f, setF] = useState<FormState>(() => formFrom(course));
+function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSaved }: { course?: OrgCourse; services: IService[]; tutors: OrgTutorRow[]; defaultCurrency: string; onClose: () => void; onSaved: () => void }) {
+  const [f, setF] = useState<FormState>(() => formFrom(course, defaultCurrency));
   const [subjects, setSubjects] = useState<CurriculumNode[]>([]);
+  // The platform's language list (Taxonomy > Language), the same one registration and profiles use.
+  const [languages, setLanguages] = useState<ITaxonomyOption[]>([]);
+  useEffect(() => {
+    GetTaxonomyOptionsAction(TaxonomyOptionKind.LANGUAGE).then(([res]) => setLanguages(res?.data ?? []));
+  }, []);
   const [busy, setBusy] = useState(false);
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((prev) => ({ ...prev, [k]: v }));
   const live = course?.status === "PUBLISHED";
@@ -97,7 +113,7 @@ function CourseForm({ course, services, tutors, onClose, onSaved }: { course?: O
     if (!f.title.trim() || !f.description.trim()) return ToastError("Give the course a title and a description");
     if (f.placement === "SERVICE" && !f.serviceType) return ToastError("Choose an STC service, or switch to your own category");
     if (f.placement === "OWN" && !f.category.trim()) return ToastError("Type your category");
-    if (f.price === "" || Number(f.price) < 0) return ToastError("Set a naira price (0 for free)");
+    if (f.price === "" || Number(f.price) < 0) return ToastError("Set a standard price (0 for free)");
     const incomplete = f.countryPrices.find((p) => !p.country || p.amount === "");
     if (incomplete) return ToastError("Finish or remove the empty country price");
 
@@ -110,6 +126,7 @@ function CourseForm({ course, services, tutors, onClose, onSaved }: { course?: O
         : { serviceType: null, taxonomyNodeId: null, category: f.category.trim() }),
       language: f.language.trim() || "English",
       price: Number(f.price),
+      currency: f.currency,
       countryPrices: f.countryPrices.map((p) => ({ country: p.country, currency: p.currency, amount: Number(p.amount) })),
       capacity: f.capacity ? Number(f.capacity) : null,
       defaultDeliveryMode: f.defaultDeliveryMode,
@@ -224,9 +241,18 @@ function CourseForm({ course, services, tutors, onClose, onSaved }: { course?: O
 
       <fieldset className="space-y-3 rounded-xl border p-4">
         <legend className="px-1 text-sm font-semibold text-gray-900">Price</legend>
-        <div className="space-y-1.5 sm:max-w-xs">
-          <Label htmlFor="oc-price">Price in naira (everyone not listed below)</Label>
-          <Input id="oc-price" type="number" min={0} value={f.price} onChange={(e) => set("price", e.target.value)} />
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="oc-price">Standard price (everyone not listed below)</Label>
+            <Input id="oc-price" type="number" min={0} className="w-40" value={f.price} onChange={(e) => set("price", e.target.value)} />
+          </div>
+          <select aria-label="Currency of the standard price" className="rounded-md border px-2 py-2 text-sm" value={f.currency} onChange={(e) => set("currency", e.target.value)}>
+            {CURRENCIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
         </div>
         <p className="text-sm text-gray-600">Families living in a country you list here pay that price, in that currency, instead.</p>
         {f.countryPrices.map((row, i) => (
@@ -298,7 +324,15 @@ function CourseForm({ course, services, tutors, onClose, onSaved }: { course?: O
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="oc-lang">Language</Label>
-          <Input id="oc-lang" value={f.language} maxLength={40} onChange={(e) => set("language", e.target.value)} />
+          <select id="oc-lang" className="w-full rounded-md border px-3 py-2 text-sm" value={f.language} onChange={(e) => set("language", e.target.value)}>
+            {languages.length === 0 && <option value={f.language}>{f.language || "Loading languages..."}</option>}
+            {f.language && languages.length > 0 && !languages.some((l) => l.value === f.language) && <option value={f.language}>{f.language} (not on the list - choose again)</option>}
+            {languages.map((l) => (
+              <option key={l.id} value={l.value}>
+                {l.label}
+              </option>
+            ))}
+          </select>
         </div>
       </section>
 
@@ -352,7 +386,7 @@ function CourseCard({ c, onEdit, onChanged }: { c: OrgCourse; onEdit: () => void
         <div>
           <p className="font-semibold text-gray-900">{c.title}</p>
           <p className="text-sm text-gray-500">
-            {c.category} · {naira(c.price)}
+            {c.category} · {money(c.price, c.currency)}
             {extra > 0 && ` + ${extra} country price${extra === 1 ? "" : "s"}`} · {tutorName(c.tutor) || "No tutor yet"}
           </p>
         </div>
@@ -399,6 +433,7 @@ export default function OrgCoursesPage() {
   const [tutors, setTutors] = useState<OrgTutorRow[]>([]);
   const [editing, setEditing] = useState<OrgCourse | "new" | null>(null);
   const [showArchived, setShowArchived] = useState(false);
+  const [defaultCurrency, setDefaultCurrency] = useState("NGN");
 
   const load = useCallback(async () => {
     const [res, err] = await GetOrgCoursesAction();
@@ -410,9 +445,15 @@ export default function OrgCoursesPage() {
   }, []);
 
   useEffect(() => {
-    load();
+    queueMicrotask(() => void load());
     GetServicesAction().then(([res]) => setServices(res?.data ?? []));
     GetOrgTutorsAction().then(([res]) => setTutors(res?.data?.tutors ?? []));
+    // New courses start in the organisation's own currency.
+    GetMyOrganizationAction().then(([res]) => {
+      const country = res?.data?.organization?.country;
+      const c = country ? currencyForCountry(country) : undefined;
+      if (c && (CURRENCIES as readonly string[]).includes(c)) setDefaultCurrency(c);
+    });
   }, [load]);
 
   const visible = useMemo(() => (courses ?? []).filter((c) => showArchived || c.status !== "ARCHIVED"), [courses, showArchived]);
@@ -440,6 +481,7 @@ export default function OrgCoursesPage() {
           course={editing === "new" ? undefined : editing}
           services={services}
           tutors={tutors}
+          defaultCurrency={defaultCurrency}
           onClose={() => setEditing(null)}
           onSaved={() => {
             setEditing(null);

@@ -371,6 +371,7 @@ export interface OrgCourseFields {
   category: string;
   language?: string;
   price: number;
+  currency?: string;
   countryPrices?: OrgCountryPrice[];
   capacity?: number | null;
   defaultDeliveryMode?: OrgCourseDeliveryMode;

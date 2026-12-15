@@ -40,16 +40,20 @@ function RevenueShareCard() {
 
       <div className="mt-6 grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-stc-royal p-5 text-white">
-          <p className="text-sm text-white/75">You keep, in naira</p>
-          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{100 - RATES.ownNgn}%</p>
+          <p className="text-sm text-white/75">Your own families</p>
+          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">
+            {100 - RATES.ownOther}-{100 - RATES.ownNgn}%
+          </p>
+          <p className="mt-1 text-xs text-white/75">yours, depending on the currency</p>
         </div>
         <div className="rounded-2xl border border-slate-200 p-5">
-          <p className="text-sm text-slate-500">You keep, other currencies</p>
-          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{100 - RATES.ownOther}%</p>
+          <p className="text-sm text-slate-500">Families STC refers</p>
+          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">{100 - RATES.stcReferred}%</p>
+          <p className="mt-1 text-xs text-slate-500">yours</p>
         </div>
       </div>
       <p className="mt-3 text-sm text-slate-600">
-        For your own families, who join from your page or link. For families STC refers to you, you keep {100 - RATES.stcReferred}%. STC&apos;s share covers card and conversion fees, is at least ₦{RATES.minimumNgn} a payment, and has {RATES.vat}% VAT added.
+        Your own families are the ones who join from your page or link. STC&apos;s share covers card and conversion fees, has a small minimum on each payment, and has {RATES.vat}% VAT added.
       </p>
 
       <div className="mt-6 rounded-2xl bg-slate-50 p-5">
@@ -62,7 +66,7 @@ function RevenueShareCard() {
           ))}
         </ul>
         <p className="mt-3 text-xs text-slate-500">STC tutors, the in-app classroom, recordings and proctored exams are charged only when you use them.</p>
-        <p className="mt-2 text-xs text-slate-500">Prefer a fixed fee? Monthly plans start at ₦20,000 (priced in your currency where available) - choose one in the form.</p>
+        <p className="mt-2 text-xs text-slate-500">Prefer a fixed fee? Choose a monthly plan in the form - it is priced in your currency.</p>
       </div>
     </div>
   );

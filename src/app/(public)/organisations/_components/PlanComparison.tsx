@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Minus } from "lucide-react";
-import { CountrySelect } from "@/components/ui/country-select";
+import { CountrySelect, matchPlatformCountry } from "@/components/ui/country-select";
+import { guessVisitorCountry, rememberResidence } from "@/lib/display-currency";
 import { GetOrgPlanCatalogueAction } from "@/server/organization";
 import type { OrgPlanBilling, OrgPlanCatalogue, OrgPlanOption } from "@/types/organization";
 
@@ -23,15 +24,27 @@ export default function PlanComparison({ initial }: { initial: OrgPlanCatalogue 
   const [country, setCountry] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Open in the visitor's own currency: the country they chose before, else their browser's region.
+  useEffect(() => {
+    let live = true;
+    void matchPlatformCountry(guessVisitorCountry()).then((c) => {
+      if (live && c) void choose(c, false);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
   if (!cat) return <p className="text-slate-600">Plan prices are not available right now - please try again shortly.</p>;
 
-  const choose = async (name: string) => {
+  async function choose(name: string, remember = true) {
     setCountry(name);
+    if (remember) rememberResidence(name);
     setLoading(true);
     const [res] = await GetOrgPlanCatalogueAction(name);
     setLoading(false);
     if (res?.data) setCat(res.data);
-  };
+  }
 
   const price = (p: OrgPlanOption) => {
     const n = billing === "ANNUAL" ? p.annual : p.monthly;

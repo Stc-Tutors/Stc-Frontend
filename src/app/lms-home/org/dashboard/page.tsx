@@ -49,10 +49,11 @@ export default function OrgDashboardPage() {
           ) : data.pricing?.model === "REVENUE_SHARE" && data.pricing.rates && !org.agreement ? (
             <>
               <p className="text-sm text-white/75">Revenue share · you keep</p>
-              <p className="text-5xl font-bold tabular-nums">{100 - data.pricing.rates.ownNgnPercent}%</p>
+              <p className="text-5xl font-bold tabular-nums">
+                {Math.min(100 - data.pricing.rates.ownNgnPercent, 100 - data.pricing.rates.ownOtherPercent)}-{Math.max(100 - data.pricing.rates.ownNgnPercent, 100 - data.pricing.rates.ownOtherPercent)}%
+              </p>
               <p className="mt-2 text-sm text-white/75">
-                of naira payments from your own families ({100 - data.pricing.rates.ownOtherPercent}% in other currencies, {100 - data.pricing.rates.stcReferredPercent}% from families STC refers to you). STC keeps at least ₦
-                {data.pricing.rates.minimumFeeNgn.toLocaleString()} a payment, plus {data.pricing.vatPercent}% VAT on its share.
+                of payments from your own families, depending on the currency ({100 - data.pricing.rates.stcReferredPercent}% from families STC refers to you). STC&apos;s share has a small minimum on each payment, plus {data.pricing.vatPercent}% VAT. Your statement shows the exact share on every payment.
               </p>
             </>
           ) : (

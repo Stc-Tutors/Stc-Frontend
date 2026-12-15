@@ -44,7 +44,7 @@ const PROVIDES = [
   { icon: Users, title: "Your tutors", body: "Invite them by email. They complete STC's vetting, get their own dashboard, and teach only your students." },
   { icon: CalendarDays, title: "Scheduling and attendance", body: "Class times students choose, rescheduling, tutor clock-in and clock-out on every class." },
   { icon: MonitorPlay, title: "Live classes", body: "Zoom, Google Meet or Teams joined from the LMS - or STC's in-app classroom, charged by use." },
-  { icon: CreditCard, title: "Payments in many currencies", body: "Families pay in naira or their own currency, by card, bank transfer, USSD or mobile money." },
+  { icon: CreditCard, title: "Payments in many currencies", body: "Families pay in their own currency, by card, bank transfer, mobile money and other local options." },
   { icon: FileText, title: "Monthly statements", body: "Every payment, where each family came from, STC's share or fee, and what STC pays you." },
   { icon: MessagesSquare, title: "Messaging and feedback", body: "Messages between families, tutors and your staff; feedback and progress after every class." },
 ];
@@ -65,7 +65,7 @@ const SAFEGUARDS = [
 
 const FAQ = [
   { q: "Can I switch between revenue share and a monthly plan?", a: "Yes, from your dashboard. A bigger plan starts as soon as you pay the difference; a smaller plan or going back to revenue share starts when your current month ends." },
-  { q: "Which currency do I pay my plan in?", a: "Your country's currency, where STC has set a price for it - otherwise naira. You can pay by card, bank transfer, USSD or mobile money, whatever the checkout offers." },
+  { q: "Which currency do I pay my plan in?", a: "Your own currency wherever STC has set a price for it. You pay by card, bank transfer, mobile money or another option the checkout offers in your country." },
   { q: "How long do I commit for?", a: "You agree an end date with STC when you join. After it your programme simply continues; to leave, give notice at least 7 days before it. When you leave, booked classes still go ahead and STC pays what you are owed." },
   { q: "What happens if a plan invoice isn't paid?", a: "You get reminders. Ten days after an invoice is due your page goes offline until it is paid, and comes back as soon as it is." },
   { q: "Do I need my own tutors?", a: "Usually, yes - your tutors teach your families. When none of yours is free, STC can provide one of its own tutors, charged by the hour." },
@@ -102,19 +102,18 @@ export default async function OrganisationsPage() {
             </div>
           </div>
           <dl className="grid grid-cols-2 gap-4 self-end md:col-span-5" data-reveal-stagger>
-            <div className="rounded-2xl bg-white/10 p-5">
-              <dt className="text-sm text-white/70">You keep, in naira</dt>
-              <dd className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">85%</dd>
-            </div>
-            <div className="rounded-2xl bg-white/10 p-5">
-              <dt className="text-sm text-white/70">Other currencies</dt>
-              <dd className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">82%</dd>
+            <div className="col-span-2 rounded-2xl bg-white/10 p-5">
+              <dt className="text-sm text-white/70">You keep, from your own families</dt>
+              <dd className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">
+                82-85%
+                <span className="ml-2 text-base font-normal text-white/70">depending on the currency</span>
+              </dd>
             </div>
             <div className="col-span-2 rounded-2xl bg-white/10 p-5">
-              <dt className="text-sm text-white/70">Or a monthly plan from</dt>
-              <dd className="text-3xl font-bold tabular-nums [font-family:var(--font-org-display)]">
-                ₦{(catalogue?.plans.find((p) => p.key === "SOLO")?.monthly ?? 20000).toLocaleString()}
-                <span className="ml-2 text-base font-normal text-white/70">and STC takes no share</span>
+              <dt className="text-sm text-white/70">Or a fixed monthly plan</dt>
+              <dd className="text-2xl font-bold [font-family:var(--font-org-display)]">
+                STC takes no share
+                <span className="ml-2 text-base font-normal text-white/70">priced in your currency</span>
               </dd>
             </div>
           </dl>
@@ -195,25 +194,22 @@ export default async function OrganisationsPage() {
                 <thead className="text-left text-slate-500">
                   <tr>
                     <th scope="col" className="py-2 font-medium">Where the family came from</th>
-                    <th scope="col" className="py-2 font-medium">Paid in naira</th>
-                    <th scope="col" className="py-2 font-medium">Other currencies</th>
+                    <th scope="col" className="py-2 font-medium">You keep</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-t border-slate-200">
                     <td className="py-3">Your own page or link</td>
-                    <td className="py-3">You keep 85%</td>
-                    <td className="py-3">You keep 82%</td>
+                    <td className="py-3">82-85%, depending on the currency the family pays in</td>
                   </tr>
                   <tr className="border-t border-slate-200">
                     <td className="py-3">Referred by STC</td>
-                    <td className="py-3">You keep 70%</td>
-                    <td className="py-3">You keep 70%</td>
+                    <td className="py-3">70%</td>
                   </tr>
                 </tbody>
               </table>
               <p className="mt-3 text-sm text-slate-600">
-                STC&apos;s share covers card, payment and conversion fees, and is at least ₦300 a payment. Example: a family pays ₦50,000 - STC keeps ₦7,500 and you receive ₦42,500 (before VAT on STC&apos;s share).
+                STC&apos;s share covers card, payment and conversion fees, with a small minimum on each payment. Example: for every 100 a family of yours pays, you receive 82 to 85 (before VAT on STC&apos;s share).
               </p>
             </div>
           </div>
