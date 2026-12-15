@@ -84,3 +84,17 @@ export function getRememberedResidence(): string | null {
     return null;
   }
 }
+
+// Best guess at where a visitor lives, as a country NAME: the country they picked before on this device, else their
+// browser's region (en-GB -> "United Kingdom"). The backend accepts any spelling of a listed country.
+export function guessVisitorCountry(): string | undefined {
+  const remembered = getRememberedResidence();
+  if (remembered) return remembered;
+  try {
+    const region = new Intl.Locale(navigator.language).maximize().region;
+    if (!region) return undefined;
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(region) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}

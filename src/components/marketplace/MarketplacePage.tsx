@@ -78,10 +78,20 @@ export default function MarketplacePage() {
   const coursesRequestRef = useRef(0);
   const quoteRequestRef = useRef(0);
 
+  // Arriving from the public Marketplace page (/marketplace) with ?service=...&course=...: open with that course picked.
+  const preselect = useRef<{ service?: string; course?: string } | null>(null);
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    preselect.current = { service: q.get("service") ?? undefined, course: q.get("course") ?? undefined };
     GetServicesAction().then(([res]) => {
-      setServices(res?.data ?? []);
+      const list = res?.data ?? [];
+      setServices(list);
       setServicesLoading(false);
+      const wanted = preselect.current?.service;
+      if (wanted && list.some((s) => s.slug === wanted)) {
+        setCoursesLoading(true);
+        setSelectedSlug(wanted);
+      }
     });
   }, []);
 
@@ -95,8 +105,17 @@ export default function MarketplacePage() {
       const requestId = ++coursesRequestRef.current;
       GetCoursesAction({ serviceType: selectedSlug }).then(([res]) => {
         if (coursesRequestRef.current !== requestId) return; // a newer service was selected meanwhile
-        setCourses(res?.data ?? []);
+        const list = res?.data ?? [];
+        setCourses(list);
         setCoursesLoading(false);
+        const wanted = preselect.current?.course;
+        if (wanted && list.some((c) => c.id === wanted)) {
+          preselect.current = null; // once only
+          setSelectedCourseId(wanted);
+          setQuote(null);
+          setQuoteError(null);
+          setQuoteLoading(true);
+        }
       });
     });
   }, [selectedSlug]);

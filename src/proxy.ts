@@ -79,6 +79,8 @@ const publicPaths = [
   "/program",
   "/blog",
   "/careers",
+  // The public Marketplace: STC's courses with prices, for logged-out visitors.
+  "/marketplace",
   // Crawlers fetch these with no session; without them they were bounced to the login page.
   "/robots.txt",
   "/sitemap.xml",

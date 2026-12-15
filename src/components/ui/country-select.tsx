@@ -45,3 +45,15 @@ export function CountrySelect({ value, onChange, placeholder }: CountrySelectPro
   if (value && list && !options.some((o) => o.value === value)) options.unshift({ value, label: `${value} (not on STC's list - choose again)` });
   return <SearchableCombobox options={options} value={value ?? ""} onChange={onChange} placeholder={list === null ? "Loading countries..." : placeholder ?? "Select country"} />;
 }
+
+const fold = (v: string) => v.trim().toLowerCase().replace(/\s+/g, " ");
+const ALIASES: Record<string, string> = { "united kingdom": "uk", "united states": "usa", "united arab emirates": "uae" };
+
+// The platform list's value for a country name/spelling (e.g. a browser-region guess), or undefined when it isn't listed.
+export async function matchPlatformCountry(name: string | undefined | null): Promise<string | undefined> {
+  if (!name) return undefined;
+  const key = fold(name);
+  const list = await loadPlatformCountries();
+  const hit = list.find((c) => [fold(c.value), fold(c.label)].some((v) => v === key || v === ALIASES[key] || ALIASES[v] === key));
+  return hit?.value;
+}

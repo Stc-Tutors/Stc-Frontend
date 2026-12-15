@@ -7,6 +7,7 @@ import Testimonials from '../components/Testimonials';
 import CTA from '../components/CTA';
 import CareersTeaser from '../components/CareersTeaser';
 import OrgTeaser from '../components/OrgTeaser';
+import MarketplaceTeaser from '../components/MarketplaceTeaser';
 import Footer from '../components/Footer';
 import PageFaq from '@/components/faq-section';
 import { PageSectionKey } from '@/types/content';
@@ -19,6 +20,7 @@ export default function HomePage() {
         <Hero />
         <CommunitySection />
         <Features />
+        <MarketplaceTeaser />
         <TutorsSection />
         <Testimonials />
         <OrgTeaser />

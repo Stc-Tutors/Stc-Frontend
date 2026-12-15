@@ -10,13 +10,14 @@ import { useUser } from "@/contexts/user-context";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import { usePageSection } from "@/hooks/use-page-section";
 import { HeaderContent, PageSectionKey } from "@/types/content";
-import { ORG_SIGNUP_LINK, withOrgSignupLink } from "@/lib/org-signup-link";
+import { MARKETPLACE_LINK, ORG_SIGNUP_LINK, withPinnedSiteLinks } from "@/lib/org-signup-link";
 
 // Mirrors Stc-SuperAdmin's DEFAULT_HEADER (page-sections-tab.tsx) - keep in sync.
 const DEFAULT_HEADER: HeaderContent = {
   navLinks: [
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    MARKETPLACE_LINK,
     { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
@@ -36,7 +37,7 @@ const Navbar = () => {
   const logoUrl = tenant?.branding?.logoUrl;
   const header = usePageSection(PageSectionKey.HEADER, DEFAULT_HEADER);
 
-  const links = withOrgSignupLink(header.navLinks, (l) => l).map((link) => ({ path: link.href, label: link.label }));
+  const links = withPinnedSiteLinks(header.navLinks, (l) => l).map((link) => ({ path: link.href, label: link.label }));
 
   // Disable scrolling when mobile menu is open
   useEffect(() => {
