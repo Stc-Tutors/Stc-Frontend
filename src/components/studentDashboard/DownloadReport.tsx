@@ -7,15 +7,15 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Download } from "lucide-react";
 import { GetEnrollmentsAction } from "@/server/enrollment";
 import { GetStudentAttendanceAction } from "@/server/attendance";
+import { downloadCsv, toCsv } from "@/lib/csv-export";
 
-function downloadBlob(content: string, filename: string, mimeType: string) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
+// The printable report is written as raw HTML into a window that shares this site's origin, so anything a person typed
+// (a tutor's note, a course title) has to be escaped or it would run as script in the student's session.
+function escapeHtml(value: unknown): string {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
+  );
 }
 
 export default function DownloadReport() {
@@ -34,17 +34,13 @@ export default function DownloadReport() {
     const records = attendanceRes?.data ?? [];
 
     if (type === "csv") {
-      const rows = [
-        ["Date", "Course", "Status", "Notes"],
-        ...records.map((r) => [
-          formatDate(r.date),
-          typeof r.course === "string" ? r.course : r.course.title,
-          r.status,
-          r.notes ?? "",
-        ]),
-      ];
-      const csv = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
-      downloadBlob(csv, "attendance-report.csv", "text/csv");
+      const csv = toCsv(records, [
+        { header: "Date", value: (r) => formatDate(r.date) },
+        { header: "Course", value: (r) => (typeof r.course === "string" ? r.course : r.course.title) },
+        { header: "Status", value: (r) => r.status },
+        { header: "Notes", value: (r) => r.notes ?? "" },
+      ]);
+      downloadCsv("attendance-report.csv", csv);
     } else {
       const printable = `
         <html><head><title>Attendance Report</title></head>
@@ -56,9 +52,9 @@ export default function DownloadReport() {
               ${records
                 .map(
                   (r) =>
-                    `<tr><td>${formatDate(r.date)}</td><td>${
+                    `<tr><td>${escapeHtml(formatDate(r.date))}</td><td>${escapeHtml(
                       typeof r.course === "string" ? r.course : r.course.title
-                    }</td><td>${r.status}</td><td>${r.notes ?? ""}</td></tr>`
+                    )}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(r.notes)}</td></tr>`
                 )
                 .join("")}
             </tbody>

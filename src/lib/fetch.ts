@@ -72,7 +72,10 @@ export default async function fetchAPI<T>({
     // person, not this server - without it every user shares one rate-limit bucket. See stcbe client-ip.middleware.ts.
     try {
       const incoming = await headers();
-      const visitorIp = incoming.get("x-forwarded-for")?.split(",")[0]?.trim() || incoming.get("x-real-ip") || "";
+      // On Netlify the first x-forwarded-for entry can be typed in by the visitor, which would let them dodge every per-IP limit; its own
+      // x-nf-client-connection-ip cannot. Vercel is the other way round: it overwrites x-forwarded-for and passes x-nf-* through untouched.
+      const netlifyIp = process.env.VERCEL ? null : incoming.get("x-nf-client-connection-ip");
+      const visitorIp = netlifyIp || incoming.get("x-forwarded-for")?.split(",")[0]?.trim() || incoming.get("x-real-ip") || "";
       const secret = process.env.JWT_SECRET;
       if (visitorIp && secret && !requestHeaders.has("X-Client-IP")) {
         requestHeaders.set("X-Client-IP", visitorIp);

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { GetHodDetailedReportAction } from "@/server/hod";
 import { HodDetailedReportRow } from "@/types/hod";
+import { csvFilename, downloadCsv, toCsv, type CsvColumn } from "@/lib/csv-export";
 
 const VETTING_STATUS_LABELS: Record<string, string> = {
   DRAFT: "Draft",
@@ -34,42 +35,16 @@ function pct(value: number | null): string {
   return value === null ? "—" : `${value}%`;
 }
 
-function downloadBlob(content: string, filename: string, mimeType: string) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
-function toCsv(rows: HodDetailedReportRow[]): string {
-  const header = [
-    "Student Name",
-    "Course/Subject",
-    "Assigned Tutor",
-    "Tutor Vetting Status",
-    "Attendance Rate (%)",
-    "Attendance Records",
-    "Academic Performance (%)",
-    "Graded Assignments",
-  ];
-  const csvRows = [
-    header,
-    ...rows.map((r) => [
-      r.studentName,
-      `${r.courseTitle} (${r.subject})`,
-      r.tutorName,
-      VETTING_STATUS_LABELS[r.tutorVettingStatus] ?? r.tutorVettingStatus,
-      r.attendanceRate === null ? "" : String(r.attendanceRate),
-      String(r.attendanceRecordCount),
-      r.academicPerformance === null ? "" : String(r.academicPerformance),
-      String(r.gradedAssignmentCount),
-    ]),
-  ];
-  return csvRows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
-}
+const CSV_COLUMNS: CsvColumn<HodDetailedReportRow>[] = [
+  { header: "Student Name", value: (r) => r.studentName },
+  { header: "Course/Subject", value: (r) => `${r.courseTitle} (${r.subject})` },
+  { header: "Assigned Tutor", value: (r) => r.tutorName },
+  { header: "Tutor Vetting Status", value: (r) => VETTING_STATUS_LABELS[r.tutorVettingStatus] ?? r.tutorVettingStatus },
+  { header: "Attendance Rate (%)", value: (r) => r.attendanceRate },
+  { header: "Attendance Records", value: (r) => r.attendanceRecordCount },
+  { header: "Academic Performance (%)", value: (r) => r.academicPerformance },
+  { header: "Graded Assignments", value: (r) => r.gradedAssignmentCount },
+];
 
 // Granular per-(student, course) breakdown behind HodReportsPage's
 // high-level scope cards - see stcbe's HodService.getDetailedReport.
@@ -93,7 +68,7 @@ export function HodDetailedReportTable() {
 
   const handleExport = () => {
     if (rows.length === 0) return;
-    downloadBlob(toCsv(rows), `hod-report-${new Date().toISOString().slice(0, 10)}.csv`, "text/csv");
+    downloadCsv(csvFilename("hod-report"), toCsv(rows, CSV_COLUMNS));
   };
 
   const columns: DataTableColumn<HodDetailedReportRow>[] = [
