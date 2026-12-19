@@ -5,7 +5,7 @@ import { SiteIcon } from '@/lib/site-icon';
 
 const DEFAULT_FEATURES: FeaturesContent = {
   title: "Want to know how?",
-  subtitle: "Get excellent results in three simple steps",
+  subtitle: "Get started in three simple steps",
   steps: [
     {
       title: "Register",
@@ -19,7 +19,7 @@ const DEFAULT_FEATURES: FeaturesContent = {
     },
     {
       title: "Start Learning",
-      description: "Unleash an enjoyable learning experience and high grades in your exams",
+      description: "Enjoy engaging live lessons and follow your progress as you go",
       icon: "graduation"
     }
   ]

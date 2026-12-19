@@ -24,6 +24,8 @@ const PATHS = [
   "/services/tech-training",
   "/privacy",
   "/terms",
+  "/cookies",
+  "/refunds",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

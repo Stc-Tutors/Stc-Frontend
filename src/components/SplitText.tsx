@@ -352,6 +352,8 @@ const SplitText = ({
       const splitInstance = new GSAPSplitText(el, {
         type: splitType,
         smartWrap: true,
+        // aria-label is not allowed on a plain <p>/<span>: those are hidden from screen readers and read from the copy below.
+        aria: /^h[1-6]$/.test(tag) ? 'auto' : 'none',
         autoSplit: splitType === 'lines',
         mask: mask ? unit : undefined,
         linesClass: 'split-line',
@@ -441,9 +443,11 @@ const SplitText = ({
     hoverEffect === 'none' && (from !== undefined || to !== undefined || effect === 'rise' || effect === 'fade');
 
   return (
+    <>
     <Tag
       key={text}
       ref={ref}
+      aria-hidden={/^h[1-6]$/.test(Tag) ? undefined : true}
       className={`split-parent inline-block whitespace-normal ${clip ? 'overflow-hidden' : 'overflow-visible'} ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
       style={{
         textAlign,
@@ -454,6 +458,8 @@ const SplitText = ({
     >
       {text}
     </Tag>
+    {!/^h[1-6]$/.test(Tag) && <span className="sr-only">{text}</span>}{" "}
+    </>
   );
 };
 

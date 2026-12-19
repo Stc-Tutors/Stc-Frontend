@@ -5,17 +5,15 @@ import { Send, Trophy } from "lucide-react";
 import { usePageSection } from "@/hooks/use-page-section";
 import { SendContactMessageAction } from "@/server/contact";
 import { CTAContent, PageSectionKey } from "@/types/content";
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
 
 const DEFAULT_CTA: CTAContent = {
   imageUrl: "/image/home/graduates-celebrating.jpg",
   headline: "Unlock your potential with skilled instructors.",
   subtext: "Book a class with us today",
-  overallGrade: "A+",
-  grades: [
-    { subject: "Maths", score: "94%" },
-    { subject: "Physics", score: "92%" },
-    { subject: "Chemistry", score: "96%" },
-  ],
+  // No sample grades: made-up results read as a claim about real learners. Shown only if an admin enters real ones.
+  overallGrade: "",
+  grades: [],
   namePlaceholder: "Enter your name",
   emailPlaceholder: "Enter your email address",
   subjectPlaceholder: "Subject (optional)",
@@ -27,6 +25,7 @@ const DEFAULT_CTA: CTAContent = {
 const CTA = () => {
   const content = usePageSection(PageSectionKey.CTA, DEFAULT_CTA);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -41,6 +40,7 @@ const CTA = () => {
       email: form.email,
       subject: form.subject || undefined,
       message: form.message,
+      privacyConsent,
     });
     setIsSending(false);
     if (error) {
@@ -48,6 +48,7 @@ const CTA = () => {
       return;
     }
     setForm({ name: "", email: "", subject: "", message: "" });
+    setPrivacyConsent(false);
     setStatus({ ok: true, text: content.successText ?? DEFAULT_CTA.successText! });
   };
 
@@ -64,6 +65,7 @@ const CTA = () => {
           <div className="absolute -right-3 top-8 flex size-14 items-center justify-center rounded-2xl bg-stc-cyan text-stc-deep shadow-lg sm:-right-6">
             <Trophy className="size-6" aria-hidden />
           </div>
+          {(content.overallGrade || content.grades.length > 0) && (
           <div className="absolute -bottom-6 left-4 min-w-44 rounded-2xl bg-stc-royal p-5 text-white shadow-xl sm:-left-6">
             {content.overallGrade && <p className="font-display text-4xl font-bold text-stc-cyan">{content.overallGrade}</p>}
             <ul className="mt-2 space-y-1 text-sm">
@@ -75,6 +77,7 @@ const CTA = () => {
               ))}
             </ul>
           </div>
+          )}
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7" data-reveal>
@@ -90,13 +93,14 @@ const CTA = () => {
               <input type="email" name="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={content.emailPlaceholder} required className={field} />
             </label>
             <label className="grid gap-1.5 text-sm font-medium text-stc-ink sm:col-span-2">
-              Subject
+              Subject (optional)
               <input type="text" name="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} placeholder={content.subjectPlaceholder} className={field} />
             </label>
             <label className="grid gap-1.5 text-sm font-medium text-stc-ink sm:col-span-2">
               Message
               <textarea name="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={content.messagePlaceholder} rows={4} required className={field} />
             </label>
+            <ConsentCheckbox kind="privacy" checked={privacyConsent} onChange={setPrivacyConsent} className="sm:col-span-2" />
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
               <button
                 type="submit"
@@ -107,7 +111,7 @@ const CTA = () => {
                 <Send className="size-4" aria-hidden />
               </button>
               {status && (
-                <p role="status" className={`text-sm ${status.ok ? "text-green-700" : "text-red-700"}`}>
+                <p role="status" className={`text-sm font-medium ${status.ok ? "text-green-800 dark:text-green-300" : "text-red-700 dark:text-red-300"}`}>
                   {status.text}
                 </p>
               )}

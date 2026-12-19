@@ -1,5 +1,6 @@
 "use client";
 import Image from 'next/image';
+import { imageAlt } from "@/lib/image-alt";
 import { usePageSection } from '@/hooks/use-page-section';
 import { PageSectionKey, ServicesIntroContent } from '@/types/content';
 import { sanitizeRichText } from '@/lib/sanitize-html';
@@ -39,7 +40,7 @@ const ServicesSection = () => {
           </ul>
         </div>
         <div className="relative aspect-[4/5] overflow-hidden rounded-3xl lg:col-span-5 lg:col-start-8">
-          <Image src={content.imageUrl} alt="" fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 40vw" />
+          <Image src={content.imageUrl} alt={imageAlt(content.imageUrl)} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 40vw" />
         </div>
       </div>
     </section>

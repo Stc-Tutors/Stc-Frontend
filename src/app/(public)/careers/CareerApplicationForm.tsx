@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import FileUploadField from "@/components/ui/custom/file-upload-field";
 import { CAREER_RESUME_UPLOAD_LIMITS } from "@/constants/upload-limits";
 import { UploadedFile } from "@/lib/cloudinary-upload";
@@ -23,14 +24,17 @@ function QuestionField({
   value: AnswerValue | undefined;
   onChange: (value: AnswerValue) => void;
 }) {
-  const label = `${question.label}${question.required ? " *" : ""}`;
+  const id = `career-q-${question.id}`;
+  const label = `${question.label}${question.required ? " (required)" : ""}`;
 
   switch (question.fieldType) {
     case JobOpeningQuestionFieldType.TEXTAREA:
       return (
         <div>
-          <label className="text-sm text-gray-600 block mb-1">{label}</label>
+          <label htmlFor={id} className={LABEL}>{label}</label>
           <textarea
+            id={id}
+            required={question.required}
             value={(value as string) ?? ""}
             onChange={(e) => onChange(e.target.value)}
             rows={4}
@@ -41,8 +45,10 @@ function QuestionField({
     case JobOpeningQuestionFieldType.DROPDOWN:
       return (
         <div>
-          <label className="text-sm text-gray-600 block mb-1">{label}</label>
+          <label htmlFor={id} className={LABEL}>{label}</label>
           <select
+            id={id}
+            required={question.required}
             value={(value as string) ?? ""}
             onChange={(e) => onChange(e.target.value)}
             className="w-full p-3 border border-gray-300 rounded-md bg-white"
@@ -63,24 +69,26 @@ function QuestionField({
       const toggle = (option: string) =>
         onChange(selected.includes(option) ? selected.filter((o) => o !== option) : [...selected, option]);
       return (
-        <div>
-          <label className="text-sm text-gray-600 block mb-1">{label}</label>
+        <fieldset>
+          <legend className={LABEL}>{label}</legend>
           <div className="space-y-1">
             {question.options?.map((option) => (
-              <label key={option} className="flex items-center gap-2 text-sm text-gray-700">
-                <input type="checkbox" checked={selected.includes(option)} onChange={() => toggle(option)} />
+              <label key={option} className="flex items-center gap-2 text-sm text-gray-800">
+                <input type="checkbox" className="size-4" checked={selected.includes(option)} onChange={() => toggle(option)} />
                 {option}
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
       );
     }
     case JobOpeningQuestionFieldType.DATE:
       return (
         <div>
-          <label className="text-sm text-gray-600 block mb-1">{label}</label>
+          <label htmlFor={id} className={LABEL}>{label}</label>
           <input
+            id={id}
+            required={question.required}
             type="date"
             value={(value as string) ?? ""}
             onChange={(e) => onChange(e.target.value)}
@@ -91,8 +99,10 @@ function QuestionField({
     case JobOpeningQuestionFieldType.NUMBER:
       return (
         <div>
-          <label className="text-sm text-gray-600 block mb-1">{label}</label>
+          <label htmlFor={id} className={LABEL}>{label}</label>
           <input
+            id={id}
+            required={question.required}
             type="number"
             value={(value as string) ?? ""}
             onChange={(e) => onChange(e.target.value)}
@@ -103,8 +113,10 @@ function QuestionField({
     default:
       return (
         <div>
-          <label className="text-sm text-gray-600 block mb-1">{label}</label>
+          <label htmlFor={id} className={LABEL}>{label}</label>
           <input
+            id={id}
+            required={question.required}
             type="text"
             value={(value as string) ?? ""}
             onChange={(e) => onChange(e.target.value)}
@@ -114,6 +126,8 @@ function QuestionField({
       );
   }
 }
+
+const LABEL = "text-sm font-medium text-gray-800 block mb-1";
 
 function isBlank(value: AnswerValue | undefined): boolean {
   return value === undefined || value === "" || (Array.isArray(value) && value.length === 0);
@@ -135,6 +149,7 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   useEffect(() => {
     GetJobOpeningQuestionsAction(opening.id).then(([res]) => setQuestions(res?.data ?? []));
@@ -151,6 +166,10 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
       setError(`Please answer: ${missing.map((q) => q.label).join(", ")}`);
       return;
     }
+    if (!privacyConsent) {
+      setError("Please tick the box to agree before sending your application");
+      return;
+    }
 
     setIsSubmitting(true);
     setError(null);
@@ -162,6 +181,7 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
       resumeUrl: resume.url,
       coverLetter: coverLetter || undefined,
       customFieldResponses: questions.length > 0 ? answers : undefined,
+      privacyConsent: true,
     });
     setIsSubmitting(false);
 
@@ -181,40 +201,46 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
 
         {submitted ? (
           <div className="py-6 text-center space-y-2">
-            <p className="text-green-600 font-medium">Application sent!</p>
-            <p className="text-sm text-gray-500">We&apos;ve received it and will reach out if you&apos;re shortlisted.</p>
+            <p role="status" className="text-green-800 font-medium">Application sent!</p>
+            <p className="text-sm text-gray-600">We&apos;ve received it and will reach out if you&apos;re shortlisted.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
+              <label htmlFor="career-name" className={LABEL}>Full name</label>
               <input
                 type="text"
-                placeholder="Full name"
+                id="career-name"
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 className="w-full p-3 border border-gray-300 rounded-md"
               />
             </div>
             <div>
+              <label htmlFor="career-email" className={LABEL}>Email address</label>
               <input
                 type="email"
-                placeholder="Email address"
+                id="career-email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full p-3 border border-gray-300 rounded-md"
               />
             </div>
             <div>
+              <label htmlFor="career-phone" className={LABEL}>Phone number (optional)</label>
               <input
                 type="tel"
-                placeholder="Phone number (optional)"
+                id="career-phone"
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full p-3 border border-gray-300 rounded-md"
               />
             </div>
             <div>
-              <label className="text-sm text-gray-600 block mb-1">Resume/CV</label>
+              <label htmlFor="career-resume" className={LABEL}>Resume/CV (required)</label>
               <FileUploadField
                 id="career-resume"
                 folder="careers/resumes"
@@ -224,8 +250,9 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
               />
             </div>
             <div>
+              <label htmlFor="career-cover" className={LABEL}>Cover letter (optional)</label>
               <textarea
-                placeholder="Cover letter (optional)"
+                id="career-cover"
                 value={coverLetter}
                 onChange={(e) => setCoverLetter(e.target.value)}
                 rows={4}
@@ -242,6 +269,8 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
               />
             ))}
 
+            <ConsentCheckbox kind="privacy" checked={privacyConsent} onChange={setPrivacyConsent} />
+
             <button
               type="submit"
               disabled={isSubmitting}
@@ -249,7 +278,7 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
             >
               {isSubmitting ? "Submitting..." : "Submit application"}
             </button>
-            {error && <p className="text-red-600 text-sm">{error}</p>}
+            <div aria-live="polite">{error && <p className="text-sm font-medium text-red-700">{error}</p>}</div>
           </form>
         )}
       </DialogContent>

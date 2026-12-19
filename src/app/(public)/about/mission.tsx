@@ -21,19 +21,19 @@ const MissionVision = () => {
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="rounded-3xl border border-stc-border bg-stc-surface p-8 lg:p-10">
-            <h3 className="text-lg font-semibold text-stc-accent flex items-center gap-2">
+            <p className="text-lg font-semibold text-stc-accent flex items-center gap-2">
               {content.missionIcon && <SiteIcon value={content.missionIcon} size={22} />}
               Our Mission
-            </h3>
+            </p>
             <h2 className="mt-3 text-3xl font-bold leading-tight text-stc-ink">{content.missionTitle}</h2>
             <p className="mt-4 text-stc-muted" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.missionBody) }} />
           </div>
 
           <div className="rounded-3xl border border-stc-border bg-stc-surface p-8 lg:p-10">
-            <h3 className="text-lg font-semibold text-stc-accent flex items-center gap-2">
+            <p className="text-lg font-semibold text-stc-accent flex items-center gap-2">
               {content.visionIcon && <SiteIcon value={content.visionIcon} size={22} />}
               Our Vision
-            </h3>
+            </p>
             <h2 className="mt-3 text-3xl font-bold leading-tight text-stc-ink">{content.visionTitle}</h2>
             <p className="mt-4 text-stc-muted" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.visionBody) }} />
           </div>

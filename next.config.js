@@ -91,6 +91,8 @@ function contentSecurityPolicy() {
       "https://docs.google.com",
       "https://meet.google.com",
       "https://www.youtube.com",
+      // Videos are embedded in YouTube's privacy-enhanced mode.
+      "https://www.youtube-nocookie.com",
       // Paid video lessons hosted on Bunny Stream / Mux play in these signed, expiring embeds.
       "https://iframe.mediadelivery.net",
       "https://player.mux.com",
@@ -134,6 +136,13 @@ const nextConfig = {
       { source: "/auths/register/:path*", destination: "/auth/register", permanent: true },
       { source: "/auths/:path*", destination: "/auth/login", permanent: true },
       { source: "/dashboard", destination: "/lms-home", permanent: false },
+      // The old Google Form sign-up pages: sign-up now happens on our own enrolment page.
+      { source: "/services/tech-training/register-form", destination: "/enroll?service=tech-bootcamp", permanent: true },
+      {
+        source: "/services/:slug(academic-tutoring|digital-skills|exam-preparation)/register-form",
+        destination: "/enroll?service=:slug",
+        permanent: true,
+      },
       {
         source: "/dashboard/:path(child-info|payment-history|payment|review|schedule|select-service|signup|subjects|test-payment)",
         destination: "/lms-home",

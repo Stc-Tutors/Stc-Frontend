@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperInstance } from "swiper";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 
 import "swiper/css";
@@ -18,6 +20,25 @@ import { GetHomepageSlidesAction, HomepageSlide } from "@/server/site-content";
 export default function HomeSlideshow() {
   const [slides, setSlides] = useState<HomepageSlide[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // Moving content must be pausable, and does not move at all for visitors who ask for reduced motion.
+  const [playing, setPlaying] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const swiperRef = useRef<SwiperInstance | null>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const swiper = swiperRef.current;
+    if (!swiper?.autoplay) return;
+    if (playing && !reducedMotion) swiper.autoplay.start();
+    else swiper.autoplay.stop();
+  }, [playing, reducedMotion, slides.length]);
 
   useEffect(() => {
     GetHomepageSlidesAction().then(([res]) => {
@@ -31,19 +52,33 @@ export default function HomeSlideshow() {
   if (isLoading || slides.length === 0) return null;
 
   return (
-    <section className="w-full">
+    <section className="relative w-full" aria-roledescription="carousel" aria-label="Promotions">
+      {slides.length > 1 && !reducedMotion && (
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          className="absolute bottom-3 right-3 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-stc-deep/85 px-4 text-sm font-semibold text-white"
+        >
+          {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
+          {playing ? "Pause slideshow" : "Play slideshow"}
+        </button>
+      )}
       <Swiper
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
         modules={[Navigation, Pagination, Autoplay]}
         navigation
         pagination={{ clickable: true }}
-        autoplay={{ delay: 5000 }}
+        autoplay={reducedMotion ? false : { delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: true }}
+        speed={reducedMotion ? 0 : 300}
         loop={slides.length > 1}
         className="w-full h-[40vh] md:h-[55vh]"
       >
         {slides.map((slide) => (
           <SwiperSlide key={slide.id}>
             {slide.linkUrl ? (
-              <a href={slide.linkUrl} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
+              <a href={slide.linkUrl} target="_blank" rel="noopener noreferrer" className="block w-full h-full" aria-label={`${slide.caption || "Promotion"} (opens in a new tab)`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={slide.imageUrl} alt={slide.caption || "Promotion"} className="w-full h-full object-cover" />
               </a>

@@ -1,6 +1,7 @@
 "use client";
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import { imageAlt } from "@/lib/image-alt";
 import { usePageSectionStatus } from '@/hooks/use-page-section';
 import { CommunityContent, PageSectionKey } from '@/types/content';
 import { sanitizeRichText } from '@/lib/sanitize-html';
@@ -12,7 +13,7 @@ const DEFAULT_COMMUNITY: CommunityContent = {
   description:
     "Be part of a dynamic network of students, expert tutors, and industry professionals working together to inspire growth, foster collaboration, and unlock future-ready skills.",
   buttonText: "Start Learning",
-  buttonLink: "https://docs.google.com/forms/d/e/1FAIpQLSeVT8PHj3bAWD_Wcony7JFiHeY4TeV1P7giBN_w9UZZZ5bl9A/viewform",
+  buttonLink: "/enroll",
   images: ["/image/tutor3.jpg", "/image/community5.jpg", "/image/community3.jpg", "/image/tutor4.jpg"],
 };
 
@@ -20,6 +21,9 @@ const CommunitySection = () => {
   const { content, ready } = usePageSectionStatus(PageSectionKey.COMMUNITY, DEFAULT_COMMUNITY);
   const images = content.images.length > 0 ? content.images : DEFAULT_COMMUNITY.images;
   const [colOne, colTwo] = [images.slice(0, 2), images.slice(2, 4)];
+  // Only links to other sites open in a new tab. A saved link without a leading slash ("auth/register") is a page here.
+  const isExternal = /^https?:\/\//i.test(content.buttonLink);
+  const buttonHref = isExternal || content.buttonLink.startsWith("/") ? content.buttonLink : `/${content.buttonLink}`;
 
   return (
     <section className="bg-stc-surface px-6 py-24 lg:py-32">
@@ -37,14 +41,13 @@ const CommunitySection = () => {
           </h2>
           <div className="mt-6 max-w-lg text-lg leading-relaxed text-stc-muted" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.description) }} />
           <a
-            href={content.buttonLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={buttonHref}
+            {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="group mt-9 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover"
           >
             {content.buttonText}
             <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
-            <span className="sr-only">(opens in a new tab)</span>
+            {isExternal && <span className="sr-only">(opens in a new tab)</span>}
           </a>
         </div>
 
@@ -56,7 +59,7 @@ const CommunitySection = () => {
                 <div key={src} className={`group relative overflow-hidden rounded-2xl bg-stc-cyan-soft ${i === 0 ? "aspect-[4/5]" : "aspect-square"}`}>
                   {ready && <Image
                     src={src}
-                    alt=""
+                    alt={imageAlt(src)}
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"

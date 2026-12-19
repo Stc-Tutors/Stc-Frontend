@@ -93,9 +93,10 @@ const schema = z
 
 type FormValues = z.infer<typeof schema>;
 
-// Records agreement, then asks the server whether the account's terms are now satisfied. The server is the judge: when no
-// Terms text is configured in the CMS, "accept" answers an error even though nothing needs accepting (and /users/me says
-// termsAccepted: true) - trusting the accept call alone sent people to a second Terms screen that could never succeed.
+// Records agreement, then asks the server whether the account's terms are now satisfied. The server is the judge: older
+// servers answered "accept" with an error when no Terms text was saved in the CMS, even though nothing needed accepting
+// (and /users/me said termsAccepted: true) - trusting the accept call alone sent people to a second Terms screen that
+// could never succeed. Servers from 2026-12-17 on always have a version to accept (the built-in Terms).
 async function agreeToTerms(): Promise<{ ok: boolean; error: string | null }> {
   const [, acceptError] = await AcceptTermsAction();
   const [me] = await GetUserAction();
@@ -280,7 +281,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                           <Icon className={`size-5 shrink-0 ${selected ? "text-stc-accent" : "text-gray-500"}`} aria-hidden />
                           <span>
                             <span className="block text-sm font-medium text-gray-900">{label}</span>
-                            <span className="block text-xs text-gray-500">{hint}</span>
+                            <span className="block text-xs text-gray-600">{hint}</span>
                           </span>
                         </button>
                       );
@@ -448,6 +449,10 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                       I agree to the{" "}
                       <Link href="/terms" target="_blank" className="underline underline-offset-4 text-stc-accent">
                         Terms &amp; Conditions
+                      </Link>
+                      ,{" "}
+                      <Link href="/refunds" target="_blank" className="underline underline-offset-4 text-stc-accent">
+                        Refund Policy
                       </Link>{" "}
                       and{" "}
                       <Link href="/privacy" target="_blank" className="underline underline-offset-4 text-stc-accent">
@@ -528,6 +533,10 @@ function TermsCatchUp({ onAccepted }: { onAccepted: () => void }) {
                 I agree to the{" "}
                 <Link href="/terms" target="_blank" className="underline underline-offset-4 text-stc-accent">
                   Terms &amp; Conditions
+                </Link>{" "}
+                and{" "}
+                <Link href="/refunds" target="_blank" className="underline underline-offset-4 text-stc-accent">
+                  Refund Policy
                 </Link>
               </span>
             </label>

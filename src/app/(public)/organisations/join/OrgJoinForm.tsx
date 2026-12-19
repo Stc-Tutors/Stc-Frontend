@@ -1,5 +1,6 @@
 "use client";
 
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Building2, Check, CheckCircle2, Loader2, User } from "lucide-react";
@@ -78,6 +79,7 @@ export default function OrgJoinForm() {
   const [slugTouched, setSlugTouched] = useState(false);
   const [slugState, setSlugState] = useState<{ checking: boolean; available?: boolean; problem?: string | null }>({ checking: false });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -118,6 +120,7 @@ export default function OrgJoinForm() {
     const pw = passwordSchema.safeParse(form.password);
     if (!pw.success) e.password = pw.error.issues[0]?.message ?? "Choose a stronger password";
     if (form.confirm !== form.password) e.confirm = "The passwords do not match";
+    if (!termsAccepted) e.terms = "Please tick the box to agree before applying";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -167,7 +170,7 @@ export default function OrgJoinForm() {
       <Label htmlFor={`org-${k}`}>{label}</Label>
       <Input id={`org-${k}`} value={form[k]} onChange={set(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `org-${k}-err` : undefined} {...props} />
       {errors[k] && (
-        <p id={`org-${k}-err`} className="text-sm text-red-600">
+        <p id={`org-${k}-err`} className="text-sm font-medium text-red-700">
           {errors[k]}
         </p>
       )}
@@ -237,7 +240,7 @@ export default function OrgJoinForm() {
           </div>
           <p id="org-slug-status" className="text-sm" aria-live="polite">
             {errors.slug ? (
-              <span className="text-red-600">{errors.slug}</span>
+              <span className="font-medium text-red-700">{errors.slug}</span>
             ) : slugState.checking ? (
               <span className="inline-flex items-center gap-1 text-slate-500">
                 <Loader2 className="size-3 animate-spin" aria-hidden="true" /> Checking...
@@ -245,7 +248,7 @@ export default function OrgJoinForm() {
             ) : slugState.available === true ? (
               <span className="text-emerald-700">Available</span>
             ) : slugState.available === false ? (
-              <span className="text-red-600">{slugState.problem}</span>
+              <span className="font-medium text-red-700">{slugState.problem}</span>
             ) : null}
           </p>
         </div>
@@ -267,7 +270,7 @@ export default function OrgJoinForm() {
               void loadPlans(name);
             }}
           />
-          {errors.country ? <p className="text-sm text-red-600">{errors.country}</p> : <p className="text-xs text-slate-500">Plan prices are shown in your country&apos;s currency where STC has set one.</p>}
+          {errors.country ? <p className="text-sm font-medium text-red-700">{errors.country}</p> : <p className="text-xs text-slate-500">Plan prices are shown in your country&apos;s currency where STC has set one.</p>}
         </div>
 
         <div className="space-y-1.5">
@@ -305,15 +308,17 @@ export default function OrgJoinForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="org-password">Password</Label>
-            <PasswordInput id="org-password" value={form.password} onChange={set("password")} autoComplete="new-password" aria-invalid={!!errors.password} />
-            {errors.password && <p className="text-sm text-red-600">{errors.password}</p>}
+            <PasswordInput id="org-password" value={form.password} onChange={set("password")} autoComplete="new-password" aria-invalid={!!errors.password} aria-describedby={errors.password ? "org-password-err" : undefined} />
+            {errors.password && <p id="org-password-err" className="text-sm font-medium text-red-700">{errors.password}</p>}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="org-confirm">Confirm password</Label>
-            <PasswordInput id="org-confirm" value={form.confirm} onChange={set("confirm")} autoComplete="new-password" aria-invalid={!!errors.confirm} />
-            {errors.confirm && <p className="text-sm text-red-600">{errors.confirm}</p>}
+            <PasswordInput id="org-confirm" value={form.confirm} onChange={set("confirm")} autoComplete="new-password" aria-invalid={!!errors.confirm} aria-describedby={errors.confirm ? "org-confirm-err" : undefined} />
+            {errors.confirm && <p id="org-confirm-err" className="text-sm font-medium text-red-700">{errors.confirm}</p>}
           </div>
         </div>
+
+        <ConsentCheckbox kind="terms" checked={termsAccepted} onChange={setTermsAccepted} error={errors.terms} />
 
         {serverError && (
           <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -324,14 +329,12 @@ export default function OrgJoinForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#D97706] px-6 py-3 font-semibold text-slate-900 transition-colors duration-200 hover:bg-[#b45309] hover:text-white disabled:opacity-60"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#D97706] px-6 py-3 font-semibold text-[#0f172a] transition-colors duration-200 hover:bg-[#b45309] hover:text-white disabled:opacity-60"
         >
           {submitting && <Loader2 className="size-5 animate-spin" aria-hidden="true" />}
           {submitting ? "Sending..." : "Apply to join"}
         </button>
-        <p className="text-center text-sm text-slate-500">
-          By applying you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>. STC reviews every application.
-        </p>
+        <p className="text-center text-sm text-slate-600">STC reviews every application.</p>
       </form>
 
       <div className="lg:col-span-5"><RevenueShareCard /></div>

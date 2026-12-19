@@ -75,6 +75,8 @@ const publicPaths = [
   // The legal pages must open for logged-out visitors (they are linked from the registration and application forms).
   "/terms",
   "/privacy",
+  "/cookies",
+  "/refunds",
   "/services",
   "/program",
   "/blog",

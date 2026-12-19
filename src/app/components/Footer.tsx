@@ -8,14 +8,15 @@ import { FooterContent, PageSectionKey } from "@/types/content";
 import { MARKETPLACE_LINK, ORG_SIGNUP_LINK, withPinnedSiteLinks } from "@/lib/org-signup-link";
 import { SiteIcon } from "@/lib/site-icon";
 import { STC_MOTTO_LEAD, STC_MOTTO_TAIL } from "@/lib/motto";
+import { BUSINESS, businessLegalLine } from "@/constants/business";
 
 const DEFAULT_FOOTER: FooterContent = {
   copyrightName: "STC Tutors",
   socialLinks: [
-    { platform: "Facebook", url: "https://web.facebook.com/stc.consult01/" },
-    { platform: "TikTok", url: "https://www.tiktok.com/@stc.consult01" },
-    { platform: "Instagram", url: "https://instagram.com/stc.consult01" },
-    { platform: "LinkedIn", url: "https://linkedin.com/yourpage" },
+    { platform: "Facebook", url: "https://web.facebook.com/stctutors" },
+    { platform: "TikTok", url: "https://www.tiktok.com/@stctutors" },
+    { platform: "Instagram", url: "https://instagram.com/stctutors" },
+    { platform: "LinkedIn", url: "https://www.linkedin.com/company/stctutors" },
   ],
   companyLinks: [
     { label: "Home", href: "/" },
@@ -121,9 +122,9 @@ export default function Footer() {
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.partnersHeading}</h2>
               <div className="mt-3 flex flex-wrap items-center gap-4">
                 {content.partners.map((partner) => (
-                  <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white p-2 transition-opacity hover:opacity-85">
+                  <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} (opens in a new tab)`} className="rounded-lg bg-white p-2 transition-opacity hover:opacity-85">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={partner.logoUrl} alt={partner.name} className="h-8 w-auto" />
+                    <img src={partner.logoUrl} alt="" className="h-8 w-auto" />
                   </a>
                 ))}
               </div>
@@ -136,11 +137,18 @@ export default function Footer() {
             <p>
               © {new Date().getFullYear()} {content.copyrightName}. {content.rightsText}
             </p>
+            {/* Who runs the site: fixed here (not editable in Site Content) so it is always shown and always right. */}
+            <p className="mt-1">
+              {BUSINESS.tradingName} is run by {businessLegalLine()}, {BUSINESS.address}.
+            </p>
             {content.poweredByText && <p className="mt-1">{content.poweredByText}</p>}
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/terms" className="hover:text-white">{content.termsText}</Link></li>
             <li><Link href="/privacy" className="hover:text-white">{content.privacyText}</Link></li>
+            <li><Link href="/cookies" className="hover:text-white">Cookie Policy</Link></li>
+            <li><Link href="/refunds" className="hover:text-white">Refund Policy</Link></li>
+            <li><Link href="/cookies#settings" className="hover:text-white">Cookie settings</Link></li>
             <li><Link href="/downloads" className="hover:text-white">Download the app</Link></li>
           </ul>
         </div>

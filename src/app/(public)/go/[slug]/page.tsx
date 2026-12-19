@@ -128,7 +128,7 @@ function HowItWorks({ page }: { page: LandingPageData }) {
           isSpecial && page.payOnPage === false
             ? { title: "Pay from your dashboard", description: "Your place is saved - pay from your dashboard to unlock the course." }
             : { title: "Pay securely", description: "Pay online - you'll see the price before you confirm." },
-          { title: "Start learning", description: page.scheduleNote || "Join your first live class with a certified tutor." },
+          { title: "Start learning", description: page.scheduleNote || "Join your first live class with your tutor." },
         ];
 
   const mentionsTrack = steps.some((s) => TRACK_WORDS.test(`${s.title} ${s.description}`));

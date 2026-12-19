@@ -1,26 +1,32 @@
 import Link from "next/link";
-import type { LegalSection } from "@/constants/legal-content";
+import type { ReactNode } from "react";
+import { BUSINESS_SUMMARY, LEGAL_DOCUMENTS, type LegalSection } from "@/constants/legal-content";
 
-// A long-form legal page: title, "last updated", a contents list that jumps to each section, then the sections.
+// A long-form legal page: title, "last updated", who runs the site, a contents list that jumps to each section, the
+// sections, anything extra (children, e.g. the cookie settings), then links to the other legal documents.
 export default function LegalDocument({
   title,
   intro,
   lastUpdated,
   sections,
-  otherDocument,
+  currentHref,
+  children,
 }: {
   title: string;
   intro: string;
   lastUpdated: string;
   sections: LegalSection[];
-  otherDocument: { href: string; label: string };
+  currentHref: string;
+  children?: ReactNode;
 }) {
+  const others = LEGAL_DOCUMENTS.filter((doc) => doc.href !== currentHref);
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <header className="border-b border-stc-border pb-8">
         <h1 className="text-4xl font-bold leading-[1.05] text-stc-ink sm:text-5xl">{title}</h1>
         <p className="mt-2 text-sm text-stc-muted">Last updated {lastUpdated}</p>
-        <p className="mt-4 text-base leading-relaxed text-stc-muted">{intro}</p>
+        {intro && <p className="mt-4 text-base leading-relaxed text-stc-muted">{intro}</p>}
+        <p className="mt-4 text-sm leading-relaxed text-stc-muted">{BUSINESS_SUMMARY}</p>
       </header>
 
       <nav aria-label={`${title} contents`} className="mt-8 rounded-2xl border border-stc-border bg-stc-surface p-5">
@@ -28,7 +34,7 @@ export default function LegalDocument({
         <ol className="mt-3 grid gap-x-8 gap-y-1.5 text-sm sm:grid-cols-2">
           {sections.map((section) => (
             <li key={section.id}>
-              <a href={`#${section.id}`} className="text-stc-accent hover:underline focus-visible:underline">
+              <a href={`#${section.id}`} className="text-stc-accent underline-offset-2 hover:underline focus-visible:underline">
                 {section.heading}
               </a>
             </li>
@@ -61,13 +67,20 @@ export default function LegalDocument({
         ))}
       </div>
 
-      <p className="mt-12 border-t border-stc-border pt-6 text-sm text-stc-muted">
-        See also our{" "}
-        <Link href={otherDocument.href} className="text-blue-700 hover:underline">
-          {otherDocument.label}
-        </Link>
-        .
-      </p>
+      {children}
+
+      <nav aria-label="Other legal documents" className="mt-12 border-t border-stc-border pt-6 text-sm text-stc-muted">
+        <p>See also:</p>
+        <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+          {others.map((doc) => (
+            <li key={doc.href}>
+              <Link href={doc.href} className="font-medium text-stc-accent underline underline-offset-2">
+                {doc.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </article>
   );
 }

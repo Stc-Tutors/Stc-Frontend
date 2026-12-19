@@ -235,6 +235,19 @@ aside nav a.bg-blue-100 { border-left-color: #0a1f44; font-weight: 600; } /* cur
 .dark .text-black, .dark .text-gray-900, .dark .text-gray-800 { color: #f1f3f6 !important; }
 .dark .text-gray-700, .dark .text-gray-600 { color: #c9ced8 !important; }
 .dark .text-gray-500, .dark .text-gray-400 { color: #a3abb9 !important; }
+.dark .text-slate-900, .dark .text-slate-800 { color: #f1f3f6 !important; }
+.dark .text-slate-700, .dark .text-slate-600 { color: #c9ced8 !important; }
+.dark .text-slate-500, .dark .text-slate-400 { color: #a3abb9 !important; }
+.dark .bg-slate-50 { background-color: #12151b !important; }
+.dark .bg-slate-100 { background-color: #0f1115 !important; }
+.dark .border-slate-200, .dark .border-slate-300, .dark .hover\:border-slate-300:hover { border-color: #2c3340 !important; }
+/* Phone number field (react-phone-input-2 paints its own white box). */
+.dark .react-tel-input .form-control { background-color: #12151b !important; color: #e6e8ec !important; border-color: #2c3340 !important; }
+.dark .react-tel-input .flag-dropdown { background-color: #1d2230 !important; border-color: #2c3340 !important; }
+.dark .react-tel-input .selected-flag:hover, .dark .react-tel-input .selected-flag:focus, .dark .react-tel-input .flag-dropdown.open .selected-flag { background-color: #232834 !important; }
+.dark .react-tel-input .country-list { background-color: #171a21 !important; color: #e6e8ec; }
+.dark .react-tel-input .country-list .country:hover, .dark .react-tel-input .country-list .country.highlight { background-color: #232834 !important; }
+.dark .react-tel-input .country-list .dial-code { color: #a3abb9 !important; }
 .dark .border, .dark .border-b, .dark .border-t, .dark .border-r, .dark .border-l,
 .dark .border-gray-100, .dark .border-gray-200, .dark .border-gray-300 { border-color: #2c3340 !important; }
 .dark .divide-y > * + * { border-color: #2c3340 !important; }
@@ -311,8 +324,27 @@ main table :is(td, th) span.rounded-full { white-space: nowrap; }
   font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
+/* Two-tone focus ring: a dark inner ring shows on light backgrounds, the cyan outer ring on dark ones (cyan alone was
+   about 1.8:1 against white, below the 3:1 a focus indicator needs). */
 .stc-public a:focus-visible,
-.stc-public button:focus-visible {
+.stc-public button:focus-visible,
+.stc-public summary:focus-visible,
+.stc-public [tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 2px solid var(--stc-cyan);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--stc-deep);
+}
+.stc-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  border-radius: 9999px;
+  background: var(--stc-royal);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+.stc-skip-link:focus {
+  top: 1rem;
 }

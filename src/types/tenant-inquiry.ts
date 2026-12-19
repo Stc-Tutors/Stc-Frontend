@@ -31,4 +31,6 @@ export interface CreateTenantInquiryDto {
   contactRole?: string;
   message?: string;
   customFieldResponses?: CustomFieldResponses;
+  // The visitor ticked the Privacy Policy box; the server stores when.
+  privacyConsent?: boolean;
 }

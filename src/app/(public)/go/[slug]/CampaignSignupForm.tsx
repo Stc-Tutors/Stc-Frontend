@@ -10,7 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
 import { Button } from "@/components/ui/button";
-import { RegisterForCampaignAction, SigninAction } from "@/server/auth";
+import { AcceptTermsAction, RegisterForCampaignAction, SigninAction } from "@/server/auth";
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import { EnrollAction } from "@/server/enrollment";
 import { EnrollViaCampaignPageAction } from "@/server/course-enrollment";
 import { InitiatePaymentAction } from "@/server/payment";
@@ -150,6 +151,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   // Once the parent has pressed the button, every field that is still empty/invalid is outlined in red - and the outline
   // clears by itself as each one is fixed (the set is recomputed from the live form on every render).
   const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [countries, setCountries] = useState<ITaxonomyOption[]>([]);
   const [languages, setLanguages] = useState<ITaxonomyOption[]>([]);
   const [isLoading, setIsLoading] = useState(page.pricingMode !== "SPECIAL_COURSE");
@@ -542,6 +544,10 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       setError(PASSWORD_POLICY_MESSAGE);
       return;
     }
+    if (!termsAccepted) {
+      setError("Please tick the box to agree to the Terms before continuing");
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -600,6 +606,11 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
           return;
         }
       }
+
+      // The family ticked the Terms box on this form. Record it now: until it is recorded the server refuses the steps
+      // below (referral, coupon, enrolment) for this account.
+      setStep("Saving your agreement...");
+      await AcceptTermsAction();
 
       // Referral attribution (who gets credited if this family ever pays) is
       // separate from a coupon (a discount on this specific charge) - see
@@ -1021,6 +1032,13 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
           </div>
         )}
       </div>
+
+      <ConsentCheckbox
+        kind="terms"
+        checked={termsAccepted}
+        onChange={setTermsAccepted}
+        error={submitAttempted && !termsAccepted ? "Please tick the box to agree before continuing" : undefined}
+      />
 
       <Button className="w-full" size="lg" onClick={handleSubmit} disabled={isSubmitting || isLoading || (isSpecial && !page.specialCourse)}>
         {isSubmitting ? step || "Please wait..." : page.ctaLabel}

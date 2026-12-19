@@ -16,15 +16,15 @@ const DEFAULTS: ServiceContent = {
   heroHeading: "Digital Skills Training Program",
   heroSubtitle: "Learn the Skills That Help you Earn, Grow, and Stay Relevant in the Digital Age.",
   overview:
-    "At STC Tutors, we don't just teach, we transform. Every session is 100% practical, guided by expert tutors, and designed to help you apply what you learn immediately.\n\nBy the end of your program, you'll have a professional digital portfolio, practical experience through real projects and internships, the confidence to apply for remote or freelance roles, a certificate of completion from STC Tutors and partner institutions, and lifelong access to our learning and support community.",
+    "Our sessions are hands-on and guided by experienced tutors, so you practise what you learn as you go.\n\nBy the end of your program you will have worked on real projects you can add to a portfolio, and the confidence to look for freelance or remote work.",
   videoUrl: null,
   keyFeatures: [
     { icon: "✅", title: "Learn in-demand skills that help you get freelance and remote opportunities" },
     { icon: "✅", title: "Small group virtual classes; learn from anywhere" },
     { icon: "✅", title: "Access to live mentorship and community support" },
     { icon: "✅", title: "Build real-world projects for your portfolio" },
-    { icon: "✅", title: "Affordable fees with flexible installment options" },
-    { icon: "✅", title: "Internship opportunities and post-training career guidance" },
+    { icon: "✅", title: "Clear fees, shown in your currency before you pay" },
+    { icon: "✅", title: "Career guidance when you finish your training" },
   ],
   courses: [
     {
@@ -84,12 +84,10 @@ const DEFAULTS: ServiceContent = {
     { step: "Enroll & Choose Your Track", description: "Sign up and pick a single course or a course bundle that matches your goals." },
     { step: "Join Live Virtual Classes", description: "Attend small-group sessions with expert tutors and hands-on mentorship." },
     { step: "Build Real Projects", description: "Apply what you learn to real-world projects for your portfolio." },
-    { step: "Graduate & Get Certified", description: "Complete your course or bundle and earn a certificate of completion." },
+    { step: "Finish Your Course", description: "Complete your course or bundle with a portfolio of the projects you built." },
   ],
-  testimonials: [
-    { quote: "I joined STC's Copywriting class with zero experience. Two months later, I'm writing for clients and earning online", author: "Mary O." },
-    { quote: "The sessions were engaging, the tutors were patient, and the community helped me stay motivated", author: "Olu A." },
-  ],
+  // Only real, permitted reviews belong here (added in Site Content). Made-up quotes are illegal in many countries.
+  testimonials: [],
   ctaLabel: "Enroll",
   secondaryCtaLabel: "Enroll Now",
 };

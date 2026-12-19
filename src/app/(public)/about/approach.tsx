@@ -7,7 +7,7 @@ const DEFAULT_APPROACH: AboutApproachContent = {
   approachTitle: "Our Approach",
   approachItems: [
     "Learner-centric: Custom paths tailored to grade level, age, and personal goals.",
-    "Quality-guaranteed: All instructors are thoroughly vetted, trained, and re-vetted by STC.",
+    "Carefully checked: every tutor goes through our application and checking process before teaching.",
     "Privacy-first: Student-tutor connections happen through secure, admin-managed tools.",
     "Global-ready: learners and tutors in many countries, designed for global standards.",
   ],
@@ -29,10 +29,10 @@ const Approach = () => {
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="rounded-3xl border border-stc-border bg-stc-surface p-8 lg:p-10">
-            <h3 className="text-lg font-semibold text-stc-accent flex items-center gap-2">
+            <p className="text-lg font-semibold text-stc-accent flex items-center gap-2">
               {content.approachIcon && <SiteIcon value={content.approachIcon} size={22} />}
               Our Values and Approach
-            </h3>
+            </p>
             <h2 className="mt-3 text-3xl font-bold leading-tight text-stc-ink">{content.approachTitle}</h2>
             <ul className="mt-5 list-disc space-y-2 pl-5 text-stc-muted marker:text-stc-cyan">
               {content.approachItems.map((item, i) => (
@@ -42,10 +42,10 @@ const Approach = () => {
           </div>
 
           <div className="rounded-3xl border border-stc-border bg-stc-surface p-8 lg:p-10">
-            <h3 className="text-lg font-semibold text-stc-accent flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-stc-accent flex items-center gap-2">
               {content.whyChooseIcon && <SiteIcon value={content.whyChooseIcon} size={22} />}
               {content.whyChooseTitle}
-            </h3>
+            </h2>
             <ul className="mt-5 list-disc space-y-2 pl-5 text-stc-muted marker:text-stc-cyan">
               {content.whyChooseItems.map((item, i) => (
                 <li key={i}>{item}</li>

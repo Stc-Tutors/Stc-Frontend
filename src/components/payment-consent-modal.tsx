@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CalendarX, Lock, MessageCircleWarning, ShieldCheck } from "lucide-react";
@@ -11,7 +13,7 @@ import { CalendarX, Lock, MessageCircleWarning, ShieldCheck } from "lucide-react
 // in RescheduleNoticeSettings (super-admin configurable - see
 // lib/schedule-gate.ts's DEFAULT_FAMILY_NOTICE_HOURS) rather than a generic
 // legal boilerplate; this is informational copy only, not itself dynamic.
-const CONSENT_POINTS = [
+const CONSENT_POINTS: { icon: typeof Lock; title: string; body: ReactNode }[] = [
   {
     icon: CalendarX,
     title: "Class cancellations & rescheduling",
@@ -20,7 +22,16 @@ const CONSENT_POINTS = [
   {
     icon: Lock,
     title: "Privacy",
-    body: "Your child's information is used only to match a tutor and run their classes - it's never sold, and is only visible to their assigned tutor and our support staff.",
+    body: (
+      <>
+        Your child&apos;s information is used only to match a tutor and run their classes. It is never sold, and is only
+        visible to their tutor and the STC staff who run their classes. See our{" "}
+        <Link href="/privacy" target="_blank" className="font-medium text-blue-700 underline">
+          Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+        </Link>
+        .
+      </>
+    ),
   },
   {
     icon: MessageCircleWarning,
@@ -30,7 +41,19 @@ const CONSENT_POINTS = [
   {
     icon: ShieldCheck,
     title: "Payment & refunds",
-    body: "Payment confirms this enrollment and the schedule you selected. Refunds follow our cancellation policy - classes already delivered aren't refundable.",
+    // The 14-day right to cancel, and the family's express request to start within it (so delivered classes can be
+    // charged for if they cancel), must be shown before payment. Keep in step with REFUND_SECTIONS in legal-content.ts.
+    body: (
+      <>
+        Payment confirms this enrollment and the schedule you selected. You can cancel within 14 days of paying and get
+        your money back, less any classes already delivered. By agreeing, you ask us to start classes straight away,
+        within those 14 days. After 14 days, classes you have not had become wallet credit. See our{" "}
+        <Link href="/refunds" target="_blank" className="font-medium text-blue-700 underline">
+          Refund Policy<span className="sr-only"> (opens in a new tab)</span>
+        </Link>
+        .
+      </>
+    ),
   },
 ];
 
@@ -61,10 +84,10 @@ export default function PaymentConsentModal({ open, onAgree, onOpenChange, isSub
         <div className="space-y-4 py-1">
           {CONSENT_POINTS.map(({ icon: Icon, title, body }) => (
             <div key={title} className="flex gap-3">
-              <Icon className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+              <Icon aria-hidden="true" className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-medium text-gray-900">{title}</p>
-                <p className="text-sm text-gray-600">{body}</p>
+                <div className="text-sm text-gray-700">{body}</div>
               </div>
             </div>
           ))}
@@ -74,7 +97,7 @@ export default function PaymentConsentModal({ open, onAgree, onOpenChange, isSub
             Go back
           </Button>
           <Button onClick={onAgree} disabled={isSubmitting}>
-            {isSubmitting ? "Processing..." : "I Agree - Proceed to Payment"}
+            {isSubmitting ? "Processing..." : "I agree - go to payment"}
           </Button>
         </DialogFooter>
       </DialogContent>

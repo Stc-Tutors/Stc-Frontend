@@ -24,11 +24,11 @@ const FALLBACK_IMAGE = "/image/tutoring.jpg";
 const DEFAULT_SERVICES: DisplayService[] = [
   { slug: "academic-tutoring", title: "Academic Tutoring", description: "We offer personalized tutoring across different levels of basic education from Basic school to post-high school across different curricula, helping students master core subjects, boost performance, and build lasting academic confidence", image: "/image/tutoring.jpg" },
   { slug: "exam-preparation", title: "Exam Preparation", description: "Ace Your Exams. Prepare with confidence for major international exams, including IGCSE, A-Levels, WAEC, JAMB, SAT, ACT, NECO, and others.", image: "/image/exam prep.jpg" },
-  { slug: "tech-training", title: "Tech Training for Kids", description: "Master Modern Technology. Get certified by equipping learners between the ages of 5 and 20 with essential digital skills.", image: "/image/tech.jpg" },
+  { slug: "tech-training", title: "Tech Training for Kids", description: "Master modern technology: practical digital skills for learners aged 5 to 20.", image: "/image/tech.jpg" },
   { slug: "digital-skills", title: "Digital Skills Development", description: "Learn the skills that help you earn, grow, and stay relevant in the digital age.", image: "/image/adult-learners.jpg" },
   { slug: "music-training", title: "Music Training", description: "Explore your musical talent with professional guidance.", image: "/image/music.jpg" },
   { slug: "adult-education", title: "Adult Education", description: "Learning has no age limit - personal development, literacy, and practical skill-building.", image: "/image/adult education.jpg" },
-  { slug: "language-culture", title: "Language and Culture", description: "Speak any language with confidence, from French and Spanish to Yoruba, Hausa, and Igbo.", image: "/image/culture.jpg" },
+  { slug: "language-culture", title: "Language and Culture", description: "Build confidence in a new language, from French and Spanish to Yoruba, Hausa, and Igbo.", image: "/image/culture.jpg" },
   { slug: "soft-skill", title: "Soft Skill Development", description: "Build professional excellence with expert-led job training programs.", image: "/image/skills.jpg" },
   { slug: "career-coaching", title: "Career Coaching", description: "Guidance at your convenience - CV reviews, interview prep, and personalized coaching.", image: "/image/career.jpg" },
   { slug: "self-development", title: "Self-Development", description: "Shape your career path with leadership, productivity, and mindset development.", image: "/image/self development.jpg" },

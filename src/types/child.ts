@@ -21,10 +21,6 @@ export interface Child {
   photoUrl?: string;
   studentIdCode?: string;
   nationality?: string;
-  nin?: string;
-  weightKg?: number;
-  heightCm?: number;
-  bloodGroup?: string;
   createdAt?: string;
   updatedAt?: string;
   // This child's own login username (User.studentId), when they have a

@@ -25,7 +25,7 @@ import PageFaq from "@/components/faq-section";
 // Purely decorative - a quick visual read of the platform before the text
 // sections below, same spirit as the emoji/trophy chrome on CTA.tsx.
 const STATS = [
-  { icon: Globe2, value: "5+ Countries", label: "Learners and tutors worldwide" },
+  { icon: Globe2, value: "Global", label: "Learners and tutors in different countries" },
   { icon: Users, value: "100% Remote", label: "Work from anywhere in the world" },
   { icon: Clock, value: "Flexible Hours", label: "Set a schedule that fits your life" },
   { icon: GraduationCap, value: "Growing Team", label: "Tutors and staff across every vertical" },

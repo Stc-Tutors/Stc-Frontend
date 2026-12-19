@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { imageAlt } from "@/lib/image-alt";
 import { usePageSection } from "@/hooks/use-page-section";
 import { AboutHistoryContent, PageSectionKey } from "@/types/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
@@ -21,7 +22,7 @@ const History = () => {
           <p className="mt-6 text-lg leading-relaxed text-white/85" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.body) }} />
         </div>
         <div className="relative aspect-[3/2] overflow-hidden rounded-3xl lg:col-span-6 lg:col-start-7">
-          <Image src={content.imageUrl} alt="Tutoring session" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          <Image src={content.imageUrl} alt={imageAlt(content.imageUrl)} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
         </div>
       </div>
     </section>

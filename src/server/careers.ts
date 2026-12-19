@@ -28,6 +28,8 @@ export async function SubmitCareerApplicationAction(data: {
   resumeUrl: string;
   coverLetter?: string;
   customFieldResponses?: Record<string, string | string[] | number | boolean>;
+  // The applicant ticked the Privacy Policy box; the server stores when.
+  privacyConsent?: boolean;
 }): Promise<[ApiResponse<CareerApplication> | null, string | null]> {
   const [res, error] = await fetchAPI({
     url: "/career-applications",

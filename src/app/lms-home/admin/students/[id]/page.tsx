@@ -27,7 +27,7 @@ export default function AdminStudentDetailPage() {
   const [announcements, setAnnouncements] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
-  const [editSection, setEditSection] = useState<"basic" | "personal" | "identification" | "health" | null>(null);
+  const [editSection, setEditSection] = useState<"basic" | "personal" | "identification" | null>(null);
   const [form, setForm] = useState<Record<string, string>>({});
   const [isSaving, setIsSaving] = useState(false);
 
@@ -60,8 +60,6 @@ export default function AdminStudentDetailPage() {
     setIsSaving(true);
     const [, error] = await UpdateStudentAdminProfileAction(id as string, {
       ...form,
-      weightKg: form.weightKg ? Number(form.weightKg) : undefined,
-      heightCm: form.heightCm ? Number(form.heightCm) : undefined,
     } as unknown as Parameters<typeof UpdateStudentAdminProfileAction>[1]);
     setIsSaving(false);
     setMessage(error || "Details updated");
@@ -150,7 +148,6 @@ export default function AdminStudentDetailPage() {
               openEdit("identification", {
                 studentIdCode: student.studentIdCode,
                 nationality: student.nationality,
-                nin: student.nin,
                 grade: student.grade,
                 admissionDate: student.admissionDate ? String(student.admissionDate).slice(0, 10) : undefined,
               })
@@ -158,24 +155,8 @@ export default function AdminStudentDetailPage() {
             fields={{
               "Student ID": studentLoginId(student.studentUser) || student.studentIdCode,
               Nationality: student.nationality,
-              NIN: student.nin,
               Grade: student.grade,
               "Admission Date": student.admissionDate ? formatDate(student.admissionDate) : undefined,
-            }}
-          />
-          <InfoCard
-            title="Health Details"
-            onEdit={() =>
-              openEdit("health", {
-                weightKg: student.weightKg != null ? String(student.weightKg) : undefined,
-                heightCm: student.heightCm != null ? String(student.heightCm) : undefined,
-                bloodGroup: student.bloodGroup,
-              })
-            }
-            fields={{
-              Weight: student.weightKg != null ? `${student.weightKg} kg` : undefined,
-              Height: student.heightCm != null ? `${student.heightCm} cm` : undefined,
-              "Blood Group": student.bloodGroup,
             }}
           />
         </TabsContent>

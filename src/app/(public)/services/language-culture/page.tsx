@@ -9,7 +9,7 @@ import { ServiceContent } from "@/types/content";
 const DEFAULTS: ServiceContent = {
   heroImageUrl: "/image/culture.jpg",
   heroHeading: "Language and Culture",
-  heroSubtitle: "Speak Any Language With Confidence",
+  heroSubtitle: "Speak a New Language With Confidence",
   overview:
     "STC Tutors' Language and Culture program pairs you with native-speaking tutors for conversation-first lessons in French, Spanish, Portuguese, Swahili, Zulu, and major Nigerian languages including Yoruba, Hausa, and Igbo.\n\nEvery lesson goes beyond vocabulary and grammar to include the cultural context behind the language, so you're learning how it's actually spoken and understood, not just memorizing rules.",
   videoUrl: null,

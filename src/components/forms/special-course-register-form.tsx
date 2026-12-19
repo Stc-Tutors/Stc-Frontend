@@ -1,5 +1,6 @@
 "use client";
 
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import { z } from "zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -24,6 +25,7 @@ const formSchema = z
     dateOfBirth: z.string().min(1, { message: "Date of birth is required" }),
     password: passwordSchema,
     confirmPassword: z.string().min(1, { message: "Confirm password is required" }),
+    acceptTerms: z.boolean().refine((v) => v, { message: "Please tick the box to agree before registering" }),
   })
   .superRefine(({ confirmPassword, password, dateOfBirth }, ctx) => {
     // This link makes an account with no parent behind it, so it is for adults only (the server enforces the same).
@@ -50,11 +52,12 @@ export default function SpecialCourseRegisterForm({ token }: { token: string }) 
   const [requiresPayment, setRequiresPayment] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { firstName: "", lastName: "", email: "", phone: "", dateOfBirth: "", password: "", confirmPassword: "" },
+    defaultValues: { firstName: "", lastName: "", email: "", phone: "", dateOfBirth: "", password: "", confirmPassword: "", acceptTerms: false },
   });
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    const { confirmPassword: _confirmPassword, ...payload } = data;
+    // acceptTerms is only the visible tick-box: the agreement itself is recorded when the new account first signs in.
+    const { confirmPassword: _confirmPassword, acceptTerms: _acceptTerms, ...payload } = data;
     const [res, error] = await RegisterForSpecialCourseAction(token, payload);
 
     if (res) {
@@ -183,6 +186,14 @@ export default function SpecialCourseRegisterForm({ token }: { token: string }) 
             )}
           />
         </div>
+
+        <FormField
+          control={form.control}
+          name="acceptTerms"
+          render={({ field, fieldState }) => (
+            <ConsentCheckbox kind="terms" checked={field.value} onChange={field.onChange} error={fieldState.error?.message} />
+          )}
+        />
 
         <Button
           disabled={form.formState.isSubmitting}

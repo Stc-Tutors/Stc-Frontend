@@ -11,9 +11,8 @@ import { WhiteLabelOffering } from "@/types/white-label";
 // This is a sales-motion page, not a self-enroll one - see conversation
 // notes for why. Both CTAs point to the dedicated tenant-inquiry demo-request
 // form (via ctaHref) rather than RegisterCTA's individual-student
-// enroll/register flow. Pricing numbers are placeholders - ask before
-// publishing real figures. Testimonials are placeholder case studies/partner
-// quotes, not fabricated ones.
+// enroll/register flow. No pricing or testimonials are shown until real,
+// agreed ones exist.
 const DEFAULTS: ServiceContent = {
   heroImageUrl: "/image/b2b-lms.jpg",
   heroHeading: "White-Label LMS Platform",
@@ -28,20 +27,8 @@ const DEFAULTS: ServiceContent = {
     { icon: "🛠️", title: "Optional STC-Managed Administration", description: "Let our team run day-to-day administration if you'd rather not." },
     { icon: "🔄", title: "Centralized Platform Updates", description: "New features and fixes roll out to your instance automatically." },
   ],
-  pricing: [
-    {
-      name: "Per-Student Licensing",
-      price: "[PLACEHOLDER]",
-      billingNote: "Billed per active student",
-      features: ["Full platform access", "Standard reporting", "Email support"],
-    },
-    {
-      name: "Annual Organizational License",
-      price: "[PLACEHOLDER]",
-      billingNote: "Flat annual fee, unlimited students",
-      features: ["Full platform access", "Advanced reporting", "Priority support", "Optional STC-managed administration"],
-    },
-  ],
+  // No prices are published: each organisation gets a written quote. Add real plans here only once they are agreed.
+  pricing: [],
   benefits: [
     {
       title: "Launch Without Building From Scratch",
@@ -69,12 +56,13 @@ const DEFAULTS: ServiceContent = {
     { step: "Launch & Get Ongoing Updates", description: "Go live on your own branded platform, with centralized updates handled for you." },
   ],
   testimonialsHeading: "Case Studies & Partners",
-  testimonials: [{ quote: "[PLACEHOLDER — add a real case study or partner quote here]", author: "[Partner organization]" }],
+  // Only real, permitted case studies or partner quotes belong here.
+  testimonials: [],
   ctaLabel: "Request a Demo",
   secondaryCtaLabel: "Book a Consultation",
   ctaHref: "/services/b2b-white-label-lms/request-demo",
   closingHeading: "Ready to Launch Your Own Branded Platform?",
-  closingBody: "Talk to our team about setting up a white-label LMS for your school, NGO, training institute, or business.",
+  closingBody: "Talk to our team about setting up a white-label LMS for your school, NGO, training institute, or business. Pricing depends on your size and needs, and we give every organisation a written quote.",
 };
 
 export default function B2BWhiteLabelLMS() {

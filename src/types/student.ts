@@ -172,16 +172,12 @@ export interface Student {
   // whether confirming will send the owner to checkout (true) or activate
   // for free (false). See stcbe's StudentService.confirmByOwner.
   adminRegistrationRequiresPayment?: boolean;
-  // Admin-facing profile fields (Basic/Identification/Health Details)
+  // Admin-facing profile fields (Basic/Identification Details)
   grade?: string;
   admissionDate?: string;
   photoUrl?: string;
   studentIdCode?: string;
   nationality?: string;
-  nin?: string;
-  weightKg?: number;
-  heightCm?: number;
-  bloodGroup?: string;
   suspensionReason?: string;
   suspendedAt?: string;
   suspendedUntil?: string;

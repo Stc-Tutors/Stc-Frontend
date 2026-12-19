@@ -74,10 +74,6 @@ export default function ChildProfilePage() {
       parentOccupation: form.parentOccupation,
       photoUrl: form.photoUrl,
       nationality: form.nationality,
-      nin: form.nin,
-      weightKg: form.weightKg,
-      heightCm: form.heightCm,
-      bloodGroup: form.bloodGroup,
     });
     setIsSaving(false);
     if (error || !res?.data) {
@@ -271,36 +267,12 @@ export default function ChildProfilePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Identification &amp; Health</CardTitle>
+          <CardTitle>Nationality</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <Label>Nationality</Label>
             <Input value={form.nationality ?? ""} onChange={(e) => set("nationality", e.target.value)} />
-          </div>
-          <div className="space-y-1.5">
-            <Label>NIN</Label>
-            <Input value={form.nin ?? ""} onChange={(e) => set("nin", e.target.value)} />
-          </div>
-          <div className="space-y-1.5">
-            <Label>Weight (kg)</Label>
-            <Input
-              type="number"
-              value={form.weightKg ?? ""}
-              onChange={(e) => set("weightKg", e.target.value ? Number(e.target.value) : undefined)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label>Height (cm)</Label>
-            <Input
-              type="number"
-              value={form.heightCm ?? ""}
-              onChange={(e) => set("heightCm", e.target.value ? Number(e.target.value) : undefined)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label>Blood Group</Label>
-            <Input value={form.bloodGroup ?? ""} onChange={(e) => set("bloodGroup", e.target.value)} />
           </div>
         </CardContent>
       </Card>

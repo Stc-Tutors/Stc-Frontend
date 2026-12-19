@@ -7,6 +7,8 @@ import { PageSectionKey } from "@/types/content";
 import { DEFAULT_CONTACT } from "@/constants/default-contact";
 import { SendContactMessageAction } from "@/server/contact";
 import { SiteIcon } from "@/lib/site-icon";
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
+import { BUSINESS, businessLegalLine } from "@/constants/business";
 
 
 const Contact = () => {
@@ -17,6 +19,7 @@ const Contact = () => {
     subject: "",
     message: "",
   });
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [submitted, setSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -32,6 +35,7 @@ const Contact = () => {
     if (!formData.name) newErrors.name = "Name is required";
     if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = "Valid email is required";
     if (!formData.message) newErrors.message = "Message is required";
+    if (!privacyConsent) newErrors.consent = "Please tick the box to agree before sending";
     return newErrors;
   };
 
@@ -53,6 +57,7 @@ const Contact = () => {
       email: formData.email,
       subject: formData.subject || undefined,
       message: formData.message,
+      privacyConsent: true,
     });
     setIsSending(false);
 
@@ -62,7 +67,12 @@ const Contact = () => {
     }
     setSubmitted(true);
     setFormData({ name: "", email: "", subject: "", message: "" });
+    setPrivacyConsent(false);
   };
+
+  const labelClass = "mb-1.5 block text-sm font-medium text-stc-ink";
+  const fieldClass = "w-full rounded-md border bg-stc-surface p-3 text-stc-ink";
+  const errorClass = "mt-1 text-sm font-medium text-red-700 dark:text-red-300";
 
   return (
     <section className="bg-stc-surface px-6 pb-20 pt-16 lg:pb-28 lg:pt-24">
@@ -127,7 +137,7 @@ const Contact = () => {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={social.platform}
+              aria-label={`${social.platform} (opens in a new tab)`}
               className="text-stc-accent hover:text-stc-royal-hover transition-colors p-2 rounded-full hover:bg-stc-cyan-soft"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
@@ -137,75 +147,110 @@ const Contact = () => {
           );
         })}
       </div>
+            <p className="border-t border-stc-border pt-6 text-sm leading-relaxed text-stc-muted">
+              {BUSINESS.tradingName} is run by {businessLegalLine()}, {BUSINESS.address}.
+            </p>
           </motion.div>
 
           {/* Right: Form */}
           <motion.form
             onSubmit={handleSubmit}
+            noValidate
+            aria-label="Send us a message"
             className="space-y-4 rounded-3xl border border-stc-border bg-stc-bg p-6 sm:p-8"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
             <div>
+              <label htmlFor="contact-name" className={labelClass}>
+                Your name
+              </label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
-                placeholder="Your Name"
+                autoComplete="name"
+                required
                 value={formData.name}
                 onChange={handleChange}
-                className={`w-full p-3 border rounded-md ${
-                  errors.name ? "border-red-500" : "border-gray-300"
-                }`}
+                aria-invalid={errors.name ? true : undefined}
+                aria-describedby={errors.name ? "contact-name-error" : undefined}
+                className={`${fieldClass} ${errors.name ? "border-red-700" : "border-stc-border"}`}
               />
-              {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+              {errors.name && <p id="contact-name-error" className={errorClass}>{errors.name}</p>}
             </div>
             <div>
+              <label htmlFor="contact-email" className={labelClass}>
+                Your email
+              </label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
-                placeholder="Your Email"
+                autoComplete="email"
+                required
                 value={formData.email}
                 onChange={handleChange}
-                className={`w-full p-3 border rounded-md ${
-                  errors.email ? "border-red-500" : "border-gray-300"
-                }`}
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={errors.email ? "contact-email-error" : undefined}
+                className={`${fieldClass} ${errors.email ? "border-red-700" : "border-stc-border"}`}
               />
-              {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+              {errors.email && <p id="contact-email-error" className={errorClass}>{errors.email}</p>}
             </div>
-            <input
-              type="text"
-              name="subject"
-              placeholder="Subject (Optional)"
-              value={formData.subject}
-              onChange={handleChange}
-              className="w-full p-3 border border-gray-300 rounded-md"
-            />
             <div>
+              <label htmlFor="contact-subject" className={labelClass}>
+                Subject (optional)
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                className={`${fieldClass} border-stc-border`}
+              />
+            </div>
+            <div>
+              <label htmlFor="contact-message" className={labelClass}>
+                Your message
+              </label>
               <textarea
+                id="contact-message"
                 name="message"
-                placeholder="Your Message"
+                required
                 value={formData.message}
                 onChange={handleChange}
-                className={`w-full p-3 border rounded-md h-32 ${
-                  errors.message ? "border-red-500" : "border-gray-300"
-                }`}
+                aria-invalid={errors.message ? true : undefined}
+                aria-describedby={errors.message ? "contact-message-error" : undefined}
+                className={`${fieldClass} h-32 ${errors.message ? "border-red-700" : "border-stc-border"}`}
               />
-              {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
+              {errors.message && <p id="contact-message-error" className={errorClass}>{errors.message}</p>}
             </div>
+            <ConsentCheckbox
+              kind="privacy"
+              checked={privacyConsent}
+              onChange={(v) => {
+                setPrivacyConsent(v);
+                setErrors({ ...errors, consent: "" });
+              }}
+              error={errors.consent}
+            />
             <button
               type="submit"
               disabled={isSending}
               className="inline-flex min-h-12 items-center rounded-full bg-stc-royal px-8 py-3 font-semibold text-white transition-colors hover:bg-stc-royal-hover disabled:opacity-60"
             >
-              {isSending ? "Sending..." : "Send Message"}
+              {isSending ? "Sending..." : "Send message"}
             </button>
-            {sendError && <p className="text-red-600 mt-3 text-sm">{sendError}</p>}
-            {submitted && (
-              <p className="text-green-600 mt-3 text-sm">
-                Message sent! We&apos;ll get back to you soon.
-              </p>
-            )}
+            <div aria-live="polite">
+              {sendError && <p className="mt-3 text-sm font-medium text-red-700 dark:text-red-300">{sendError}</p>}
+              {submitted && (
+                <p className="mt-3 text-sm font-medium text-green-800 dark:text-green-300">
+                  Message sent! We&apos;ll get back to you soon.
+                </p>
+              )}
+            </div>
           </motion.form>
         </div>
       </div>

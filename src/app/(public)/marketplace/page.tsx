@@ -37,20 +37,20 @@ export default async function MarketplacePage() {
               Every course here is checked by STC before it goes on sale. See what you&apos;ll learn and what it costs where you live, then enrol in a few minutes.
             </p>
           </div>
-          <dl className="grid grid-cols-2 gap-3 self-end md:col-span-4" data-reveal-stagger>
-            <div className="rounded-3xl bg-stc-royal p-6 text-white">
+          <div className="grid grid-cols-2 gap-3 self-end md:col-span-4" data-reveal-stagger>
+            <dl className="rounded-3xl bg-stc-royal p-6 text-white">
               <dt className="text-sm text-white/75">Courses</dt>
               <dd className="font-display text-4xl font-bold tabular-nums">{courseCount}</dd>
-            </div>
-            <div className="rounded-3xl border border-stc-border bg-stc-surface p-6">
+            </dl>
+            <dl className="rounded-3xl border border-stc-border bg-stc-surface p-6">
               <dt className="text-sm text-stc-muted">Services</dt>
               <dd className="font-display text-4xl font-bold tabular-nums text-stc-ink">{serviceCount}</dd>
-            </div>
+            </dl>
             <div className="col-span-2 flex items-start gap-3 rounded-3xl bg-stc-cyan-soft p-5 text-sm text-stc-ink">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-stc-royal" aria-hidden="true" />
               Vetted tutors, live classes, progress reports after every lesson.
             </div>
-          </dl>
+          </div>
         </section>
 
         <MarketplaceCatalogue initial={initial} />

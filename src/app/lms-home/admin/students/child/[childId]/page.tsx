@@ -46,7 +46,7 @@ export default function AdminChildProfilePage() {
   const [enrollmentData, setEnrollmentData] = useState<ChildEnrollmentsResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
-  const [editSection, setEditSection] = useState<"basic" | "personal" | "identification" | "health" | null>(null);
+  const [editSection, setEditSection] = useState<"basic" | "personal" | "identification" | null>(null);
   const [form, setForm] = useState<Record<string, string>>({});
   const [isSaving, setIsSaving] = useState(false);
 
@@ -81,8 +81,6 @@ export default function AdminChildProfilePage() {
     setIsSaving(true);
     const [, error] = await UpdateChildProfileAction(childId as string, {
       ...form,
-      weightKg: form.weightKg ? Number(form.weightKg) : undefined,
-      heightCm: form.heightCm ? Number(form.heightCm) : undefined,
     } as unknown as Parameters<typeof UpdateChildProfileAction>[1]);
     setIsSaving(false);
     setMessage(error || "Details updated");
@@ -194,7 +192,6 @@ export default function AdminChildProfilePage() {
             openEdit("identification", {
               studentIdCode: child.studentIdCode,
               nationality: child.nationality,
-              nin: child.nin,
               grade: child.grade,
               admissionDate: child.admissionDate ? String(child.admissionDate).slice(0, 10) : undefined,
             })
@@ -202,24 +199,8 @@ export default function AdminChildProfilePage() {
           fields={{
             "Student ID": child.studentLoginId || child.studentIdCode,
             Nationality: child.nationality,
-            NIN: child.nin,
             Grade: child.grade,
             "Admission Date": child.admissionDate ? formatDate(child.admissionDate) : undefined,
-          }}
-        />
-        <InfoCard
-          title="Health Details"
-          onEdit={() =>
-            openEdit("health", {
-              weightKg: child.weightKg != null ? String(child.weightKg) : undefined,
-              heightCm: child.heightCm != null ? String(child.heightCm) : undefined,
-              bloodGroup: child.bloodGroup,
-            })
-          }
-          fields={{
-            Weight: child.weightKg != null ? `${child.weightKg} kg` : undefined,
-            Height: child.heightCm != null ? `${child.heightCm} cm` : undefined,
-            "Blood Group": child.bloodGroup,
           }}
         />
       </div>

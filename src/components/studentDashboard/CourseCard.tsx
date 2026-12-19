@@ -20,7 +20,7 @@ const CourseCard = ({ course, onClick }: CourseCardProps) => {
     >
       <div className="relative">
         <Image
-          src={course.coverImageUrl || "/premium.png"}
+          src={course.coverImageUrl || "/image/courses/default-cover.jpg"}
           width={400}
           height={200}
           alt="Course thumbnail"

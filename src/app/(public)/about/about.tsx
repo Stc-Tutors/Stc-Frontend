@@ -10,7 +10,7 @@ const About = () => {
           <div className="relative">
             <Image
               src="/image/history.jpg"
-              alt="Tutoring session"
+              alt="Mission, Vision and Our Value: what drives this initiative"
               width={400}
               height={300}
               className="rounded-lg shadow-lg"

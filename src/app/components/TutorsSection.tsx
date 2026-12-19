@@ -14,13 +14,14 @@ interface DisplayTutor {
   subject: string;
   image: string;
   experience: string;
-  rating: number;
+  // null = no ratings yet: shown as "New tutor", never as made-up stars.
+  rating: number | null;
 }
 
 const DEFAULT_TUTORS_SECTION: TutorsSectionContent = {
-  eyebrow: "Building a Network of 1000+ Carefully Vetted Tutors",
+  eyebrow: "A Growing Network of Carefully Checked Tutors",
   heading: "Get expert tutoring from qualified educators",
-  body: "We’re curating a strong pool of dedicated, qualified educators, each selected through a rigorous screening process to ensure high-quality, student-focused learning experiences.",
+  body: "We’re curating a strong pool of dedicated, qualified educators, each checked through our application and screening process before they teach.",
   buttonText: "Find Tutor",
   buttonLink: "/lms-home/student/dashboard",
 };
@@ -36,7 +37,7 @@ function toDisplayTutor(t: FeaturedTutor): DisplayTutor {
     // No avatar: initials (below), never someone else's stock photo standing in for a real tutor.
     image: user?.avatarUrl || "",
     experience: t.yearsOfExperience ? `${t.yearsOfExperience}+ years experience` : "Experienced tutor",
-    rating: t.rating.totalRatings > 0 ? t.rating.averageRating : 5,
+    rating: t.rating.totalRatings > 0 ? Math.round(t.rating.averageRating * 10) / 10 : null,
   };
 }
 
@@ -121,12 +122,20 @@ const TutorsSection = () => {
                       </div>
                       <div className="p-6">
                         <h3 className="text-xl font-semibold text-stc-ink">{tutor.name}</h3>
-                        <div className="mt-2 flex items-center gap-1" aria-label={`Rated ${tutor.rating} out of 5`}>
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} aria-hidden className={`size-4 ${i < Math.floor(tutor.rating) ? "fill-amber-400 text-amber-400" : "text-stc-border"}`} />
-                          ))}
-                          <span className="ml-2 text-sm font-semibold text-stc-muted">{tutor.rating}</span>
-                        </div>
+                        {tutor.rating === null ? (
+                          <p className="mt-2 text-sm font-semibold text-stc-muted">New tutor - no ratings yet</p>
+                        ) : (
+                          <div className="mt-2 flex items-center gap-1">
+                            {[...Array(5)].map((_, i) => (
+                              <Star key={i} aria-hidden className={`size-4 ${i < Math.floor(tutor.rating!) ? "fill-amber-400 text-amber-400" : "text-stc-border"}`} />
+                            ))}
+                            <span className="ml-2 text-sm font-semibold text-stc-muted">
+                              <span className="sr-only">Rated </span>
+                              {tutor.rating}
+                              <span className="sr-only"> out of 5 by learners</span>
+                            </span>
+                          </div>
+                        )}
                         <p className="mt-2 text-sm text-stc-muted">{tutor.experience}</p>
                       </div>
                     </article>

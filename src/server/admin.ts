@@ -313,10 +313,6 @@ export async function UpdateStudentAdminProfileAction(
     photoUrl?: string;
     studentIdCode?: string;
     nationality?: string;
-    nin?: string;
-    weightKg?: number;
-    heightCm?: number;
-    bloodGroup?: string;
     parentOccupation?: string;
     countryOfResidence?: string;
     primaryLanguage?: string;

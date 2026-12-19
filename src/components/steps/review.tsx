@@ -589,14 +589,17 @@ export default function EnrollmentReview({ onNext, errors }: StepProps) {
             />
             <Label htmlFor="terms" className="text-sm leading-relaxed">
               I agree to the{" "}
-              <a href="/terms" className="text-blue-600 hover:underline" target="_blank">
-                Terms and Conditions
+              <a href="/terms" className="text-blue-700 underline" target="_blank">
+                Terms and Conditions<span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
-              and understand that payment is required to confirm enrollment. Refunds are subject to our cancellation
-              policy.
+              and{" "}
+              <a href="/refunds" className="text-blue-700 underline" target="_blank">
+                Refund Policy<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              , and understand that payment is required to confirm enrollment.
             </Label>
           </div>
-          {errors.terms && <p className="text-red-600 text-sm">{errors.terms}</p>}
+          {errors.terms && <p className="text-red-700 text-sm font-medium">{errors.terms}</p>}
 
           <div className="flex items-start space-x-3">
             <Checkbox
@@ -607,13 +610,13 @@ export default function EnrollmentReview({ onNext, errors }: StepProps) {
             />
             <Label htmlFor="privacy" className="text-sm leading-relaxed">
               I agree to the{" "}
-              <a href="/privacy" className="text-blue-600 hover:underline" target="_blank">
-                Privacy Policy
+              <a href="/privacy" className="text-blue-700 underline" target="_blank">
+                Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
               and consent to the collection and use of {childInfo?.userType === "student" ? "my" : "my child's"} information for educational purposes.
             </Label>
           </div>
-          {errors.privacy && <p className="text-red-600 text-sm">{errors.privacy}</p>}
+          {errors.privacy && <p className="text-red-700 text-sm font-medium">{errors.privacy}</p>}
         </CardContent>
       </Card>
 

@@ -128,7 +128,7 @@ export default function CoursesPage() {
             >
               <div className="relative w-full md:w-1/3 h-48 md:h-auto">
                 <Image
-                  src={course.coverImageUrl || "/premium.png"}
+                  src={course.coverImageUrl || "/image/courses/default-cover.jpg"}
                   alt={course.title}
                   fill
                   className="object-cover"

@@ -1,5 +1,6 @@
 'use client'
 
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -31,7 +32,8 @@ const formSchema = z.object({
   referralCode: z.string().optional(),
   dateOfBirth: z.string().optional(),
   parentEmail: z.string().optional(),
-  confirmPassword: z.string().min(1, { message: "Confirm password is required" })
+  confirmPassword: z.string().min(1, { message: "Confirm password is required" }),
+  acceptTerms: z.boolean().refine((v) => v, { message: "Please tick the box to agree before registering" }),
 }).superRefine(({ confirmPassword, password, role, dateOfBirth, parentEmail, email }, ctx) => {
   if (confirmPassword !== password) {
     ctx.addIssue({
@@ -94,13 +96,16 @@ export default function RegisterForm() {
       referralCode: ref ?? "",
       dateOfBirth: "",
       parentEmail: "",
+      acceptTerms: false,
     },
   });
   const role = form.watch("role");
   const dobAge = ageFromDob(form.watch("dateOfBirth"));
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    const { referralCode, dateOfBirth, parentEmail, ...rest } = data;
+    // acceptTerms is only the visible tick-box: the agreement itself is recorded when the new account first signs in.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { referralCode, dateOfBirth, parentEmail, acceptTerms, ...rest } = data;
     const studentFields =
       data.role === UserRole.STUDENT
         ? { dateOfBirth, ...(dobAge !== null && dobAge < 18 ? { parentEmail: parentEmail?.trim() } : {}) }
@@ -301,6 +306,14 @@ export default function RegisterForm() {
             )}
           />
         </div>
+
+        <FormField
+          control={form.control}
+          name="acceptTerms"
+          render={({ field, fieldState }) => (
+            <ConsentCheckbox kind="terms" checked={field.value} onChange={field.onChange} error={fieldState.error?.message} />
+          )}
+        />
 
         <Button disabled={form.formState.isSubmitting} type="submit" className="w-full bg-[#3b5bdb] hover:bg-blue-800 text-white transition-colors duration-300">
           {form.formState.isSubmitting && (

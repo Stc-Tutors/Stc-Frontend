@@ -9,6 +9,8 @@ export async function SendContactMessageAction(data: {
   email: string;
   subject?: string;
   message: string;
+  // The visitor ticked the Privacy Policy box; the server stores when.
+  privacyConsent?: boolean;
 }): Promise<[ApiResponse<null> | null, string | null]> {
   const [res, error] = await fetchAPI({
     url: "/public/contact",

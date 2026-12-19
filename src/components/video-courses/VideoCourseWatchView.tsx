@@ -17,7 +17,7 @@ function youTubeEmbedUrl(url: string): string | null {
     let id: string | null = null;
     if (host === "youtu.be") id = u.pathname.slice(1);
     else if (host === "youtube.com" || host === "m.youtube.com") id = u.searchParams.get("v") ?? (u.pathname.startsWith("/embed/") ? u.pathname.split("/")[2] : null);
-    return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}` : null;
+    return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
   } catch {
     return null;
   }

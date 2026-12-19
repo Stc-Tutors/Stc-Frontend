@@ -8,7 +8,7 @@ const DEFAULTS: ServiceContent = {
   heroHeading: "Exam Preparation",
   heroSubtitle: "Focused Training to Ace Your Exams",
   overview:
-    "Our Exam Preparation service offers specialized coaching for major exams—WAEC, JAMB, NECO, GCSE, SAT, and ACT. We use past papers, timed drills, and expert strategies to build confidence and improve scores.\n\nWith targeted practice and personalized feedback, students consistently achieve top grades and secure admissions.",
+    "Our Exam Preparation service offers specialized coaching for major exams—WAEC, JAMB, NECO, GCSE, SAT, and ACT. We use past papers, timed drills, and exam strategies to build confidence before test day.\n\nTargeted practice and personal feedback show students where they lose marks and how to fix it.",
   videoUrl: null,
   keyFeatures: [
     { icon: "📝", title: "Past Paper Drills" },
@@ -23,8 +23,8 @@ const DEFAULTS: ServiceContent = {
   ],
   benefits: [
     { title: "Improved Confidence & Engagement", description: "Our interactive whiteboard keeps students engaged and motivated to learn." },
-    { title: "Measurable Grade Improvement", description: "On average, our students improve by 15–20% in their exam scores." },
-    { title: "Lifelong Learning Skills", description: "Build study habits and critical thinking skills for continued academic success." },
+    { title: "Clear Progress Tracking", description: "Marks, attendance and tutor feedback in one place, so you can see how things are going." },
+    { title: "Study Skills That Last", description: "Build study habits and critical thinking skills that help beyond a single subject." },
   ],
   howItWorks: [
     { step: "Diagnostic Test", description: "Identify strengths and areas for improvement." },
@@ -32,10 +32,8 @@ const DEFAULTS: ServiceContent = {
     { step: "Practice Sessions", description: "Timed drills with real exam papers." },
     { step: "Review & Feedback", description: "Detailed analysis and strategy coaching." },
   ],
-  testimonials: [
-    { quote: "I increased my JAMB score by 50 points after just 6 sessions!", author: "Emeka, JAMB candidate" },
-    { quote: "The exam strategies were a game-changer for my GCSEs.", author: "Sophie, GCSE student" },
-  ],
+  // Only real, permitted reviews belong here (added in Site Content). Made-up quotes are illegal in many countries.
+  testimonials: [],
   ctaLabel: "Start Exam Prep Now",
 };
 

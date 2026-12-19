@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import YouTubeClickToLoad from "@/components/youtube-click-to-load";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import RegisterCTA from "@/components/register-cta";
@@ -44,7 +45,7 @@ function getYouTubeEmbedUrl(videoUrl: string): string | null {
       }
     }
 
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+    return videoId ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}` : null;
   } catch {
     return null;
   }
@@ -223,13 +224,7 @@ export default function ServicePage({
       {embedUrl && (
         <section data-reveal className="mb-12 max-w-3xl mx-auto">
           <div className="relative w-full aspect-video rounded-lg overflow-hidden">
-            <iframe
-              src={embedUrl}
-              title={`${content.heroHeading || "Service"} video`}
-              className="absolute inset-0 h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+            <YouTubeClickToLoad embedUrl={embedUrl} title={`${content.heroHeading || "Service"} video`} />
           </div>
         </section>
       )}

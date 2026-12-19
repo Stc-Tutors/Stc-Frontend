@@ -38,9 +38,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
     return (
         <div className={`${outfit.variable} ${rubik.variable} stc-public flex min-h-screen flex-1 flex-col`}>
+            <a href="#main-content" className="stc-skip-link">
+                Skip to main content
+            </a>
             <SmoothMotion />
             <Navbar />
-            {children}
+            <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+                {children}
+            </div>
         </div>
     );
 }

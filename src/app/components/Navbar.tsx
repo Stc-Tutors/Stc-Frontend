@@ -48,6 +48,16 @@ const Navbar = () => {
     }
   }, [mobileOpen]);
 
+  // Escape closes the mobile menu, as keyboard users expect.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   return (
     <header className="sticky top-0 z-[1000] border-b border-stc-border bg-stc-surface/95 backdrop-blur supports-[backdrop-filter]:bg-stc-surface/85">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
@@ -109,12 +119,14 @@ const Navbar = () => {
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
           {mobileOpen ? <X className="size-6 text-white" aria-hidden /> : <Menu className="size-6 text-stc-ink" aria-hidden />}
         </button>
 
         {/* Mobile Menu Overlay */}
         <div
+          id="mobile-menu"
           className={`fixed inset-0 z-[1000] flex h-dvh flex-col justify-center bg-stc-deep px-8 transition-opacity duration-300 md:hidden ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`}
           data-lenis-prevent
         >

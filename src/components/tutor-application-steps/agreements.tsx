@@ -86,9 +86,15 @@ export default function AgreementsStep({ onNext, errors }: StepProps) {
         <CardContent className="space-y-4">
           <label className="flex items-start space-x-2">
             <Checkbox checked={termsAccepted} onCheckedChange={(c) => setTermsAccepted(c as boolean)} />
-            <span className="text-sm">I have read and agree to STC Tutors&apos; Code of Conduct *</span>
+            <span className="text-sm">
+              I have read and agree to the STC Tutors{" "}
+              <a href="/terms" target="_blank" rel="noreferrer" className="text-blue-700 underline">
+                Terms &amp; Conditions<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              , including the rules for tutors and the behaviour and safety rules (sections 5 and 11) *
+            </span>
           </label>
-          {errors.termsAccepted && <p className="text-red-600 text-sm">{errors.termsAccepted}</p>}
+          {errors.termsAccepted && <p className="text-red-700 text-sm font-medium">{errors.termsAccepted}</p>}
 
           <label className="flex items-start space-x-2">
             <Checkbox checked={ethicsCommitmentAccepted} onCheckedChange={(c) => setEthicsCommitmentAccepted(c as boolean)} />
@@ -97,19 +103,19 @@ export default function AgreementsStep({ onNext, errors }: StepProps) {
               bonus terms) *
             </span>
           </label>
-          {errors.ethicsCommitmentAccepted && <p className="text-red-600 text-sm">{errors.ethicsCommitmentAccepted}</p>}
+          {errors.ethicsCommitmentAccepted && <p className="text-red-700 text-sm font-medium">{errors.ethicsCommitmentAccepted}</p>}
 
           <label className="flex items-start space-x-2">
             <Checkbox checked={dataPrivacyAgreed} onCheckedChange={(c) => setDataPrivacyAgreed(c as boolean)} />
             <span className="text-sm">
               I consent to STC Tutors processing my personal data as described in the{" "}
-              <a href="/privacy" target="_blank" rel="noreferrer" className="text-blue-600 underline">
-                Privacy Policy
+              <a href="/privacy" target="_blank" rel="noreferrer" className="text-blue-700 underline">
+                Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
               </a>{" "}
               *
             </span>
           </label>
-          {errors.dataPrivacyAgreed && <p className="text-red-600 text-sm">{errors.dataPrivacyAgreed}</p>}
+          {errors.dataPrivacyAgreed && <p className="text-red-700 text-sm font-medium">{errors.dataPrivacyAgreed}</p>}
 
           <div className="space-y-2">
             <Label htmlFor="signature">Type your full name as your e-signature *</Label>
@@ -119,7 +125,7 @@ export default function AgreementsStep({ onNext, errors }: StepProps) {
               onChange={(e) => setSignature(e.target.value)}
               className={errors.signature ? "border-red-500" : ""}
             />
-            {errors.signature && <p className="text-red-600 text-sm">{errors.signature}</p>}
+            {errors.signature && <p className="text-red-700 text-sm font-medium">{errors.signature}</p>}
           </div>
 
           <div className="space-y-2">
@@ -135,7 +141,7 @@ export default function AgreementsStep({ onNext, errors }: StepProps) {
                 <SelectItem value={WhatsappChannelStatus.YET_TO_JOIN}>Yet to join</SelectItem>
               </SelectContent>
             </Select>
-            {errors.whatsappChannelJoined && <p className="text-red-600 text-sm">{errors.whatsappChannelJoined}</p>}
+            {errors.whatsappChannelJoined && <p className="text-red-700 text-sm font-medium">{errors.whatsappChannelJoined}</p>}
           </div>
         </CardContent>
       </Card>

@@ -38,7 +38,7 @@ export default async function TermsPage() {
           intro={cmsText ? "" : TERMS_INTRO}
           lastUpdated={cmsText && cms?.updatedAt ? formatDate(cms.updatedAt) : LEGAL_LAST_UPDATED}
           sections={cmsText ? sectionsFromCmsText(cmsText) : TERMS_SECTIONS}
-          otherDocument={{ href: "/privacy", label: "Privacy Policy" }}
+          currentHref="/terms"
         />
       </main>
       <Footer />

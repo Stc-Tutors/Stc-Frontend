@@ -8,7 +8,7 @@ const DEFAULTS: ServiceContent = {
   heroHeading: "Academic Tutoring",
   heroSubtitle: "Personalized Support to Unlock Every Student's Potential",
   overview:
-    "STC Tutors' Academic Tutoring provides personalized, one-on-one support in core subjects—Mathematics, English, Sciences, and Social Studies. Our expert tutors tailor each lesson to your curriculum (WAEC, GCSE, SAT, etc.), ensuring you master every concept.\n\nResearch shows personalized tutoring can boost grades by up to 20%, while building critical thinking and study skills that last a lifetime.",
+    "STC Tutors' Academic Tutoring provides personalized, one-on-one support in core subjects—Mathematics, English, Sciences, and Social Studies. Our expert tutors tailor each lesson to your curriculum (WAEC, GCSE, SAT, etc.), working through each concept until it makes sense.\n\nOne-to-one lessons let your tutor move at your pace, focus on the topics you find hardest, and help you build study skills along the way.",
   videoUrl: null,
   keyFeatures: [
     { icon: "🎯", title: "Customized Lesson Plans" },
@@ -23,19 +23,17 @@ const DEFAULTS: ServiceContent = {
   ],
   benefits: [
     { title: "Improved Confidence & Engagement", description: "Our interactive whiteboard keeps students engaged and motivated to learn." },
-    { title: "Measurable Grade Improvement", description: "On average, our students improve by 15–20% in their exam scores." },
-    { title: "Lifelong Learning Skills", description: "Build study habits and critical thinking skills for continued academic success." },
+    { title: "Clear Progress Tracking", description: "Marks, attendance and tutor feedback in one place, so you can see how things are going." },
+    { title: "Study Skills That Last", description: "Build study habits and critical thinking skills that help beyond a single subject." },
   ],
   howItWorks: [
-    { step: "Sign Up & Assessment", description: "Complete a quick diagnostic quiz." },
+    { step: "Sign Up", description: "Tell us the learner's level, subjects and goals." },
     { step: "Match with Tutor", description: "We pair you with an expert in your subject and exam board." },
     { step: "Schedule Sessions", description: "Book slots via your dashboard (max 2 hrs/day per subject)." },
-    { step: "Learn & Review", description: "Attend live classes, access recordings, and track your progress." },
+    { step: "Learn & Review", description: "Attend live classes and track progress from your dashboard." },
   ],
-  testimonials: [
-    { quote: "I went from a C to an A in Mathematics in just three months!", author: "Aisha, WAEC candidate" },
-    { quote: "The flexible schedule meant I could fit sessions around my job.", author: "David, adult learner" },
-  ],
+  // Only real, permitted reviews belong here (added in Site Content). Made-up quotes are illegal in many countries.
+  testimonials: [],
   ctaLabel: "Start Academic Tutoring Now",
 };
 

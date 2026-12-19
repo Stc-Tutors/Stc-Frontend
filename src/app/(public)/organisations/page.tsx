@@ -72,14 +72,14 @@ const FAQ = [
 ];
 
 const cta =
-  "group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#D97706] px-6 py-3 font-semibold text-slate-900 transition-colors duration-200 hover:bg-[#b45309] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300";
+  "group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#D97706] px-6 py-3 font-semibold text-[#0f172a] transition-colors duration-200 hover:bg-[#b45309] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300";
 
 export default async function OrganisationsPage() {
   const [catRes] = await GetOrgPlanCatalogueAction();
   const catalogue = catRes?.data ?? null;
 
   return (
-    <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-screen bg-[#FAFAF7] text-slate-800 [font-family:var(--font-org-body)]`}>
+    <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-screen bg-[#FAFAF7] text-slate-800 dark:bg-[#0f1115] [font-family:var(--font-org-body)]`}>
       {/* Hero */}
       <section className="bg-stc-royal text-white">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 pt-16 md:grid-cols-12 md:pt-24">

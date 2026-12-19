@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import DynamicQuestionField, { CustomFieldValue } from "@/components/forms/dynamic-question-field";
 import { useCustomFormFields } from "@/hooks/use-custom-form-fields";
@@ -29,6 +30,7 @@ export default function RequestDemoPage() {
   const [message, setMessage] = useState("");
   const [customFieldResponses, setCustomFieldResponses] = useState<Record<string, CustomFieldValue>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -43,6 +45,7 @@ export default function RequestDemoPage() {
     if (!organizationName.trim()) next.organizationName = "Organization name is required";
     if (!contactName.trim()) next.contactName = "Your name is required";
     if (!contactEmail.trim() || !/\S+@\S+\.\S+/.test(contactEmail)) next.contactEmail = "A valid email is required";
+    if (!privacyConsent) next.consent = "Please tick the box to agree before sending";
     for (const field of customFields) {
       if (!field.required) continue;
       const value = customFieldResponses[field.id];
@@ -71,6 +74,7 @@ export default function RequestDemoPage() {
       customFieldResponses: Object.fromEntries(
         Object.entries(customFieldResponses).filter(([, v]) => v !== undefined)
       ) as Record<string, string | string[] | number | boolean>,
+      privacyConsent: true,
     });
     setIsSubmitting(false);
 
@@ -107,34 +111,41 @@ export default function RequestDemoPage() {
           <Label htmlFor="organizationName">Organization name *</Label>
           <Input
             id="organizationName"
+            aria-invalid={errors.organizationName ? true : undefined}
+            aria-describedby={errors.organizationName ? "organizationName-error" : undefined}
             value={organizationName}
             onChange={(e) => setOrganizationName(e.target.value)}
-            className={errors.organizationName ? "border-red-500" : ""}
+            className={errors.organizationName ? "border-red-700" : ""}
           />
-          {errors.organizationName && <p className="text-red-600 text-sm">{errors.organizationName}</p>}
+          {errors.organizationName && <p id="organizationName-error" className="text-red-700 text-sm font-medium">{errors.organizationName}</p>}
         </div>
 
         <div className="space-y-2">
           <Label htmlFor="contactName">Your name *</Label>
           <Input
             id="contactName"
+            aria-invalid={errors.contactName ? true : undefined}
+            aria-describedby={errors.contactName ? "contactName-error" : undefined}
             value={contactName}
             onChange={(e) => setContactName(e.target.value)}
-            className={errors.contactName ? "border-red-500" : ""}
+            className={errors.contactName ? "border-red-700" : ""}
           />
-          {errors.contactName && <p className="text-red-600 text-sm">{errors.contactName}</p>}
+          {errors.contactName && <p id="contactName-error" className="text-red-700 text-sm font-medium">{errors.contactName}</p>}
         </div>
 
         <div className="space-y-2">
           <Label htmlFor="contactEmail">Email *</Label>
           <Input
             id="contactEmail"
+            autoComplete="email"
+            aria-invalid={errors.contactEmail ? true : undefined}
+            aria-describedby={errors.contactEmail ? "contactEmail-error" : undefined}
             type="email"
             value={contactEmail}
             onChange={(e) => setContactEmail(e.target.value)}
-            className={errors.contactEmail ? "border-red-500" : ""}
+            className={errors.contactEmail ? "border-red-700" : ""}
           />
-          {errors.contactEmail && <p className="text-red-600 text-sm">{errors.contactEmail}</p>}
+          {errors.contactEmail && <p id="contactEmail-error" className="text-red-700 text-sm font-medium">{errors.contactEmail}</p>}
         </div>
 
         <div className="space-y-2">
@@ -168,10 +179,20 @@ export default function RequestDemoPage() {
           />
         ))}
 
-        {submitError && <p className="text-red-600 text-sm">{submitError}</p>}
+        <ConsentCheckbox
+          kind="privacy"
+          checked={privacyConsent}
+          onChange={(v) => {
+            setPrivacyConsent(v);
+            setErrors((prev) => ({ ...prev, consent: "" }));
+          }}
+          error={errors.consent}
+        />
 
-        <Button type="submit" disabled={isSubmitting} className="w-full bg-stc-royal hover:bg-stc-royal-hover">
-          {isSubmitting ? "Submitting..." : "Submit Request"}
+        <div aria-live="polite">{submitError && <p className="text-red-700 text-sm font-medium">{submitError}</p>}</div>
+
+        <Button type="submit" disabled={isSubmitting} className="w-full bg-stc-royal text-white hover:bg-stc-royal-hover">
+          {isSubmitting ? "Sending..." : "Send demo request"}
         </Button>
       </form>
     </main>

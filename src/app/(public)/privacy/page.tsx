@@ -17,7 +17,7 @@ export default function PrivacyPage() {
           intro={PRIVACY_INTRO}
           lastUpdated={LEGAL_LAST_UPDATED}
           sections={PRIVACY_SECTIONS}
-          otherDocument={{ href: "/terms", label: "Terms & Conditions" }}
+          currentHref="/privacy"
         />
       </main>
       <Footer />

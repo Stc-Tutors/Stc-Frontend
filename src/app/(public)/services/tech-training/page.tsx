@@ -26,15 +26,13 @@ const DEFAULTS: ServiceContent = {
   ],
   benefits: [],
   howItWorks: [
-    { step: "Enroll & Skill Assessment", description: "Quick quiz to gauge current level and interests." },
+    { step: "Enroll", description: "Tell us your child's age, level and interests." },
     { step: "Choose Your Tech Path", description: "Select from coding, design, robotics, and more." },
     { step: "Schedule Virtual Labs", description: "Book interactive sessions with experienced tech tutors." },
-    { step: "Create & Showcase", description: "Build projects, share with peers, and earn digital badges." },
+    { step: "Create & Showcase", description: "Build projects and share them with family and classmates." },
   ],
-  testimonials: [
-    { quote: "My daughter built her first game in a month—she's so proud!", author: "Mrs. Adebanjo, parent" },
-    { quote: "I love coding with STC Tutors—it's fun and I learn new things every class.", author: "Tunde, age 12" },
-  ],
+  // Only real, permitted reviews belong here (added in Site Content). Made-up quotes are illegal in many countries.
+  testimonials: [],
   ctaLabel: "Start Tech Training Now",
 };
 
