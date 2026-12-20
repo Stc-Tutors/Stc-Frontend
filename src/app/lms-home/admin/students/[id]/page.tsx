@@ -18,6 +18,7 @@ import { AcademicSummary, Student, studentAvatarUrl, studentLoginId } from "@/ty
 import ScheduleReviewPanel from "@/components/schedule-review-panel";
 import ScheduleEditor from "@/components/schedule-editor";
 import AllocationStatusCard from "@/components/allocation-status-card";
+import StudentPurchasesCard from "@/components/student-purchases-card";
 
 export default function AdminStudentDetailPage() {
   const { id } = useParams();
@@ -111,6 +112,10 @@ export default function AdminStudentDetailPage() {
         <AllocationStatusCard studentId={student.id} onChanged={load} />
         <ScheduleReviewPanel student={student} onChanged={load} />
         <ScheduleEditor student={student} onChanged={load} />
+        <StudentPurchasesCard
+          studentId={student.id}
+          payerUserId={typeof student.user === "object" ? student.user?.id : student.user}
+        />
       </div>
 
       <Tabs defaultValue="personal">

@@ -41,6 +41,16 @@ export async function GetPaymentsOverviewAction(): Promise<[ApiResponse<Payments
   ];
 }
 
+// Admin (needs View Payments): one account's payment history, e.g. the parent who pays for a student.
+export async function GetPaymentsByUserAction(userId: string): Promise<[ApiResponse<Payment[]> | null, string | null]> {
+  const [res, error] = await fetchAPI({
+    url: `/payments/admin/by-user/${encodeURIComponent(userId)}`,
+    request: { method: "GET", headers: { "Content-Type": "application/json" } },
+  });
+  const resData = res ? ((await res.json()) as ApiResponse<Payment[]>) : null;
+  return [resData, error];
+}
+
 export async function GetPaymentsAction(): Promise<[ApiResponse<Payment[]> | null, string | null]> {
   const [res, error] = await fetchAPI({
     url: "/payments",

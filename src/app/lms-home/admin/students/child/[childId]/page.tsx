@@ -344,7 +344,9 @@ function paymentSummary(payments: EnrollmentPayment[]): string {
     return `${latest.status} - ${formatMoney(latest.amount, latest.currency)}`;
   }
   const total = completed.reduce((sum, p) => sum + p.amount, 0);
-  return `Paid ${formatMoney(total, completed[0].currency)} across ${completed.length} payment${completed.length === 1 ? "" : "s"}`;
+  // Name what was paid for: a course bought from a link has no service on the enrolment, so this is the only place it shows.
+  const what = Array.from(new Set(completed.map((p) => p.description).filter(Boolean))).join(", ");
+  return `Paid ${formatMoney(total, completed[0].currency)} across ${completed.length} payment${completed.length === 1 ? "" : "s"}${what ? ` (${what})` : ""}`;
 }
 
 function EnrollmentCard({
