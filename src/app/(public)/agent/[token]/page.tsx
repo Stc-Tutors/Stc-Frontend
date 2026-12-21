@@ -58,7 +58,7 @@ export default async function AgentStatsPage({ params }: { params: Promise<{ tok
               <ul className="mt-4 space-y-2">
                 {stats.targets.map((t) => (
                   <li key={`${t.kind}-${t.label}`} className="flex flex-wrap items-baseline gap-x-3 rounded-xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/15">
-                    <span className="text-xs uppercase tracking-[0.14em] text-stc-cyan">{t.kind === "SERVICE" ? "Service" : "Course"}</span>
+                    <span className="text-xs uppercase tracking-[0.14em] text-stc-cyan">{t.kind === "SERVICE" ? "Service" : t.kind === "VIDEO_COURSE" ? "Video course" : "Course"}</span>
                     <span className="font-semibold">{t.label}</span>
                     <span className="text-white/75">{deal(t.commission)}</span>
                   </li>

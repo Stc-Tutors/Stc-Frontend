@@ -9,7 +9,7 @@ export interface AgentStats {
   commission: { type: "PERCENT" | "FIXED"; percent?: number; fixedAmount?: number; currency?: string };
   upgraded: boolean;
   // Services/courses the agent is tied to, each with the rate that applies; onlyTargets = nothing else earns.
-  targets: { kind: "SERVICE" | "COURSE"; label: string; commission: AgentStats["commission"] }[];
+  targets: { kind: "SERVICE" | "COURSE" | "VIDEO_COURSE"; label: string; commission: AgentStats["commission"] }[];
   onlyTargets: boolean;
   shareLinks: { label: string; url: string }[];
   totals: { currency: string; owed: number; paid: number }[];
