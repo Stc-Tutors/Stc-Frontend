@@ -26,16 +26,10 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-// A class group's admin page only ever showed aggregate confirmed/waitlist
-// counts (IClassGroup.confirmedCount/waitlistCount are just numbers, not a
-// stored roster - SubjectEnrollment doesn't record which of the two a given
-// row landed in either), so there was no way to see WHO is actually in a
-// group without leaving this page. Every SubjectEnrollment sharing this
-// classGroup id is listed here instead, each with whatever tutor-assignment
-// stage it's individually at - deliberately not attempting to also label
-// which of these are the confirmed seats vs the waitlisted ones, since that
-// split isn't stored per-row anywhere to read. Mirrors Stc-SuperAdmin's
-// component of the same name.
+// Everyone on this class group: each paid learner's subject row with its seat (Confirmed or Waitlisted, recorded when the seat
+// was taken and updated on promotion or a move), tutor and tutor-assignment stage. Confirmed first, then the waitlist in the order
+// it was joined. A picked cohort also reserves seats for registrations that haven't paid yet - those have no row here until payment,
+// so the group's own count can be higher than the confirmed rows listed. Same component in Stc-Frontend and Stc-SuperAdmin.
 export default function ClassGroupMembersDialog({ group, onOpenChange }: Props) {
   const [rows, setRows] = useState<SubjectEnrollment[]>([]);
   const [tutorsById, setTutorsById] = useState<Map<string, User>>(new Map());
@@ -48,7 +42,13 @@ export default function ClassGroupMembersDialog({ group, onOpenChange }: Props) 
       GetUsersAction({ role: UserRole.TUTOR, limit: 1000 }),
     ]);
     if (error) toast.error(error);
-    setRows(enrollmentsRes?.data ?? []);
+    // Confirmed seats first, then the waitlist in joining order.
+    const seatRank = (r: SubjectEnrollment) => (r.groupSeat === "WAITLISTED" ? 1 : 0);
+    setRows(
+      [...(enrollmentsRes?.data ?? [])].sort(
+        (a, b) => seatRank(a) - seatRank(b) || new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      )
+    );
     setTutorsById(new Map((tutorsRes?.data ?? []).map((t) => [t.id, t])));
     setIsLoading(false);
   }, []);
@@ -62,8 +62,19 @@ export default function ClassGroupMembersDialog({ group, onOpenChange }: Props) 
   const columns: DataTableColumn<SubjectEnrollment>[] = [
     { header: "Student", cell: (row) => <span className="font-medium text-gray-900">{(row.student?.fullName ?? "Removed student")}</span> },
     { header: "Subject", cell: (row) => row.subject },
+    {
+      header: "Seat",
+      cell: (row) =>
+        row.groupSeat === "WAITLISTED" ? (
+          <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-800">Waitlisted</Badge>
+        ) : row.groupSeat === "CONFIRMED" ? (
+          <Badge variant="outline" className="border-emerald-300 bg-emerald-50 text-emerald-800">Confirmed</Badge>
+        ) : (
+          <span className="text-gray-400">-</span>
+        ),
+    },
     { header: "Tutor", cell: (row) => <span className="text-gray-500">{tutorLabel(row, tutorsById)}</span> },
-    { header: "Status", cell: (row) => <Badge variant="outline">{SUBJECT_ENROLLMENT_STATUS_LABELS[row.status]}</Badge> },
+    { header: "Tutor stage", cell: (row) => <Badge variant="outline">{SUBJECT_ENROLLMENT_STATUS_LABELS[row.status]}</Badge> },
     { header: "Since", cell: (row) => <span className="text-gray-500">{formatDate(row.createdAt)}</span> },
   ];
 
@@ -75,9 +86,9 @@ export default function ClassGroupMembersDialog({ group, onOpenChange }: Props) 
         </DialogHeader>
         {group && (
           <p className="text-sm text-gray-500 -mt-2">
-            {group.confirmedCount}/{group.capacity} confirmed
-            {group.waitlistCount > 0 ? `, ${group.waitlistCount} waitlisted` : ""} · seat status isn&apos;t tracked
-            per student below, only each row&apos;s own tutor-assignment progress.
+            {group.confirmedCount}/{group.capacity} seats taken
+            {group.waitlistCount > 0 ? `, ${group.waitlistCount} waiting` : ""}. Paid learners are listed below with their own seat;
+            a registration that hasn&apos;t paid yet holds its seat but only appears here once it pays.
           </p>
         )}
         <DataTable

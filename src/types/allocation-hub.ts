@@ -91,6 +91,8 @@ export interface SubjectEnrollment {
   // sharing this id is meant to end up in the same Course once a tutor is
   // assigned to the whole group.
   classGroup?: string;
+  // Holds a real seat in the group, or is on its waitlist (absent for one-on-one rows and very old ones).
+  groupSeat?: "CONFIRMED" | "WAITLISTED";
   payment: string;
   status: SubjectEnrollmentStatus;
   // Set while status is PENDING_TUTOR_ACCEPTANCE - who's being asked.
