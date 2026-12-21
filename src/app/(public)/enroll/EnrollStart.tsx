@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getRememberedRef } from "@/lib/referral-capture";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -173,6 +174,16 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
   });
   const role = form.watch("role");
   const age = ageFromDob(form.watch("dateOfBirth"));
+
+  // A code from a link opened earlier in the visit (e.g. an STC Agent's link) - see lib/referral-capture.
+  useEffect(() => {
+    if (referralCode || form.getValues("referralCode")) return;
+    const remembered = getRememberedRef();
+    if (remembered) {
+      form.setValue("referralCode", remembered);
+      setShowReferral(true);
+    }
+  }, [referralCode, form]);
   const password = form.watch("password");
 
   const onSubmit = async (values: FormValues) => {

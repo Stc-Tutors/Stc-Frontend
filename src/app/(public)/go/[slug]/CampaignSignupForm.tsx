@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getRememberedRef } from "@/lib/referral-capture";
 import { useRouter } from "next/navigation";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
@@ -145,6 +146,12 @@ interface EnrollChoice {
 export default function CampaignSignupForm({ page, cohortName }: { page: CampaignLandingPage; cohortName: string }) {
   const router = useRouter();
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  // An STC Agent's or referrer's code from the link (/go/<slug>?ref=TUNDE) or one opened earlier in the visit. Filled in
+  // even when the page hides the referral box, so the person who shared the page is still credited.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("ref")?.trim() || getRememberedRef();
+    if (code) setForm((p) => (p.referralCode ? p : { ...p, referralCode: code }));
+  }, []);
   // Digits only, country code included (e.g. "2348012345678") - what react-phone-input-2 emits. dialCode is kept so the
   // number after the country code can be checked on its own.
   const [phoneDialCode, setPhoneDialCode] = useState("1");

@@ -14,6 +14,8 @@ import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { Loader2 } from "lucide-react";
+import { useEffect } from "react";
+import { getRememberedRef } from "@/lib/referral-capture";
 import Link from "next/link";
 import { ROUTES } from "@/config/routes";
 import { UserRole } from "@/types/user";
@@ -101,6 +103,13 @@ export default function RegisterForm() {
   });
   const role = form.watch("role");
   const dobAge = ageFromDob(form.watch("dateOfBirth"));
+
+  // A code from a link opened earlier in the visit (e.g. an STC Agent's /go/aicourse?ref=TUNDE) - see lib/referral-capture.
+  useEffect(() => {
+    if (ref || form.getValues("referralCode")) return;
+    const remembered = getRememberedRef();
+    if (remembered) form.setValue("referralCode", remembered);
+  }, [ref, form]);
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     // acceptTerms is only the visible tick-box: the agreement itself is recorded when the new account first signs in.

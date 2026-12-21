@@ -11,6 +11,7 @@ import AppBadgeSync from "@/components/app-badge-sync";
 import RealtimeSync from "@/components/realtime-sync";
 import ContactUsWidget from "@/components/contact-us-widget";
 import DisplayPrefsScript from "@/components/shared/display-prefs-script";
+import ReferralCapture from "@/components/referral-capture";
 import { STC_SITE_DESCRIPTION } from "@/lib/motto";
 
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               unrelated to any app code; this just stops it being flagged as an error. */}
           <body className="min-h-screen flex flex-col " suppressHydrationWarning>
             <DisplayPrefsScript />
+            <ReferralCapture />
             {children}
             {/* Mandatory for every role, on top of any page - see TermsGateModal. */}
             <TermsGateModal />
