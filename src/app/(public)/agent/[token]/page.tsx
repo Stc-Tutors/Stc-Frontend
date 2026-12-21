@@ -51,8 +51,20 @@ export default async function AgentStatsPage({ params }: { params: Promise<{ tok
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-stc-cyan">STC Agent</p>
             <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Hi {stats.name.split(" ")[0]}.</h1>
             <p className="mt-4 text-lg text-white/80">
-              Your code is <span className="rounded-md bg-stc-cyan px-2 py-0.5 font-mono font-semibold text-stc-deep">{stats.code}</span>. You earn {deal(stats.commission)}.
+              Your code is <span className="rounded-md bg-stc-cyan px-2 py-0.5 font-mono font-semibold text-stc-deep">{stats.code}</span>.{" "}
+              {stats.onlyTargets ? "You earn when someone you bring buys one of these:" : <>You earn {deal(stats.commission)}{stats.targets?.length ? ", and on these:" : "."}</>}
             </p>
+            {stats.targets?.length > 0 && (
+              <ul className="mt-4 space-y-2">
+                {stats.targets.map((t) => (
+                  <li key={`${t.kind}-${t.label}`} className="flex flex-wrap items-baseline gap-x-3 rounded-xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/15">
+                    <span className="text-xs uppercase tracking-[0.14em] text-stc-cyan">{t.kind === "SERVICE" ? "Service" : "Course"}</span>
+                    <span className="font-semibold">{t.label}</span>
+                    <span className="text-white/75">{deal(t.commission)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {stats.status === "SUSPENDED" && (
               <p className="mt-4 rounded-xl bg-white/10 p-4 text-white/90">Your code is paused at the moment, so new sign-ups aren&apos;t counted. Contact STC if you think this is a mistake.</p>
             )}
@@ -138,6 +150,7 @@ export default async function AgentStatsPage({ params }: { params: Promise<{ tok
                             {STATUS_TEXT[s.earned.status]}
                             {s.earned.status === "PAID" && s.earned.paidAt ? ` on ${formatDate(s.earned.paidAt)}` : ""}
                           </span>
+                          {s.earned.for && <span className="block text-xs text-stc-muted">for {s.earned.for}</span>}
                         </>
                       ) : (
                         <span className="text-stc-muted">Not paid yet</span>

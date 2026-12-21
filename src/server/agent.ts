@@ -8,6 +8,9 @@ export interface AgentStats {
   status: "ACTIVE" | "SUSPENDED" | "UPGRADED";
   commission: { type: "PERCENT" | "FIXED"; percent?: number; fixedAmount?: number; currency?: string };
   upgraded: boolean;
+  // Services/courses the agent is tied to, each with the rate that applies; onlyTargets = nothing else earns.
+  targets: { kind: "SERVICE" | "COURSE"; label: string; commission: AgentStats["commission"] }[];
+  onlyTargets: boolean;
   shareLinks: { label: string; url: string }[];
   totals: { currency: string; owed: number; paid: number }[];
   signupCount: number;
@@ -15,7 +18,7 @@ export interface AgentStats {
   signups: {
     name: string;
     joinedAt: string;
-    earned?: { amount: number; currency: string; status: "OWED" | "PAID" | "MOVED_TO_ACCOUNT"; paidAt?: string; at: string };
+    earned?: { amount: number; currency: string; status: "OWED" | "PAID" | "MOVED_TO_ACCOUNT"; paidAt?: string; at: string; for?: string };
   }[];
 }
 
