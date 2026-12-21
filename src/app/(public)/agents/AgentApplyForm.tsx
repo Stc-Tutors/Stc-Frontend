@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import ConsentCheckbox from "@/components/forms/consent-checkbox";
+import { CountrySelect } from "@/components/ui/country-select";
 import { ApplyAgentAction } from "@/server/agent";
 
 const field =
@@ -81,10 +82,10 @@ export default function AgentApplyForm() {
           <input id="agent-phone" type="tel" maxLength={40} autoComplete="tel" className={field} value={form.phone} onChange={set("phone")} />
         </div>
         <div>
-          <label htmlFor="agent-country" className={label}>
+          <span className={label}>
             Country <span className="font-normal text-stc-muted">(optional)</span>
-          </label>
-          <input id="agent-country" maxLength={80} autoComplete="country-name" className={field} value={form.country} onChange={set("country")} />
+          </span>
+          <CountrySelect value={form.country} onChange={(country) => setForm((p) => ({ ...p, country }))} />
         </div>
       </div>
       <div>
