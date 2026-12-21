@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { unwrap, useCachedQuery } from "@/lib/client-cache";
+import { mutateOptimistic, orThrow, unwrap, useCachedQuery } from "@/lib/client-cache";
 import { GetNotificationsAction, MarkNotificationReadAction } from "@/server/notification";
 import { Notification } from "@/types/notification";
 
@@ -24,7 +24,7 @@ const within = (path: string, section: string) => path === section || path.start
 // and updates the moment the server announces a new one.
 export function useSectionBadges() {
   const pathname = usePathname();
-  const { data, refresh } = useCachedQuery<Notification[]>(
+  const { data } = useCachedQuery<Notification[]>(
     "notifications",
     async () => (await unwrap(GetNotificationsAction())) ?? [],
     { ttl: 15_000, tags: ["notifications"] }
@@ -51,8 +51,14 @@ export function useSectionBadges() {
     });
     if (waiting.length === 0) return;
     waiting.forEach((n) => clearingRef.current.add(n.id));
-    void Promise.all(waiting.slice(0, 30).map((n) => MarkNotificationReadAction(n.id))).then(() => refresh());
-  }, [pathname, unread, refresh]);
+    // Optimistic: the section's count pill clears as the page opens; anything the server refuses comes back on the refetch.
+    const ids = new Set(waiting.slice(0, 30).map((n) => n.id));
+    void mutateOptimistic<Notification[]>(
+      "notifications",
+      (list) => list.map((x) => (ids.has(x.id) ? { ...x, read: true } : x)),
+      () => Promise.all([...ids].map((id) => orThrow(MarkNotificationReadAction(id))))
+    ).catch(() => undefined);
+  }, [pathname, unread]);
 
   return { total, countFor };
 }

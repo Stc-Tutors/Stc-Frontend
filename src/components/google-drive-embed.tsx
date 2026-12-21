@@ -30,6 +30,7 @@ export default function GoogleDriveEmbed({
       {embedUrl && (
         <iframe
           src={embedUrl}
+          loading="lazy"
           className="w-full h-64 mt-2 rounded-md border border-gray-200"
           allow="autoplay"
           title={label}

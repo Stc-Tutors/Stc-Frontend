@@ -56,7 +56,7 @@ export default function RecommendedVideoCourses({ subjectNodeIds }: { subjectNod
             <div key={vc.id} className="flex gap-3 border rounded-lg p-3">
               {vc.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={vc.thumbnailUrl} alt={vc.title} className="w-20 h-14 object-cover rounded-md shrink-0" />
+                <img src={vc.thumbnailUrl} alt={vc.title} loading="lazy" decoding="async" className="w-20 h-14 object-cover rounded-md shrink-0" />
               ) : (
                 <div className="w-20 h-14 bg-gray-100 rounded-md shrink-0" />
               )}

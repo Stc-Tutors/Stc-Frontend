@@ -147,6 +147,36 @@ export async function fetchCached<T>(
   return request;
 }
 
+// Optimistic update for a cached read: shows `apply(current)` on every screen using `key` at once, runs the request, and
+// on failure puts back what was there before (then rethrows so the caller can say what went wrong). Success or failure,
+// the key is then refetched, so the server's answer always has the last word.
+// A read that was already in flight when this started is discarded (generation bump) - it was sent before the change and
+// would otherwise paint the old value back over the optimistic one.
+// Only for changes the server is all but certain to accept and that are safe to show early (mark as read, a toggle,
+// a consent switch) - never for payments, enrolments or anything that moves money.
+export async function mutateOptimistic<T, R = unknown>(key: string, apply: (current: T) => T, request: () => Promise<R>): Promise<R> {
+  const before = store.get(key);
+  generations.set(key, (generations.get(key) ?? 0) + 1);
+  inflight.delete(key);
+  if (before) setCached(key, apply(before.data as T));
+  try {
+    return await request();
+  } catch (error) {
+    if (before) setCached(key, before.data as T);
+    throw error;
+  } finally {
+    invalidateKeys([key]);
+  }
+}
+
+// Server Actions here resolve to [response, errorMessage] instead of throwing - this turns an errorMessage into a throw, for
+// mutateOptimistic's rollback.
+export async function orThrow<T>(action: Promise<[T, string | null]>): Promise<T> {
+  const [res, err] = await action;
+  if (err) throw new Error(err);
+  return res;
+}
+
 // Marks everything carrying one of these tags stale and refetches whatever is
 // currently on screen. Unmounted entries just stay stale: the next visit still
 // paints their old data instantly and revalidates behind it.

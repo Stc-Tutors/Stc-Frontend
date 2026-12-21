@@ -28,7 +28,7 @@ export default async function BlogPage() {
             >
               {post.coverImageUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={post.coverImageUrl} alt={post.title} className="w-full h-48 object-cover" />
+                <img src={post.coverImageUrl} alt={post.title} loading="lazy" decoding="async" className="w-full h-48 object-cover" />
               )}
               <div className="p-5">
                 {post.publishedAt && (

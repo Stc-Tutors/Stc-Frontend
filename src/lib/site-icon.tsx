@@ -147,7 +147,7 @@ export function SiteIcon({ value, size = 20, className, fallback }: { value?: st
   if (entry) return <entry.Icon size={size} className={className} />;
   if (v && IMAGE_VALUE.test(v)) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={v} alt="" className={className} style={{ width: size, height: size, objectFit: "contain" }} />;
+    return <img src={v} alt="" loading="lazy" decoding="async" className={className} style={{ width: size, height: size, objectFit: "contain" }} />;
   }
   if (v && !LOOKS_LIKE_NAME.test(v)) return <span className={className} style={{ fontSize: size, lineHeight: 1 }}>{v}</span>;
   const fb = fallback ? SITE_ICONS[fallback] : undefined;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { unwrap, useCachedQuery } from "@/lib/client-cache";
+import { mutateOptimistic, orThrow, unwrap, useCachedQuery } from "@/lib/client-cache";
 import { usePathname, useRouter } from "next/navigation";
 import { Bell } from "lucide-react";
 import { GetNotificationsAction, MarkAllNotificationsReadAction, MarkNotificationReadAction } from "@/server/notification";
@@ -92,8 +92,17 @@ export default function NotificationBell({ viewAllHref }: { viewAllHref: string 
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
+  // Optimistic: the badge drops and the row un-highlights on the click itself (everywhere this cache is shown - bell,
+  // section badges, app badge); a failed request puts the unread state back.
+  const markRead = (ids: string[] | "all", request: () => Promise<unknown>) =>
+    mutateOptimistic<Notification[]>(
+      "notifications",
+      (list) => list.map((x) => (ids === "all" || ids.includes(x.id) ? { ...x, read: true } : x)),
+      request
+    ).catch(() => undefined);
+
   const handleOpen = (n: Notification) => {
-    if (!n.read) MarkNotificationReadAction(n.id).then(() => refresh());
+    if (!n.read) void markRead([n.id], () => orThrow(MarkNotificationReadAction(n.id)));
     setIsOpen(false);
     if (n.link) navigateToNotificationLink(router, n.link);
   };
@@ -118,7 +127,7 @@ export default function NotificationBell({ viewAllHref }: { viewAllHref: string 
           <div className="flex items-center justify-between flex-wrap gap-2 p-3 border-b border-gray-100">
             <span className="text-sm font-semibold text-gray-900">Notifications</span>
             <button
-              onClick={() => MarkAllNotificationsReadAction().then(() => refresh())}
+              onClick={() => void markRead("all", () => orThrow(MarkAllNotificationsReadAction()))}
               className="text-xs text-blue-600 hover:underline"
             >
               Mark all read

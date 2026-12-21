@@ -5,6 +5,8 @@ import { formatDateTime } from "@/lib/datetime";
 import { useRouter } from "next/navigation";
 import { UserCircle } from "lucide-react";
 import { GetNotificationsAction, MarkAllNotificationsReadAction, MarkNotificationReadAction } from "@/server/notification";
+import { mutateOptimistic, orThrow } from "@/lib/client-cache";
+import { ToastError } from "@/components/ui/custom/toast";
 import { Notification, NotificationType } from "@/types/notification";
 import { navigateToNotificationLink } from "@/lib/notification-link";
 
@@ -40,16 +42,26 @@ export default function NotificationList() {
     });
   }, []);
 
-  const handleView = async (n: Notification) => {
-    if (!n.read) await MarkNotificationReadAction(n.id);
-    if (n.link) navigateToNotificationLink(router, n.link);
-    else load();
+  // Optimistic: rows are shown as read the moment they're clicked (here and in the topbar bell, which shares the
+  // "notifications" cache); if the server refuses, this list goes back to how it was and says so.
+  const markRead = async (ids: string[] | "all", request: () => Promise<unknown>) => {
+    const before = notifications;
+    const apply = (list: Notification[]) => list.map((x) => (ids === "all" || ids.includes(x.id) ? { ...x, read: true } : x));
+    setNotifications(apply);
+    try {
+      await mutateOptimistic<Notification[]>("notifications", apply, request);
+    } catch {
+      setNotifications(before);
+      ToastError("Couldn't mark as read. Please try again.");
+    }
   };
 
-  const handleMarkAllRead = async () => {
-    await MarkAllNotificationsReadAction();
-    load();
+  const handleView = (n: Notification) => {
+    if (!n.read) void markRead([n.id], () => orThrow(MarkNotificationReadAction(n.id)));
+    if (n.link) navigateToNotificationLink(router, n.link);
   };
+
+  const handleMarkAllRead = () => void markRead("all", () => orThrow(MarkAllNotificationsReadAction()));
 
   const unreadCount = notifications.filter((n) => !n.read).length;
   const visibleTypes = Array.from(new Set(notifications.map((n) => n.type)));

@@ -125,7 +125,7 @@ export default function Footer() {
                 {content.partners.map((partner) => (
                   <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} (opens in a new tab)`} className="rounded-lg bg-white p-2 transition-opacity hover:opacity-85">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={partner.logoUrl} alt="" className="h-8 w-auto" />
+                    <img src={partner.logoUrl} alt="" loading="lazy" decoding="async" className="h-8 w-auto" />
                   </a>
                 ))}
               </div>

@@ -37,6 +37,9 @@ interface ContactRow {
   unreadCount: number;
 }
 
+// Id prefix of a message shown before the server has confirmed it (see handleSend).
+const PENDING_PREFIX = "pending:";
+
 function otherParticipant(conversation: Conversation, myId: string): ConversationParticipant | undefined {
   return conversation.participants.find(
     (p): p is ConversationParticipant => typeof p !== "string" && p.id !== myId
@@ -69,7 +72,6 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
   const [messages, setMessages] = useState<Message[]>([]);
   const [body, setBody] = useState("");
   const [isLoadingThread, setIsLoadingThread] = useState(false);
-  const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const conversationIdRef = useRef<string | null>(null);
@@ -233,17 +235,28 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialConversationId, isLoadingContacts, rows]);
 
+  // Optimistic send: the message shows in the thread (marked "Sending...") and the box clears the moment Send is pressed,
+  // instead of after the round trip. When the server answers, the placeholder is swapped for the real message; if the send
+  // fails, the placeholder is removed and the text goes back in the box so nothing typed is lost.
   const handleSend = async () => {
-    if (!conversationId || !body.trim() || isSending) return;
+    const text = body.trim();
+    if (!conversationId || !text || !user) return;
     const sendingToConversationId = conversationId;
-    setIsSending(true);
-    const [res, err] = await SendMessageAction(sendingToConversationId, body.trim());
-    setIsSending(false);
-    if (err) {
-      setError(err);
+    const now = new Date().toISOString();
+    const tempId = `${PENDING_PREFIX}${now}:${Math.random().toString(36).slice(2)}`;
+    setMessages((prev) => [
+      ...prev,
+      { id: tempId, conversation: sendingToConversationId, sender: user.id, body: text, deliveredTo: { [user.id]: now }, readReceipts: { [user.id]: now }, createdAt: now },
+    ]);
+    setBody("");
+    setError(null);
+    const [res, err] = await SendMessageAction(sendingToConversationId, text);
+    if (err || !res?.data) {
+      setMessages((prev) => prev.filter((m) => m.id !== tempId));
+      setBody((current) => current || text);
+      setError(err ?? "Message not sent. Please try again.");
       return;
     }
-    setBody("");
     // The POST response already carries the created message - no need for a
     // separate GET round-trip to see our own just-sent message (this used to
     // add a full extra request's worth of latency to every send). The
@@ -253,9 +266,12 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
     // apply it if the user hasn't switched to a different conversation while
     // the send was in flight - otherwise it'd inject a message into whatever
     // thread is now on screen.
-    if (res?.data && conversationIdRef.current === sendingToConversationId) {
+    if (conversationIdRef.current === sendingToConversationId) {
       const sent = res.data;
-      setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
+      // The socket echo may already have added the real message - then just drop the placeholder.
+      setMessages((prev) =>
+        prev.some((m) => m.id === sent.id) ? prev.filter((m) => m.id !== tempId) : prev.map((m) => (m.id === tempId ? sent : m))
+      );
     }
     loadContacts();
   };
@@ -388,8 +404,9 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
                 ) : (
                   messages.map((m) => {
                     const isMine = m.sender === user?.id;
+                    const isPending = m.id.startsWith(PENDING_PREFIX);
                     return (
-                      <div key={m.id} className={`max-w-[85%] sm:max-w-md ${isMine ? "ml-auto" : ""}`}>
+                      <div key={m.id} className={`max-w-[85%] sm:max-w-md ${isMine ? "ml-auto" : ""} ${isPending ? "opacity-70" : ""}`}>
                         <p className={`text-[11px] font-medium text-gray-500 mb-0.5 ${isMine ? "text-right" : ""}`}>
                           {senderLabel(m.sender)}
                         </p>
@@ -407,9 +424,9 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
                             hour: "2-digit",
                             minute: "2-digit",
                           })}
-                          {isMine && <MessageStatusTicks message={m} otherParticipantIds={[selectedContact.id]} />}
+                          {isPending ? <span>Sending...</span> : isMine && <MessageStatusTicks message={m} otherParticipantIds={[selectedContact.id]} />}
                         </p>
-                        {!isMine && (
+                        {!isMine && !isPending && (
                           <ReportDialog entityType={ReportedEntityType.MESSAGE} entityId={m.id} className="text-[11px] text-gray-500 hover:text-red-600" />
                         )}
                       </div>
@@ -433,7 +450,7 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
               />
               <button
                 onClick={handleSend}
-                disabled={!conversationId || !body.trim() || isSending}
+                disabled={!conversationId || !body.trim()}
                 className="bg-blue-600 text-white size-10 shrink-0 rounded-full hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center"
                 aria-label="Send message"
               >

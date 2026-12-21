@@ -17,6 +17,10 @@ import { GetHomepageSlidesAction, HomepageSlide } from "@/server/site-content";
 // WelcomeModal popup - same Swiper setup, but rendered inline as a normal
 // page section instead of a dismissible overlay, and each slide's image
 // links out to its configured URL instead of being static.
+// The first slide is the top of the home page - fetch it first. The rest only load as the carousel brings them near the view.
+const slideLoading = (i: number) =>
+  i === 0 ? ({ loading: "eager", fetchPriority: "high" } as const) : ({ loading: "lazy", decoding: "async" } as const);
+
 export default function HomeSlideshow() {
   const [slides, setSlides] = useState<HomepageSlide[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -75,16 +79,16 @@ export default function HomeSlideshow() {
         loop={slides.length > 1}
         className="w-full h-[40vh] md:h-[55vh]"
       >
-        {slides.map((slide) => (
+        {slides.map((slide, i) => (
           <SwiperSlide key={slide.id}>
             {slide.linkUrl ? (
               <a href={slide.linkUrl} target="_blank" rel="noopener noreferrer" className="block w-full h-full" aria-label={`${slide.caption || "Promotion"} (opens in a new tab)`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={slide.imageUrl} alt={slide.caption || "Promotion"} className="w-full h-full object-cover" />
+                <img src={slide.imageUrl} alt={slide.caption || "Promotion"} {...slideLoading(i)} className="w-full h-full object-cover" />
               </a>
             ) : (
               /* eslint-disable-next-line @next/next/no-img-element */
-              <img src={slide.imageUrl} alt={slide.caption || "Promotion"} className="w-full h-full object-cover" />
+              <img src={slide.imageUrl} alt={slide.caption || "Promotion"} {...slideLoading(i)} className="w-full h-full object-cover" />
             )}
           </SwiperSlide>
         ))}

@@ -52,7 +52,7 @@ function ImageField({ label, value, onChange }: { label: string; value?: string;
       <div className="flex flex-wrap items-center gap-3">
         {value && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={value} alt="" className="h-16 w-24 rounded-md border object-cover" />
+          <img src={value} alt="" loading="lazy" decoding="async" className="h-16 w-24 rounded-md border object-cover" />
         )}
         <label htmlFor={id} className="inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm hover:bg-gray-50">
           {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <ImagePlus className="size-4" aria-hidden="true" />}

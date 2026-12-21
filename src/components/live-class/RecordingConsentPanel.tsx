@@ -5,7 +5,7 @@ import { Video } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { unwrap, useCachedQuery } from "@/lib/client-cache";
+import { mutateOptimistic, orThrow, unwrap, useCachedQuery } from "@/lib/client-cache";
 import { formatDate } from "@/lib/datetime";
 import { GetMyRecordingConsentsAction, SetRecordingConsentAction } from "@/server/live-class";
 import type { ChildConsent } from "@/types/live-class";
@@ -15,7 +15,7 @@ import type { ChildConsent } from "@/types/live-class";
 // what this screen records. Withdrawing is immediate: upcoming classes stop
 // being recorded.
 export default function RecordingConsentPanel() {
-  const { data, error, isLoading, refresh } = useCachedQuery<ChildConsent[]>(
+  const { data, error, isLoading } = useCachedQuery<ChildConsent[]>(
     "recording-consents",
     async () => (await unwrap(GetMyRecordingConsentsAction())) ?? [],
     { ttl: 30_000, tags: ["consent"] }
@@ -24,19 +24,29 @@ export default function RecordingConsentPanel() {
 
   const decide = async (child: ChildConsent, approve: boolean) => {
     if (approve === child.granted) return;
+    // Optimistic: the card flips to the new choice at once; if the server refuses, it flips back and says why. The
+    // confirmation toast still waits for the server, so "Approved"/"Declined" is only ever said once it is true.
     setBusyId(child.studentId);
-    const [, err] = await SetRecordingConsentAction(child.studentId, approve);
-    setBusyId(null);
-    if (err) {
-      ToastError(err);
+    try {
+      await mutateOptimistic<ChildConsent[]>(
+        "recording-consents",
+        (list) =>
+          list.map((c) =>
+            c.studentId === child.studentId ? { ...c, granted: approve, grantedAt: approve ? new Date().toISOString() : c.grantedAt } : c
+          ),
+        () => orThrow(SetRecordingConsentAction(child.studentId, approve))
+      );
+    } catch (e) {
+      ToastError(e instanceof Error ? e.message : "Couldn't save your choice. Please try again.");
       return;
+    } finally {
+      setBusyId(null);
     }
     ToastSuccess(
       approve
         ? `Approved. ${child.fullName} may appear in recorded classes.`
         : `Declined. ${child.fullName} will not appear or be heard in any recording.`
     );
-    await refresh();
   };
 
   if (isLoading) return <p className="text-sm text-gray-500">Loading...</p>;
@@ -74,10 +84,10 @@ export default function RecordingConsentPanel() {
               </div>
               <div className="flex gap-2 flex-wrap">
                 <Button size="sm" variant={child.granted ? "default" : "outline"} disabled={busyId === child.studentId || child.granted} onClick={() => decide(child, true)}>
-                  {busyId === child.studentId && !child.granted ? "Saving..." : "Approve recording"}
+                  {busyId === child.studentId && child.granted ? "Saving..." : "Approve recording"}
                 </Button>
                 <Button size="sm" variant={child.granted ? "outline" : "default"} disabled={busyId === child.studentId || !child.granted} onClick={() => decide(child, false)}>
-                  {busyId === child.studentId && child.granted ? "Saving..." : "Decline recording"}
+                  {busyId === child.studentId && !child.granted ? "Saving..." : "Decline recording"}
                 </Button>
               </div>
             </CardContent>

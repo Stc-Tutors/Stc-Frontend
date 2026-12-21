@@ -14,7 +14,7 @@ import { LocalFirstPrice } from "@/components/local-price-note";
 function Thumb({ course }: { course: CatalogVideoCourse }) {
   return course.thumbnailUrl ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={course.thumbnailUrl} alt={course.title} className="w-24 h-16 object-cover rounded-md shrink-0" />
+    <img src={course.thumbnailUrl} alt={course.title} loading="lazy" decoding="async" className="w-24 h-16 object-cover rounded-md shrink-0" />
   ) : (
     <div className="w-24 h-16 bg-gray-100 rounded-md shrink-0" />
   );
