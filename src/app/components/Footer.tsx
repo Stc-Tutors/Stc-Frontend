@@ -5,7 +5,7 @@ import { lmsDashboardPath } from "@/config/routes";
 import { usePageSection } from "@/hooks/use-page-section";
 import { useUser } from "@/contexts/user-context";
 import { FooterContent, PageSectionKey } from "@/types/content";
-import { MARKETPLACE_LINK, ORG_SIGNUP_LINK, withPinnedSiteLinks } from "@/lib/org-signup-link";
+import { AGENT_LINK, MARKETPLACE_LINK, ORG_SIGNUP_LINK, withAgentLink, withPinnedSiteLinks } from "@/lib/org-signup-link";
 import { SiteIcon } from "@/lib/site-icon";
 import { STC_MOTTO_LEAD, STC_MOTTO_TAIL } from "@/lib/motto";
 import { BUSINESS, businessLegalLine } from "@/constants/business";
@@ -25,6 +25,7 @@ const DEFAULT_FOOTER: FooterContent = {
     MARKETPLACE_LINK,
     { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/careers" },
+    AGENT_LINK,
     { label: "Contact", href: "/contact" },
     ORG_SIGNUP_LINK,
   ],
@@ -88,7 +89,7 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.companyHeading}</h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">
-              {withPinnedSiteLinks(content.companyLinks, (l) => l).map((item) => (
+              {withAgentLink(withPinnedSiteLinks(content.companyLinks, (l) => l), (l) => l).map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-white/80 transition-colors hover:text-white">
                     {item.label}

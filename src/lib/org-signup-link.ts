@@ -19,3 +19,13 @@ export function withPinnedSiteLinks<T extends { href: string }>(links: T[], make
   }
   return out;
 }
+
+// The public "Become an STC Agent" page (/agents). Footer only (not the main menu), pinned the same way: added even when an
+// admin has saved their own footer list, straight after "Careers" when that link is there (else last).
+export const AGENT_LINK = { label: "Become an STC Agent", href: "/agents" };
+
+export function withAgentLink<T extends { href: string }>(links: T[], make: (l: { label: string; href: string }) => T): T[] {
+  if (links.some((l) => l.href === AGENT_LINK.href)) return links;
+  const at = links.findIndex((l) => l.href === "/careers");
+  return at === -1 ? [...links, make(AGENT_LINK)] : [...links.slice(0, at + 1), make(AGENT_LINK), ...links.slice(at + 1)];
+}
