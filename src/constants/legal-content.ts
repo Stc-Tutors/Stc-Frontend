@@ -10,6 +10,8 @@ import { BUSINESS, businessLegalLine } from "@/constants/business";
 
 export const TERMS_CONTENT_KEY = "terms-and-conditions";
 export const LEGAL_LAST_UPDATED = "17 December 2026";
+// The Cookie Policy changed on its own date (the referral code it now lists); the other legal pages keep LEGAL_LAST_UPDATED.
+export const COOKIE_LAST_UPDATED = "21 December 2026";
 
 export interface LegalSection {
   id: string;
@@ -386,6 +388,7 @@ export const COOKIE_SECTIONS: LegalSection[] = [
       "stc-sidebar-collapsed (local storage): whether the menu in your account is collapsed.",
       "stc.residence (local storage): the country you chose, so prices show in the right currency.",
       "stc-web-push-dismissed (local storage): remembers that you turned down browser notifications.",
+      "stc_ref (local storage): if you arrive through a link someone shared with you (for example one ending ?ref=TUNDE), we keep only that code, for 30 days, so the person or STC Agent who recommended us is credited if you sign up and pay. It holds nothing about you, is never sent anywhere until you sign up, and is deleted after 30 days.",
       "stc_tutor_application_draft and stc_tutor_application_status (local storage): save a tutor application in progress, so you do not lose your work.",
       "stc-promos-seen, stc.pendingCheckout and stc:cache (session storage, cleared when you close the tab): which offers you have already seen, a checkout in progress, and a short-term copy of data to make pages load faster.",
     ],

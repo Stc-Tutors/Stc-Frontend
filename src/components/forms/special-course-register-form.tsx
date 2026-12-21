@@ -15,6 +15,7 @@ import { ToastError } from "../ui/custom/toast";
 import { RegisterForSpecialCourseAction } from "@/server/special-course";
 import { ROUTES } from "@/config/routes";
 import { passwordSchema } from "@/lib/password-policy";
+import { getRememberedRef } from "@/lib/referral-capture";
 
 const formSchema = z
   .object({
@@ -58,7 +59,9 @@ export default function SpecialCourseRegisterForm({ token }: { token: string }) 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     // acceptTerms is only the visible tick-box: the agreement itself is recorded when the new account first signs in.
     const { confirmPassword: _confirmPassword, acceptTerms: _acceptTerms, ...payload } = data;
-    const [res, error] = await RegisterForSpecialCourseAction(token, payload);
+    // A referral or STC Agent code from this link (?ref=TUNDE) or one remembered from an earlier shared link.
+    const ref = new URLSearchParams(window.location.search).get("ref")?.trim() || getRememberedRef();
+    const [res, error] = await RegisterForSpecialCourseAction(token, { ...payload, ...(ref ? { ref } : {}) });
 
     if (res) {
       setRequiresPayment(!!res.data?.requiresPayment);
