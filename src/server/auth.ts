@@ -28,10 +28,13 @@ export async function RegisterAction(
 // the whole point of that page is to sign up and pay in one continuous
 // action. Only reachable by naming a real, currently published landing
 // page - see stcbe's AuthService.registerForCampaign.
+// The campaign form asks for no password: the backend signs the family in at once (the session cookie is set here) and emails
+// them a link to set a password. No token comes back for a 16-17 year old still waiting on a parent's confirmation.
 export async function RegisterForCampaignAction(
   landingPageSlug: string,
-  data: IUserSignup
-): Promise<[ApiResponse<null> | null, string | null]> {
+  data: Omit<IUserSignup, "password"> & { password?: string }
+): Promise<[ApiResponse<{ token?: string; sessionSeconds?: number; consentPending?: boolean }> | null, string | null]> {
+  const cookie = await cookies();
   const [res, error] = await fetchAPI({
     url: `/auth/campaign-signup/${landingPageSlug}`,
     request: {
@@ -43,7 +46,17 @@ export async function RegisterForCampaignAction(
     },
   });
 
-  const resData = res ? ((await res.json()) as ApiResponse<null>) : null;
+  const resData = res ? ((await res.json()) as ApiResponse<{ token?: string; sessionSeconds?: number; consentPending?: boolean }>) : null;
+
+  if (resData?.data?.token) {
+    cookie.set("token", resData.data.token, {
+      maxAge: resData.data.sessionSeconds ?? 60 * 60 * 24,
+      path: "/",
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+    });
+  }
 
   return [resData, error];
 }

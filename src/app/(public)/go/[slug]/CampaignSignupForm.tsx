@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { Input } from "@/components/ui/input";
-import { PasswordInput } from "@/components/ui/custom/password-input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
 import { Button } from "@/components/ui/button";
-import { AcceptTermsAction, RegisterForCampaignAction, SigninAction } from "@/server/auth";
+import { AcceptTermsAction, RegisterForCampaignAction } from "@/server/auth";
+import { useUser } from "@/contexts/user-context";
 import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import { EnrollAction } from "@/server/enrollment";
 import { EnrollViaCampaignPageAction } from "@/server/course-enrollment";
@@ -23,7 +23,6 @@ import { GetCoursesAction } from "@/server/course";
 import { ValidateCouponAction } from "@/server/coupon";
 import { ApplyReferralCodeAction } from "@/server/referral";
 import PaymentConsentModal from "@/components/payment-consent-modal";
-import { isValidPassword, PASSWORD_POLICY_MESSAGE } from "@/lib/password-policy";
 import { CampaignLandingPage } from "@/types/campaign-landing-page";
 import { CustomFormFieldType, ICustomFormField, ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import DynamicQuestionField, { CustomFieldValue } from "@/components/forms/dynamic-question-field";
@@ -43,9 +42,7 @@ interface FormState {
   parentLastName: string;
   parentEmail: string;
   parentPhone: string;
-  password: string;
   childFullName: string;
-  childGender: string;
   // Only asked when a parent registers a child.
   childDateOfBirth: string;
   // A learner registering themselves picks an age range instead of a birth date.
@@ -53,7 +50,6 @@ interface FormState {
   // A student aged 16-17 registering themselves: where the parent's confirmation link goes.
   guardianEmail: string;
   countryOfResidence: string;
-  primaryLanguage: string;
   couponCode: string;
   referralCode: string;
 }
@@ -63,14 +59,11 @@ const EMPTY_FORM: FormState = {
   parentLastName: "",
   parentEmail: "",
   parentPhone: "",
-  password: "",
   childFullName: "",
-  childGender: "",
   childDateOfBirth: "",
   studentAgeBand: "",
   guardianEmail: "",
   countryOfResidence: "",
-  primaryLanguage: "",
   couponCode: "",
   referralCode: "",
 };
@@ -101,6 +94,10 @@ const AGE_BAND_OPTIONS: { value: StudentAgeBand; label: string }[] = [
   { value: "NEEDS_CONSENT", label: "16-17" },
   { value: "ADULT", label: "18 or older" },
 ];
+
+// The /go/ form no longer asks for gender or primary language (kept short); a service enrolment still needs both, so these are saved.
+const DEFAULT_GENDER = "Prefer not to say";
+const DEFAULT_LANGUAGE = "English";
 
 const UNDER_16_MESSAGE =
   "Children under 16 can't create their own account. Please ask a parent or guardian to register you from their own page.";
@@ -147,7 +144,10 @@ interface EnrollChoice {
 // family with several children at WhatsApp rather than faking it here.
 export default function CampaignSignupForm({ page, cohortName }: { page: CampaignLandingPage; cohortName: string }) {
   const router = useRouter();
+  const { user } = useUser();
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  // Set when the email typed already has an account: they log in (and come back here) instead.
+  const [existingEmail, setExistingEmail] = useState<string | null>(null);
   // An STC Agent's or referrer's code from the link (/go/<slug>?ref=TUNDE) or one opened earlier in the visit. Filled in
   // even when the page hides the referral box, so the person who shared the page is still credited.
   useEffect(() => {
@@ -162,7 +162,6 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [countries, setCountries] = useState<ITaxonomyOption[]>([]);
-  const [languages, setLanguages] = useState<ITaxonomyOption[]>([]);
   const [isLoading, setIsLoading] = useState(page.pricingMode !== "SPECIAL_COURSE");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<string | null>(null);
@@ -198,6 +197,14 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   const isSpecial = page.pricingMode === "SPECIAL_COURSE";
   const isFlowTree = page.pricingMode !== "COURSE" && !isSpecial;
   const isStudent = page.registrantType === "STUDENT";
+  const wantedRole = isStudent ? UserRole.STUDENT : UserRole.PARENT;
+  // Already signed in with the right kind of account (e.g. came back after logging in): no account fields, no signup.
+  const signedIn = !!user && user.role === wantedRole;
+  const firstName = signedIn ? user!.firstName : form.parentFirstName;
+  const lastName = signedIn ? user!.lastName : form.parentLastName;
+  const accountEmail = signedIn ? user!.email ?? "" : form.parentEmail;
+  const accountPhone = signedIn ? user!.phone || undefined : `+${form.parentPhone}`;
+  const accountWord = signedIn ? "Uses your STC Tutors account" : "Creates your STC Tutors account";
   const serviceType = page.serviceType ?? "";
   // A Special Course can have its own price for the visitor's country; otherwise the default applies.
   const specialPrice = page.specialCourse
@@ -287,12 +294,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   }, []);
 
   useEffect(() => {
-    Promise.all([GetTaxonomyOptionsAction(TaxonomyOptionKind.COUNTRY), GetTaxonomyOptionsAction(TaxonomyOptionKind.LANGUAGE)]).then(
-      ([[countryRes], [languageRes]]) => {
-        setCountries(countryRes?.data ?? []);
-        setLanguages(languageRes?.data ?? []);
-      }
-    );
+    GetTaxonomyOptionsAction(TaxonomyOptionKind.COUNTRY).then(([countryRes]) => setCountries(countryRes?.data ?? []));
 
     if (isFlowTree) {
       (async () => {
@@ -329,18 +331,15 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
 
   const flagged = new Set<string>();
   if (submitAttempted) {
-    if (!form.parentFirstName.trim()) flagged.add("parentFirstName");
-    if (!form.parentLastName.trim()) flagged.add("parentLastName");
+    if (!signedIn && !form.parentFirstName.trim()) flagged.add("parentFirstName");
+    if (!signedIn && !form.parentLastName.trim()) flagged.add("parentLastName");
     if (isStudent && (!form.studentAgeBand || isUnder16)) flagged.add("studentAgeBand");
     if (needsGuardian && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.guardianEmail.trim())) flagged.add("guardianEmail");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.parentEmail.trim())) flagged.add("parentEmail");
-    if (!form.parentPhone || form.parentPhone.length - phoneDialCode.length < 6) flagged.add("parentPhone");
-    if (!form.password || !isValidPassword(form.password)) flagged.add("password");
+    if (!signedIn && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.parentEmail.trim())) flagged.add("parentEmail");
+    if (!signedIn && (!form.parentPhone || form.parentPhone.length - phoneDialCode.length < 6)) flagged.add("parentPhone");
     if (!isStudent && !form.childFullName.trim()) flagged.add("childFullName");
-    if (!hidden.has("gender") && !form.childGender) flagged.add("childGender");
     if (!isStudent && !form.childDateOfBirth) flagged.add("childDateOfBirth");
     if (!form.countryOfResidence) flagged.add("countryOfResidence");
-    if (!hidden.has("primaryLanguage") && !form.primaryLanguage) flagged.add("primaryLanguage");
     for (const f of customFields) {
       const v = answers[f.id];
       if (f.required && (v === undefined || v === "" || (Array.isArray(v) && v.length === 0))) flagged.add(`q:${f.id}`);
@@ -350,7 +349,6 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   const hl = (key: string) => (flagged.has(key) ? "rounded-md ring-2 ring-red-500 ring-offset-1" : "");
 
   const countryOptions = countries.map((c) => ({ value: c.value, label: c.label }));
-  const languageOptions = languages.map((l) => ({ value: l.value, label: l.label }));
 
   const handleChange = (patch: Partial<FormState>) => setForm((prev) => ({ ...prev, ...patch }));
 
@@ -415,23 +413,21 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
     }
 
     setStep("Submitting enrollment...");
-    const gender = form.childGender;
-    const primaryLanguage = form.primaryLanguage;
-    const childName = isStudent ? `${form.parentFirstName} ${form.parentLastName}`.trim() : form.childFullName;
+    const childName = isStudent ? `${firstName} ${lastName}`.trim() : form.childFullName;
     const [enrollRes, enrollError] = await EnrollAction({
       fullName: childName,
-      gender,
+      gender: DEFAULT_GENDER,
       ...(isStudent ? {} : { dateOfBirth: form.childDateOfBirth }),
-      phone: `+${form.parentPhone}`,
+      phone: accountPhone,
       countryOfResidence: form.countryOfResidence,
-      primaryLanguage,
+      primaryLanguage: DEFAULT_LANGUAGE,
       userType: isStudent ? "student" : "parent",
       ...(isStudent
         ? {}
         : {
-            parentName: `${form.parentFirstName} ${form.parentLastName}`,
-            parentEmail: form.parentEmail,
-            parentPhone: `+${form.parentPhone}`,
+            parentName: `${firstName} ${lastName}`.trim(),
+            parentEmail: accountEmail,
+            parentPhone: accountPhone,
           }),
       campaignSlug: customFields.length > 0 ? page.slug : undefined,
       customFieldResponses: customFields.length > 0 ? answers : undefined,
@@ -517,19 +513,14 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
 
   const handleSubmit = async () => {
     setError(null);
+    setExistingEmail(null);
     setSubmitAttempted(true);
     if (
-      !form.parentFirstName ||
-      !form.parentLastName ||
-      !form.parentEmail ||
-      !form.parentPhone ||
-      !form.password ||
+      (!signedIn && (!form.parentFirstName || !form.parentLastName || !form.parentEmail || !form.parentPhone)) ||
       (!isStudent && !form.childFullName) ||
-      (!hidden.has("gender") && !form.childGender) ||
       (!isStudent && !form.childDateOfBirth) ||
       (isStudent && !form.studentAgeBand) ||
-      !form.countryOfResidence ||
-      (!hidden.has("primaryLanguage") && !form.primaryLanguage)
+      !form.countryOfResidence
     ) {
       setError("Please fill in every field");
       return;
@@ -544,7 +535,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
         setError("Please enter your parent or guardian's email so they can confirm your account");
         return;
       }
-      if (guardian.toLowerCase() === form.parentEmail.trim().toLowerCase()) {
+      if (guardian.toLowerCase() === accountEmail.trim().toLowerCase()) {
         setError("Your parent or guardian's email must be different from your own");
         return;
       }
@@ -554,12 +545,12 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       return;
     }
     // Both are how the team reaches the family, so they are checked on their own with a specific message.
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.parentEmail.trim())) {
+    if (!signedIn && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.parentEmail.trim())) {
       setError("Please enter a valid email address");
       return;
     }
     // Country code + the number itself: the digits after the dial code must be a plausible number.
-    if (!form.parentPhone || form.parentPhone.length - phoneDialCode.length < 6) {
+    if (!signedIn && (!form.parentPhone || form.parentPhone.length - phoneDialCode.length < 6)) {
       setError("Please enter your phone number with its country code");
       return;
     }
@@ -572,10 +563,6 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       setError(priceError ? "We couldn't load the price - please retry it before continuing." : "The price is still loading - one moment.");
       return;
     }
-    if (!isValidPassword(form.password)) {
-      setError(PASSWORD_POLICY_MESSAGE);
-      return;
-    }
     if (!termsAccepted) {
       setError("Please tick the box to agree to the Terms before continuing");
       return;
@@ -583,58 +570,36 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
 
     setIsSubmitting(true);
     try {
-      setStep("Creating your account...");
-      const [, signupError] = await RegisterForCampaignAction(page.slug, {
-        firstName: form.parentFirstName,
-        lastName: form.parentLastName,
-        email: form.parentEmail,
-        phone: `+${form.parentPhone}`,
-        role: isStudent ? UserRole.STUDENT : UserRole.PARENT,
-        password: form.password,
-        ...(isStudent && form.studentAgeBand ? { ageBand: form.studentAgeBand, ...(needsGuardian ? { parentEmail: form.guardianEmail.trim() } : {}) } : {}),
-      });
-      // An earlier attempt on this exact page can fail partway through
-      // (network drop, a later step erroring) after the account itself was
-      // already created - retrying now auto-signs-in with whatever email/
-      // password was just typed; if that's the same family retrying, it
-      // just works and the flow continues. Only a genuine mismatch (someone
-      // else's email, or a mistyped password) falls through to sign-in.
-      if (signupError) {
-        if (!signupError.toLowerCase().includes("email already exists")) {
-          setError(signupError);
+      if (!signedIn) {
+        // No password on this form: the server signs the new account in at once and emails a link to set one.
+        setStep("Creating your account...");
+        const [signupRes, signupError] = await RegisterForCampaignAction(page.slug, {
+          firstName: form.parentFirstName,
+          lastName: form.parentLastName,
+          email: form.parentEmail,
+          phone: `+${form.parentPhone}`,
+          role: wantedRole,
+          ...(isStudent && form.studentAgeBand ? { ageBand: form.studentAgeBand, ...(needsGuardian ? { parentEmail: form.guardianEmail.trim() } : {}) } : {}),
+        });
+        if (signupError) {
+          // With no password typed there is nothing to sign in with: they log in and come straight back to this page.
+          if (signupError.toLowerCase().includes("email already exists")) {
+            setExistingEmail(form.parentEmail);
+            setError("This email already has an account. Log in, then you'll come back here to finish.");
+          } else {
+            setError(signupError);
+          }
           return;
         }
-        setStep("This email already has an account - signing you in...");
-        const [retryRes, retryError] = await SigninAction({ email: form.parentEmail, password: form.password });
-        if (retryError || !retryRes?.data?.token) {
-          setError("This email is already registered. Please sign in instead, then continue from your dashboard.");
-          router.push(`${ROUTES.AUTH.LOGIN}?email=${encodeURIComponent(form.parentEmail)}`);
-          return;
-        }
-        // The matched account might not be a family account at all (e.g. an
-        // existing tutor's own login) - enrolling would just fail server-side
-        // with a confusing generic permissions error, so catch it here with a
-        // message that actually explains what's wrong.
-        const existingRole = retryRes.data.user.role;
-        const wantedRole = isStudent ? UserRole.STUDENT : UserRole.PARENT;
-        if (existingRole !== wantedRole) {
-          setError(
-            `This email already has a ${existingRole.toLowerCase()} account on our platform, which can't be used on this page - please use a different email address.`
-          );
-          return;
-        }
-      } else {
         // A brand-new account was just created from this ad landing page.
         trackMetaEvent("Lead");
-        if (needsGuardian) {
+        if (needsGuardian || signupRes?.data?.consentPending) {
           // A 16-17 year old's account stays on hold until a parent confirms it, so there is nobody to sign in yet.
           setPhase("consent-pending");
           return;
         }
-        setStep("Signing you in...");
-        const [signinRes, signinError] = await SigninAction({ email: form.parentEmail, password: form.password });
-        if (signinError || !signinRes?.data?.token) {
-          setError(signinError || "Could not sign you in - please try logging in manually.");
+        if (!signupRes?.data?.token) {
+          setError("Your account was created but we couldn't sign you in - please use the link we emailed you to set a password.");
           return;
         }
       }
@@ -673,12 +638,10 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       if (isSpecial) {
         setStep("Saving your registration...");
         const [regRes, regError] = await EnrollViaCampaignPageAction(page.slug, {
-          fullName: isStudent ? `${form.parentFirstName} ${form.parentLastName}`.trim() : form.childFullName,
+          fullName: isStudent ? `${firstName} ${lastName}`.trim() : form.childFullName,
           dateOfBirth: isStudent ? undefined : form.childDateOfBirth,
-          gender: form.childGender || undefined,
           countryOfResidence: form.countryOfResidence,
-          primaryLanguage: form.primaryLanguage || undefined,
-          phone: `+${form.parentPhone}`,
+          phone: accountPhone,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
           customFieldResponses: customFields.length > 0 ? (answers as Record<string, string | string[] | number | boolean>) : undefined,
         });
@@ -770,7 +733,8 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
         <p className="text-lg font-bold text-gray-900 leading-snug">{cohortName}</p>
         <p className="text-sm text-gray-700">
           Your account is created, but because you are under 18 your parent or guardian has to confirm it first. We&apos;ve emailed them a link
-          ({form.guardianEmail}) - once they confirm, log in and finish your registration.
+          ({form.guardianEmail}). We&apos;ve also emailed you a link to set your password - once they confirm, set it, log in and finish your
+          registration.
         </p>
         <Button className="w-full" onClick={() => router.push(`${ROUTES.AUTH.LOGIN}?email=${encodeURIComponent(form.parentEmail)}`)}>
           Go to log in
@@ -831,53 +795,70 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6 md:sticky md:top-6 space-y-4">
       <p className="text-lg font-bold text-gray-900 leading-snug">{cohortName}</p>
 
-      {error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">{error}</p>}
+      {error && (
+        <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2 space-y-1">
+          <p>{error}</p>
+          {existingEmail && (
+            <button
+              type="button"
+              className="font-semibold underline"
+              onClick={() => router.push(`${ROUTES.AUTH.LOGIN}?email=${encodeURIComponent(existingEmail)}&next=${encodeURIComponent(`/go/${page.slug}`)}`)}
+            >
+              Log in
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="space-y-3">
-        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Your details</p>
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <Label>First name</Label>
-            <div className={hl("parentFirstName")}>
-              <Input value={form.parentFirstName} onChange={(e) => handleChange({ parentFirstName: e.target.value })} />
+        {signedIn ? (
+          <p className="text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-md px-3 py-2">
+            Signed in as <span className="font-medium">{`${firstName} ${lastName}`.trim()}</span>
+            {accountEmail && <> ({accountEmail})</>}
+          </p>
+        ) : (
+          <>
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Your details</p>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <Label>First name</Label>
+                <div className={hl("parentFirstName")}>
+                  <Input autoComplete="given-name" value={form.parentFirstName} onChange={(e) => handleChange({ parentFirstName: e.target.value })} />
+                </div>
+              </div>
+              <div>
+                <Label>Last name</Label>
+                <div className={hl("parentLastName")}>
+                  <Input autoComplete="family-name" value={form.parentLastName} onChange={(e) => handleChange({ parentLastName: e.target.value })} />
+                </div>
+              </div>
             </div>
-          </div>
-          <div>
-            <Label>Last name</Label>
-            <div className={hl("parentLastName")}>
-              <Input value={form.parentLastName} onChange={(e) => handleChange({ parentLastName: e.target.value })} />
+            <div>
+              <Label>Email *</Label>
+              <div className={hl("parentEmail")}>
+                <Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required placeholder="name@example.com" value={form.parentEmail} onChange={(e) => handleChange({ parentEmail: e.target.value.replace(/\s/g, "") })} />
+              </div>
+              <p className="text-xs text-gray-500 mt-1">We&apos;ll email you a link to set your password.</p>
             </div>
-          </div>
-        </div>
-        <div>
-          <Label>Email *</Label>
-          <div className={hl("parentEmail")}>
-          <Input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required placeholder="name@example.com" value={form.parentEmail} onChange={(e) => handleChange({ parentEmail: e.target.value.replace(/\s/g, "") })} />
-          </div>
-        </div>
-        <div>
-          <Label>Phone number *</Label>
-          <div className={hl("parentPhone")}>
-          <PhoneInput
-            country="us"
-            enableSearch
-            value={form.parentPhone}
-            onChange={(value, data) => {
-              handleChange({ parentPhone: value });
-              if (data && "dialCode" in data) setPhoneDialCode(data.dialCode);
-            }}
-            inputProps={{ name: "phone", autoComplete: "tel", required: true }}
-            containerClass="!w-full"
-            inputStyle={{ width: "100%" }}
-          />
-          </div>
-        </div>
-        <div>
-          <Label>Choose a password</Label>
-          <div className={hl("password")}>
-          <PasswordInput autoComplete="new-password" value={form.password} onChange={(e) => handleChange({ password: e.target.value })} placeholder="8+ characters, with an uppercase letter and a number" />
-          </div>
-        </div>
+            <div>
+              <Label>Phone number *</Label>
+              <div className={hl("parentPhone")}>
+                <PhoneInput
+                  country="us"
+                  enableSearch
+                  value={form.parentPhone}
+                  onChange={(value, data) => {
+                    handleChange({ parentPhone: value });
+                    if (data && "dialCode" in data) setPhoneDialCode(data.dialCode);
+                  }}
+                  inputProps={{ name: "phone", autoComplete: "tel", required: true }}
+                  containerClass="!w-full"
+                  inputStyle={{ width: "100%" }}
+                />
+              </div>
+            </div>
+          </>
+        )}
 
         {!isStudent && (
           <>
@@ -890,25 +871,9 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
             </div>
           </>
         )}
-        <div className="grid grid-cols-2 gap-2">
-          {!hidden.has("gender") && (
-            <div>
-              <Label>Gender</Label>
-              <div className={hl("childGender")}>
-              <Select value={form.childGender} onValueChange={(value) => handleChange({ childGender: value })}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Male">Male</SelectItem>
-                  <SelectItem value="Female">Female</SelectItem>
-                </SelectContent>
-              </Select>
-              </div>
-            </div>
-          )}
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2">
           {isStudent ? (
-            <div className={hidden.has("gender") ? "col-span-2" : ""}>
+            <div>
               <Label>Your age</Label>
               <div className={hl("studentAgeBand")}>
                 <Select value={form.studentAgeBand} onValueChange={(value) => handleChange({ studentAgeBand: value as StudentAgeBand })}>
@@ -924,13 +889,19 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
               </div>
             </div>
           ) : (
-            <div className={hidden.has("gender") ? "col-span-2" : ""}>
+            <div>
               <Label>Date of birth</Label>
               <div className={hl("childDateOfBirth")}>
                 <Input type="date" max={new Date().toISOString().slice(0, 10)} value={form.childDateOfBirth} onChange={(e) => handleChange({ childDateOfBirth: e.target.value })} />
               </div>
             </div>
           )}
+          <div>
+            <Label>Country of residence</Label>
+            <div className={hl("countryOfResidence")}>
+              <SearchableCombobox options={countryOptions} value={form.countryOfResidence} onChange={handleCountryChange} placeholder="Select country" />
+            </div>
+          </div>
         </div>
         {isUnder16 && (
           <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">{UNDER_16_MESSAGE}</p>
@@ -942,30 +913,6 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
               <Input type="email" inputMode="email" autoCapitalize="none" spellCheck={false} placeholder="parent@example.com" value={form.guardianEmail} onChange={(e) => handleChange({ guardianEmail: e.target.value.replace(/\s/g, "") })} />
             </div>
             <p className="text-xs text-gray-500 mt-1">You&apos;re under 18, so a parent or guardian has to confirm your account by email.</p>
-          </div>
-        )}
-        <div>
-          <Label>Country of residence</Label>
-          <div className={hl("countryOfResidence")}>
-            <SearchableCombobox
-              options={countryOptions}
-              value={form.countryOfResidence}
-              onChange={handleCountryChange}
-              placeholder="Select country"
-            />
-          </div>
-        </div>
-        {!hidden.has("primaryLanguage") && (
-          <div>
-            <Label>Primary language</Label>
-            <div className={hl("primaryLanguage")}>
-              <SearchableCombobox
-                options={languageOptions}
-                value={form.primaryLanguage}
-                onChange={(value) => handleChange({ primaryLanguage: value })}
-                placeholder="Select language"
-              />
-            </div>
           </div>
         )}
         {customFields.map((f) => (
@@ -1104,10 +1051,10 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       </div>
       <p className="text-xs text-gray-500 text-center">
         {isSpecial && page.payOnPage === false
-          ? "Creates your STC Tutors account and registers you for the course - you pay later from your dashboard."
+          ? `${accountWord} and registers you for the course - you pay later from your dashboard.`
           : isSpecial && (specialPrice?.amount ?? 0) === 0
-            ? "Creates your STC Tutors account and enrols you in the course."
-            : `Creates your STC Tutors account${needsCourseChoice ? ", then a quick course pick, " : " and takes you straight "}to secure payment.`} We&apos;ll also email you a link to verify your address - no need to click it before paying.
+            ? `${accountWord} and enrols you in the course.`
+            : `${accountWord}${needsCourseChoice ? ", then a quick course pick, " : " and takes you straight "}to secure payment.`} {signedIn ? "" : "We'll email you a link to set your password - no need to open it before paying."}
       </p>
       <PaymentConsentModal open={showConsent} onAgree={handleAgreeToPay} onOpenChange={setShowConsent} isSubmitting={isPaying} />
     </div>
