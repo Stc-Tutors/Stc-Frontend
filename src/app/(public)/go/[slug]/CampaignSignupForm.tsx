@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getRememberedRef } from "@/lib/referral-capture";
 import { useRouter } from "next/navigation";
 import PhoneInput from "react-phone-input-2";
@@ -28,7 +28,7 @@ import { CampaignLandingPage } from "@/types/campaign-landing-page";
 import { CustomFormFieldType, ICustomFormField, ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import DynamicQuestionField, { CustomFieldValue } from "@/components/forms/dynamic-question-field";
 import { CurriculumNode, CurriculumNodeType } from "@/types/curriculum";
-import { UserRole } from "@/types/user";
+import { StudentAgeBand, UserRole } from "@/types/user";
 import { PaymentRequest } from "@/types/payment";
 import { Course } from "@/types/course";
 import { ROUTES } from "@/config/routes";
@@ -46,7 +46,10 @@ interface FormState {
   password: string;
   childFullName: string;
   childGender: string;
+  // Only asked when a parent registers a child.
   childDateOfBirth: string;
+  // A learner registering themselves picks an age range instead of a birth date.
+  studentAgeBand: StudentAgeBand | "";
   // A student aged 16-17 registering themselves: where the parent's confirmation link goes.
   guardianEmail: string;
   countryOfResidence: string;
@@ -64,6 +67,7 @@ const EMPTY_FORM: FormState = {
   childFullName: "",
   childGender: "",
   childDateOfBirth: "",
+  studentAgeBand: "",
   guardianEmail: "",
   countryOfResidence: "",
   primaryLanguage: "",
@@ -90,15 +94,13 @@ function PriceError({ onRetry, pageName }: { onRetry: () => void; pageName: stri
   );
 }
 
-function ageFromDob(value?: string): number | null {
-  if (!value) return null;
-  const dob = new Date(value);
-  if (Number.isNaN(dob.getTime())) return null;
-  const now = new Date();
-  let age = now.getFullYear() - dob.getFullYear();
-  if (now.getMonth() < dob.getMonth() || (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) age -= 1;
-  return age;
-}
+// What a learner registering themselves picks instead of a birth date. The server applies the same rules
+// (stcbe's SignupAgeBand): under 16 must be registered by a parent, 16-17 needs a parent's confirmation.
+const AGE_BAND_OPTIONS: { value: StudentAgeBand; label: string }[] = [
+  { value: "PARENT_ONLY", label: "Under 16" },
+  { value: "NEEDS_CONSENT", label: "16-17" },
+  { value: "ADULT", label: "18 or older" },
+];
 
 const UNDER_16_MESSAGE =
   "Children under 16 can't create their own account. Please ask a parent or guardian to register you from their own page.";
@@ -205,9 +207,12 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       })()
     : null;
   const hidden = new Set(page.hiddenFields ?? []);
-  const studentAge = ageFromDob(form.childDateOfBirth);
+  const isUnder16 = isStudent && form.studentAgeBand === "PARENT_ONLY";
   // 16-17 year olds need a parent to confirm by email before the account works.
-  const needsGuardian = isStudent && studentAge !== null && studentAge >= 16 && studentAge < 18;
+  const needsGuardian = isStudent && form.studentAgeBand === "NEEDS_CONSENT";
+  // No price is shown until the family has said where they live: that decides the currency and any
+  // country-specific price, exactly as the real charge is worked out.
+  const hasCountry = !!form.countryOfResidence;
   // The page's own extra questions, in the shape the shared question renderer expects.
   const customFields: ICustomFormField[] = (page.customQuestions ?? []).map((q, i) => ({
     id: q.id,
@@ -223,33 +228,52 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   // The price is resolved server-side from the visitor's IP/country (and any
   // currency the Super Admin assigned to that country), so it is already in the
   // visitor's currency wherever Price Management and the payment gateway support it.
-  const fetchFlowTreeQuote = async (nodeId: string) => {
+  // Only the newest quote request may set the price: switching country (or option) quickly must not let a slower,
+  // older answer overwrite the current one.
+  const quoteSeq = useRef(0);
+
+  const fetchFlowTreeQuote = async (nodeId: string, residenceCountry: string) => {
+    const seq = ++quoteSeq.current;
     setPriceError(null);
     setFlowTreeQuote(null);
+    if (!residenceCountry) return;
     const [quoteRes, quoteError] = await QuotePricingAction({
       serviceType,
       taxonomyNodeId: nodeId,
       classGroupId: page.classGroupId,
+      residenceCountry,
     });
+    if (seq !== quoteSeq.current) return;
     if (quoteRes?.data) setFlowTreeQuote({ amount: quoteRes.data.amount, currency: quoteRes.data.currency });
     else setPriceError(quoteError || "Could not load the price.");
   };
 
-  const fetchCourseQuote = async () => {
+  const fetchCourseQuote = async (residenceCountry: string) => {
+    const seq = ++quoteSeq.current;
     setPriceError(null);
     setQuote(null);
+    if (!residenceCountry) return;
     const [quoteRes, quoteError] = await QuotePricingAction({
       serviceType,
       courseId: page.courseId,
       classGroupId: page.classGroupId,
+      residenceCountry,
     });
+    if (seq !== quoteSeq.current) return;
     if (quoteRes?.data) setQuote({ amount: quoteRes.data.amount, currency: quoteRes.data.currency });
     else setPriceError(quoteError || "Could not load the price.");
   };
 
   const handleRetryPrice = async () => {
-    if (isFlowTree && flowTreeLeaf) await fetchFlowTreeQuote(flowTreeLeaf.id);
-    else if (!isFlowTree && page.courseId) await fetchCourseQuote();
+    if (isFlowTree && flowTreeLeaf) await fetchFlowTreeQuote(flowTreeLeaf.id, form.countryOfResidence);
+    else if (!isFlowTree && !isSpecial && page.courseId) await fetchCourseQuote(form.countryOfResidence);
+  };
+
+  // Re-price whenever the country changes (or is first picked) - the price depends on it.
+  const handleCountryChange = (country: string) => {
+    setForm((prev) => ({ ...prev, countryOfResidence: country }));
+    if (isFlowTree && flowTreeLeaf) fetchFlowTreeQuote(flowTreeLeaf.id, country);
+    else if (!isFlowTree && !isSpecial && page.courseId) fetchCourseQuote(country);
   };
 
   // "Tap to copy" on the offer banner also drops the code into the coupon field.
@@ -285,7 +309,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
           } else if (locked) {
             // The lock is itself a leaf - nothing to pick, price it directly.
             setFlowTreeLeaf(locked);
-            await fetchFlowTreeQuote(locked.id);
+            await fetchFlowTreeQuote(locked.id, form.countryOfResidence);
           }
         } else {
           const [res] = await GetCurriculumChildrenAction(null, serviceType);
@@ -296,7 +320,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
     } else if (!isSpecial) {
       (async () => {
         setNeedsCourseChoice(!page.courseId);
-        if (page.courseId) await fetchCourseQuote();
+        // Priced once a country is picked (see the effect above).
         setIsLoading(false);
       })();
     }
@@ -307,14 +331,14 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   if (submitAttempted) {
     if (!form.parentFirstName.trim()) flagged.add("parentFirstName");
     if (!form.parentLastName.trim()) flagged.add("parentLastName");
-    if (isStudent && (studentAge === null || studentAge < 16)) flagged.add("childDateOfBirth");
+    if (isStudent && (!form.studentAgeBand || isUnder16)) flagged.add("studentAgeBand");
     if (needsGuardian && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.guardianEmail.trim())) flagged.add("guardianEmail");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.parentEmail.trim())) flagged.add("parentEmail");
     if (!form.parentPhone || form.parentPhone.length - phoneDialCode.length < 6) flagged.add("parentPhone");
     if (!form.password || !isValidPassword(form.password)) flagged.add("password");
     if (!isStudent && !form.childFullName.trim()) flagged.add("childFullName");
     if (!hidden.has("gender") && !form.childGender) flagged.add("childGender");
-    if (!form.childDateOfBirth) flagged.add("childDateOfBirth");
+    if (!isStudent && !form.childDateOfBirth) flagged.add("childDateOfBirth");
     if (!form.countryOfResidence) flagged.add("countryOfResidence");
     if (!hidden.has("primaryLanguage") && !form.primaryLanguage) flagged.add("primaryLanguage");
     for (const f of customFields) {
@@ -345,7 +369,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       setFlowTreeOptions(children);
     } else {
       setFlowTreeLeaf(node);
-      await fetchFlowTreeQuote(node.id);
+      await fetchFlowTreeQuote(node.id, form.countryOfResidence);
     }
     setIsLoadingFlowTreeStep(false);
   };
@@ -397,7 +421,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
     const [enrollRes, enrollError] = await EnrollAction({
       fullName: childName,
       gender,
-      dateOfBirth: form.childDateOfBirth,
+      ...(isStudent ? {} : { dateOfBirth: form.childDateOfBirth }),
       phone: `+${form.parentPhone}`,
       countryOfResidence: form.countryOfResidence,
       primaryLanguage,
@@ -502,14 +526,15 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       !form.password ||
       (!isStudent && !form.childFullName) ||
       (!hidden.has("gender") && !form.childGender) ||
-      !form.childDateOfBirth ||
+      (!isStudent && !form.childDateOfBirth) ||
+      (isStudent && !form.studentAgeBand) ||
       !form.countryOfResidence ||
       (!hidden.has("primaryLanguage") && !form.primaryLanguage)
     ) {
       setError("Please fill in every field");
       return;
     }
-    if (isStudent && studentAge !== null && studentAge < 16) {
+    if (isUnder16) {
       setError(UNDER_16_MESSAGE);
       return;
     }
@@ -566,7 +591,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
         phone: `+${form.parentPhone}`,
         role: isStudent ? UserRole.STUDENT : UserRole.PARENT,
         password: form.password,
-        ...(isStudent ? { dateOfBirth: form.childDateOfBirth, ...(needsGuardian ? { parentEmail: form.guardianEmail.trim() } : {}) } : {}),
+        ...(isStudent && form.studentAgeBand ? { ageBand: form.studentAgeBand, ...(needsGuardian ? { parentEmail: form.guardianEmail.trim() } : {}) } : {}),
       });
       // An earlier attempt on this exact page can fail partway through
       // (network drop, a later step erroring) after the account itself was
@@ -649,7 +674,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
         setStep("Saving your registration...");
         const [regRes, regError] = await EnrollViaCampaignPageAction(page.slug, {
           fullName: isStudent ? `${form.parentFirstName} ${form.parentLastName}`.trim() : form.childFullName,
-          dateOfBirth: form.childDateOfBirth,
+          dateOfBirth: isStudent ? undefined : form.childDateOfBirth,
           gender: form.childGender || undefined,
           countryOfResidence: form.countryOfResidence,
           primaryLanguage: form.primaryLanguage || undefined,
@@ -882,14 +907,32 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
               </div>
             </div>
           )}
-          <div className={hidden.has("gender") ? "col-span-2" : ""}>
-            <Label>Date of birth</Label>
-            <div className={hl("childDateOfBirth")}>
-              <Input type="date" max={new Date().toISOString().slice(0, 10)} value={form.childDateOfBirth} onChange={(e) => handleChange({ childDateOfBirth: e.target.value })} />
+          {isStudent ? (
+            <div className={hidden.has("gender") ? "col-span-2" : ""}>
+              <Label>Your age</Label>
+              <div className={hl("studentAgeBand")}>
+                <Select value={form.studentAgeBand} onValueChange={(value) => handleChange({ studentAgeBand: value as StudentAgeBand })}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {AGE_BAND_OPTIONS.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className={hidden.has("gender") ? "col-span-2" : ""}>
+              <Label>Date of birth</Label>
+              <div className={hl("childDateOfBirth")}>
+                <Input type="date" max={new Date().toISOString().slice(0, 10)} value={form.childDateOfBirth} onChange={(e) => handleChange({ childDateOfBirth: e.target.value })} />
+              </div>
+            </div>
+          )}
         </div>
-        {isStudent && studentAge !== null && studentAge < 16 && (
+        {isUnder16 && (
           <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md px-3 py-2">{UNDER_16_MESSAGE}</p>
         )}
         {needsGuardian && (
@@ -907,7 +950,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
             <SearchableCombobox
               options={countryOptions}
               value={form.countryOfResidence}
-              onChange={(value) => handleChange({ countryOfResidence: value })}
+              onChange={handleCountryChange}
               placeholder="Select country"
             />
           </div>
@@ -962,7 +1005,9 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
         {isSpecial ? (
           <div className="space-y-1">
             <p className="text-sm text-gray-500">{page.specialCourse?.title ?? "Price"}</p>
-            {page.specialCourse && specialPrice ? (
+            {page.specialCourse && specialPrice && !hasCountry ? (
+              <p className="text-sm text-gray-700">Select your country above to see the price.</p>
+            ) : page.specialCourse && specialPrice ? (
               specialPrice.amount > 0 ? (
                 <p className="text-2xl font-bold text-gray-900">
                   <LocalFirstPrice amount={specialPrice.amount} currency={specialPrice.currency} country={form.countryOfResidence} explain>
@@ -989,7 +1034,9 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
             {flowTreeLeaf ? (
               <div className="space-y-1">
                 <p className="text-sm font-medium text-gray-700">{flowTreeLeaf.name}</p>
-                {flowTreeQuote ? (
+                {!hasCountry ? (
+                  <p className="text-sm text-gray-700">Select your country above to see the price.</p>
+                ) : flowTreeQuote ? (
                   <>
                     <p className="text-2xl font-bold text-gray-900"><LocalFirstPrice amount={flowTreeQuote.amount} currency={flowTreeQuote.currency} country={form.countryOfResidence} explain>{formatMoney(flowTreeQuote.currency, flowTreeQuote.amount)}</LocalFirstPrice></p>
                   </>
@@ -1000,7 +1047,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
                 )}
               </div>
             ) : (
-              <p className="text-sm text-gray-700">Pick one below to see its price.</p>
+              <p className="text-sm text-gray-700">{hasCountry ? "Pick one below to see its price." : "Pick one below, and select your country above, to see its price."}</p>
             )}
             <div className="space-y-1.5">
               {canGoBackInTree && (
@@ -1025,6 +1072,8 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
             <p className="text-sm text-gray-500">Price</p>
             {needsCourseChoice ? (
               <p className="text-sm text-gray-700">Depends on the course you choose - shown before you pay.</p>
+            ) : !hasCountry ? (
+              <p className="text-sm text-gray-700">Select your country above to see the price.</p>
             ) : isLoading ? (
               <PriceSkeleton />
             ) : quote ? (
@@ -1034,7 +1083,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
             ) : priceError ? (
               <PriceError onRetry={handleRetryPrice} pageName={cohortName} />
             ) : (
-              <p className="text-2xl font-bold text-gray-900">Contact us</p>
+              <PriceSkeleton />
             )}
           </div>
         )}

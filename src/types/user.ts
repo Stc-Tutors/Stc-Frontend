@@ -81,6 +81,9 @@ export interface IUserLogin {
   password: string;
 }
 
+// Mirrors stcbe's SignupAgeBand: under 16, 16-17, 18 or older.
+export type StudentAgeBand = "PARENT_ONLY" | "NEEDS_CONSENT" | "ADULT";
+
 export interface IUserSignup {
   firstName: string;
   lastName: string;
@@ -93,6 +96,8 @@ export interface IUserSignup {
   ref?: string;
   // STUDENT signups: drives the under-16 / 16-17 / 18+ rules on the server.
   dateOfBirth?: string;
+  // Campaign pages (/go/<slug>) only: a learner registering themselves picks an age range instead of a birth date.
+  ageBand?: StudentAgeBand;
   parentEmail?: string;
   // Slug of the organisation storefront (/go/<slug>) the family signed up from - links the account to that organisation.
   organizationSlug?: string;

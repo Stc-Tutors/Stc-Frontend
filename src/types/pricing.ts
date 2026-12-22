@@ -15,6 +15,9 @@ export interface QuotePricingPayload {
   taxonomyNodeId?: string;
   // Overrides IP-detected country.
   country?: string;
+  // Where the family lives - picks the currency and any country-specific price, the same way the
+  // real charge does (stcbe prices an enrolment with residenceCountry = countryOfResidence).
+  residenceCountry?: string;
   // Overrides the currency implied by the resolved country.
   currency?: string;
   // The cohort this quote is for, if one's already fixed (e.g. a campaign

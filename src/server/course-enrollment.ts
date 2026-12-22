@@ -178,7 +178,8 @@ export async function EnrollViaCampaignPageAction(
   slug: string,
   data: {
     fullName: string;
-    dateOfBirth: string;
+    // A parent registering a child only - a learner registering themselves gave an age range at signup.
+    dateOfBirth?: string;
     gender?: string;
     countryOfResidence: string;
     primaryLanguage?: string;
