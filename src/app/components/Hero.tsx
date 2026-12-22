@@ -14,7 +14,7 @@ const DEFAULT_HERO: HeroContent = {
   body: "Unlock academic success, professional growth, and digital skills through expert-led tutoring, tech training, personal development, and career support, all delivered virtually at your convenience.",
   imageUrl: "/image/home/online-class-international.jpg",
   primaryButtonText: "Get Started",
-  primaryButtonLink: "/services",
+  primaryButtonLink: "/enroll",
   secondaryButtonText: "Login",
   secondaryButtonLink: "/auth/login",
 };

@@ -24,7 +24,7 @@ const DEFAULT_HEADER: HeaderContent = {
     ORG_SIGNUP_LINK,
   ],
   ctaText: "Get Started",
-  ctaLink: "/services",
+  ctaLink: "/enroll",
   loginText: "Login",
   loginLink: "/auth/login",
 };
