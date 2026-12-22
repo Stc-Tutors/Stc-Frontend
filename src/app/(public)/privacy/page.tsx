@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/app/components/Footer";
 import LegalDocument from "@/components/legal/LegalDocument";
-import { LEGAL_LAST_UPDATED, PRIVACY_INTRO, PRIVACY_SECTIONS } from "@/constants/legal-content";
+import { PRIVACY_LAST_UPDATED, PRIVACY_INTRO, PRIVACY_SECTIONS } from "@/constants/legal-content";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <LegalDocument
           title="Privacy Policy"
           intro={PRIVACY_INTRO}
-          lastUpdated={LEGAL_LAST_UPDATED}
+          lastUpdated={PRIVACY_LAST_UPDATED}
           sections={PRIVACY_SECTIONS}
           currentHref="/privacy"
         />

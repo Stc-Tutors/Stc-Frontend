@@ -12,6 +12,8 @@ export const TERMS_CONTENT_KEY = "terms-and-conditions";
 export const LEGAL_LAST_UPDATED = "17 December 2026";
 // The Cookie Policy changed on its own date (the referral code it now lists); the other legal pages keep LEGAL_LAST_UPDATED.
 export const COOKIE_LAST_UPDATED = "21 December 2026";
+// The Privacy Policy changed on its own date (optional learning needs now listed).
+export const PRIVACY_LAST_UPDATED = "22 December 2026";
 
 export interface LegalSection {
   id: string;
@@ -239,7 +241,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: ["We only ask for what we need. What we hold depends on how you use the Platform."],
     items: [
       "Account details: name, email address, phone number, country, and a password (stored only in scrambled form).",
-      "Parents and learners: for each child or learner, their name, date of birth, gender, country, nationality, main language, class or level, school, subjects, learning goals and schedule, and an optional profile photo. Parents give us their own contact details and, optionally, their occupation. We do not ask for identity numbers or health details for children.",
+      "Parents and learners: for each child or learner, their name, date of birth, gender, country, nationality, main language, class or level, school, subjects, learning goals and schedule, and an optional profile photo. Parents give us their own contact details and, optionally, their occupation. If you choose to, you can also tell us about any learning needs (such as extra time or a slower pace) so the tutor can adapt; this is optional, seen only by STC staff and the tutor matched with the learner, and you can ask us to change or remove it at any time. We do not ask for identity numbers or medical details for children.",
       "Tutors: profile and biography, qualifications, education and teaching history, certificates, availability, teaching setup, references, answers to our questionnaire, identity documents such as a government ID, a CV, an introduction video, and the bank or payout details we need to pay you.",
       "Lessons and learning: schedules, attendance and session times, assignments, marks, tests, feedback and reports, and lesson links.",
       "Live classes: when you join our online classroom, your name, camera and microphone are shared with the others in the class while it runs. If the tutor records a class (only where allowed, and with a visible notice), we keep the recording and may produce a written transcript and captions from it.",

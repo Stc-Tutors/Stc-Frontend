@@ -1119,8 +1119,12 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
 
           <div className="space-y-2">
             <Label htmlFor="specialNeeds">Anything Your Tutor Should Know? (optional)</Label>
+            <p id="specialNeeds-why" className="text-xs text-gray-500">
+              Optional. You can leave this blank. We only ask so your tutor can adapt how they teach (for example extra time, larger text or a slower pace). Only STC staff and the tutor matched with the learner see it, and you can ask us to change or remove it at any time.
+            </p>
             <Textarea
               id="specialNeeds"
+              aria-describedby="specialNeeds-why"
               value={serviceData.specialNeeds}
               onChange={(e) => setServiceData((prev) => ({ ...prev, specialNeeds: e.target.value }))}
               placeholder="Learning differences, accommodations, or anything else that helps your tutor teach effectively..."
@@ -1466,9 +1470,13 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="specialLearningNeeds">Special Learning Needs</Label>
+              <Label htmlFor="specialLearningNeeds">Special Learning Needs (optional)</Label>
+              <p id="specialLearningNeeds-why" className="text-xs text-gray-500">
+                Optional. You can leave this blank. We only ask so your tutor can adapt how they teach (for example extra time, larger text or a slower pace). Only STC staff and the tutor matched with the learner see it, and you can ask us to change or remove it at any time.
+              </p>
               <Textarea
                 id="specialLearningNeeds"
+                aria-describedby="specialLearningNeeds-why"
                 value={serviceData.examPreparationDetails.specialLearningNeeds ?? ""}
                 onChange={(e) =>
                   setServiceData((prev) => ({
