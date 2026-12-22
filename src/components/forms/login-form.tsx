@@ -71,10 +71,11 @@ export default function LoginForm() {
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     setUnverifiedEmail(null);
     setConsentPendingEmail(null);
+    // Anything without an "@" is a Student ID, whichever option is ticked - children often type their ID into the email box.
+    const identifier = data.identifier.trim();
+    const asStudentId = loginMethod === "studentId" || !identifier.includes("@");
     const [res, error] = await SigninAction(
-      loginMethod === "studentId"
-        ? { studentId: data.identifier, password: data.password }
-        : { email: data.identifier, password: data.password }
+      asStudentId ? { studentId: identifier.replace(/\s+/g, "").toUpperCase(), password: data.password } : { email: identifier, password: data.password }
     );
 
     if (res?.data) {
@@ -90,9 +91,10 @@ export default function LoginForm() {
         return;
       }
 
-      if (tutorApplicationStatus === "NEEDS_MORE_INFO" && statusToken && tutorApplicationId) {
+      // Any submitted application: the status page shows where it stands and lets them message the team.
+      if (statusToken && tutorApplicationId) {
         localStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify({ applicationId: tutorApplicationId, statusToken }));
-        ToastSuccess("Welcome back - our team needs a bit more from you.");
+        ToastSuccess(tutorApplicationStatus === "NEEDS_MORE_INFO" ? "Welcome back - our team needs a bit more from you." : "Welcome back - here's where your application stands.");
         router.push("/auth/tutor-application-status");
         return;
       }
@@ -184,7 +186,11 @@ export default function LoginForm() {
                 <FormControl>
                   <Input
                     {...field}
-                    type={loginMethod === "studentId" ? "text" : "email"}
+                    // Plain text either way, so a Student ID typed here isn't blocked by the browser's email check.
+                    type="text"
+                    inputMode={loginMethod === "studentId" ? "text" : "email"}
+                    autoCapitalize="none"
+                    spellCheck={false}
                     placeholder={loginMethod === "studentId" ? "e.g. STC-2026-0041" : "Enter your email"}
                   />
                 </FormControl>
