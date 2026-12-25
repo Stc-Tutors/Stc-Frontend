@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Award, Bell, BookOpen, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, MessageSquare, PieChart, Shuffle, UserRound, Users, UsersRound, X } from "lucide-react";
+import { Award, Bell, BookOpen, ClipboardCheck, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, MessageSquare, PieChart, Shuffle, UserRound, Users, UsersRound, X } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { UserRole } from "@/types/user";
 import type { OrgStaffPermission } from "@/types/organization";
@@ -17,7 +17,7 @@ import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import DisplayControls from "@/components/shared/display-controls";
 
 // need: "OWNER" = the owner only; a permission = the owner, or staff the owner gave it to; none = everyone.
-const links: { label: string; icon: typeof Home; href: string; need?: OrgStaffPermission | "OWNER" }[] = [
+const links: { label: string; icon: typeof Home; href: string; need?: OrgStaffPermission | "OWNER" | "HOD" }[] = [
   { label: "Overview", icon: Home, href: "/lms-home/org/dashboard" },
   { label: "Your page", icon: LayoutTemplate, href: "/lms-home/org/page-editor", need: "PAGE" },
   { label: "Pricing & share", icon: PieChart, href: "/lms-home/org/modules", need: "OWNER" },
@@ -27,6 +27,7 @@ const links: { label: string; icon: typeof Home; href: string; need?: OrgStaffPe
   { label: "Courses", icon: BookOpen, href: "/lms-home/org/courses", need: "COURSES" },
   { label: "Certificates", icon: Award, href: "/lms-home/org/certificates", need: "CERTIFICATES" },
   { label: "Allocations", icon: Shuffle, href: "/lms-home/org/allocations", need: "ALLOCATIONS" },
+  { label: "Department", icon: ClipboardCheck, href: "/lms-home/org/department", need: "HOD" },
   { label: "Messages", icon: MessageSquare, href: "/lms-home/org/messages", need: "MESSAGES" },
   { label: "Staff", icon: UsersRound, href: "/lms-home/org/staff", need: "OWNER" },
   { label: "Profile", icon: UserRound, href: "/lms-home/org/profile" },

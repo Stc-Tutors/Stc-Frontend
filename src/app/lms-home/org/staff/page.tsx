@@ -5,7 +5,7 @@ import { Loader2, Mail, Send, UserMinus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetOrgStaffAction, InviteOrgStaffAction, RemoveOrgStaffAction, RevokeOrgStaffInviteAction, SetOrgStaffPermissionsAction } from "@/server/organization";
+import { GetOrgStaffAction, GetOrgTutorsAction, InviteOrgStaffAction, RemoveOrgStaffAction, RevokeOrgStaffInviteAction, SetOrgStaffHodAction, SetOrgStaffPermissionsAction } from "@/server/organization";
 import { ORG_STAFF_PERMISSION_LABELS, type OrgStaffOverview, type OrgStaffPermission } from "@/types/organization";
 
 function PermissionPicker({ value, onChange, idPrefix }: { value: OrgStaffPermission[]; onChange: (v: OrgStaffPermission[]) => void; idPrefix: string }) {
@@ -36,6 +36,10 @@ export default function OrgStaffPage() {
   const [picked, setPicked] = useState<OrgStaffPermission[]>([]);
   const [sending, setSending] = useState(false);
   const [editing, setEditing] = useState<Record<string, OrgStaffPermission[]>>({});
+  // Head of department: which staff card has the tutor picker open, and the organisation's tutors to pick from.
+  const [hodFor, setHodFor] = useState<string | null>(null);
+  const [hodPick, setHodPick] = useState<string[]>([]);
+  const [tutors, setTutors] = useState<{ id: string; name: string }[]>([]);
 
   const load = useCallback(async () => {
     const [res, err] = await GetOrgStaffAction();
@@ -44,7 +48,20 @@ export default function OrgStaffPage() {
   }, []);
   useEffect(() => {
     queueMicrotask(() => void load());
+    queueMicrotask(async () => {
+      const [res] = await GetOrgTutorsAction();
+      if (res?.success) setTutors((res.data?.tutors ?? []).map((t) => ({ id: t.id, name: `${t.firstName} ${t.lastName}`.trim() })));
+    });
   }, [load]);
+
+  const saveHod = async (id: string) => {
+    const [res, err] = await SetOrgStaffHodAction(id, hodPick);
+    if (res?.success) {
+      ToastSuccess(hodPick.length ? "Head of department saved" : "No longer a head of department");
+      setHodFor(null);
+      void load();
+    } else ToastError(err || res?.message || "Could not save");
+  };
 
   const invite = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -149,6 +166,18 @@ export default function OrgStaffPage() {
                           Change access
                         </button>
                       )}
+                      {hodFor !== s.id && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setHodFor(s.id);
+                            setHodPick(s.hodTutorIds ?? []);
+                          }}
+                          className="font-medium text-[#0a7ac2] hover:underline"
+                        >
+                          Head of department
+                        </button>
+                      )}
                       <button type="button" onClick={() => void remove(s.id, name)} className="inline-flex items-center gap-1 text-red-600 hover:underline">
                         <UserMinus className="size-4" aria-hidden="true" /> Remove
                       </button>
@@ -172,6 +201,41 @@ export default function OrgStaffPage() {
                     </div>
                   ) : (
                     <p className="text-sm text-gray-600">May use: {s.permissions.map((p) => ORG_STAFF_PERMISSION_LABELS[p]?.label ?? p).join(", ")}</p>
+                  )}
+                  {!!s.hodTutorIds?.length && hodFor !== s.id && (
+                    <p className="text-sm text-gray-600">
+                      Head of department for: {s.hodTutorIds.map((id) => tutors.find((t) => t.id === id)?.name ?? "a tutor").join(", ")}
+                    </p>
+                  )}
+                  {hodFor === s.id && (
+                    <div className="space-y-3 rounded-xl bg-gray-50 p-3">
+                      <p className="text-sm font-medium">Tutors {s.firstName} oversees (Business plan and up)</p>
+                      {tutors.length === 0 ? (
+                        <p className="text-sm text-gray-500">You have no tutors yet.</p>
+                      ) : (
+                        <div className="grid gap-1.5 sm:grid-cols-2">
+                          {tutors.map((t) => (
+                            <label key={t.id} className="flex items-center gap-2 text-sm">
+                              <input
+                                type="checkbox"
+                                checked={hodPick.includes(t.id)}
+                                onChange={() => setHodPick((p) => (p.includes(t.id) ? p.filter((x) => x !== t.id) : [...p, t.id]))}
+                                className="size-4"
+                              />
+                              {t.name}
+                            </label>
+                          ))}
+                        </div>
+                      )}
+                      <div className="flex gap-3 text-sm">
+                        <button type="button" onClick={() => void saveHod(s.id)} className="rounded-full bg-[#1800ad] px-4 py-1.5 font-semibold text-white hover:bg-[#12008a]">
+                          Save
+                        </button>
+                        <button type="button" onClick={() => setHodFor(null)} className="text-gray-600 hover:underline">
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
                   )}
                 </li>
               );

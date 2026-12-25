@@ -34,6 +34,8 @@ export interface User {
   organization?: string;
   // ORG_STAFF only: OrgStaffPermission values.
   orgPermissions?: string[];
+  // ORG_STAFF head of department: the organisation tutors they oversee.
+  orgHodTutorIds?: string[];
   emailVerified?: boolean;
   phone?: string;
   address?: string;

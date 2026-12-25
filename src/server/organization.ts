@@ -5,6 +5,8 @@ import type {
   OrgAgreement,
   OrgBranding,
   OrgStaffInvite,
+  OrgHodTutorCard,
+  OrgHodProgressRow,
   OrgStaffOverview,
   OrgStaffPermission,
   OrgCourse,
@@ -29,6 +31,7 @@ import type {
   PublicOrgPage,
   ShareBreakdown,
 } from "@/types/organization";
+import type { Lesson } from "@/types/lesson";
 
 type Result<T> = Promise<[ApiResponse<T> | null, string | null]>;
 
@@ -233,4 +236,30 @@ export async function DescribeOrgStaffInviteAction(token: string): Result<{ orga
 
 export async function AcceptOrgStaffInviteAction(token: string, data: { firstName: string; lastName: string; password: string }): Result<{ email: string }> {
   return call(`/organizations/staff-invite/${encodeURIComponent(token)}`, "POST", data);
+}
+
+// ---- heads of department (and the owner, for all its tutors) ----
+
+export async function SetOrgStaffHodAction(userId: string, tutorIds: string[]): Result<{ id: string; hodTutorIds: string[] }> {
+  return call(`/organizations/me/staff/${encodeURIComponent(userId)}/hod`, "PUT", { tutorIds });
+}
+
+export async function GetOrgHodTutorsAction(): Result<OrgHodTutorCard[]> {
+  return call<OrgHodTutorCard[]>("/organizations/me/hod/tutors");
+}
+
+export async function GetOrgHodSessionsAction(bucket: "upcoming" | "ongoing" | "completed"): Result<Lesson[]> {
+  return call<Lesson[]>(`/organizations/me/hod/sessions?bucket=${bucket}`);
+}
+
+export async function GetOrgHodProgressAction(): Result<OrgHodProgressRow[]> {
+  return call<OrgHodProgressRow[]>("/organizations/me/hod/progress");
+}
+
+export async function ApproveOrgHodSessionAction(lessonId: string): Result<Lesson> {
+  return call<Lesson>(`/organizations/me/hod/sessions/${encodeURIComponent(lessonId)}/approve`, "PATCH");
+}
+
+export async function FlagOrgHodSessionAction(lessonId: string, reason: string): Result<Lesson> {
+  return call<Lesson>(`/organizations/me/hod/sessions/${encodeURIComponent(lessonId)}/flag`, "PATCH", { reason });
 }

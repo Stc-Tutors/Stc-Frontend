@@ -445,6 +445,8 @@ export interface OrgStaffMember {
   email: string;
   active: boolean;
   permissions: OrgStaffPermission[];
+  // Tutors this staff member oversees as head of department (empty = not an HOD).
+  hodTutorIds: string[];
   joinedAt: string;
 }
 
@@ -461,4 +463,27 @@ export interface OrgStaffOverview {
   permissions: OrgStaffPermission[];
   staff: OrgStaffMember[];
   invites: OrgStaffInvite[];
+}
+
+// ---- heads of department ----
+export interface OrgHodTutorCard {
+  id: string;
+  name: string;
+  courses: number;
+  learners: number;
+  upcomingClasses: number;
+  classesLast30Days: number;
+  sessionsToReview: number;
+}
+
+export interface OrgHodProgressRow {
+  courseEnrollmentId: string;
+  learnerName: string;
+  courseTitle: string;
+  tutorName: string;
+  status: string;
+  progressPercent: number;
+  attendanceRate: number | null;
+  classesMarked: number;
+  gradedScore: number | null;
 }
