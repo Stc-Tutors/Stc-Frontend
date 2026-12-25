@@ -84,6 +84,9 @@ export function CourseForm({
   const [language, setLanguage] = useState("");
   const [price, setPrice] = useState("");
   const [capacity, setCapacity] = useState("");
+  // Sent only when changed: deciding whether a course gives a certificate is for admins (an HOD saving other edits is unaffected).
+  const [certificate, setCertificate] = useState(false);
+  const [loadedCertificate, setLoadedCertificate] = useState(false);
   const [coverImageUrl, setCoverImageUrl] = useState("");
   const [languageOptions, setLanguageOptions] = useState<ITaxonomyOption[]>([]);
 
@@ -182,6 +185,8 @@ export function CourseForm({
         setLanguage(c.language);
         setPrice(String(c.price ?? ""));
         setCapacity(c.capacity ? String(c.capacity) : "");
+        setCertificate(!!c.certificateOnCompletion);
+        setLoadedCertificate(!!c.certificateOnCompletion);
         setCoverImageUrl(c.coverImageUrl ?? "");
         setTaxonomyNodeId(c.taxonomyNodeId ?? "");
         setIsLoadingCourse(false);
@@ -229,6 +234,7 @@ export function CourseForm({
       price: Number(price) || 0,
       capacity: capacity ? Number(capacity) : undefined,
       coverImageUrl: coverImageUrl.trim() || undefined,
+      ...(certificate !== loadedCertificate ? { certificateOnCompletion: certificate } : {}),
     };
 
     const [resultRes, resultError] = isEditMode
@@ -349,6 +355,13 @@ export function CourseForm({
           <Input type="number" min={0} placeholder="Price" value={price} onChange={(e) => setPrice(e.target.value)} />
           <Input type="number" min={1} placeholder="Capacity (optional)" value={capacity} onChange={(e) => setCapacity(e.target.value)} />
         </div>
+        <label className="flex items-start gap-3 rounded-lg border p-3 text-sm">
+          <input type="checkbox" checked={certificate} onChange={(e) => setCertificate(e.target.checked)} className="mt-0.5 size-4" />
+          <span>
+            <span className="font-medium">Gives a certificate of completion</span>
+            <span className="block text-gray-500">The tutor issues it to each learner who finishes. A whole service can also be switched on in the service catalogue.</span>
+          </span>
+        </label>
         <GoogleDriveEmbed value={coverImageUrl} onChange={setCoverImageUrl} label="Cover Image URL (optional, Google Drive share link)" />
       </div>
 

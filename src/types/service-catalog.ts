@@ -73,6 +73,8 @@ export interface IService {
   // service can be given one via the admin Service workspace.
   taxonomyStages: ITaxonomyStage[];
   description?: string;
+  // Learners who finish a course under this service get a certificate of completion.
+  certificateOnCompletion?: boolean;
   status: ServiceCatalogStatus;
   createdAt: string;
   updatedAt: string;
@@ -222,6 +224,8 @@ export interface CreateServiceDto {
   // attach directly to the service with no taxonomyNodeId.
   taxonomyStages?: ITaxonomyStage[];
   description?: string;
+  // Learners who finish a course under this service get a certificate of completion.
+  certificateOnCompletion?: boolean;
   status?: ServiceCatalogStatus;
 }
 

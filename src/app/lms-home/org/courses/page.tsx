@@ -64,6 +64,7 @@ interface FormState {
   countryPrices: PriceRow[];
   capacity: string;
   defaultDeliveryMode: OrgCourseDeliveryMode;
+  certificate: boolean;
   outline: string;
   outcomes: string;
   audience: string;
@@ -87,6 +88,7 @@ function formFrom(c?: OrgCourse, defaultCurrency = "NGN"): FormState {
     countryPrices: (c?.countryPrices ?? []).map((p) => ({ country: p.country, currency: p.currency, amount: String(p.amount) })),
     capacity: c?.capacity ? String(c.capacity) : "",
     defaultDeliveryMode: c?.defaultDeliveryMode ?? "LIVEKIT",
+    certificate: !!c?.certificateOnCompletion,
     outline: (c?.curriculumOutline ?? []).map((l) => l.title).join("\n"),
     outcomes: toLines(c?.learningOutcomes),
     audience: toLines(c?.targetAudience),
@@ -130,6 +132,7 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
       countryPrices: f.countryPrices.map((p) => ({ country: p.country, currency: p.currency, amount: Number(p.amount) })),
       capacity: f.capacity ? Number(f.capacity) : null,
       defaultDeliveryMode: f.defaultDeliveryMode,
+      certificateOnCompletion: f.certificate,
       curriculumOutline: fromLines(f.outline).map((title) => ({ title })),
       learningOutcomes: fromLines(f.outcomes),
       targetAudience: fromLines(f.audience),
@@ -322,6 +325,13 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
           <Label htmlFor="oc-cap">Class size (optional)</Label>
           <Input id="oc-cap" type="number" min={1} value={f.capacity} onChange={(e) => set("capacity", e.target.value)} />
         </div>
+        <label className="flex items-start gap-3 rounded-lg border p-3 text-sm sm:col-span-2">
+          <input type="checkbox" checked={f.certificate} onChange={(e) => set("certificate", e.target.checked)} className="mt-0.5 size-4" />
+          <span>
+            <span className="font-medium">Gives a certificate of completion</span>
+            <span className="block text-gray-500">You or your tutor issue it to each learner who finishes (Certificates in your menu). It names your organisation, and carries your logo with co-branded certificates.</span>
+          </span>
+        </label>
         <div className="space-y-1.5">
           <Label htmlFor="oc-lang">Language</Label>
           <select id="oc-lang" className="w-full rounded-md border px-3 py-2 text-sm" value={f.language} onChange={(e) => set("language", e.target.value)}>

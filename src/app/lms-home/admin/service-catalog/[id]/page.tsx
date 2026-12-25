@@ -96,6 +96,7 @@ function ServiceWorkspacePageInner() {
       selectionMode: res.data.selectionMode,
       taxonomyStages: res.data.taxonomyStages ? [...res.data.taxonomyStages] : [],
       description: res.data.description ?? "",
+      certificateOnCompletion: !!res.data.certificateOnCompletion,
       status: res.data.status,
     });
 
@@ -331,6 +332,18 @@ function ServiceWorkspacePageInner() {
                   onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                 />
               </div>
+              <label className="flex items-start gap-3 rounded-md border p-3 text-sm md:col-span-2">
+                <input
+                  type="checkbox"
+                  checked={!!form.certificateOnCompletion}
+                  onChange={(e) => setForm((p) => ({ ...p, certificateOnCompletion: e.target.checked }))}
+                  className="mt-0.5 size-4"
+                />
+                <span>
+                  <span className="font-medium">Gives a certificate of completion</span>
+                  <span className="block text-gray-500">Every course under this service gives one (for example Tech for Kids or Digital Skills). The learner&apos;s tutor issues it when they finish.</span>
+                </span>
+              </label>
             </div>
 
             <p className="text-sm text-gray-500 border border-dashed border-gray-200 rounded-md px-3 py-3">

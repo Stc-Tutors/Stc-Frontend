@@ -35,6 +35,7 @@ import {
   Star,
   CalendarDays,
   ClipboardList,
+  Award,
 } from "lucide-react";
 import BrandLogo from "@/components/shared/BrandLogo";
 import LogoutButton from "@/components/shared/LogoutButton";
@@ -66,6 +67,7 @@ const sidebarLinks = [
   { label: "Refer & Earn", icon: Gift, href: "/lms-home/tutor/refer-earn" },
   { label: "Analytics", icon: BarChart2, href: "/lms-home/tutor/analytics" },
   { label: "Resources", icon: FolderUp, href: "/lms-home/tutor/resources" },
+  { label: "Certificates", icon: Award, href: "/lms-home/tutor/certificates" },
   { label: "Profile", icon: FileUser, href: "/lms-home/tutor/profile-details" },
   // Support is the complaints/help centre, as it is for parents and students. It used to open Messages (already
   // listed above) with a separate "Complaints" entry beside it.

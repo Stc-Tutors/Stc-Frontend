@@ -46,6 +46,7 @@ import {
   Star,
   CalendarDays,
   PlayCircle,
+  Award,
 } from "lucide-react";
 import BrandLogo from "@/components/shared/BrandLogo";
 import LogoutButton from "@/components/shared/LogoutButton";
@@ -198,6 +199,7 @@ const sidebarLinks: {
     href: "/lms-home/admin/resources",
     permission: AdminPermission.APPROVE_RESOURCES,
   },
+  { label: "Certificates", icon: Award, href: "/lms-home/admin/certificates", permission: AdminPermission.APPROVE_RESOURCES },
   {
     label: "Assignments",
     icon: FileCheck2,

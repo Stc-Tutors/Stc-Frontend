@@ -34,6 +34,7 @@ import {
   Wallet,
   ShoppingBag,
   Hourglass,
+  Award,
 } from "lucide-react";
 import BrandLogo from "@/components/shared/BrandLogo";
 import OrgBrandStrip from "@/components/org/OrgBrandStrip";
@@ -65,6 +66,7 @@ const sidebarLinks = [
   { label: "Classroom", icon: Users, href: "/lms-home/student/classroom" },
   { label: "Hours & Reports", icon: Hourglass, href: "/lms-home/student/hours" },
   { label: "Resources", icon: FolderOpen, href: "/lms-home/student/resources" },
+  { label: "Certificates", icon: Award, href: "/lms-home/student/certificates" },
   { label: "Video Courses", icon: PlayCircle, href: "/lms-home/student/video-courses" },
   { label: "Messages", icon: MessageSquare, href: "/lms-home/student/messages" },
   { label: "Exams", icon: ClipboardList, href: "/lms-home/student/exams" },

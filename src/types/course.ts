@@ -26,6 +26,8 @@ export interface CourseTutor {
 
 export interface Course {
   id: string;
+  // Learners who finish get a certificate of completion.
+  certificateOnCompletion?: boolean;
   title: string;
   subtitle?: string;
   description: string;

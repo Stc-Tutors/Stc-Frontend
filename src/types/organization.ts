@@ -396,6 +396,8 @@ export interface OrgCourseFields {
   countryPrices?: OrgCountryPrice[];
   capacity?: number | null;
   defaultDeliveryMode?: OrgCourseDeliveryMode;
+  // Learners who finish get a joint STC + organisation certificate of completion.
+  certificateOnCompletion?: boolean;
   curriculumOutline?: { title: string; description?: string }[];
   learningOutcomes?: string[];
   targetAudience?: string[];
