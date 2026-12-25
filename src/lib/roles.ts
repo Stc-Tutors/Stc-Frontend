@@ -26,4 +26,5 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   [UserRole.SUPER_ADMIN]: "Super Admin",
   [UserRole.ALMIGHTY_ADMIN]: "Almighty Admin",
   [UserRole.ORG_OWNER]: "Organisation",
+  [UserRole.ORG_STAFF]: "Organisation staff",
 };

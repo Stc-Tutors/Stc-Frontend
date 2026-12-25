@@ -3,7 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Award, Bell, BookOpen, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, PieChart, Shuffle, UserRound, Users, X } from "lucide-react";
+import { Award, Bell, BookOpen, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, PieChart, Shuffle, UserRound, Users, UsersRound, X } from "lucide-react";
+import { useUser } from "@/contexts/user-context";
+import { UserRole } from "@/types/user";
+import type { OrgStaffPermission } from "@/types/organization";
+import { canOpen } from "@/components/org/org-access";
 import BrandLogo from "@/components/shared/BrandLogo";
 import OrgBrandStrip from "@/components/org/OrgBrandStrip";
 import { brandActiveStyle, useOrgBranding } from "@/components/org/useOrgBranding";
@@ -12,24 +16,29 @@ import NotificationBell from "@/components/notification-bell";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import DisplayControls from "@/components/shared/display-controls";
 
-const links = [
+// need: "OWNER" = the owner only; a permission = the owner, or staff the owner gave it to; none = everyone.
+const links: { label: string; icon: typeof Home; href: string; need?: OrgStaffPermission | "OWNER" }[] = [
   { label: "Overview", icon: Home, href: "/lms-home/org/dashboard" },
-  { label: "Your page", icon: LayoutTemplate, href: "/lms-home/org/page-editor" },
-  { label: "Pricing & share", icon: PieChart, href: "/lms-home/org/modules" },
-  { label: "Statements", icon: FileText, href: "/lms-home/org/statement" },
-  { label: "Learners", icon: Users, href: "/lms-home/org/learners" },
-  { label: "Tutors", icon: GraduationCap, href: "/lms-home/org/tutors" },
-  { label: "Courses", icon: BookOpen, href: "/lms-home/org/courses" },
-  { label: "Certificates", icon: Award, href: "/lms-home/org/certificates" },
-  { label: "Allocations", icon: Shuffle, href: "/lms-home/org/allocations" },
+  { label: "Your page", icon: LayoutTemplate, href: "/lms-home/org/page-editor", need: "PAGE" },
+  { label: "Pricing & share", icon: PieChart, href: "/lms-home/org/modules", need: "OWNER" },
+  { label: "Statements", icon: FileText, href: "/lms-home/org/statement", need: "STATEMENTS" },
+  { label: "Learners", icon: Users, href: "/lms-home/org/learners", need: "LEARNERS" },
+  { label: "Tutors", icon: GraduationCap, href: "/lms-home/org/tutors", need: "TUTORS" },
+  { label: "Courses", icon: BookOpen, href: "/lms-home/org/courses", need: "COURSES" },
+  { label: "Certificates", icon: Award, href: "/lms-home/org/certificates", need: "CERTIFICATES" },
+  { label: "Allocations", icon: Shuffle, href: "/lms-home/org/allocations", need: "ALLOCATIONS" },
+  { label: "Staff", icon: UsersRound, href: "/lms-home/org/staff", need: "OWNER" },
   { label: "Profile", icon: UserRound, href: "/lms-home/org/profile" },
   { label: "Notifications", icon: Bell, href: "/lms-home/org/notification" },
 ];
 
-// Dashboard for an organisation / independent tutor running their own tutoring service on STC (UserRole.ORG_OWNER).
+
+// Dashboard for an organisation / independent tutor running their own tutoring service on STC (UserRole.ORG_OWNER), and
+// for its staff (UserRole.ORG_STAFF), who see only what the owner gave them.
 export default function OrgLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const orgBranding = useOrgBranding();
+  const { user } = useUser();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     queueMicrotask(() => setOpen(false));
@@ -51,7 +60,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
           <nav className="space-y-1 p-4">
-            {links.map(({ label, icon: Icon, href }) => (
+            {links.filter((l) => canOpen(user, l.need)).map(({ label, icon: Icon, href }) => (
               <Link
                 key={href}
                 href={href}
@@ -80,7 +89,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
           <button aria-label="Open menu" className="rounded-md p-2 hover:bg-blue-100 lg:hidden" onClick={() => setOpen(true)}>
             <Menu className="size-6 text-gray-700" />
           </button>
-          <span className="hidden font-semibold text-gray-700 lg:block">Your tutoring service</span>
+          <span className="hidden font-semibold text-gray-700 lg:block">{user?.role === UserRole.ORG_STAFF ? "Organisation staff" : "Your tutoring service"}</span>
           <div className="flex items-center gap-2">
             <NotificationBell viewAllHref="/lms-home/org/notification" />
             <DisplayControls />

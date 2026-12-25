@@ -6,9 +6,14 @@ import { useMyOrganization } from "@/components/org/useMyOrganization";
 import OrgStatusBanner from "@/components/org/OrgStatusBanner";
 import OrgAgreementCard from "@/components/org/OrgAgreementCard";
 import OrgLeaveNotice from "@/components/org/OrgLeaveNotice";
+import { useUser } from "@/contexts/user-context";
+import { canOpen, isOrgOwner } from "@/components/org/org-access";
 
 export default function OrgDashboardPage() {
   const { data, error, loading, reload } = useMyOrganization();
+  const { user } = useUser();
+  const owner = isOrgOwner(user);
+  const seesMoney = canOpen(user, "STATEMENTS");
   if (loading && !data) return <Loader2 className="mx-auto mt-20 size-8 animate-spin text-gray-400" aria-label="Loading" />;
   if (error || !data) return <p className="text-red-600">{error}</p>;
   const { organization: org, currentShare, pendingContent, pendingModules, history } = data;
@@ -29,12 +34,13 @@ export default function OrgDashboardPage() {
 
       <OrgStatusBanner org={org} />
 
-      <OrgAgreementCard inForceId={org.agreement} modules={data.settings.modules} onChanged={reload} />
+      {/* Agreements and leaving STC are the owner's alone (their API is owner-only). */}
+      {owner && <OrgAgreementCard inForceId={org.agreement} modules={data.settings.modules} onChanged={reload} />}
 
-      <OrgLeaveNotice org={org} onChanged={reload} />
+      {owner && <OrgLeaveNotice org={org} onChanged={reload} />}
 
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">
+        {seesMoney && <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">
           {data.pricing?.model === "FLAT_PLAN" && !org.agreement ? (
             <>
               <p className="text-sm text-white/75">Monthly plan · you keep</p>
@@ -67,8 +73,8 @@ export default function OrgDashboardPage() {
             Marketplace: your families can buy{" "}
             {{ ORG_ONLY: "only your own tutors' courses", STC_ONLY: "only STC's courses", BOTH: "your tutors' courses and STC's" }[org.marketplaceScope ?? "ORG_ONLY"]}. STC sets this - ask us to change it.
           </p>
-        </div>
-        <div className="space-y-3 rounded-2xl border bg-white p-6 md:col-span-2">
+        </div>}
+        <div className={`space-y-3 rounded-2xl border bg-white p-6 ${seesMoney ? "md:col-span-2" : "md:col-span-3"}`}>
           <h2 className="font-semibold text-gray-900">Waiting for STC</h2>
           {!pendingContent && !pendingModules && <p className="text-sm text-gray-500">Nothing waiting for review.</p>}
           {pendingContent && (
@@ -79,7 +85,7 @@ export default function OrgDashboardPage() {
               <ArrowRight className="size-4 text-gray-400" aria-hidden="true" />
             </Link>
           )}
-          {pendingModules && (
+          {pendingModules && owner && (
             <Link href="/lms-home/org/modules" className="flex items-center justify-between rounded-lg border p-3 hover:bg-gray-50">
               <span className="flex items-center gap-2 text-sm">
                 <PieChart className="size-4 text-amber-600" aria-hidden="true" /> Module change: STC&apos;s share {org.stcSharePercent}% → {String((pendingModules.proposed as { stcSharePercent?: number }).stcSharePercent)}%
@@ -97,7 +103,9 @@ export default function OrgDashboardPage() {
             ? { href: "/lms-home/org/modules", icon: PieChart, title: "Pricing & share", text: "How you pay STC, your plan and its invoices." }
             : { href: "/lms-home/org/modules", icon: PieChart, title: "Choose modules", text: "Pick what you want from STC and see your share update." },
           { href: "/lms-home/org/statement", icon: FileText, title: "Monthly statement", text: "What your families paid and how it splits." },
-        ].map(({ href, icon: Icon, title, text }) => (
+        ]
+          .filter((card) => canOpen(user, card.href.endsWith("/page-editor") ? "PAGE" : card.href.endsWith("/statement") ? "STATEMENTS" : "OWNER"))
+          .map(({ href, icon: Icon, title, text }) => (
           <Link key={href} href={href} className="group rounded-2xl border bg-white p-5 transition-shadow hover:shadow-md">
             <Icon className="mb-3 size-6 text-[#1c2574]" aria-hidden="true" />
             <p className="font-semibold text-gray-900">{title}</p>

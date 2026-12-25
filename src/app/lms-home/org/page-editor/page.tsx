@@ -14,6 +14,8 @@ import OrgStatusBanner from "@/components/org/OrgStatusBanner";
 import OrgStorefront from "@/components/org/OrgStorefront";
 import { CONTENT_LABELS, changedFields } from "@/components/org/content-fields";
 import { HEADING_FONTS } from "@/components/org/fonts";
+import { useUser } from "@/contexts/user-context";
+import { isOrgOwner } from "@/components/org/org-access";
 import type { OrgCornerStyle, OrgFaq, OrgLandingContent, OrgLandingItem, OrgTestimonial } from "@/types/organization";
 
 const CORNER_OPTIONS: { key: OrgCornerStyle; label: string; shape: string }[] = [
@@ -24,7 +26,7 @@ const CORNER_OPTIONS: { key: OrgCornerStyle; label: string; shape: string }[] = 
 
 // Shown wherever branding is edited or previewed while the organisation does not have the module: what it has set is kept,
 // but visitors, families and emails see STC's look until the module is added.
-function BrandingModuleNotice() {
+function BrandingModuleNotice({ owner }: { owner: boolean }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
       <span className="flex items-start gap-2">
@@ -34,9 +36,13 @@ function BrandingModuleNotice() {
           see STC&apos;s look until you add the <strong>Your own branding</strong> module.
         </span>
       </span>
-      <Link href="/lms-home/org/modules" className="font-medium underline underline-offset-2 hover:no-underline">
-        Add the module
-      </Link>
+      {owner ? (
+        <Link href="/lms-home/org/modules" className="font-medium underline underline-offset-2 hover:no-underline">
+          Add the module
+        </Link>
+      ) : (
+        <span className="font-medium">Ask the owner to add it</span>
+      )}
     </div>
   );
 }
@@ -90,6 +96,7 @@ function ImageField({ label, value, onChange }: { label: string; value?: string;
 
 export default function OrgPageEditor() {
   const { data, error, loading, reload } = useMyOrganization();
+  const { user } = useUser();
   const [draft, setDraft] = useState<OrgLandingContent>({});
   const [showPreview, setShowPreview] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -210,7 +217,7 @@ export default function OrgPageEditor() {
       </div>
 
       <OrgStatusBanner org={data.organization} />
-      {!hasBranding && <BrandingModuleNotice />}
+      {!hasBranding && <BrandingModuleNotice owner={isOrgOwner(user)} />}
 
       {data.pendingContent && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">

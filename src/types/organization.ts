@@ -423,3 +423,42 @@ export interface OrgBranding {
   headingFont?: OrgHeadingFont;
   cornerStyle?: OrgCornerStyle;
 }
+
+// ---- organisation staff (ORG_STAFF) ----
+export type OrgStaffPermission = "PAGE" | "COURSES" | "TUTORS" | "ALLOCATIONS" | "LEARNERS" | "STATEMENTS" | "CERTIFICATES" | "MESSAGES";
+
+export const ORG_STAFF_PERMISSION_LABELS: Record<OrgStaffPermission, { label: string; hint: string }> = {
+  PAGE: { label: "Your page", hint: "Edit the page and send changes to STC" },
+  COURSES: { label: "Courses", hint: "Create and edit your courses" },
+  TUTORS: { label: "Tutors", hint: "Invite tutors and approve their applications" },
+  ALLOCATIONS: { label: "Allocations", hint: "Match families with your tutors" },
+  LEARNERS: { label: "Learners", hint: "See your families and their contact details" },
+  STATEMENTS: { label: "Statements", hint: "See payments and your share" },
+  CERTIFICATES: { label: "Certificates", hint: "Issue certificates of completion" },
+  MESSAGES: { label: "Messages", hint: "Message your families and tutors" },
+};
+
+export interface OrgStaffMember {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  active: boolean;
+  permissions: OrgStaffPermission[];
+  joinedAt: string;
+}
+
+export interface OrgStaffInvite {
+  id: string;
+  email: string;
+  firstName?: string;
+  permissions: OrgStaffPermission[];
+  expiresAt: string;
+  createdAt: string;
+}
+
+export interface OrgStaffOverview {
+  permissions: OrgStaffPermission[];
+  staff: OrgStaffMember[];
+  invites: OrgStaffInvite[];
+}

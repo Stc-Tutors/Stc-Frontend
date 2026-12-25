@@ -9,6 +9,8 @@ export enum UserRole {
   ALMIGHTY_ADMIN = "ALMIGHTY_ADMIN",
   // Runs their own tutoring service on STC (organisation or individual) - dashboard at /lms-home/org.
   ORG_OWNER = "ORG_OWNER",
+  // An organisation's staff member - uses the parts of /lms-home/org the owner ticked (orgPermissions).
+  ORG_STAFF = "ORG_STAFF",
 }
 
 export enum UserStatus {
@@ -30,6 +32,8 @@ export interface User {
   status?: UserStatus;
   // The organisation storefront this account belongs to (its owner, one of its tutors, or a family that joined from its page).
   organization?: string;
+  // ORG_STAFF only: OrgStaffPermission values.
+  orgPermissions?: string[];
   emailVerified?: boolean;
   phone?: string;
   address?: string;

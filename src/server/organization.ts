@@ -4,6 +4,9 @@ import fetchAPI, { type ApiResponse } from "@/lib/fetch";
 import type {
   OrgAgreement,
   OrgBranding,
+  OrgStaffInvite,
+  OrgStaffOverview,
+  OrgStaffPermission,
   OrgCourse,
   OrgCourseFields,
   MyOrganization,
@@ -200,4 +203,34 @@ export async function WithdrawOrgCourseRevisionAction(id: string): Result<OrgCou
 
 export async function ArchiveOrgCourseAction(id: string): Result<OrgCourse> {
   return call(`/organizations/me/courses/${encodeURIComponent(id)}/archive`, "PATCH");
+}
+
+// ---- staff (owner manages; the invited person accepts from the emailed link) ----
+
+export async function GetOrgStaffAction(): Result<OrgStaffOverview> {
+  return call<OrgStaffOverview>("/organizations/me/staff");
+}
+
+export async function InviteOrgStaffAction(email: string, firstName: string | undefined, permissions: OrgStaffPermission[]): Result<OrgStaffInvite> {
+  return call<OrgStaffInvite>("/organizations/me/staff/invites", "POST", { email, ...(firstName ? { firstName } : {}), permissions });
+}
+
+export async function RevokeOrgStaffInviteAction(id: string): Result<OrgStaffInvite> {
+  return call<OrgStaffInvite>(`/organizations/me/staff/invites/${encodeURIComponent(id)}/revoke`, "PATCH");
+}
+
+export async function SetOrgStaffPermissionsAction(userId: string, permissions: OrgStaffPermission[]): Result<{ id: string; permissions: OrgStaffPermission[] }> {
+  return call(`/organizations/me/staff/${encodeURIComponent(userId)}/permissions`, "PUT", { permissions });
+}
+
+export async function RemoveOrgStaffAction(userId: string): Result<{ id: string; active: boolean }> {
+  return call(`/organizations/me/staff/${encodeURIComponent(userId)}`, "DELETE");
+}
+
+export async function DescribeOrgStaffInviteAction(token: string): Result<{ organizationName: string; email: string; firstName?: string; permissions: OrgStaffPermission[] }> {
+  return call(`/organizations/staff-invite/${encodeURIComponent(token)}`);
+}
+
+export async function AcceptOrgStaffInviteAction(token: string, data: { firstName: string; lastName: string; password: string }): Result<{ email: string }> {
+  return call(`/organizations/staff-invite/${encodeURIComponent(token)}`, "POST", data);
 }

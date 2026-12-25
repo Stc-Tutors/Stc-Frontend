@@ -22,7 +22,7 @@ const ROLE_SECTION_PREFIX: Record<string, UserRole[]> = {
   "/lms-home/student": [UserRole.STUDENT],
   "/lms-home/tutor": [UserRole.TUTOR],
   "/lms-home/parent": [UserRole.PARENT],
-  "/lms-home/org": [UserRole.ORG_OWNER],
+  "/lms-home/org": [UserRole.ORG_OWNER, UserRole.ORG_STAFF],
   // UserRole.HOD included so a legacy dedicated-HOD account (no Tutor/Admin
   // base role) can reach its own ROLE_DASHBOARD target below instead of
   // redirect-looping against this very prefix.
@@ -41,6 +41,7 @@ const ROLE_DASHBOARD: Record<UserRole, string> = {
   [UserRole.SUPER_ADMIN]: "/lms-home/admin/dashboard",
   [UserRole.ALMIGHTY_ADMIN]: "/lms-home/admin/dashboard",
   [UserRole.ORG_OWNER]: "/lms-home/org/dashboard",
+  [UserRole.ORG_STAFF]: "/lms-home/org/dashboard",
 };
 
 // role's section base, e.g. "/lms-home/student" - every ROLE_DASHBOARD entry

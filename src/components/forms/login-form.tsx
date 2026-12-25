@@ -44,6 +44,7 @@ const ROLE_DASHBOARD: Record<UserRole, string> = {
   [UserRole.SUPER_ADMIN]: "/lms-home/admin/dashboard",
   [UserRole.ALMIGHTY_ADMIN]: "/lms-home/admin/dashboard",
   [UserRole.ORG_OWNER]: "/lms-home/org/dashboard",
+  [UserRole.ORG_STAFF]: "/lms-home/org/dashboard",
 };
 
 export default function LoginForm() {
