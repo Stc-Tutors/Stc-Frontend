@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Award, Bell, BookOpen, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, PieChart, Shuffle, UserRound, Users, UsersRound, X } from "lucide-react";
+import { Award, Bell, BookOpen, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, MessageSquare, PieChart, Shuffle, UserRound, Users, UsersRound, X } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { UserRole } from "@/types/user";
 import type { OrgStaffPermission } from "@/types/organization";
@@ -27,6 +27,7 @@ const links: { label: string; icon: typeof Home; href: string; need?: OrgStaffPe
   { label: "Courses", icon: BookOpen, href: "/lms-home/org/courses", need: "COURSES" },
   { label: "Certificates", icon: Award, href: "/lms-home/org/certificates", need: "CERTIFICATES" },
   { label: "Allocations", icon: Shuffle, href: "/lms-home/org/allocations", need: "ALLOCATIONS" },
+  { label: "Messages", icon: MessageSquare, href: "/lms-home/org/messages", need: "MESSAGES" },
   { label: "Staff", icon: UsersRound, href: "/lms-home/org/staff", need: "OWNER" },
   { label: "Profile", icon: UserRound, href: "/lms-home/org/profile" },
   { label: "Notifications", icon: Bell, href: "/lms-home/org/notification" },
