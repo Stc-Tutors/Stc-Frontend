@@ -28,6 +28,9 @@ export interface Complaint {
   status: ComplaintStatus;
   assignedTo?: string;
   resolutionNotes?: string;
+  // From an organisation with the Priority support module - listed first.
+  prioritySupport?: boolean;
+  organizationName?: string;
   resolvedBy?: string;
   resolvedAt?: string;
   createdAt: string;
