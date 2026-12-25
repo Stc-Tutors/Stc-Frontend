@@ -268,3 +268,21 @@ export async function FlagOrgHodSessionAction(lessonId: string, reason: string):
 export async function SetOrgMeetingLinkAction(subjectEnrollmentId: string, meetingUrl: string): Result<unknown> {
   return call(`/organizations/me/allocations/${encodeURIComponent(subjectEnrollmentId)}/meeting-link`, "PATCH", { meetingUrl });
 }
+
+// ---- revenue share (public), directory (public), in-app usage and recordings (organisation) ----
+
+export async function GetPublicRevenueShareAction(): Result<import("@/types/organization").PublicRevenueShare> {
+  return call("/organizations/revenue-share");
+}
+
+export async function GetOrgDirectoryAction(): Result<import("@/types/organization").OrgDirectoryEntry[]> {
+  return call("/organizations/directory");
+}
+
+export async function GetMyOrgUsageAction(month?: string): Result<import("@/types/organization").OrgUsageLog> {
+  return call(`/organizations/me/usage${month ? `?month=${month}` : ""}`);
+}
+
+export async function GetMyOrgRecordingsAction(): Result<{ since: string; recordings: import("@/types/organization").OrgRecordingRow[] }> {
+  return call("/organizations/me/recordings");
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ExternalLink, FileText, LayoutTemplate, Loader2, PieChart } from "lucide-react";
+import { ArrowRight, ExternalLink, FileText, LayoutTemplate, Loader2, MessageSquare, PieChart } from "lucide-react";
 import { useMyOrganization } from "@/components/org/useMyOrganization";
 import OrgStatusBanner from "@/components/org/OrgStatusBanner";
 import OrgAgreementCard from "@/components/org/OrgAgreementCard";
@@ -38,6 +38,34 @@ export default function OrgDashboardPage() {
       {owner && <OrgAgreementCard inForceId={org.agreement} modules={data.settings.modules} onChanged={reload} />}
 
       {owner && <OrgLeaveNotice org={org} onChanged={reload} />}
+
+      {(data.accountManager || org.activeModules.length > 0) && (
+        <div className="grid gap-4 md:grid-cols-3">
+          {data.accountManager && (
+            <div className="rounded-2xl border bg-white p-5">
+              <p className="text-sm text-gray-500">Your STC account manager</p>
+              <p className="mt-1 text-lg font-semibold text-gray-900">{data.accountManager.name}</p>
+              <Link href="/lms-home/org/messages" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#1800ad] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#12008a]">
+                <MessageSquare className="size-4" aria-hidden="true" /> Message
+              </Link>
+            </div>
+          )}
+          {org.activeModules.length > 0 && (
+            <div className={`rounded-2xl border bg-white p-5 ${data.accountManager ? "md:col-span-2" : "md:col-span-3"}`}>
+              <p className="font-semibold text-gray-900">What you have from STC</p>
+              <p className="text-xs text-gray-500">Each is switched on from the date shown.</p>
+              <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
+                {org.activeModules.map((k) => (
+                  <li key={k} className="flex justify-between gap-3 rounded-md bg-gray-50 px-3 py-1.5">
+                    <span>{data.settings.modules.find((m) => m.key === k)?.label ?? k}</span>
+                    <span className="text-gray-500">{org.moduleSince?.[k] ? new Date(org.moduleSince[k]!).toLocaleDateString() : ""}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="grid gap-4 md:grid-cols-3">
         {seesMoney && <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Award, Bell, BookOpen, ClipboardCheck, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, MessageSquare, PieChart, Shuffle, UserRound, Users, UsersRound, X } from "lucide-react";
+import { Award, Bell, BookOpen, ClipboardCheck, Film, MonitorPlay, FileText, GraduationCap, Home, LayoutTemplate, LogOut, Menu, MessageSquare, PieChart, Shuffle, UserRound, Users, UsersRound, X } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { UserRole } from "@/types/user";
 import type { OrgStaffPermission } from "@/types/organization";
@@ -22,6 +22,8 @@ const links: { label: string; icon: typeof Home; href: string; need?: OrgStaffPe
   { label: "Your page", icon: LayoutTemplate, href: "/lms-home/org/page-editor", need: "PAGE" },
   { label: "Pricing & share", icon: PieChart, href: "/lms-home/org/modules", need: "OWNER" },
   { label: "Statements", icon: FileText, href: "/lms-home/org/statement", need: "STATEMENTS" },
+  { label: "In-app classroom", icon: MonitorPlay, href: "/lms-home/org/usage", need: "STATEMENTS" },
+  { label: "Recordings", icon: Film, href: "/lms-home/org/recordings", need: "RECORDINGS" },
   { label: "Learners", icon: Users, href: "/lms-home/org/learners", need: "LEARNERS" },
   { label: "Tutors", icon: GraduationCap, href: "/lms-home/org/tutors", need: "TUTORS" },
   { label: "Courses", icon: BookOpen, href: "/lms-home/org/courses", need: "COURSES" },

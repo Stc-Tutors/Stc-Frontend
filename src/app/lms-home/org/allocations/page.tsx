@@ -6,6 +6,7 @@ import { Loader2, UserCheck } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { GetOrgAllocationsAction, GetOrgTutorsAction, OrgAssignTutorAction, SetOrgMeetingLinkAction } from "@/server/organization";
 import type { OrgAllocationRow, OrgTutorRow } from "@/types/organization";
+import { useMyOrganization } from "@/components/org/useMyOrganization";
 
 const STATUS_LABEL: Record<string, string> = {
   PENDING_TUTOR_ACCEPTANCE: "Waiting for the tutor to accept",
@@ -23,6 +24,9 @@ export default function OrgAllocationsPage() {
   const [tutorId, setTutorId] = useState("");
   const [busy, setBusy] = useState(false);
   const [links, setLinks] = useState<Record<string, string>>({});
+  // Allocating, meeting links and messaging come with the Student management tools module; without it STC allocates.
+  const { data: mine } = useMyOrganization();
+  const selfManaged = !!mine?.organization.activeModules.includes("STUDENT_MANAGEMENT");
 
   const load = useCallback(async () => {
     const [[aRes, aErr], [tRes]] = await Promise.all([GetOrgAllocationsAction(), GetOrgTutorsAction()]);
@@ -71,6 +75,12 @@ export default function OrgAllocationsPage() {
         <h1 className="text-2xl font-bold text-gray-900">Allocations</h1>
         <p className="text-sm text-gray-600">Match your families with your tutors. The tutor is asked to accept, then classes start at the times the family registered.</p>
       </div>
+      {mine && !selfManaged && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          You can see where each family stands, but STC does the allocating and adds meeting links for you. To do it yourselves, add the{" "}
+          <strong>Student management tools</strong> module from Pricing &amp; share.
+        </p>
+      )}
 
       <section className="space-y-3 rounded-2xl border bg-white p-5">
         <h2 className="font-semibold">Waiting for a tutor ({rows.waiting.length})</h2>
@@ -84,7 +94,7 @@ export default function OrgAllocationsPage() {
                   <input
                     type="checkbox"
                     aria-label={`Select ${r.student} - ${r.subject}`}
-                    disabled={r.isGroup}
+                    disabled={r.isGroup || !selfManaged}
                     checked={selected.includes(r.id)}
                     onChange={(e) => setSelected((s) => (e.target.checked ? [...s, r.id] : s.filter((x) => x !== r.id)))}
                     className="size-4 accent-[#1c2574]"
@@ -97,7 +107,7 @@ export default function OrgAllocationsPage() {
                 </li>
               ))}
             </ul>
-            {readyTutors.length === 0 ? (
+            {!selfManaged ? null : readyTutors.length === 0 ? (
               <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
                 None of your tutors is ready yet (STC still has to finish vetting or set their subjects).{" "}
                 <Link href="/lms-home/org/tutors" className="font-medium underline">
@@ -161,7 +171,7 @@ export default function OrgAllocationsPage() {
                     <td className="px-4 py-3">{r.tutor ?? "-"}</td>
                     <td className="px-4 py-3">{STATUS_LABEL[r.status] ?? r.status}</td>
                     <td className="px-4 py-3">
-                      {r.status === "PENDING_CONFIRMATION" && !r.isGroup ? (
+                      {r.status === "PENDING_CONFIRMATION" && !r.isGroup && selfManaged ? (
                         <span className="flex flex-wrap items-center gap-2">
                           <label className="sr-only" htmlFor={`link-${r.id}`}>
                             Meeting link for {r.student}

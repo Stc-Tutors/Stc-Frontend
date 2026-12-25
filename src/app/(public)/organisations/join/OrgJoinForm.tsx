@@ -11,7 +11,7 @@ import { CountrySelect } from "@/components/ui/country-select";
 import { PasswordInput } from "@/components/ui/custom/password-input";
 import { passwordSchema } from "@/lib/password-policy";
 import { CheckOrgSlugAction, GetOrgPlanCatalogueAction, RegisterOrganizationAction } from "@/server/organization";
-import type { OrganizationKind, OrgPlanBilling, OrgPlanCatalogue, OrgPlanKey } from "@/types/organization";
+import type { OrganizationKind, OrgPlanBilling, OrgPlanCatalogue, OrgPlanKey, RevenueShareRates } from "@/types/organization";
 
 const slugify = (v: string) =>
   v
@@ -20,8 +20,7 @@ const slugify = (v: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 48);
 
-// New organisations join on revenue share (stcbe org-share.ts REVENUE_SHARE / VAT_PERCENT - keep these numbers in step).
-const RATES = { ownNgn: 15, ownOther: 18, stcReferred: 30, minimumNgn: 300, vat: 7.5 };
+// New organisations join on revenue share, at the rates Super Admin set (passed in from the page).
 const INCLUDED = [
   "Your page at /o/your-name",
   "LMS, dashboards and scheduling",
@@ -33,7 +32,8 @@ const INCLUDED = [
   "Standard support",
 ];
 
-function RevenueShareCard() {
+function RevenueShareCard({ rates, vat }: { rates: RevenueShareRates; vat: number }) {
+  const RATES = { ownNgn: rates.ownNgnPercent, ownOther: rates.ownOtherPercent, stcReferred: rates.stcReferredPercent, minimumNgn: rates.minimumFeeNgn, vat };
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
       <h2 className="text-2xl font-semibold [font-family:var(--font-org-display)]">What you get, and what you keep</h2>
@@ -73,7 +73,7 @@ function RevenueShareCard() {
   );
 }
 
-export default function OrgJoinForm() {
+export default function OrgJoinForm({ rates, vat }: { rates: RevenueShareRates; vat: number }) {
   const [kind, setKind] = useState<OrganizationKind>("ORGANIZATION");
   const [form, setForm] = useState({ name: "", slug: "", firstName: "", lastName: "", email: "", phone: "", country: "", description: "", password: "", confirm: "" });
   const [slugTouched, setSlugTouched] = useState(false);
@@ -337,7 +337,7 @@ export default function OrgJoinForm() {
         <p className="text-center text-sm text-slate-600">STC reviews every application.</p>
       </form>
 
-      <div className="lg:col-span-5"><RevenueShareCard /></div>
+      <div className="lg:col-span-5"><RevenueShareCard rates={rates} vat={vat} /></div>
     </div>
   );
 }

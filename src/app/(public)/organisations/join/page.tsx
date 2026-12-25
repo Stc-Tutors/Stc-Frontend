@@ -1,14 +1,28 @@
 import type { Metadata } from "next";
 import OrgJoinForm from "./OrgJoinForm";
+import { GetPublicRevenueShareAction } from "@/server/organization";
+import { keepWords, ratesFrom } from "@/lib/org-rates";
+
+export const revalidate = 600;
 import { orgBody, orgDisplay } from "@/components/org/fonts";
 import OrgMotion from "@/components/org/OrgMotion";
 
-export const metadata: Metadata = {
-  title: "Run your tutoring service on STC Tutors",
-  description: "Organisations and independent tutors: get your own page, classes, scheduling and payments on STC Tutors. No sign-up fee: you keep 82-85% of what your own families pay.",
-};
+async function loadRates() {
+  const [res] = await GetPublicRevenueShareAction();
+  return ratesFrom(res?.data);
+}
 
-export default function OrgJoinPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const { rates } = await loadRates();
+  return {
+    title: "Run your tutoring service on STC Tutors",
+    description: `Organisations and independent tutors: get your own page, classes, scheduling and payments on STC Tutors. No sign-up fee: you keep ${keepWords(rates).own} of what your own families pay.`,
+  };
+}
+
+export default async function OrgJoinPage() {
+  const { rates, vat } = await loadRates();
+  const keep = keepWords(rates);
   return (
     <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-screen bg-[#FAFAF7] text-slate-800 dark:bg-[#0f1115] [font-family:var(--font-org-body)]`}>
       <section data-reveal className="bg-stc-royal text-white">
@@ -19,7 +33,7 @@ export default function OrgJoinPage() {
               Run your tutoring service on STC.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-              Your own page, classes, scheduling and payment collection - on the platform STC already runs. No sign-up fee: you keep 82-85% of what your own families pay, depending on the currency.
+              Your own page, classes, scheduling and payment collection - on the platform STC already runs. No sign-up fee: you keep {keep.own} of what your own families pay{keep.ownLow !== keep.ownHigh ? ", depending on the currency" : ""}.
             </p>
           </div>
         </div>
@@ -31,7 +45,7 @@ export default function OrgJoinPage() {
             Read how it works and compare the plans
           </a>
         </p>
-        <OrgJoinForm />
+        <OrgJoinForm rates={rates} vat={vat} />
       </div>
     </OrgMotion>
   );

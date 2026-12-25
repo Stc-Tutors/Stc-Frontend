@@ -87,6 +87,8 @@ const publicPaths = [
   // The public Marketplace: STC's courses with prices, for logged-out visitors.
   "/marketplace",
   "/verify",
+  // The public directory of organisations with STC-sponsored marketing.
+  "/tutoring-services",
   // Crawlers fetch these with no session; without them they were bounced to the login page.
   "/robots.txt",
   "/sitemap.xml",

@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const STEPS = [
   { icon: LayoutTemplate, title: "Your own page", body: "Families find you at your own address: stctutors.com/o/your-name." },
   { icon: Users, title: "Your tutors, your families", body: "Bring your own tutors. STC vets them and runs scheduling, classes and payments." },
-  { icon: BadgeCheck, title: "Keep what you earn", body: "Keep 82-85% of what your families pay, with nothing upfront - or a fixed monthly plan where STC takes no share." },
+  { icon: BadgeCheck, title: "Keep what you earn", body: "Keep the larger share of what your families pay, with nothing upfront - or a fixed monthly plan where STC takes no share of your own families' payments." },
 ];
 
 // Home page invitation to organisations and independent tutors to run their tutoring service on STC.

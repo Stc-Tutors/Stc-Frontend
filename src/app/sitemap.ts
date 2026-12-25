@@ -12,6 +12,7 @@ const PATHS = [
   "/blog",
   "/services",
   "/marketplace",
+  "/tutoring-services",
   "/services/academic-tutoring",
   "/services/adult-education",
   "/services/b2b-white-label-lms",

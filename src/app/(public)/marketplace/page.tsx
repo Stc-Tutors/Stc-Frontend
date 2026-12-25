@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { CalendarCheck2, CreditCard, MousePointerClick, ShieldCheck } from "lucide-react";
 import Footer from "../../components/Footer";
@@ -35,6 +36,12 @@ export default async function MarketplacePage() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stc-muted">
               Every course here is checked by STC before it goes on sale. See what you&apos;ll learn and what it costs where you live, then enrol in a few minutes.
+            </p>
+            <p className="mt-4 text-sm text-stc-muted">
+              Looking for a school or tuition centre?{" "}
+              <Link href="/tutoring-services" className="font-semibold text-stc-royal underline-offset-2 hover:underline">
+                See tutoring services on STC
+              </Link>
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 self-end md:col-span-4" data-reveal-stagger>

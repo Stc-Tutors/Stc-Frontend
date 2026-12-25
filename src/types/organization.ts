@@ -84,6 +84,8 @@ export interface Organization {
   description?: string;
   liveContent: OrgLandingContent;
   activeModules: OrgModuleKey[];
+  // When each module was switched on (features that work per class, e.g. recordings, start from that date).
+  moduleSince?: Partial<Record<OrgModuleKey, string>>;
   stcSharePercent: number;
   shareEffectiveFrom?: string;
   // Whose courses the organisation's families can buy in the Marketplace - set by STC. Missing means ORG_ONLY.
@@ -139,6 +141,8 @@ export interface MyOrganization {
   history: OrgChangeRequest[];
   // The custom agreement in force - while set, modules can't be changed from the dashboard.
   agreement: OrgAgreement | null;
+  // Priority support: who at STC looks after the organisation.
+  accountManager?: { id: string; name: string } | null;
 }
 
 export type OrgAgreementStatus = "AWAITING_ACCEPTANCE" | "ACCEPTED" | "DECLINED" | "WITHDRAWN" | "ENDED";
@@ -431,7 +435,7 @@ export interface OrgBranding {
 }
 
 // ---- organisation staff (ORG_STAFF) ----
-export type OrgStaffPermission = "PAGE" | "COURSES" | "TUTORS" | "ALLOCATIONS" | "LEARNERS" | "STATEMENTS" | "CERTIFICATES" | "MESSAGES";
+export type OrgStaffPermission = "PAGE" | "COURSES" | "TUTORS" | "ALLOCATIONS" | "LEARNERS" | "STATEMENTS" | "CERTIFICATES" | "MESSAGES" | "RECORDINGS";
 
 export const ORG_STAFF_PERMISSION_LABELS: Record<OrgStaffPermission, { label: string; hint: string }> = {
   PAGE: { label: "Your page", hint: "Edit the page and send changes to STC" },
@@ -442,6 +446,7 @@ export const ORG_STAFF_PERMISSION_LABELS: Record<OrgStaffPermission, { label: st
   STATEMENTS: { label: "Statements", hint: "See payments and your share" },
   CERTIFICATES: { label: "Certificates", hint: "Issue certificates of completion" },
   MESSAGES: { label: "Messages", hint: "Message your families and tutors" },
+  RECORDINGS: { label: "Recordings", hint: "Watch recordings of your classes (Class recordings module)" },
 };
 
 export interface OrgStaffMember {
@@ -492,4 +497,59 @@ export interface OrgHodProgressRow {
   attendanceRate: number | null;
   classesMarked: number;
   gradedScore: number | null;
+}
+
+// ---- revenue share rates (public), directory, in-app usage, recordings ----
+export interface RevenueShareRates {
+  ownNgnPercent: number;
+  ownOtherPercent: number;
+  stcReferredPercent: number;
+  minimumFeeNgn: number;
+}
+export interface PublicRevenueShare {
+  current: RevenueShareRates;
+  next: (RevenueShareRates & { effectiveFrom: string }) | null;
+  vatPercent: number;
+}
+
+export interface OrgDirectoryEntry {
+  name: string;
+  slug: string;
+  kind: OrganizationKind;
+  summary: string;
+  subjects: string[];
+  imageUrl?: string;
+  logoUrl?: string;
+  primaryColor?: string;
+}
+
+export interface OrgUsageLog {
+  month: string;
+  price: { currency: string; perParticipantMinute: number } | null;
+  totals: { classes: number; participantMinutes: number; cost: number | null };
+  vatPercent: number;
+  classes: {
+    lessonId: string;
+    date: string;
+    title: string;
+    courseTitle: string;
+    tutorName: string;
+    status: string;
+    scheduledMinutes: number;
+    participants: { name: string; role: string; minutes: number }[];
+    participantMinutes: number;
+    cost: number | null;
+  }[];
+}
+
+export interface OrgRecordingRow {
+  lessonId: string;
+  title: string;
+  courseTitle: string;
+  tutorName: string;
+  date: string;
+  durationMinutes: number;
+  kind: "IN_APP" | "LINK";
+  url?: string;
+  expiresAt?: string;
 }

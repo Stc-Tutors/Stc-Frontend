@@ -18,7 +18,8 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import { GetOrgPlanCatalogueAction } from "@/server/organization";
+import { GetOrgPlanCatalogueAction, GetPublicRevenueShareAction } from "@/server/organization";
+import { keepWords, ratesFrom } from "@/lib/org-rates";
 import { orgBody, orgDisplay } from "@/components/org/fonts";
 import OrgMotion from "@/components/org/OrgMotion";
 import PlanComparison from "./_components/PlanComparison";
@@ -75,8 +76,11 @@ const cta =
   "group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#D97706] px-6 py-3 font-semibold text-[#0f172a] transition-colors duration-200 hover:bg-[#b45309] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300";
 
 export default async function OrganisationsPage() {
-  const [catRes] = await GetOrgPlanCatalogueAction();
+  const [[catRes], [rsRes]] = await Promise.all([GetOrgPlanCatalogueAction(), GetPublicRevenueShareAction()]);
   const catalogue = catRes?.data ?? null;
+  // Revenue share as Super Admin set it (falls back to the proposal's numbers).
+  const { rates, vat, next } = ratesFrom(rsRes?.data);
+  const keep = keepWords(rates);
 
   return (
     <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-screen bg-[#FAFAF7] text-slate-800 dark:bg-[#0f1115] [font-family:var(--font-org-body)]`}>
@@ -105,7 +109,7 @@ export default async function OrganisationsPage() {
             <div className="col-span-2 rounded-2xl bg-white/10 p-5">
               <dt className="text-sm text-white/70">You keep, from your own families</dt>
               <dd className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">
-                82-85%
+                {keep.own}
                 <span className="ml-2 text-base font-normal text-white/70">depending on the currency</span>
               </dd>
             </div>
@@ -185,7 +189,7 @@ export default async function OrganisationsPage() {
           <div className="grid gap-10 md:grid-cols-12" data-reveal>
             <div className="md:col-span-5">
               <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]">Pricing</h2>
-              <p className="mt-3 text-slate-600">No sign-up fee. Choose how you pay STC, and switch later from your dashboard. All shares and fees are before 7.5% VAT.</p>
+              <p className="mt-3 text-slate-600">No sign-up fee. Choose how you pay STC, and switch later from your dashboard. All shares and fees are before {vat}% VAT.</p>
             </div>
             <div className="md:col-span-7">
               <h3 className="text-xl font-semibold">Option 1 · Revenue share</h3>
@@ -200,16 +204,17 @@ export default async function OrganisationsPage() {
                 <tbody>
                   <tr className="border-t border-slate-200">
                     <td className="py-3">Your own page or link</td>
-                    <td className="py-3">82-85%, depending on the currency the family pays in</td>
+                    <td className="py-3">{keep.own}{keep.ownLow !== keep.ownHigh ? ", depending on the currency the family pays in" : ""}</td>
                   </tr>
                   <tr className="border-t border-slate-200">
                     <td className="py-3">Referred by STC</td>
-                    <td className="py-3">70%</td>
+                    <td className="py-3">{keep.referred}</td>
                   </tr>
                 </tbody>
               </table>
               <p className="mt-3 text-sm text-slate-600">
-                STC&apos;s share covers card, payment and conversion fees, with a small minimum on each payment. Example: for every 100 a family of yours pays, you receive 82 to 85 (before VAT on STC&apos;s share).
+                STC&apos;s share covers card, payment and conversion fees, with a small minimum on each payment. Example: for every 100 a family of yours pays, you receive {keep.ownLow === keep.ownHigh ? keep.ownLow : `${keep.ownLow} to ${keep.ownHigh}`} (before VAT on STC&apos;s share). STC keeps at least ₦{rates.minimumFeeNgn.toLocaleString()} (or the same in your currency) per payment.
+                {next && ` From ${new Date(next.effectiveFrom).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}: ${100 - Math.max(next.ownNgnPercent, next.ownOtherPercent)}-${100 - Math.min(next.ownNgnPercent, next.ownOtherPercent)}% from your own families, ${100 - next.stcReferredPercent}% from families STC refers.`}
               </p>
             </div>
           </div>
@@ -217,7 +222,7 @@ export default async function OrganisationsPage() {
           <div data-reveal>
             <h3 className="text-xl font-semibold">Option 2 · Monthly plan</h3>
             <p className="mb-5 mt-1 max-w-3xl text-sm text-slate-600">
-              A fixed fee and no share of what your own families pay - only the payment provider&apos;s fee is passed on. Families STC refers to you still carry STC&apos;s 30% share.
+              A fixed fee and no share of what your own families pay - only the payment provider&apos;s fee is passed on. Families STC refers to you still carry STC&apos;s {rates.stcReferredPercent}% share.
             </p>
             <PlanComparison initial={catalogue} />
           </div>
