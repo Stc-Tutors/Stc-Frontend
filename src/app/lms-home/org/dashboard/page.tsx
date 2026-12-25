@@ -93,7 +93,9 @@ export default function OrgDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           { href: "/lms-home/org/page-editor", icon: LayoutTemplate, title: "Edit your page", text: "Every change is reviewed by STC before it goes live." },
-          { href: "/lms-home/org/modules", icon: PieChart, title: "Choose modules", text: "Pick what you want from STC and see your share update." },
+          data.pricing?.model === "FLAT_PLAN" || data.pricing?.model === "REVENUE_SHARE" || org.agreement
+            ? { href: "/lms-home/org/modules", icon: PieChart, title: "Pricing & share", text: "How you pay STC, your plan and its invoices." }
+            : { href: "/lms-home/org/modules", icon: PieChart, title: "Choose modules", text: "Pick what you want from STC and see your share update." },
           { href: "/lms-home/org/statement", icon: FileText, title: "Monthly statement", text: "What your families paid and how it splits." },
         ].map(({ href, icon: Icon, title, text }) => (
           <Link key={href} href={href} className="group rounded-2xl border bg-white p-5 transition-shadow hover:shadow-md">

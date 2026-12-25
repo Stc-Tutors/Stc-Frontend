@@ -5,7 +5,7 @@ const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString(undefined,
 
 export default function OrgStatusBanner({ org }: { org: Organization }) {
   const map = {
-    PENDING: { Icon: Clock, cls: "border-amber-200 bg-amber-50 text-amber-900", text: "STC is reviewing your application. You can prepare your page and modules now - they will be reviewed too." },
+    PENDING: { Icon: Clock, cls: "border-amber-200 bg-amber-50 text-amber-900", text: "STC is reviewing your application. You can prepare your page now - it will be reviewed too." },
     APPROVED: {
       Icon: CheckCircle2,
       cls: "border-emerald-200 bg-emerald-50 text-emerald-900",

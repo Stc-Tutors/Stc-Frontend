@@ -254,9 +254,24 @@ export interface OrgPricingSummary {
   vatPercent?: number;
 }
 
+export interface OrgStatementPayment {
+  id: string;
+  date: string;
+  family: string;
+  familySource: "ORG" | "STC";
+  description: string;
+  currency: string;
+  amount: number;
+  stcShare: number;
+  vat: number;
+  orgShare: number;
+}
+
 export interface OrgStatement {
   period: { label: string; from: string; to: string };
   totals: OrgStatementTotals[];
+  // Every payment in the month (older backends send none).
+  payments?: OrgStatementPayment[];
   currentSharePercent: number;
   pricing?: OrgPricingSummary;
 }

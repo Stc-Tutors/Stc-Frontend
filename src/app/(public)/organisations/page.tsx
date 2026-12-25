@@ -43,7 +43,7 @@ const PROVIDES = [
   { icon: BookOpenCheck, title: "Your courses", body: "You create courses with lessons and resources and price them in every currency you sell in. STC reviews each one before it goes live." },
   { icon: Users, title: "Your tutors", body: "Invite them by email. They complete STC's vetting, get their own dashboard, and teach only your students." },
   { icon: CalendarDays, title: "Scheduling and attendance", body: "Class times students choose, rescheduling, tutor clock-in and clock-out on every class." },
-  { icon: MonitorPlay, title: "Live classes", body: "Zoom, Google Meet or Teams joined from the LMS - or STC's in-app classroom, charged by use." },
+  { icon: MonitorPlay, title: "Live classes", body: "Zoom, Google Meet or Teams joined from the LMS - or STC's in-app classroom, included." },
   { icon: CreditCard, title: "Payments in many currencies", body: "Families pay in their own currency, by card, bank transfer, mobile money and other local options." },
   { icon: FileText, title: "Monthly statements", body: "Every payment, where each family came from, STC's share or fee, and what STC pays you." },
   { icon: MessagesSquare, title: "Messaging and feedback", body: "Messages between families, tutors and your staff; feedback and progress after every class." },
@@ -66,9 +66,9 @@ const SAFEGUARDS = [
 const FAQ = [
   { q: "Can I switch between revenue share and a monthly plan?", a: "Yes, from your dashboard. A bigger plan starts as soon as you pay the difference; a smaller plan or going back to revenue share starts when your current month ends." },
   { q: "Which currency do I pay my plan in?", a: "Your own currency wherever STC has set a price for it. You pay by card, bank transfer, mobile money or another option the checkout offers in your country." },
-  { q: "How long do I commit for?", a: "You agree an end date with STC when you join. After it your programme simply continues; to leave, give notice at least 7 days before it. When you leave, booked classes still go ahead and STC pays what you are owed." },
+  { q: "How long do I commit for?", a: "Your first term is 12 months from the day STC approves you (STC can agree a different end date with you). After it your programme simply continues; to leave, give notice at least 7 days before the end. When you leave, booked classes still go ahead and STC pays what you are owed." },
   { q: "What happens if a plan invoice isn't paid?", a: "You get reminders. Ten days after an invoice is due your page goes offline until it is paid, and comes back as soon as it is." },
-  { q: "Do I need my own tutors?", a: "Usually, yes - your tutors teach your families. When none of yours is free, STC can provide one of its own tutors, charged by the hour." },
+  { q: "Do I need my own tutors?", a: "Usually, yes - your tutors teach your families. When none of yours is free, STC can place one of its own vetted tutors, at no extra cost." },
 ];
 
 const cta =
@@ -223,7 +223,7 @@ export default async function OrganisationsPage() {
           </div>
 
           <p className="text-sm text-slate-600" data-reveal>
-            On either option, STC tutors, the in-app classroom, class recordings and proctored exams are charged only when you use them. STC gives 60 days&apos; notice of any price change.
+            On either option, STC tutors, the in-app classroom, class recordings and proctored exams are included at no extra cost. STC gives 60 days&apos; notice of any price change.
           </p>
         </div>
       </section>

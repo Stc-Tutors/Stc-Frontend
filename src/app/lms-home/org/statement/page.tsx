@@ -61,7 +61,7 @@ export default function OrgStatementPage() {
               <tr>
                 <th className="px-4 py-3 font-medium">Currency</th>
                 <th className="px-4 py-3 text-right font-medium">Payments</th>
-                <th className="px-4 py-3 text-right font-medium">Families paid</th>
+                <th className="px-4 py-3 text-right font-medium">Paid by families</th>
                 <th className="px-4 py-3 text-right font-medium">STC&apos;s share</th>
                 <th className="px-4 py-3 text-right font-medium">VAT</th>
                 <th className="px-4 py-3 text-right font-medium">Your share</th>
@@ -84,6 +84,43 @@ export default function OrgStatementPage() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {!loading && !error && data?.payments && data.payments.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="font-semibold text-gray-900">Every payment</h2>
+          <div className="overflow-x-auto rounded-2xl border bg-white">
+            <table className="w-full min-w-[720px] text-sm">
+              <thead className="bg-gray-50 text-left text-gray-600">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Date</th>
+                  <th className="px-4 py-3 font-medium">Family</th>
+                  <th className="px-4 py-3 font-medium">For</th>
+                  <th className="px-4 py-3 text-right font-medium">Paid</th>
+                  <th className="px-4 py-3 text-right font-medium">STC&apos;s share</th>
+                  <th className="px-4 py-3 text-right font-medium">VAT</th>
+                  <th className="px-4 py-3 text-right font-medium">Your share</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.payments.map((p) => (
+                  <tr key={p.id} className="border-t align-top">
+                    <td className="whitespace-nowrap px-4 py-3 text-gray-600">{new Date(p.date).toLocaleDateString()}</td>
+                    <td className="px-4 py-3">
+                      {p.family}
+                      {p.familySource === "STC" && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-xs text-sky-700">Referred by STC</span>}
+                    </td>
+                    <td className="px-4 py-3 text-gray-600">{p.description}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{money(p.currency, p.amount)}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{money(p.currency, p.stcShare)}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{money(p.currency, p.vat)}</td>
+                    <td className="px-4 py-3 text-right font-semibold tabular-nums text-emerald-700">{money(p.currency, p.orgShare)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
     </div>
   );
