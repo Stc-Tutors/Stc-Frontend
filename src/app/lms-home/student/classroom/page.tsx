@@ -13,6 +13,12 @@ import { Course, CourseTutor } from "@/types/course";
 import { Lesson, LessonStatus } from "@/types/lesson";
 import { CourseResource } from "@/types/resource";
 import SecureVideoPlayer from "@/components/classroom/SecureVideoPlayer";
+import RecordingPlayerDialog from "@/components/live-class/RecordingPlayerDialog";
+import { RecordingStatus } from "@/types/live-class";
+
+// An in-app (STC classroom) recording that is ready and not expired - played through STC's signed link, not a URL on the lesson.
+const hasInAppRecording = (l: Lesson) => l.recording?.status === RecordingStatus.READY && !(l.recording.expiresAt && new Date(l.recording.expiresAt).getTime() < Date.now());
+const hasRecording = (l: Lesson) => !!l.recordingUrl || hasInAppRecording(l);
 import JoinClassLink from "@/components/classroom/JoinClassLink";
 import NextClassBanner from "@/components/classroom/NextClassBanner";
 import ResourcesTabs from "@/components/resources/ResourcesTabs";
@@ -26,6 +32,7 @@ export default function ClassroomPage() {
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
+  const [playingInApp, setPlayingInApp] = useState<string | null>(null);
   const [resources, setResources] = useState<CourseResource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
@@ -68,7 +75,7 @@ export default function ClassroomPage() {
       const [res] = await GetCourseLessonsAction(selectedCourseId);
       const courseLessons = res?.data ?? [];
       setLessons(courseLessons);
-      const recorded = courseLessons.find((l) => l.recordingUrl) ?? courseLessons[0] ?? null;
+      const recorded = courseLessons.find(hasRecording) ?? courseLessons[0] ?? null;
       setSelectedLessonId(recorded?.id ?? null);
 
       await reloadResources();
@@ -167,9 +174,17 @@ export default function ClassroomPage() {
             </div>
 
             {/**************** VIDEO CONTAINER ****************/}
+            <RecordingPlayerDialog lessonId={playingInApp} title={lessons.find((l) => l.id === playingInApp)?.title} onClose={() => setPlayingInApp(null)} />
             <div className="mb-10 bg-white rounded-lg shadow-md overflow-hidden">
               {selectedLesson?.recordingUrl ? (
                 <SecureVideoPlayer url={selectedLesson.recordingUrl} />
+              ) : selectedLesson && hasInAppRecording(selectedLesson) ? (
+                <div className="flex flex-col items-center justify-center gap-3 bg-gray-900 py-16 text-white">
+                  <p className="text-sm text-white/80">This class was recorded in STC&apos;s classroom.</p>
+                  <button type="button" onClick={() => setPlayingInApp(selectedLesson.id)} className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100">
+                    ▶ Watch the recording
+                  </button>
+                </div>
               ) : (
                 <div className="aspect-w-16 aspect-h-9 bg-gray-100 flex items-center justify-center py-16">
                   <p className="text-sm text-gray-500">No recording available for this lesson yet.</p>
@@ -255,7 +270,7 @@ export default function ClassroomPage() {
                         selectedLessonId === lesson.id ? "bg-blue-50 text-blue-600" : ""
                       }`}
                     >
-                      <span>{lesson.recordingUrl ? "▶" : "○"} {lesson.title}</span>
+                      <span>{hasRecording(lesson) ? "▶" : "○"} {lesson.title}</span>
                       <span className="text-xs text-gray-500">{lesson.durationMinutes}min</span>
                     </li>
                   ))}
@@ -269,8 +284,8 @@ export default function ClassroomPage() {
               <ResourcesTabs
                 resources={resources}
                 recordings={lessons
-                  .filter((l) => l.recordingUrl)
-                  .map((l) => ({ id: l.id, title: l.title, date: String(l.scheduledDate), url: l.recordingUrl! }))}
+                  .filter(hasRecording)
+                  .map((l) => ({ id: l.id, title: l.title, date: String(l.scheduledDate), url: l.recordingUrl ?? "" }))}
                 onSelectRecording={(item) => setSelectedLessonId(item.id)}
                 onUnlock={handleUnlockResource}
                 emptyMessage="No resources yet for this course."
