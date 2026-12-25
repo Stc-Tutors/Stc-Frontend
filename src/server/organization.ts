@@ -263,3 +263,8 @@ export async function ApproveOrgHodSessionAction(lessonId: string): Result<Lesso
 export async function FlagOrgHodSessionAction(lessonId: string, reason: string): Result<Lesson> {
   return call<Lesson>(`/organizations/me/hod/sessions/${encodeURIComponent(lessonId)}/flag`, "PATCH", { reason });
 }
+
+// The organisation's own meeting link for a confirmed class of one of its families (every class of that subject uses it).
+export async function SetOrgMeetingLinkAction(subjectEnrollmentId: string, meetingUrl: string): Result<unknown> {
+  return call(`/organizations/me/allocations/${encodeURIComponent(subjectEnrollmentId)}/meeting-link`, "PATCH", { meetingUrl });
+}

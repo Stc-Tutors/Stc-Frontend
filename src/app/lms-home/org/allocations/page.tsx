@@ -4,14 +4,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Loader2, UserCheck } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetOrgAllocationsAction, GetOrgTutorsAction, OrgAssignTutorAction } from "@/server/organization";
+import { GetOrgAllocationsAction, GetOrgTutorsAction, OrgAssignTutorAction, SetOrgMeetingLinkAction } from "@/server/organization";
 import type { OrgAllocationRow, OrgTutorRow } from "@/types/organization";
 
 const STATUS_LABEL: Record<string, string> = {
   PENDING_TUTOR_ACCEPTANCE: "Waiting for the tutor to accept",
   PENDING_STUDENT_CONFIRMATION: "Waiting for the family to confirm",
   PENDING_ADMIN_APPROVAL: "Waiting for STC",
-  PENDING_CONFIRMATION: "Tutor accepted - setting up",
+  PENDING_CONFIRMATION: "Tutor accepted - add a meeting link",
   ACTIVE: "Active",
 };
 
@@ -22,6 +22,7 @@ export default function OrgAllocationsPage() {
   const [selected, setSelected] = useState<string[]>([]);
   const [tutorId, setTutorId] = useState("");
   const [busy, setBusy] = useState(false);
+  const [links, setLinks] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     const [[aRes, aErr], [tRes]] = await Promise.all([GetOrgAllocationsAction(), GetOrgTutorsAction()]);
@@ -33,6 +34,16 @@ export default function OrgAllocationsPage() {
   useEffect(() => {
     queueMicrotask(() => void load());
   }, [load]);
+
+  const saveLink = async (r: OrgAllocationRow) => {
+    const url = (links[r.id] ?? "").trim();
+    if (!/^https:\/\/\S+$/i.test(url)) return ToastError("Paste the full meeting link, starting with https://");
+    const [res, err] = await SetOrgMeetingLinkAction(r.id, url);
+    if (res?.success) {
+      ToastSuccess("Meeting link saved - the family can join from their schedule");
+      void load();
+    } else ToastError(err || res?.message || "Could not save the link");
+  };
 
   const readyTutors = useMemo(() => tutors.filter((t) => t.ready), [tutors]);
   const selectable = rows?.waiting.filter((r) => !r.isGroup) ?? [];
@@ -139,6 +150,7 @@ export default function OrgAllocationsPage() {
                   <th className="px-4 py-3 font-medium">Subject</th>
                   <th className="px-4 py-3 font-medium">Tutor / class</th>
                   <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Meeting link</th>
                 </tr>
               </thead>
               <tbody>
@@ -148,6 +160,28 @@ export default function OrgAllocationsPage() {
                     <td className="px-4 py-3">{r.subject}</td>
                     <td className="px-4 py-3">{r.tutor ?? "-"}</td>
                     <td className="px-4 py-3">{STATUS_LABEL[r.status] ?? r.status}</td>
+                    <td className="px-4 py-3">
+                      {r.status === "PENDING_CONFIRMATION" && !r.isGroup ? (
+                        <span className="flex flex-wrap items-center gap-2">
+                          <label className="sr-only" htmlFor={`link-${r.id}`}>
+                            Meeting link for {r.student}
+                          </label>
+                          <input
+                            id={`link-${r.id}`}
+                            type="url"
+                            placeholder="https://..."
+                            value={links[r.id] ?? ""}
+                            onChange={(e) => setLinks((l) => ({ ...l, [r.id]: e.target.value }))}
+                            className="w-56 rounded-md border px-2 py-1.5"
+                          />
+                          <button type="button" onClick={() => void saveLink(r)} className="rounded-full bg-[#1800ad] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#12008a]">
+                            Save
+                          </button>
+                        </span>
+                      ) : (
+                        <span className="text-gray-400">-</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

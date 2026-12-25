@@ -17,7 +17,7 @@ const money = (currency: string, n: number) => {
   }
 };
 const limit = (n: number | null, what: string) => (n === null ? `Unlimited ${what}` : `Up to ${n.toLocaleString()} ${what}`);
-const KIND: Record<OrgPlanInvoice["kind"], string> = { START: "Plan start", RENEWAL: "Renewal", UPGRADE: "Move up", OVERAGE: "Extra students" };
+const KIND: Record<OrgPlanInvoice["kind"], string> = { START: "Plan start", RENEWAL: "Renewal", UPGRADE: "Move up", OVERAGE: "Extra students", USAGE: "In-app classroom" };
 
 // Monthly flat plans (stcbe org-plans.ts): choose a plan or go back to revenue share, see the subscription's end date and any
 // waiting change, and pay invoices online (card, bank transfer, USSD, mobile money - whatever the checkout offers).

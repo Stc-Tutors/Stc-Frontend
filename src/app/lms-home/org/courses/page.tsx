@@ -16,6 +16,7 @@ import {
   CreateOrgCourseAction,
   GetOrgCoursesAction,
   GetMyOrganizationAction,
+  GetOrgPlanCatalogueAction,
   GetOrgTutorsAction,
   SubmitOrgCourseAction,
   UpdateOrgCourseAction,
@@ -87,7 +88,8 @@ function formFrom(c?: OrgCourse, defaultCurrency = "NGN"): FormState {
     currency: c?.currency ?? defaultCurrency,
     countryPrices: (c?.countryPrices ?? []).map((p) => ({ country: p.country, currency: p.currency, amount: String(p.amount) })),
     capacity: c?.capacity ? String(c.capacity) : "",
-    defaultDeliveryMode: c?.defaultDeliveryMode ?? "LIVEKIT",
+    // Meeting links by default: the in-app classroom is billed per participant-minute and only offered once STC prices it.
+    defaultDeliveryMode: c?.defaultDeliveryMode ?? "EXTERNAL",
     certificate: !!c?.certificateOnCompletion,
     outline: (c?.curriculumOutline ?? []).map((l) => l.title).join("\n"),
     outcomes: toLines(c?.learningOutcomes),
@@ -104,6 +106,14 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
   const [languages, setLanguages] = useState<ITaxonomyOption[]>([]);
   useEffect(() => {
     GetTaxonomyOptionsAction(TaxonomyOptionKind.LANGUAGE).then(([res]) => setLanguages(res?.data ?? []));
+  }, []);
+  // Whether STC's in-app classroom is offered to organisations, and its price per participant-minute.
+  const [inApp, setInApp] = useState<{ offered: boolean; price: number | null; currency: string } | null>(null);
+  useEffect(() => {
+    GetOrgPlanCatalogueAction().then(([res]) => {
+      const c = res?.data;
+      setInApp(c ? { offered: !!c.inAppOffered, price: c.inAppPerParticipantMinute ?? null, currency: c.currency } : { offered: false, price: null, currency: "" });
+    });
   }, []);
   const [busy, setBusy] = useState(false);
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((prev) => ({ ...prev, [k]: v }));
@@ -317,9 +327,16 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
         <div className="space-y-1.5">
           <Label htmlFor="oc-mode">Live classes run</Label>
           <select id="oc-mode" className="w-full rounded-md border px-3 py-2 text-sm" value={f.defaultDeliveryMode} onChange={(e) => set("defaultDeliveryMode", e.target.value as OrgCourseDeliveryMode)}>
-            <option value="LIVEKIT">In the STC classroom</option>
-            <option value="EXTERNAL">On an outside link (Zoom, Meet...)</option>
+            <option value="EXTERNAL">On a meeting link (Zoom, Meet, Teams) - free</option>
+            <option value="LIVEKIT" disabled={!inApp?.offered && f.defaultDeliveryMode !== "LIVEKIT"}>
+              In STC&apos;s in-app classroom{inApp?.offered ? " - charged per participant-minute" : " (not available yet)"}
+            </option>
           </select>
+          <p className="text-xs text-gray-500">
+            {inApp?.offered
+              ? `The in-app classroom costs ${inApp.price !== null ? `${inApp.currency} ${inApp.price}` : "STC's price"} per participant-minute (everyone in the class, tutor included), invoiced monthly. Meeting links cost nothing - you add them in Allocations.`
+              : "STC's in-app classroom isn't offered to organisations yet. Add your meeting links in Allocations once a family confirms."}
+          </p>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="oc-cap">Class size (optional)</Label>

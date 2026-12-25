@@ -200,6 +200,9 @@ export interface OrgPlanCatalogue {
   vatPercent: number;
   periodDays: number;
   overagePerStudent: number | null;
+  // STC's in-app classroom, per participant-minute in this currency (null = not priced in it); inAppOffered = priced anywhere.
+  inAppPerParticipantMinute?: number | null;
+  inAppOffered?: boolean;
   plans: OrgPlanOption[];
 }
 
@@ -217,7 +220,10 @@ export interface OrgSubscription {
 export interface OrgPlanInvoice {
   id: string;
   number: string;
-  kind: "START" | "RENEWAL" | "UPGRADE" | "OVERAGE";
+  kind: "START" | "RENEWAL" | "UPGRADE" | "OVERAGE" | "USAGE";
+  // USAGE invoices: what was counted.
+  participantMinutes?: number;
+  inAppClasses?: number;
   plan: OrgPlanKey;
   billing: OrgPlanBilling;
   currency: string;

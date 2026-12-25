@@ -66,7 +66,7 @@ function RevenueShareCard() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-slate-500">STC tutors, the in-app classroom, recordings and proctored exams are included at no extra cost.</p>
+        <p className="mt-3 text-xs text-slate-500">STC tutors, recordings and proctored exams are included at no extra cost. Classes on your own meeting links are free; STC&apos;s in-app classroom, where offered, is charged per participant-minute.</p>
         <p className="mt-2 text-xs text-slate-500">Prefer a fixed fee? Choose a monthly plan in the form - it is priced in your currency.</p>
       </div>
     </div>

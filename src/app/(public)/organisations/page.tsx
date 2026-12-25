@@ -43,7 +43,7 @@ const PROVIDES = [
   { icon: BookOpenCheck, title: "Your courses", body: "You create courses with lessons and resources and price them in every currency you sell in. STC reviews each one before it goes live." },
   { icon: Users, title: "Your tutors", body: "Invite them by email. They complete STC's vetting, get their own dashboard, and teach only your students." },
   { icon: CalendarDays, title: "Scheduling and attendance", body: "Class times students choose, rescheduling, tutor clock-in and clock-out on every class." },
-  { icon: MonitorPlay, title: "Live classes", body: "Zoom, Google Meet or Teams joined from the LMS - or STC's in-app classroom, included." },
+  { icon: MonitorPlay, title: "Live classes", body: "Your own Zoom, Google Meet or Teams links, joined from the LMS at no cost - or STC's in-app classroom, charged per participant-minute where STC offers it." },
   { icon: CreditCard, title: "Payments in many currencies", body: "Families pay in their own currency, by card, bank transfer, mobile money and other local options." },
   { icon: FileText, title: "Monthly statements", body: "Every payment, where each family came from, STC's share or fee, and what STC pays you." },
   { icon: MessagesSquare, title: "Messaging and feedback", body: "Messages between families, tutors and your staff; feedback and progress after every class." },
@@ -223,7 +223,7 @@ export default async function OrganisationsPage() {
           </div>
 
           <p className="text-sm text-slate-600" data-reveal>
-            On either option, STC tutors, the in-app classroom, class recordings and proctored exams are included at no extra cost. STC gives 60 days&apos; notice of any price change.
+            On either option, STC tutors, class recordings and proctored exams are included at no extra cost. Classes on your own meeting links are free; STC&apos;s in-app classroom, where offered, is charged per participant-minute and invoiced monthly. STC gives 60 days&apos; notice of any price change.
           </p>
         </div>
       </section>
