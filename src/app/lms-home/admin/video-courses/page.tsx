@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { GetCoursesAction } from "@/server/course";
-import { GetServicesAction } from "@/server/service-catalog";
+import { GetCoursesAction } from "@/reads/course";
+import { GetServicesAction } from "@/reads/service-catalog";
 import { Course, CourseStatus } from "@/types/course";
 
 function statusBadgeClass(status: CourseStatus): string {
@@ -27,8 +27,10 @@ export default function VideoCoursesPage() {
 
   useEffect(() => {
     (async () => {
+      // Asked for together: these do not depend on one another.
+      const servicesRead = GetServicesAction();
       const [coursesRes] = await GetCoursesAction();
-      const [servicesRes] = await GetServicesAction();
+      const [servicesRes] = await servicesRead;
       setCourses(coursesRes?.data ?? []);
       setServiceNameBySlug(
         Object.fromEntries((servicesRes?.data ?? []).map((s) => [s.slug, s.serviceName]))

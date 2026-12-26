@@ -2,7 +2,7 @@ import FileAccessRow from "@/components/tutor-applications/file-access-row";
 import { formatDate } from "@/lib/datetime";
 import { formatMoney } from "@/lib/money";
 import { EmbeddedLinkPreview } from "@/components/tutor-applications/embedded-link-preview";
-import { GetCertProofDownloadUrlAction, GetGovIdDownloadUrlAction } from "@/server/tutor-application";
+import { GetCertProofDownloadUrlAction, GetGovIdDownloadUrlAction } from "@/reads/tutor-application";
 import {
   AnalyticalOrCreative,
   CLASS_FORMAT_LABELS,

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import TeamMember from "./TeamMember";
-import { GetTeamMembersAction } from "@/server/content";
+import { GetTeamMembersAction } from "@/reads/content";
 import { TeamMember as TeamMemberData } from "@/types/content";
 
 const DEFAULT_TEAM: TeamMemberData[] = [

@@ -7,13 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { SearchableCombobox } from "../ui/searchable-combobox"
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option"
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog"
 import { useCustomFormFields } from "@/hooks/use-custom-form-fields"
 import DynamicQuestionField from "@/components/forms/dynamic-question-field"
 import { useUser } from "@/contexts/user-context"
-import { GetLinkedStudentsAction } from "@/server/enrollment"
-import { GetMyChildProfileAction } from "@/server/child"
+import { GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetMyChildProfileAction } from "@/reads/child";
 import type { Child } from "@/types/child"
 import { groupStudentsByChild, defaultEnrollmentForChild, type ChildGroup } from "@/contexts/selected-student-context"
 

@@ -5,16 +5,12 @@ import { Check, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { GetCoursesAction } from "@/server/course";
-import { GetLessonsAdminAction } from "@/server/lesson";
-import { ListStudentsForAdminAction } from "@/server/admin";
-import { GetServicesAction } from "@/server/service-catalog";
-import {
-  ApproveResourceAction,
-  GetResourcesForAdminAction,
-  RejectResourceAction,
-  UploadResourceAction,
-} from "@/server/resource";
+import { GetCoursesAction } from "@/reads/course";
+import { GetLessonsAdminAction } from "@/reads/lesson";
+import { ListStudentsForAdminAction } from "@/reads/admin";
+import { GetServicesAction } from "@/reads/service-catalog";
+import { ApproveResourceAction, RejectResourceAction, UploadResourceAction } from "@/server/resource";
+import { GetResourcesForAdminAction } from "@/reads/resource";
 import { Course } from "@/types/course";
 import { CourseResource, ResourceStatus, ResourceType } from "@/types/resource";
 import ResourcesTabs, { RecordingItem } from "@/components/resources/ResourcesTabs";
@@ -49,6 +45,9 @@ export default function AdminResourcesPage() {
 
   const load = async () => {
     setIsLoading(true);
+    // Asked for together: these do not depend on one another.
+    const lessonsRead = GetLessonsAdminAction();
+    const studentsRead = ListStudentsForAdminAction({ limit: 200 });
     const [coursesRes] = await GetCoursesAction();
     const allCourses = coursesRes?.data ?? [];
     setCourses(allCourses);
@@ -58,7 +57,7 @@ export default function AdminResourcesPage() {
     const merged = statusResults.flatMap(([res]) => res?.data ?? []);
     setRows(merged);
 
-    const [lessonsRes] = await GetLessonsAdminAction();
+    const [lessonsRes] = await lessonsRead;
     const courseTitleById = new Map(allCourses.map((c) => [c.id, c.title]));
     const recs: RecordingItem[] = (lessonsRes?.data ?? [])
       .filter((l) => l.recordingUrl)
@@ -71,7 +70,7 @@ export default function AdminResourcesPage() {
     // Resolves a "specific students" resource's target ids to names for
     // ResourcesTabs' "N students" badge - the same roster the target picker
     // fetches on demand, loaded here since the badge needs it up front.
-    const [studentsRes] = await ListStudentsForAdminAction({ limit: 200 });
+    const [studentsRes] = await studentsRead;
     setStudentNames(Object.fromEntries((studentsRes?.data ?? []).map((s) => [s.id, s.fullName])));
 
     setIsLoading(false);

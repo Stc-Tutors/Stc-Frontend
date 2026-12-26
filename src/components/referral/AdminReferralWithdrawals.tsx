@@ -15,13 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import {
-  ListAllReferralWithdrawalsAction,
-  ApproveReferralWithdrawalAction,
-  RejectReferralWithdrawalAction,
-  GetReferralSettingsAction,
-  UpdateReferralSettingsAction,
-} from "@/server/referral";
+import { ApproveReferralWithdrawalAction, RejectReferralWithdrawalAction, UpdateReferralSettingsAction } from "@/server/referral";
+import { ListAllReferralWithdrawalsAction, GetReferralSettingsAction } from "@/reads/referral";
 import { ReferralPayoutRequest, ReferralPayoutRequestStatus, ReferralSettings } from "@/types/referral";
 
 const STATUS_COLORS: Record<ReferralPayoutRequestStatus, string> = {
@@ -48,9 +43,11 @@ export default function AdminReferralWithdrawals() {
 
   const load = async () => {
     setIsLoading(true);
+    // Asked for together: these do not depend on one another.
+    const settingsRead = GetReferralSettingsAction();
     const [withdrawalsRes] = await ListAllReferralWithdrawalsAction();
     setWithdrawals(withdrawalsRes?.data ?? []);
-    const [settingsRes] = await GetReferralSettingsAction();
+    const [settingsRes] = await settingsRead;
     setSettings(settingsRes?.data ?? null);
     if (settingsRes?.data) setPercentage(String(settingsRes.data.percentage));
     setIsLoading(false);

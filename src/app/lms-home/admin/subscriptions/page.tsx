@@ -21,7 +21,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { GetAllSubscriptionsAction, PauseSubscriptionAction, ResumeSubscriptionAction } from "@/server/subscription";
+import { PauseSubscriptionAction, ResumeSubscriptionAction } from "@/server/subscription";
+import { GetAllSubscriptionsAction } from "@/reads/subscription";
 import { Subscription, SubscriptionStatus } from "@/types/subscription";
 
 const CONSEQUENCES = ["LMS Access Paused", "Student Portal Readonly", "Course Enrollment Restricted"];

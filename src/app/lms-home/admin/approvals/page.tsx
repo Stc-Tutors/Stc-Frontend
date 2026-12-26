@@ -6,15 +6,13 @@ import { CheckCircle2, Flag, XCircle } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { AdminPermission } from "@/types/admin-permission";
 import { formatDateTime, formatScheduleDateTime } from "@/lib/datetime";
+import { ApproveSessionAction, FlagSessionAction, RejectTutorChangeRequestAction } from "@/server/admin-review";
 import {
-  ApproveSessionAction,
-  FlagSessionAction,
   GetPendingTutorChangeRequestsAction,
   GetPenaltyAppealsAction,
   GetSessionsForReviewAction,
   GetTutorNoShowReportsAction,
-  RejectTutorChangeRequestAction,
-} from "@/server/admin-review";
+} from "@/reads/admin-review";
 import type { SessionForReview } from "@/types/session-review";
 import type { TutorChangeRequest } from "@/types/tutor-change-request";
 import {

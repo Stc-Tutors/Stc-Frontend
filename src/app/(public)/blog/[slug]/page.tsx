@@ -2,7 +2,7 @@ import Link from "next/link";
 import { formatDate } from "@/lib/datetime";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GetBlogPostBySlugAction } from "@/server/content";
+import { GetBlogPostBySlugAction } from "@/reads/content";
 
 type Params = Promise<{ slug: string }>;
 

@@ -6,7 +6,7 @@ import { Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
-import { GetHodDetailedReportAction } from "@/server/hod";
+import { GetHodDetailedReportAction } from "@/reads/hod";
 import { HodDetailedReportRow } from "@/types/hod";
 import { csvFilename, downloadCsv, toCsv, type CsvColumn } from "@/lib/csv-export";
 

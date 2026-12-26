@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GetVideoCoursesForAttachmentAction } from "@/server/video-course";
+import { GetVideoCoursesForAttachmentAction } from "@/reads/video-course";
 import { IVideoCourse } from "@/types/video-course";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { FileSignature, FileText, Loader2 } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetMyOrgAgreementsAction, RespondToOrgAgreementAction } from "@/server/organization";
+import { RespondToOrgAgreementAction } from "@/server/organization";
+import { GetMyOrgAgreementsAction } from "@/reads/organization";
 import type { OrgAgreement, OrgModuleOption } from "@/types/organization";
 
 const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "");

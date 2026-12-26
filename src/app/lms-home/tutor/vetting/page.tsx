@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { GetMyTutorApplicationAction, ReopenVettingAction, SubmitVettingQuestionnaireAction } from "@/server/tutor-application";
+import { ReopenVettingAction, SubmitVettingQuestionnaireAction } from "@/server/tutor-application";
+import { GetMyTutorApplicationAction } from "@/reads/tutor-application";
 import { SubmitVettingQuestionnairePayload, TutorApplication, TutorApplicationStatus } from "@/types/tutor-application";
 
 const MIN_RESPONSE_LENGTH = 200;

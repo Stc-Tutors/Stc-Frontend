@@ -2,18 +2,7 @@
 
 import fetchAPI, { type ApiResponse } from "@/lib/fetch";
 import type { Lesson } from "@/types/lesson";
-import type {
-  BreakoutStatus,
-  ChildConsent,
-  ClassLog,
-  RecordingListItem,
-  JoinResponse,
-  LessonDeliveryMode,
-  RecordingReadiness,
-  RecordingScope,
-  RoamTarget,
-  WaitingRoomEntry,
-} from "@/types/live-class";
+import type { BreakoutStatus, JoinResponse, LessonDeliveryMode, RecordingScope, RoamTarget } from "@/types/live-class";
 
 type Result<T> = Promise<[ApiResponse<T> | null, string | null]>;
 
@@ -54,10 +43,6 @@ export async function SetCourseDeliveryModeAction(courseId: string, mode: Lesson
   return call(`/live-classes/course/${courseId}/delivery-mode`, "PATCH", { mode });
 }
 
-export async function GetRecordingReadinessAction(lessonId: string): Result<RecordingReadiness> {
-  return call(`/live-classes/${lessonId}/recording/readiness`);
-}
-
 export async function SetLessonRecordingAction(
   lessonId: string,
   enabled: boolean,
@@ -76,23 +61,8 @@ export async function SetCourseRecordingAction(
   return call(`/live-classes/course/${courseId}/recording`, "PATCH", { enabled, reason, scope });
 }
 
-export async function GetRecordingPlaybackAction(lessonId: string): Result<{ url: string; expiresInSeconds: number }> {
-  return call(`/live-classes/${lessonId}/recording/playback`);
-}
-
-// null data (not an error) means there's no caption track yet - pending,
-// failed, or captioning isn't configured at all. The player just shows no CC
-// button in that case.
-export async function GetRecordingCaptionsAction(lessonId: string): Result<{ url: string; expiresInSeconds: number } | null> {
-  return call(`/live-classes/${lessonId}/recording/captions`);
-}
-
 export async function DeleteRecordingAction(lessonId: string): Result<Lesson> {
   return call(`/live-classes/${lessonId}/recording`, "DELETE");
-}
-
-export async function GetMyRecordingConsentsAction(): Result<ChildConsent[]> {
-  return call("/live-classes/consent/mine");
 }
 
 export async function SetRecordingConsentAction(studentId: string, granted: boolean): Result<{ studentId: string; granted: boolean }> {
@@ -107,21 +77,12 @@ export async function SetCourseWaitingRoomAction(courseId: string, enabled: bool
   return call(`/live-classes/course/${courseId}/waiting-room`, "PATCH", { enabled });
 }
 
-// Who's currently waiting to be let into this class - the tutor's own view.
-export async function GetWaitingRoomAction(lessonId: string): Result<WaitingRoomEntry[]> {
-  return call(`/live-classes/${lessonId}/waiting-room`);
-}
-
 export async function AdmitFromWaitingRoomAction(lessonId: string, userId: string): Result<null> {
   return call(`/live-classes/${lessonId}/waiting-room/${userId}/admit`, "POST");
 }
 
 export async function DenyFromWaitingRoomAction(lessonId: string, userId: string): Result<null> {
   return call(`/live-classes/${lessonId}/waiting-room/${userId}/deny`, "POST");
-}
-
-export async function GetBreakoutStatusAction(lessonId: string): Result<BreakoutStatus> {
-  return call(`/live-classes/${lessonId}/breakout`);
 }
 
 export async function StartBreakoutAction(
@@ -138,12 +99,4 @@ export async function RoamBreakoutAction(lessonId: string, roomId: string): Resu
 
 export async function EndBreakoutAction(lessonId: string): Result<null> {
   return call(`/live-classes/${lessonId}/breakout/end`, "POST");
-}
-
-export async function GetClassLogAction(lessonId: string): Result<ClassLog> {
-  return call(`/live-classes/${lessonId}/log`);
-}
-
-export async function ListRecordingsAction(): Result<RecordingListItem[]> {
-  return call("/live-classes/recordings");
 }

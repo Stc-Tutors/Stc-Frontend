@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { GraduationCap } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { GetEnrollmentsAction } from "@/server/enrollment";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import { GetTutorProfileAction } from "@/server/tutor-profile";
+import { GetEnrollmentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { GetTutorProfileAction } from "@/reads/tutor-profile";
 import { Course } from "@/types/course";
 import { TutorProfile } from "@/types/tutor-profile";
 
@@ -47,8 +47,9 @@ export default function StudentTutorsPage() {
       );
 
       const results: TutorRow[] = [];
-      for (const tutorId of tutorIds) {
-        const [profileRes] = await GetTutorProfileAction(tutorId);
+      const profiles = await Promise.all(tutorIds.map((tutorId) => GetTutorProfileAction(tutorId)));
+      for (const [i, tutorId] of tutorIds.entries()) {
+        const [profileRes] = profiles[i];
         if (!profileRes?.data) continue;
         const t = profileRes.data.tutor;
         results.push({

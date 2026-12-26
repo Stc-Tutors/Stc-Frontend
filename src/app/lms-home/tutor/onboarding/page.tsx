@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { MultiSelect } from "@/components/ui/multi-select";
 import TeachingCombinationPicker from "@/components/teaching-combination-picker";
-import { GetMyTutorProfileAction, UpdateMyTutorPreferencesAction } from "@/server/tutor-profile";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { UpdateMyTutorPreferencesAction } from "@/server/tutor-profile";
+import { GetMyTutorProfileAction } from "@/reads/tutor-profile";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import { TeachingCombination } from "@/types/curriculum";
 

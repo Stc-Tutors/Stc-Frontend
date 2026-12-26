@@ -5,7 +5,8 @@ import { useLocalParticipant, useParticipants } from "@livekit/components-react"
 import { Shuffle, Users, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToastError } from "@/components/ui/custom/toast";
-import { EndBreakoutAction, GetBreakoutStatusAction, StartBreakoutAction } from "@/server/live-class";
+import { EndBreakoutAction, StartBreakoutAction } from "@/server/live-class";
+import { GetBreakoutStatusAction } from "@/reads/live-class";
 import type { BreakoutStatus } from "@/types/live-class";
 
 interface BreakoutPanelProps {

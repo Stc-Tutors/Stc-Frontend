@@ -22,17 +22,19 @@ import {
 import { CreditCard, DollarSign, Wallet, TrendingUp, PiggyBank } from "lucide-react";
 import RevenueChart from "@/components/tutorDashboard/RevenueCharts";
 import {
-  GetMyPayoutProfileAction,
-  GetMyPayoutRequestsAction,
-  ListMyRatesAction,
   ConfirmTutorRateAction,
   RejectTutorRateAction,
   CounterTutorRateAction,
   SetPayoutBankDetailsAction,
   RequestPayoutAction,
+} from "@/server/payout";
+import {
+  GetMyPayoutProfileAction,
+  GetMyPayoutRequestsAction,
+  ListMyRatesAction,
   ListPayoutBanksAction,
   GetMyBalanceAction,
-} from "@/server/payout";
+} from "@/reads/payout";
 import { Bank, PayoutRequest, PayoutRequestStatus, RateStatus, TutorBalance, TutorPayoutProfile } from "@/types/payout";
 import { TutorRate } from "@/types/tutor-rate";
 import { LocalPriceNote } from "@/components/local-price-note";
@@ -86,10 +88,14 @@ function StcPayAccount() {
   const [withdrawAmount, setWithdrawAmount] = useState("");
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const requestsRead = GetMyPayoutRequestsAction();
+    const balanceRead = GetMyBalanceAction();
+    const ratesRead = ListMyRatesAction();
     const [profileRes] = await GetMyPayoutProfileAction();
-    const [requestsRes] = await GetMyPayoutRequestsAction();
-    const [balanceRes] = await GetMyBalanceAction();
-    const [ratesRes] = await ListMyRatesAction();
+    const [requestsRes] = await requestsRead;
+    const [balanceRes] = await balanceRead;
+    const [ratesRes] = await ratesRead;
     setProfile(profileRes?.data ?? null);
     setRequests(requestsRes?.data ?? []);
     setBalance(balanceRes?.data ?? null);

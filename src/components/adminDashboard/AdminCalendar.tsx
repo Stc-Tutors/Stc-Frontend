@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { GetLessonsAdminAction } from "@/server/lesson";
+import { GetLessonsAdminAction } from "@/reads/lesson";
 import { Lesson, LessonCourseRef } from "@/types/lesson";
 import { formatScheduleTime } from "@/lib/datetime";
 import { WEEKDAYS_SUNDAY_FIRST_ABBREVIATED } from "@/constants/weekdays";

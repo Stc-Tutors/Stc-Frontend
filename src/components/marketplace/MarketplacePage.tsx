@@ -15,9 +15,9 @@ import { UserRole } from "@/types/user";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { ROUTES } from "@/config/routes";
 
-import { GetServicesAction } from "@/server/service-catalog";
+import { GetServicesAction } from "@/reads/service-catalog";
 import { IService } from "@/types/service-catalog";
-import { GetCoursesAction } from "@/server/course";
+import { GetCoursesAction } from "@/reads/course";
 import { Course } from "@/types/course";
 import { QuotePricingAction } from "@/server/pricing";
 import { PricingQuote } from "@/types/pricing";

@@ -3,7 +3,7 @@ import { Outfit, Rubik } from "next/font/google";
 import Navbar from "../components/Navbar";
 import SmoothMotion from "@/components/public/smooth-motion";
 import { STC_SITE_DESCRIPTION } from "@/lib/motto";
-import { GetPageSectionsAction } from "@/server/content";
+import { GetPageSectionsAction } from "@/reads/content";
 import { HeadSeoContent, PageSectionKey } from "@/types/content";
 
 // Marketing-site type: Outfit for headings, Rubik for body (see the .stc-public rules in globals.css).

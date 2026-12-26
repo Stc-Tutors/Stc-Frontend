@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GetExchangeRatesAction } from "@/server/exchange-rates";
+import { GetExchangeRatesAction } from "@/reads/exchange-rates";
 
 // Shown beside a currency an admin has picked for a price: a price in a currency no payment gateway collects can be saved,
 // but nobody can buy it until the currency is enabled (backend settings PAYSTACK_ENABLED_CURRENCIES /

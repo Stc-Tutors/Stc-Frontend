@@ -5,7 +5,14 @@ import { Loader2, Mail, Send, UserMinus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetOrgStaffAction, GetOrgTutorsAction, InviteOrgStaffAction, RemoveOrgStaffAction, RevokeOrgStaffInviteAction, SetOrgStaffHodAction, SetOrgStaffPermissionsAction } from "@/server/organization";
+import {
+  InviteOrgStaffAction,
+  RemoveOrgStaffAction,
+  RevokeOrgStaffInviteAction,
+  SetOrgStaffHodAction,
+  SetOrgStaffPermissionsAction,
+} from "@/server/organization";
+import { GetOrgStaffAction, GetOrgTutorsAction } from "@/reads/organization";
 import { ORG_STAFF_PERMISSION_LABELS, type OrgStaffOverview, type OrgStaffPermission } from "@/types/organization";
 
 function PermissionPicker({ value, onChange, idPrefix }: { value: OrgStaffPermission[]; onChange: (v: OrgStaffPermission[]) => void; idPrefix: string }) {

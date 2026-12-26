@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { mutateOptimistic, orThrow, unwrap, useCachedQuery } from "@/lib/client-cache";
-import { GetNotificationsAction, MarkNotificationReadAction } from "@/server/notification";
+import { MarkNotificationReadAction } from "@/server/notification";
+import { GetNotificationsAction } from "@/reads/notification";
 import { Notification } from "@/types/notification";
 
 // Path part of a notification link, whether it was stored as a path or as an absolute URL to this site.

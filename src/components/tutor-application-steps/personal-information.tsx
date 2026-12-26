@@ -9,7 +9,7 @@ import { PasswordInput } from "@/components/ui/custom/password-input";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import { useCustomFormFields } from "@/hooks/use-custom-form-fields";
 import DynamicQuestionField from "@/components/forms/dynamic-question-field";

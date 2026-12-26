@@ -1,9 +1,9 @@
 "use server";
 
-import { GetUserAction, GetMyPermissionsAction } from "@/server/user";
-import { GetMyHodAssignmentAction } from "@/server/hod";
-import { GetMyRestrictionsAction } from "@/server/subscription";
-import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/server/enrollment";
+import { GetUserAction, GetMyPermissionsAction } from "@/reads/user";
+import { GetMyHodAssignmentAction } from "@/reads/hod";
+import { GetMyRestrictionsAction } from "@/reads/subscription";
+import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/reads/enrollment";
 import { User, UserRole } from "@/types/user";
 import { MyPermissions } from "@/types/admin-permission";
 import { HodAssignment } from "@/types/hod";

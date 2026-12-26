@@ -3,12 +3,8 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import {
-  ListRescheduleRequestsAction,
-  ApproveRescheduleAction,
-  RejectRescheduleAction,
-  ForwardRescheduleToParentAction,
-} from "@/server/lesson";
+import { ApproveRescheduleAction, RejectRescheduleAction, ForwardRescheduleToParentAction } from "@/server/lesson";
+import { ListRescheduleRequestsAction } from "@/reads/lesson";
 import { formatScheduleDateTime } from "@/lib/datetime";
 import { LessonCourseRef, RescheduleRequest, RescheduleRequestStatus } from "@/types/lesson";
 import { useUser } from "@/contexts/user-context";

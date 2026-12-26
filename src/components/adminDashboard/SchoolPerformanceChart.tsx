@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { GetCourseCompletionReportAction } from "@/server/admin";
+import { GetCourseCompletionReportAction } from "@/reads/admin";
 
 export default function SchoolPerformanceChart() {
   const [data, setData] = useState<{ name: string; rate: number }[]>([]);

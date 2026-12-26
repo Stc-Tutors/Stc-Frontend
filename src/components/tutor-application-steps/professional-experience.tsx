@@ -12,7 +12,7 @@ import { X } from "lucide-react";
 import { useCustomFormFields } from "@/hooks/use-custom-form-fields";
 import DynamicQuestionField from "@/components/forms/dynamic-question-field";
 import { useTutorApplication } from "@/contexts/tutor-application-context";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import {
   TEACHING_CERTIFICATION_OTHER,

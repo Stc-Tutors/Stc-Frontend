@@ -8,8 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetMyChildProfileAction, UpdateMyChildProfileAction } from "@/server/child";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { UpdateMyChildProfileAction } from "@/server/child";
+import { GetMyChildProfileAction } from "@/reads/child";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { Child } from "@/types/child";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 

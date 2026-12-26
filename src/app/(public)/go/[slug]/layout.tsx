@@ -1,6 +1,6 @@
 import MetaPixel from "@/components/meta-pixel";
 import CookieConsentBanner from "@/components/cookie-consent-banner";
-import { GetPublicOrgPageAction } from "@/server/organization";
+import { GetPublicOrgPageAction } from "@/reads/organization";
 
 // Meta Pixel only on STC's own ad landing pages (/go/<slug>), not the rest of the site - and not on an organisation's
 // storefront, which shares /go/<slug> but whose visitors are the organisation's, not STC's ad audience. The pixel loads

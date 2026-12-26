@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import { GetCourseAssignmentsAction } from "@/server/assignment";
-import { GetSubmissionsForAssignmentAction, GradeSubmissionAction } from "@/server/submission";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { GetCourseAssignmentsAction } from "@/reads/assignment";
+import { GradeSubmissionAction } from "@/server/submission";
+import { GetSubmissionsForAssignmentAction } from "@/reads/submission";
 import { Assignment } from "@/types/assignment";
 import { Submission } from "@/types/submission";
 import { Course } from "@/types/course";
@@ -33,19 +34,23 @@ export default function StudentGradingPanel({ studentId }: { studentId: string }
       .map((e) => (typeof e.course === "string" ? null : e.course))
       .filter((c): c is Course => !!c);
 
-    const allRows: Row[] = [];
-    for (const course of courses) {
-      const [assignmentsRes] = await GetCourseAssignmentsAction(course.id);
-      for (const assignment of assignmentsRes?.data ?? []) {
-        const [submissionsRes] = await GetSubmissionsForAssignmentAction(assignment.id);
-        const submission = (submissionsRes?.data ?? []).find((s) =>
-          typeof s.student === "string" ? s.student === studentId : s.student.id === studentId
+    // Every course, and every assignment in it, at once (the order on screen stays the courses' own).
+    const rowsByCourse = await Promise.all(
+      courses.map(async (course): Promise<Row[]> => {
+        const [assignmentsRes] = await GetCourseAssignmentsAction(course.id);
+        return Promise.all(
+          (assignmentsRes?.data ?? []).map(async (assignment): Promise<Row> => {
+            const [submissionsRes] = await GetSubmissionsForAssignmentAction(assignment.id);
+            const submission = (submissionsRes?.data ?? []).find((s) =>
+              typeof s.student === "string" ? s.student === studentId : s.student.id === studentId
+            );
+            return { course, assignment, submission };
+          })
         );
-        allRows.push({ course, assignment, submission });
-      }
-    }
+      })
+    );
 
-    setRows(allRows);
+    setRows(rowsByCourse.flat());
     setIsLoading(false);
   };
 

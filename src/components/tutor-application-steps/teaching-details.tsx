@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { X } from "lucide-react";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import { useTutorApplication } from "@/contexts/tutor-application-context";
 import {

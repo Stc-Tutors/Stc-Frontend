@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import InlineLoader from "@/components/shared/InlineLoader";
-import { GetMyTenantAction, MyTenant, UpdateMyTenantAction } from "@/server/tenant";
+import { MyTenant, UpdateMyTenantAction } from "@/server/tenant";
+import { GetMyTenantAction } from "@/reads/tenant";
 import { useUser } from "@/contexts/user-context";
 import { isSuperOrAlmighty } from "@/lib/roles";
 

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, Globe2, ListChecks, Search, UserRound, Users } from "lucide-react";
 import { CountrySelect, matchPlatformCountry } from "@/components/ui/country-select";
 import { guessVisitorCountry, rememberResidence } from "@/lib/display-currency";
-import { GetPublicMarketplaceAction } from "@/server/marketplace";
+import { GetPublicMarketplaceAction } from "@/reads/marketplace";
 import { useUser } from "@/contexts/user-context";
 import { UserRole } from "@/types/user";
 import type { PublicMarketplace, PublicMarketplaceCourse } from "@/types/marketplace";

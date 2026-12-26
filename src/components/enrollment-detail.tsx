@@ -24,8 +24,8 @@ import {
   Pencil
 } from "lucide-react"
 import { type Student, EnrollmentStatus } from "@/types/student"
-import { GetEnrollmentAction } from "@/server/enrollment"
-import { GetMySubjectEnrollmentsAction } from "@/server/subject-enrollment"
+import { GetEnrollmentAction } from "@/reads/enrollment";
+import { GetMySubjectEnrollmentsAction } from "@/reads/subject-enrollment"
 import { SUBJECT_ENROLLMENT_STATUS_LABELS, SubjectEnrollment, SubjectEnrollmentStatus } from "@/types/subject-enrollment"
 import { FaMoneyBill } from "react-icons/fa"
 

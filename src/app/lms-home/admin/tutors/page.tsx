@@ -19,7 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { GetUsersAction } from "@/server/admin";
+import { GetUsersAction } from "@/reads/admin";
 import { TutorFilterBar, emptyTutorFilters, tutorFiltersToParams, type TutorFilterValues } from "@/components/tutor-filters/tutor-filter-bar";
 import { User, UserRole } from "@/types/user";
 import { ExportCsvButton } from "@/components/export-csv-button";

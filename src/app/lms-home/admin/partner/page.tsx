@@ -4,12 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import InlineLoader from "@/components/shared/InlineLoader";
-import {
-  GetMyPartnerContractAction,
-  GetPartnerEarningsAction,
-  GetPartnerKpisAction,
-  GetPartnerRevenueAction,
-} from "@/server/partner";
+import { GetMyPartnerContractAction, GetPartnerEarningsAction, GetPartnerKpisAction, GetPartnerRevenueAction } from "@/reads/partner";
 import {
   PARTNER_EARNINGS_LABEL,
   PARTNER_STATUS_LABEL,

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, Minus } from "lucide-react";
 import { CountrySelect, matchPlatformCountry } from "@/components/ui/country-select";
 import { guessVisitorCountry, rememberResidence } from "@/lib/display-currency";
-import { GetOrgPlanCatalogueAction } from "@/server/organization";
+import { GetOrgPlanCatalogueAction } from "@/reads/organization";
 import type { OrgPlanBilling, OrgPlanCatalogue, OrgPlanOption } from "@/types/organization";
 
 const money = (currency: string, n: number) => {

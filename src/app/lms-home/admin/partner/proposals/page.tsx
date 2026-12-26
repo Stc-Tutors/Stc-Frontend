@@ -5,9 +5,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { useUser } from "@/contexts/user-context";
-import { CreatePartnerProposalAction, GetMyPartnerContractAction, GetMyPartnerProposalsAction, WithdrawPartnerProposalAction } from "@/server/partner";
-import { GetServicesAction } from "@/server/service-catalog";
-import { GetTutorApplicationsAction } from "@/server/tutor-application";
+import { CreatePartnerProposalAction, WithdrawPartnerProposalAction } from "@/server/partner";
+import { GetMyPartnerContractAction, GetMyPartnerProposalsAction } from "@/reads/partner";
+import { GetServicesAction } from "@/reads/service-catalog";
+import { GetTutorApplicationsAction } from "@/reads/tutor-application";
 import { IService } from "@/types/service-catalog";
 import { TutorApplication, TutorApplicationApplicant } from "@/types/tutor-application";
 import { PARTNER_PROPOSAL_TYPE_LABEL, PartnerContract, PartnerProposal, PartnerProposalStatus, PartnerProposalType } from "@/types/partner";
@@ -58,9 +59,11 @@ export default function PartnerProposalsPage() {
   const [recommendation, setRecommendation] = useState<"APPROVE" | "REJECT">("APPROVE");
 
   const load = useCallback(async () => {
+    // Asked for together: these do not depend on one another.
+    const pRead = GetMyPartnerProposalsAction();
     const [c] = await GetMyPartnerContractAction();
     setContract(c?.data ?? null);
-    const [p, pErr] = await GetMyPartnerProposalsAction();
+    const [p, pErr] = await pRead;
     if (pErr) toast.error(pErr);
     setProposals(p?.data ?? []);
   }, []);

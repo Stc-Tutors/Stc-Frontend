@@ -4,14 +4,14 @@ import {
   EnrollAction,
   EnrollmentResponse,
   FinalizeEnrollmentAction,
-  GetEnrollmentAction,
   SaveDraftEnrollmentAction,
   UpdateDraftEnrollmentAction,
 } from "@/server/enrollment";
-import { GetServicePricingAction } from "@/server/service-pricing";
-import { GetExchangeRatesAction, type ExchangeRatesData } from "@/server/exchange-rates";
+import { GetEnrollmentAction } from "@/reads/enrollment";
+import { GetServicePricingAction } from "@/reads/service-pricing";
+import { GetExchangeRatesAction, type ExchangeRatesData } from "@/reads/exchange-rates";
 import { resolvePayCurrency } from "@/lib/pay-currency";
-import { GetServicesAction } from "@/server/service-catalog";
+import { GetServicesAction } from "@/reads/service-catalog";
 import { ServicePricing } from "@/types/service-pricing";
 import { IService, CustomFieldResponses, ArchitecturalPath } from "@/types/service-catalog";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";

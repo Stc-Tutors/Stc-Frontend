@@ -10,7 +10,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import { GetHomepageSlidesAction, HomepageSlide } from "@/server/site-content";
+import { GetHomepageSlidesAction, HomepageSlide } from "@/reads/site-content";
 
 // Top-of-page promotional carousel, admin-managed (Stc-SuperAdmin's Site
 // Content > Homepage Slides, platform-owner-only). Replaces the old

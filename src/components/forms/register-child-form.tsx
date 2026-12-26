@@ -14,7 +14,7 @@ import { SearchableCombobox } from "../ui/searchable-combobox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Loader2, Copy } from "lucide-react";
 import { childPasswordSchema } from "@/lib/password-policy";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { TaxonomyOptionKind } from "@/types/service-catalog";
 import { useSelectedStudent } from "@/contexts/selected-student-context";
 

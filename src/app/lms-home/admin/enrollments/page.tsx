@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { GetEnrollmentsByStatusAction } from "@/server/admin";
+import { GetEnrollmentsByStatusAction } from "@/reads/admin";
 import { EnrollmentStatus, Student } from "@/types/student";
 
 export default function AdminEnrollmentsPage() {

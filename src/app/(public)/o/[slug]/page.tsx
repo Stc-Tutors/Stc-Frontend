@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GetPublicOrgPageAction } from "@/server/organization";
+import { GetPublicOrgPageAction } from "@/reads/organization";
 import OrgStorefront from "@/components/org/OrgStorefront";
 
 type Params = Promise<{ slug: string }>;

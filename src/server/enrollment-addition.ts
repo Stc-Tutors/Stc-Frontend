@@ -20,14 +20,6 @@ export interface AdditionPayment {
   fullyCoveredByWallet?: boolean;
 }
 
-export async function GetMyPendingAdditionsAction(): Promise<[ApiResponse<PendingAddition[]> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: "/enrollment-additions/mine",
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-  return [res ? ((await res.json()) as ApiResponse<PendingAddition[]>) : null, error];
-}
-
 // Starts the payment; the subject is added once it is verified.
 export async function PayAdditionAction(id: string): Promise<[ApiResponse<AdditionPayment> | null, string | null]> {
   const [res, error] = await fetchAPI({

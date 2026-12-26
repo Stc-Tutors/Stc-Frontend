@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import ServicePage, { mergeWithDefaults } from "@/components/service-page";
-import { GetWhiteLabelAction } from "@/server/white-label";
+import { GetWhiteLabelAction } from "@/reads/white-label";
 import { ServiceCatalogStatus } from "@/types/service-catalog";
 import { ServiceContent } from "@/types/content";
 import { WhiteLabelOffering } from "@/types/white-label";

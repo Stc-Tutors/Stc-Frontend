@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { GetMyUnlockedVideoCourseIdsAction, InitiateVideoCourseUnlockAction } from "@/server/video-course";
+import { InitiateVideoCourseUnlockAction } from "@/server/video-course";
+import { GetMyUnlockedVideoCourseIdsAction } from "@/reads/video-course";
 import { VerifyPaymentAction } from "@/server/payment";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { useUser } from "@/contexts/user-context";

@@ -8,7 +8,7 @@ import { useUser } from "@/contexts/user-context";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { Badge } from "@/components/ui/badge";
 import UnassignedQueueDetailDialog from "@/components/allocations/unassigned-queue-detail-dialog";
-import { GetHodUnassignedQueueAction } from "@/server/hod";
+import { GetHodUnassignedQueueAction } from "@/reads/hod";
 import { HodPermission } from "@/types/hod";
 import { SUBJECT_ENROLLMENT_STATUS_LABELS, SubjectEnrollment } from "@/types/allocation-hub";
 

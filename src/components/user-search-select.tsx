@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { GetUsersAction } from "@/server/admin";
+import { GetUsersAction } from "@/reads/admin";
 import { User, UserRole } from "@/types/user";
 
 interface Props {

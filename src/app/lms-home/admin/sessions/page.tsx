@@ -15,19 +15,21 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  GetLessonsAdminAction,
-  ListRescheduleRequestsAction,
   ApproveRescheduleAction,
   RejectRescheduleAction,
   ForwardRescheduleToParentAction,
   UpdateLessonAction,
   CancelLessonAction,
   OverrideRescheduleSurchargeAction,
-  GetRescheduleSurchargeSettingsAction,
   UpdateRescheduleSurchargeSettingsAction,
-  GetRescheduleNoticeSettingsAction,
   UpdateRescheduleNoticeSettingsAction,
 } from "@/server/lesson";
+import {
+  GetLessonsAdminAction,
+  ListRescheduleRequestsAction,
+  GetRescheduleSurchargeSettingsAction,
+  GetRescheduleNoticeSettingsAction,
+} from "@/reads/lesson";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatScheduleDateTime } from "@/lib/datetime";
 import { formatMoney } from "@/lib/money";

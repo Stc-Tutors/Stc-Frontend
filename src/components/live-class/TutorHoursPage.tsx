@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
 import { formatDateTime } from "@/lib/datetime";
 import { formatMinutes } from "@/lib/live-class-format";
-import { GetMyTutorSessionsAction } from "@/server/hours";
+import { GetMyTutorSessionsAction } from "@/reads/hours";
 import { SESSION_FLAG_LABELS, SESSION_TRUST_LABELS, type TutorSessionLine, type TutorSessionsReport } from "@/types/live-class";
 
 const REVIEW_BADGE: Record<string, { label: string; variant: "success" | "secondary" | "destructive" }> = {

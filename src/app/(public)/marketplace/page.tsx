@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CalendarCheck2, CreditCard, MousePointerClick, ShieldCheck } from "lucide-react";
 import Footer from "../../components/Footer";
 import MarketplaceCatalogue from "./_components/MarketplaceCatalogue";
-import { GetPublicMarketplaceAction } from "@/server/marketplace";
+import { GetPublicMarketplaceAction } from "@/reads/marketplace";
 
 export const metadata: Metadata = {
   title: "Marketplace",

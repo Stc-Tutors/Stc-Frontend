@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { Clock, CalendarX } from "lucide-react";
 import TutorsCard from "@/components/tutorDashboard/TutorsCard";
 import RevenueChart from "@/components/tutorDashboard/RevenueCharts";
-import { GetMyCoursesAction } from "@/server/course";
-import { GetMySessionStatsAction, GetMyTutorHoursAction } from "@/server/lesson";
+import { GetMyCoursesAction } from "@/reads/course";
+import { GetMySessionStatsAction, GetMyTutorHoursAction } from "@/reads/lesson";
 import { Course, CourseStatus } from "@/types/course";
 import { TutorHoursReport, TutorSessionStats } from "@/types/lesson";
 
@@ -19,9 +19,12 @@ export default function TutorAnalyticsPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const hoursRead = GetMyTutorHoursAction();
+      const statsRead = GetMySessionStatsAction();
       const [coursesRes] = await GetMyCoursesAction();
-      const [hoursRes] = await GetMyTutorHoursAction();
-      const [statsRes] = await GetMySessionStatsAction();
+      const [hoursRes] = await hoursRead;
+      const [statsRes] = await statsRead;
       // Excludes bookkeeping courses (1:1 tutoring assignments - see
       // Course.isBookkeeping) - this list is "courses you built", not every
       // Course document you happen to be attached to.

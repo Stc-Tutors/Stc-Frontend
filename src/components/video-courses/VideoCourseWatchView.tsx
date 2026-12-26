@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Lock } from "lucide-react";
-import { GetVideoCourseToWatchAction } from "@/server/video-course";
+import { GetVideoCourseToWatchAction } from "@/reads/video-course";
 import { WatchableVideoCourse } from "@/types/video-course";
 import { useUser } from "@/contexts/user-context";
 import SecureVideoPlayer from "@/components/classroom/SecureVideoPlayer";

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ClosedIntake, GetIntakeStatusAction, IntakeTarget } from "@/server/intake";
+import { ClosedIntake, GetIntakeStatusAction, IntakeTarget } from "@/reads/intake";
 
 // The message for the first of `targets` a Super Admin has closed to this visitor, or null while loading / when all are open.
 // `closedAll` makes it need every target closed (e.g. a page that serves both parents and students).

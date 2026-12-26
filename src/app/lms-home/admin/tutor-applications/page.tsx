@@ -3,12 +3,8 @@
 import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
 import { useRouter } from "next/navigation";
-import {
-  ApproveTutorApplicationAction,
-  GetTutorApplicationsAction,
-  RejectTutorApplicationAction,
-  RequestMoreInfoAction,
-} from "@/server/tutor-application";
+import { ApproveTutorApplicationAction, RejectTutorApplicationAction, RequestMoreInfoAction } from "@/server/tutor-application";
+import { GetTutorApplicationsAction } from "@/reads/tutor-application";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { TutorApplication, TutorApplicationApplicant, TutorApplicationStatus } from "@/types/tutor-application";
 import { useUser } from "@/contexts/user-context";

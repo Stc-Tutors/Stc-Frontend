@@ -8,8 +8,9 @@ import { ArrowLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { GetAssignmentAction } from "@/server/assignment";
-import { GetSubmissionsForAssignmentAction, GradeSubmissionAction } from "@/server/submission";
+import { GetAssignmentAction } from "@/reads/assignment";
+import { GradeSubmissionAction } from "@/server/submission";
+import { GetSubmissionsForAssignmentAction } from "@/reads/submission";
 import { Assignment } from "@/types/assignment";
 import { Submission } from "@/types/submission";
 import { Student } from "@/types/student";
@@ -30,8 +31,10 @@ export default function AssignmentSubmissionsPage() {
 
   const load = async () => {
     setIsLoading(true);
+    // Asked for together: these do not depend on one another.
+    const submissionsRead = GetSubmissionsForAssignmentAction(assignmentId as string);
     const [assignmentRes] = await GetAssignmentAction(assignmentId as string);
-    const [submissionsRes] = await GetSubmissionsForAssignmentAction(assignmentId as string);
+    const [submissionsRes] = await submissionsRead;
     setAssignment(assignmentRes?.data ?? null);
     setSubmissions(submissionsRes?.data ?? []);
     setIsLoading(false);

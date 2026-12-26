@@ -14,16 +14,6 @@ export interface UnmarkedClass {
 
 export type AttendanceMark = "PRESENT" | "LATE" | "ABSENT" | "EXCUSED";
 
-// Finished classes that still have no attendance for some of their students.
-export async function ListUnmarkedAttendanceAction(): Promise<[ApiResponse<UnmarkedClass[]> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: "/attendance/unmarked",
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-  const resData = res ? ((await res.json()) as ApiResponse<UnmarkedClass[]>) : null;
-  return [resData, error];
-}
-
 // Adds attendance rows in bulk. Existing marks are never changed and no penalty is applied.
 export async function BulkMarkAttendanceAction(
   marks: { lessonId: string; studentId: string; status: AttendanceMark }[]

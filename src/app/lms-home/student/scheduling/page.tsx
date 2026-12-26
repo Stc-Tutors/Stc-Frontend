@@ -5,16 +5,10 @@ import { ArrowLeft, CalendarSync } from "lucide-react";
 import { useRouter } from "next/navigation";
 import JoinClassLink from "@/components/classroom/JoinClassLink";
 import CardsSection from "@/components/studentDashboard/CardsSection";
-import { GetEnrollmentsAction } from "@/server/enrollment";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import {
-  GetCourseLessonsAction,
-  RescheduleLessonAction,
-  CancelLessonAction,
-  GetMyPendingRescheduleConfirmationsAction,
-  ConfirmTutorRescheduleAction,
-  GetRescheduleNoticeSettingsAction,
-} from "@/server/lesson";
+import { GetEnrollmentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { RescheduleLessonAction, CancelLessonAction, ConfirmTutorRescheduleAction } from "@/server/lesson";
+import { GetCourseLessonsAction, GetMyPendingRescheduleConfirmationsAction, GetRescheduleNoticeSettingsAction } from "@/reads/lesson";
 import { Course } from "@/types/course";
 import { courseTutorName } from "@/lib/tutor-name";
 import { Lesson, LessonStatus, RescheduleRequest } from "@/types/lesson";
@@ -27,8 +21,9 @@ import {
   AvailabilityBlock,
   DEFAULT_FAMILY_NOTICE_HOURS,
 } from "@/lib/schedule-gate";
-import { GetTutorProfileAction } from "@/server/tutor-profile";
-import { ReportTutorNoShowAction, GetMyTutorNoShowReportsAction } from "@/server/penalty";
+import { GetTutorProfileAction } from "@/reads/tutor-profile";
+import { ReportTutorNoShowAction } from "@/server/penalty";
+import { GetMyTutorNoShowReportsAction } from "@/reads/penalty";
 import { DEFAULT_NO_SHOW_GRACE_PERIOD_MINUTES } from "@/types/penalty";
 import { ScheduleViewControls, useScheduleView } from "@/components/schedule-view-controls";
 import ScheduleProposalsBanner from "@/components/schedule-proposals-banner";
@@ -96,6 +91,8 @@ export default function SchedulePage() {
       return;
     }
 
+    // Asked for together: these do not depend on one another.
+    const reportsRead = GetMyTutorNoShowReportsAction();
     const [courseEnrollmentsRes] = await GetStudentCoursesAction(studentId);
     const courses = (courseEnrollmentsRes?.data ?? [])
       .map((e) => (typeof e.course === "string" ? null : e.course))
@@ -112,7 +109,7 @@ export default function SchedulePage() {
     setRows(allRows);
     setIsLoading(false);
 
-    const [reportsRes] = await GetMyTutorNoShowReportsAction();
+    const [reportsRes] = await reportsRead;
     setReportedLessonIds(new Set((reportsRes?.data ?? []).map((r) => r.lesson)));
   };
 

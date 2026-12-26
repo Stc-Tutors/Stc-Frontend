@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GetFinanceOverviewAction } from "@/server/admin";
+import { GetFinanceOverviewAction } from "@/reads/admin";
 import { formatMoney } from "@/lib/money";
 import type { CurrencyBalance } from "@/types/admin";
 

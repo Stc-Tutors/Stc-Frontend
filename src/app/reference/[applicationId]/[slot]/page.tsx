@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { GetReferenceInfoAction, SubmitReferenceResponseAction } from "@/server/tutor-application";
+import { SubmitReferenceResponseAction } from "@/server/tutor-application";
+import { GetReferenceInfoAction } from "@/reads/tutor-application";
 import { ReferenceInfo } from "@/types/tutor-application";
 
 // Public, unauthenticated - a reference is never a logged-in user of any

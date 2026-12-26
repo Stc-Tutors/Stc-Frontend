@@ -1,36 +1,7 @@
 "use server";
 
 import fetchAPI, { type ApiResponse } from "@/lib/fetch";
-import type {
-  OrgAgreement,
-  OrgBranding,
-  OrgStaffInvite,
-  OrgHodTutorCard,
-  OrgHodProgressRow,
-  OrgStaffOverview,
-  OrgStaffPermission,
-  OrgCourse,
-  OrgCourseFields,
-  MyOrganization,
-  Organization,
-  OrgChangeRequest,
-  OrganizationKind,
-  OrgLandingContent,
-  OrgLearner,
-  OrgModuleKey,
-  OrgModuleMenu,
-  OrgStatement,
-  OrgPlanBilling,
-  OrgPlanCatalogue,
-  OrgPlanKey,
-  OrgPlanOverview,
-  OrgAllocationRow,
-  OrgAssignResult,
-  OrgTutorInvite,
-  OrgTutorOverview,
-  PublicOrgPage,
-  ShareBreakdown,
-} from "@/types/organization";
+import type { OrgAgreement, OrgStaffInvite, OrgStaffPermission, OrgCourse, OrgCourseFields, Organization, OrgChangeRequest, OrganizationKind, OrgLandingContent, OrgModuleKey, OrgPlanBilling, OrgPlanKey, OrgPlanOverview, OrgAssignResult, OrgTutorInvite, ShareBreakdown } from "@/types/organization";
 import type { Lesson } from "@/types/lesson";
 
 type Result<T> = Promise<[ApiResponse<T> | null, string | null]>;
@@ -46,20 +17,6 @@ async function call<T>(url: string, method: "GET" | "POST" | "PUT" | "PATCH" | "
   } catch {
     return [null, "Could not read the server response"];
   }
-}
-
-// ---- public ----
-
-export async function GetPublicOrgPageAction(slug: string): Result<PublicOrgPage> {
-  return call<PublicOrgPage>(`/organizations/public/${encodeURIComponent(slug)}`);
-}
-
-export async function GetOrgModuleMenuAction(): Result<OrgModuleMenu> {
-  return call<OrgModuleMenu>("/organizations/module-menu");
-}
-
-export async function CheckOrgSlugAction(slug: string): Result<{ slug: string; available: boolean; problem: string | null }> {
-  return call(`/organizations/check-slug?slug=${encodeURIComponent(slug)}`);
 }
 
 export async function RegisterOrganizationAction(data: {
@@ -83,17 +40,6 @@ export async function DescribeOrgTutorInviteAction(token: string): Result<{ orga
   return call(`/organizations/tutor-invite/${encodeURIComponent(token)}`);
 }
 
-// ---- the owner's dashboard ----
-
-// Any signed-in account: its organisation's LMS look, or null.
-export async function GetMyOrgBrandingAction(): Result<OrgBranding | null> {
-  return call<OrgBranding | null>("/organizations/my-branding");
-}
-
-export async function GetMyOrganizationAction(): Result<MyOrganization> {
-  return call<MyOrganization>("/organizations/me");
-}
-
 export async function PreviewOrgShareAction(modules: OrgModuleKey[]): Result<ShareBreakdown> {
   return call<ShareBreakdown>("/organizations/me/share-preview", "POST", { modules });
 }
@@ -110,20 +56,6 @@ export async function WithdrawOrgChangeAction(id: string): Result<OrgChangeReque
   return call<OrgChangeRequest>(`/organizations/me/changes/${id}/withdraw`, "PATCH");
 }
 
-export async function GetOrgLearnersAction(): Result<{ fullInfo: boolean; learners: OrgLearner[] }> {
-  return call("/organizations/me/learners");
-}
-
-export async function GetOrgStatementAction(month?: string): Result<OrgStatement> {
-  return call<OrgStatement>(`/organizations/me/statement${month ? `?month=${encodeURIComponent(month)}` : ""}`);
-}
-
-// ---- the organisation's own tutors ----
-
-export async function GetOrgTutorsAction(): Result<OrgTutorOverview> {
-  return call<OrgTutorOverview>("/organizations/me/tutors");
-}
-
 export async function InviteOrgTutorAction(email: string, firstName?: string): Result<OrgTutorInvite> {
   return call<OrgTutorInvite>("/organizations/me/tutor-invites", "POST", { email, ...(firstName ? { firstName } : {}) });
 }
@@ -136,16 +68,8 @@ export async function DecideOrgTutorApplicationAction(id: string, approve: boole
   return call(`/organizations/me/tutor-applications/${id}/decision`, "PATCH", { approve, note });
 }
 
-export async function GetOrgAllocationsAction(): Result<{ waiting: OrgAllocationRow[]; inProgress: OrgAllocationRow[] }> {
-  return call("/organizations/me/allocations");
-}
-
 export async function OrgAssignTutorAction(subjectEnrollmentIds: string[], tutorId: string): Result<OrgAssignResult[]> {
   return call<OrgAssignResult[]>("/organizations/me/allocations/assign", "POST", { subjectEnrollmentIds, tutorId });
-}
-
-export async function GetMyOrgAgreementsAction(): Result<OrgAgreement[]> {
-  return call("/organizations/me/agreements");
 }
 
 export async function RespondToOrgAgreementAction(id: string, accept: boolean, note?: string): Result<OrgAgreement> {
@@ -160,16 +84,6 @@ export async function WithdrawOrgLeaveNoticeAction(): Result<Organization> {
   return call("/organizations/me/leave-notice", "DELETE");
 }
 
-// ---- monthly plans ----
-
-export async function GetOrgPlanCatalogueAction(country?: string): Result<OrgPlanCatalogue> {
-  return call(`/organizations/plans${country ? `?country=${encodeURIComponent(country)}` : ""}`);
-}
-
-export async function GetMyOrgPlanAction(): Result<OrgPlanOverview> {
-  return call("/organizations/me/plan");
-}
-
 export async function ChooseOrgPlanAction(plan: OrgPlanKey | "REVENUE_SHARE", billing: OrgPlanBilling): Result<OrgPlanOverview> {
   return call("/organizations/me/plan", "POST", { plan, billing });
 }
@@ -180,12 +94,6 @@ export async function CancelScheduledOrgPlanAction(): Result<OrgPlanOverview> {
 
 export async function PayOrgPlanInvoiceAction(invoiceId: string): Result<{ access_code: string; authorization_url: string; reference: string; gateway: "paystack" | "flutterwave" }> {
   return call(`/organizations/me/plan/invoices/${encodeURIComponent(invoiceId)}/pay`, "POST");
-}
-
-// ---- the organisation's own courses ----
-
-export async function GetOrgCoursesAction(): Result<OrgCourse[]> {
-  return call("/organizations/me/courses");
 }
 
 export async function CreateOrgCourseAction(data: Partial<OrgCourseFields> & { tutorId?: string | null }): Result<OrgCourse> {
@@ -206,12 +114,6 @@ export async function WithdrawOrgCourseRevisionAction(id: string): Result<OrgCou
 
 export async function ArchiveOrgCourseAction(id: string): Result<OrgCourse> {
   return call(`/organizations/me/courses/${encodeURIComponent(id)}/archive`, "PATCH");
-}
-
-// ---- staff (owner manages; the invited person accepts from the emailed link) ----
-
-export async function GetOrgStaffAction(): Result<OrgStaffOverview> {
-  return call<OrgStaffOverview>("/organizations/me/staff");
 }
 
 export async function InviteOrgStaffAction(email: string, firstName: string | undefined, permissions: OrgStaffPermission[]): Result<OrgStaffInvite> {
@@ -244,18 +146,6 @@ export async function SetOrgStaffHodAction(userId: string, tutorIds: string[]): 
   return call(`/organizations/me/staff/${encodeURIComponent(userId)}/hod`, "PUT", { tutorIds });
 }
 
-export async function GetOrgHodTutorsAction(): Result<OrgHodTutorCard[]> {
-  return call<OrgHodTutorCard[]>("/organizations/me/hod/tutors");
-}
-
-export async function GetOrgHodSessionsAction(bucket: "upcoming" | "ongoing" | "completed"): Result<Lesson[]> {
-  return call<Lesson[]>(`/organizations/me/hod/sessions?bucket=${bucket}`);
-}
-
-export async function GetOrgHodProgressAction(): Result<OrgHodProgressRow[]> {
-  return call<OrgHodProgressRow[]>("/organizations/me/hod/progress");
-}
-
 export async function ApproveOrgHodSessionAction(lessonId: string): Result<Lesson> {
   return call<Lesson>(`/organizations/me/hod/sessions/${encodeURIComponent(lessonId)}/approve`, "PATCH");
 }
@@ -267,22 +157,4 @@ export async function FlagOrgHodSessionAction(lessonId: string, reason: string):
 // The organisation's own meeting link for a confirmed class of one of its families (every class of that subject uses it).
 export async function SetOrgMeetingLinkAction(subjectEnrollmentId: string, meetingUrl: string): Result<unknown> {
   return call(`/organizations/me/allocations/${encodeURIComponent(subjectEnrollmentId)}/meeting-link`, "PATCH", { meetingUrl });
-}
-
-// ---- revenue share (public), directory (public), in-app usage and recordings (organisation) ----
-
-export async function GetPublicRevenueShareAction(): Result<import("@/types/organization").PublicRevenueShare> {
-  return call("/organizations/revenue-share");
-}
-
-export async function GetOrgDirectoryAction(): Result<import("@/types/organization").OrgDirectoryEntry[]> {
-  return call("/organizations/directory");
-}
-
-export async function GetMyOrgUsageAction(month?: string): Result<import("@/types/organization").OrgUsageLog> {
-  return call(`/organizations/me/usage${month ? `?month=${month}` : ""}`);
-}
-
-export async function GetMyOrgRecordingsAction(): Result<{ since: string; recordings: import("@/types/organization").OrgRecordingRow[] }> {
-  return call("/organizations/me/recordings");
 }

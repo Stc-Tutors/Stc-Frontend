@@ -13,12 +13,8 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  AssignTutorToEnrollmentsAction,
-  GetSuggestedTutorsAction,
-  SetMeetingLinkAction,
-  SearchEligibleTutorsAction,
-} from "@/server/allocation-hub";
+import { AssignTutorToEnrollmentsAction, SetMeetingLinkAction } from "@/server/allocation-hub";
+import { GetSuggestedTutorsAction, SearchEligibleTutorsAction } from "@/reads/allocation-hub";
 import { SUBJECT_ENROLLMENT_STATUS_LABELS, SubjectEnrollment, SubjectEnrollmentStatus, SuggestedTutor } from "@/types/allocation-hub";
 import { User } from "@/types/user";
 

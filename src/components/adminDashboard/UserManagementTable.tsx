@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Star } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ListStudentsForAdminAction, GetTutorPerformanceReportAction } from "@/server/admin";
+import { ListStudentsForAdminAction, GetTutorPerformanceReportAction } from "@/reads/admin";
 import { Student, studentAvatarUrl } from "@/types/student";
 import { TutorPerformanceStat } from "@/types/admin";
 

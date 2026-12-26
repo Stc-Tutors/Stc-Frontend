@@ -4,16 +4,6 @@ import fetchAPI, { type ApiResponse } from "@/lib/fetch";
 import { TutorProfile, TutorSummary } from "@/types/tutor-profile";
 import { TeachingCombination } from "@/types/curriculum";
 
-export async function GetMyTutorProfileAction(): Promise<[ApiResponse<TutorProfile> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: "/tutor-profile/me",
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<TutorProfile>) : null;
-  return [resData, error];
-}
-
 // Every editable field on the tutor's own profile - matches TutorProfile
 // minus the server-managed id/tutor/profileCompleted/createdAt/updatedAt.
 export type UpdateTutorProfileInput = Partial<
@@ -53,18 +43,6 @@ export async function UpdateMyTutorProfileAction(
   return [resData, error];
 }
 
-export async function GetMyPendingTutorProfileEditAction(): Promise<
-  [ApiResponse<TutorProfileEditRequest | null> | null, string | null]
-> {
-  const [res, error] = await fetchAPI({
-    url: "/tutor-profile/me/pending-edit",
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<TutorProfileEditRequest | null>) : null;
-  return [resData, error];
-}
-
 export async function UpdateMyTutorPreferencesAction(data: {
   teachingCombinations: TeachingCombination[];
   ageLevelsTaught: string[];
@@ -75,21 +53,6 @@ export async function UpdateMyTutorPreferencesAction(data: {
   });
 
   const resData = res ? ((await res.json()) as ApiResponse<TutorProfile>) : null;
-  return [resData, error];
-}
-
-// Admin review queue - see stcbe's TutorProfileService.listPendingEdits.
-// Gated on AdminPermission.APPROVE_TUTOR_PROFILE_EDITS (HOD/SUPER_ADMIN/
-// ALMIGHTY_ADMIN always pass).
-export async function ListPendingTutorProfileEditsAction(): Promise<
-  [ApiResponse<TutorProfileEditRequest[]> | null, string | null]
-> {
-  const [res, error] = await fetchAPI({
-    url: "/tutor-profile/admin/edits",
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<TutorProfileEditRequest[]>) : null;
   return [resData, error];
 }
 
@@ -119,15 +82,5 @@ export async function RejectTutorProfileEditAction(
   });
 
   const resData = res ? ((await res.json()) as ApiResponse<TutorProfileEditRequest>) : null;
-  return [resData, error];
-}
-
-export async function GetTutorProfileAction(tutorId: string): Promise<[ApiResponse<TutorProfile> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: `/tutor-profile/${tutorId}`,
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<TutorProfile>) : null;
   return [resData, error];
 }

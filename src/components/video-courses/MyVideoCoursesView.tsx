@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { PlayCircle } from "lucide-react";
-import { GetVideoCourseCatalogAction } from "@/server/video-course";
+import { GetVideoCourseCatalogAction } from "@/reads/video-course";
 import { CatalogVideoCourse } from "@/types/video-course";
 import { useUser } from "@/contexts/user-context";
 import { Button } from "@/components/ui/button";

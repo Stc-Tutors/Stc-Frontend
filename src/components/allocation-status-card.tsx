@@ -5,7 +5,8 @@ import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CreateAllocationRecordsAction, GetAllocationStatusAction, type AllocationStatus } from "@/server/enrollment-allocation";
+import { CreateAllocationRecordsAction, type AllocationStatus } from "@/server/enrollment-allocation";
+import { GetAllocationStatusAction } from "@/reads/enrollment-allocation";
 
 // Answers "why can't I allocate this student?" - each condition the allocation screens depend on, ticked or not, and what to do next.
 export default function AllocationStatusCard({ studentId, onChanged }: { studentId: string; onChanged: () => void }) {

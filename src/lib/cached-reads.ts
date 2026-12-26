@@ -2,9 +2,9 @@
 
 import { fetchCached } from "@/lib/client-cache";
 import type { ApiResponse } from "@/lib/fetch";
-import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/server/enrollment";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import { GetCourseLessonsAction } from "@/server/lesson";
+import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { GetCourseLessonsAction } from "@/reads/lesson";
 import type { Student } from "@/types/student";
 import type { CourseEnrollment } from "@/types/course-enrollment";
 import type { Lesson } from "@/types/lesson";

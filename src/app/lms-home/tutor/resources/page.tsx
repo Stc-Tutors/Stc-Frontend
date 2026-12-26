@@ -5,9 +5,10 @@ import { FolderUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { GetMyCoursesAction, GetMyCourseStudentsAction } from "@/server/course";
-import { GetCourseLessonsAction } from "@/server/lesson";
-import { GetMyResourcesAction, UploadResourceAction } from "@/server/resource";
+import { GetMyCoursesAction, GetMyCourseStudentsAction } from "@/reads/course";
+import { GetCourseLessonsAction } from "@/reads/lesson";
+import { UploadResourceAction } from "@/server/resource";
+import { GetMyResourcesAction } from "@/reads/resource";
 import { Course } from "@/types/course";
 import { CourseResource, ResourceStatus, ResourceType } from "@/types/resource";
 import ResourcesTabs, { RecordingItem } from "@/components/resources/ResourcesTabs";
@@ -36,8 +37,10 @@ export default function TutorResourcesPage() {
 
   const load = async () => {
     setIsLoading(true);
+    // Asked for together: these do not depend on one another.
+    const resourcesRead = GetMyResourcesAction();
     const [coursesRes] = await GetMyCoursesAction();
-    const [resourcesRes] = await GetMyResourcesAction();
+    const [resourcesRes] = await resourcesRead;
     const myCourses = coursesRes?.data ?? [];
     setCourses(myCourses);
     setResources(resourcesRes?.data ?? []);

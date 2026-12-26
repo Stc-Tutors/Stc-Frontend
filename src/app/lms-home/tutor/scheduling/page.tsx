@@ -5,13 +5,9 @@ import { ArrowLeft, CalendarSync } from "lucide-react";
 import { useRouter } from "next/navigation";
 import JoinClassLink from "@/components/classroom/JoinClassLink";
 import TutorsCard from "@/components/tutorDashboard/TutorsCard";
-import { GetMyCoursesAction, GetCourseStudentsAction } from "@/server/course";
-import {
-  GetCourseLessonsAction,
-  GetRescheduleSurchargeSettingsAction,
-  GetRescheduleNoticeSettingsAction,
-  RescheduleLessonAction,
-} from "@/server/lesson";
+import { GetMyCoursesAction, GetCourseStudentsAction } from "@/reads/course";
+import { RescheduleLessonAction } from "@/server/lesson";
+import { GetCourseLessonsAction, GetRescheduleSurchargeSettingsAction, GetRescheduleNoticeSettingsAction } from "@/reads/lesson";
 import { Course } from "@/types/course";
 import { Student } from "@/types/student";
 import { Lesson, LessonStatus, RescheduleSurchargeSettings, RescheduleSurchargeType } from "@/types/lesson";

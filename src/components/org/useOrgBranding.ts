@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
-import { GetMyOrgBrandingAction } from "@/server/organization";
+import { GetMyOrgBrandingAction } from "@/reads/organization";
 import type { OrgBranding } from "@/types/organization";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;

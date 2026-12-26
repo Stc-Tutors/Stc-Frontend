@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { formatMoney } from "@/lib/money";
 import { Card } from "@/components/ui/card";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
-import { GetMyEarningsTimeSeriesAction } from "@/server/payout";
+import { GetMyEarningsTimeSeriesAction } from "@/reads/payout";
 
 interface MonthTotal {
   name: string;

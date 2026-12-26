@@ -10,7 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { CountrySelect } from "@/components/ui/country-select";
 import { PasswordInput } from "@/components/ui/custom/password-input";
 import { passwordSchema } from "@/lib/password-policy";
-import { CheckOrgSlugAction, GetOrgPlanCatalogueAction, RegisterOrganizationAction } from "@/server/organization";
+import { RegisterOrganizationAction } from "@/server/organization";
+import { CheckOrgSlugAction, GetOrgPlanCatalogueAction } from "@/reads/organization";
 import type { OrganizationKind, OrgPlanBilling, OrgPlanCatalogue, OrgPlanKey, RevenueShareRates } from "@/types/organization";
 
 const slugify = (v: string) =>

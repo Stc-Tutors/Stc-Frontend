@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { DecideOrgTutorApplicationAction, GetOrgTutorsAction, InviteOrgTutorAction, RevokeOrgTutorInviteAction } from "@/server/organization";
+import { DecideOrgTutorApplicationAction, InviteOrgTutorAction, RevokeOrgTutorInviteAction } from "@/server/organization";
+import { GetOrgTutorsAction } from "@/reads/organization";
 import type { OrgTutorApplicationRow, OrgTutorOverview } from "@/types/organization";
 
 function ApplicationCard({ a, onDone }: { a: OrgTutorApplicationRow; onDone: () => void }) {

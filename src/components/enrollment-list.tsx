@@ -34,9 +34,10 @@ import {
   KeyRound,
   Copy,
 } from "lucide-react"
-import { GetEnrollmentsAction, GetLinkedStudentsAction, RemoveLinkedChildAction } from "@/server/enrollment"
-import { GetMyRestrictionsAction } from "@/server/subscription"
-import { GetMySubjectEnrollmentsAction } from "@/server/subject-enrollment"
+import { RemoveLinkedChildAction } from "@/server/enrollment";
+import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetMyRestrictionsAction } from "@/reads/subscription";
+import { GetMySubjectEnrollmentsAction } from "@/reads/subject-enrollment"
 import { type Student, EnrollmentStatus, studentLoginId } from "@/types/student"
 import { SUBJECT_ENROLLMENT_STATUS_LABELS, SubjectEnrollment, SubjectEnrollmentStatus } from "@/types/subject-enrollment"
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast"

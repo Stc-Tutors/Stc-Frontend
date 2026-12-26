@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertCircle } from "lucide-react";
-import { GetMyTutorProfileAction } from "@/server/tutor-profile";
+import { GetMyTutorProfileAction } from "@/reads/tutor-profile";
 
 export default function TutorProfileIncompleteBanner() {
   const [incomplete, setIncomplete] = useState(false);

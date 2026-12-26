@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/datetime";
 import { formatMoney } from "@/lib/money";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import { GetPaymentsByUserAction } from "@/server/payment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { GetPaymentsByUserAction } from "@/reads/payment";
 import { CourseEnrollment, CourseEnrollmentStatus } from "@/types/course-enrollment";
 import { Payment, PaymentStatus } from "@/types/payment";
 

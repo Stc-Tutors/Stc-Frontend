@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
 import { useUser } from "@/contexts/user-context";
-import { GetNotificationsAction } from "@/server/notification";
+import { GetNotificationsAction } from "@/reads/notification";
 import { Notification } from "@/types/notification";
 
 const PREFIX = /^\(\d+\+?\)\s/;

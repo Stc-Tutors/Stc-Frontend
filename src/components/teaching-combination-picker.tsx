@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import CurriculumDrilldown, { CurriculumPath } from "@/components/curriculum-drilldown";
-import { GetServicesAction } from "@/server/service-catalog";
+import { GetServicesAction } from "@/reads/service-catalog";
 import { CurriculumNode, CurriculumServiceType, TeachingCombination } from "@/types/curriculum";
 import { IService, ServiceCatalogStatus } from "@/types/service-catalog";
 import { Button } from "@/components/ui/button";

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { GetCourseAssignmentsAction } from "@/server/assignment";
-import { GetMySubmissionsAction } from "@/server/submission";
+import { GetCourseAssignmentsAction } from "@/reads/assignment";
+import { GetMySubmissionsAction } from "@/reads/submission";
 import { CourseEnrollmentStatus } from "@/types/course-enrollment";
 import { Assignment } from "@/types/assignment";
 import { Submission, SubmissionStatus } from "@/types/submission";

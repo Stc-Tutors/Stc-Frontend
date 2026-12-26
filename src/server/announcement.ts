@@ -18,13 +18,3 @@ export async function SendAnnouncementAction(
   const resData = res ? ((await res.json()) as ApiResponse<Announcement>) : null;
   return [resData, error];
 }
-
-export async function GetAnnouncementsAction(): Promise<[ApiResponse<Announcement[]> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: "/announcements",
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<Announcement[]>) : null;
-  return [resData, error];
-}

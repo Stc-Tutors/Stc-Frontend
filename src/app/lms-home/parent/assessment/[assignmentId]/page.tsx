@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { GetAssignmentAction } from "@/server/assignment";
-import { GetMySubmissionsAction } from "@/server/submission";
+import { GetAssignmentAction } from "@/reads/assignment";
+import { GetMySubmissionsAction } from "@/reads/submission";
 import { Assignment } from "@/types/assignment";
 import { Submission } from "@/types/submission";
 import ResourcePreviewDialog from "@/components/resources/ResourcePreviewDialog";
@@ -21,8 +21,10 @@ export default function ParentAssignmentDetailPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const submissionsRead = GetMySubmissionsAction();
       const [assignmentRes, err] = await GetAssignmentAction(assignmentId as string);
-      const [submissionsRes] = await GetMySubmissionsAction();
+      const [submissionsRes] = await submissionsRead;
 
       if (err || !assignmentRes?.data) {
         setMessage(err || "Assignment not found");

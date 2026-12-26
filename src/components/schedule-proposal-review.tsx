@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { useParams, useRouter } from "next/navigation";
-import { ConfirmScheduleProposalAction, GetScheduleProposalAction, RejectScheduleProposalAction } from "@/server/schedule-proposal";
+import { ConfirmScheduleProposalAction, RejectScheduleProposalAction } from "@/server/schedule-proposal";
+import { GetScheduleProposalAction } from "@/reads/schedule-proposal";
 import { ScheduleProposal, ScheduleProposalStatus } from "@/types/schedule-proposal";
 
 // A parent or a self-registered student accepting (or declining) a class schedule an admin put together. Accepting makes it the

@@ -43,16 +43,6 @@ export async function CreateCouponAction(data: {
   return [resData, error];
 }
 
-export async function ListCouponsAction(): Promise<[ApiResponse<Coupon[]> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: "/coupons/admin",
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<Coupon[]>) : null;
-  return [resData, error];
-}
-
 export async function SetCouponActiveAction(
   id: string,
   isActive: boolean

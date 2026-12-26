@@ -6,7 +6,8 @@ import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import FileUploadField from "@/components/ui/custom/file-upload-field";
 import { CAREER_RESUME_UPLOAD_LIMITS } from "@/constants/upload-limits";
 import { UploadedFile } from "@/lib/cloudinary-upload";
-import { GetJobOpeningQuestionsAction, SubmitCareerApplicationAction } from "@/server/careers";
+import { SubmitCareerApplicationAction } from "@/server/careers";
+import { GetJobOpeningQuestionsAction } from "@/reads/careers";
 import { JobOpening, JobOpeningQuestion, JobOpeningQuestionFieldType } from "@/types/content";
 
 type AnswerValue = string | string[];

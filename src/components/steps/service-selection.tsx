@@ -16,7 +16,7 @@ import {
   Sparkles,
   LucideIcon,
 } from "lucide-react"
-import { GetServicesAction } from "@/server/service-catalog"
+import { GetServicesAction } from "@/reads/service-catalog";
 import { IService } from "@/types/service-catalog"
 import { useCustomFormFields } from "@/hooks/use-custom-form-fields"
 import DynamicQuestionField from "@/components/forms/dynamic-question-field"

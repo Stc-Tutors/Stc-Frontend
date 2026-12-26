@@ -20,17 +20,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import {
-  GetCourseAction,
-  GetCourseDailyActivityAction,
-  GetCourseDemographicsAction,
-  GetCourseStudentsAction,
-  PublishCourseAction,
-} from "@/server/course";
-import { GetCourseLessonsAction } from "@/server/lesson";
-import { GetCourseAssignmentsAction, CreateAssignmentAction } from "@/server/assignment";
-import { GetCourseRatingSummaryAction } from "@/server/session-feedback";
-import { GetResourcesByCourseAction, UploadResourceAction } from "@/server/resource";
+import { PublishCourseAction } from "@/server/course";
+import { GetCourseAction, GetCourseDailyActivityAction, GetCourseDemographicsAction, GetCourseStudentsAction } from "@/reads/course";
+import { GetCourseLessonsAction } from "@/reads/lesson";
+import { CreateAssignmentAction } from "@/server/assignment";
+import { GetCourseAssignmentsAction } from "@/reads/assignment";
+import { GetCourseRatingSummaryAction } from "@/reads/session-feedback";
+import { UploadResourceAction } from "@/server/resource";
+import { GetResourcesByCourseAction } from "@/reads/resource";
 import { Course, CourseDailyActivity, CourseDemographics, CourseStatus } from "@/types/course";
 import { Lesson, LessonStatus } from "@/types/lesson";
 import { Assignment, AssignmentStatus } from "@/types/assignment";
@@ -69,14 +66,22 @@ export default function TutorCourseDetailPage() {
 
   const load = async () => {
     setIsLoading(true);
+    // Asked for together: these do not depend on one another.
+    const lessonsRead = GetCourseLessonsAction(courseId);
+    const assignmentsRead = GetCourseAssignmentsAction(courseId);
+    const studentsRead = GetCourseStudentsAction(courseId);
+    const activityRead = GetCourseDailyActivityAction(courseId);
+    const demographicsRead = GetCourseDemographicsAction(courseId);
+    const ratingRead = GetCourseRatingSummaryAction(courseId);
+    const resourcesRead = GetResourcesByCourseAction(courseId);
     const [courseRes] = await GetCourseAction(courseId);
-    const [lessonsRes] = await GetCourseLessonsAction(courseId);
-    const [assignmentsRes] = await GetCourseAssignmentsAction(courseId);
-    const [studentsRes] = await GetCourseStudentsAction(courseId);
-    const [activityRes] = await GetCourseDailyActivityAction(courseId);
-    const [demographicsRes] = await GetCourseDemographicsAction(courseId);
-    const [ratingRes] = await GetCourseRatingSummaryAction(courseId);
-    const [resourcesRes] = await GetResourcesByCourseAction(courseId);
+    const [lessonsRes] = await lessonsRead;
+    const [assignmentsRes] = await assignmentsRead;
+    const [studentsRes] = await studentsRead;
+    const [activityRes] = await activityRead;
+    const [demographicsRes] = await demographicsRead;
+    const [ratingRes] = await ratingRead;
+    const [resourcesRes] = await resourcesRead;
     setCourse(courseRes?.data ?? null);
     setLessons(lessonsRes?.data ?? []);
     setAssignments(assignmentsRes?.data ?? []);

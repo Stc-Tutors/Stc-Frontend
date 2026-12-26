@@ -8,7 +8,7 @@ import { hasJoinableClass } from "@/lib/class-join-window";
 import { CalendarClock } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { formatScheduleTime } from "@/lib/datetime";
-import { GetNotificationsAction } from "@/server/notification";
+import { GetNotificationsAction } from "@/reads/notification";
 import { Course, CourseTutor } from "@/types/course";
 import { Lesson, LessonStatus } from "@/types/lesson";
 import { GetCourseLessonsCached, GetEnrollmentsCached, GetLinkedStudentsCached, GetStudentCoursesCached } from "@/lib/cached-reads";
@@ -39,8 +39,11 @@ export default function TodayLectureCard() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const ownRead = GetEnrollmentsCached();
+      const notificationsRead = GetNotificationsAction();
       const [linkedRes] = await GetLinkedStudentsCached();
-      const [ownRes] = await GetEnrollmentsCached();
+      const [ownRes] = await ownRead;
       const byId = new Map<string, true>();
       [...(linkedRes?.data ?? []), ...(ownRes?.data ?? [])].forEach((s) => byId.set(s.id, true));
       const studentIds = Array.from(byId.keys());
@@ -79,7 +82,7 @@ export default function TodayLectureCard() {
         );
       }
 
-      const [notificationsRes] = await GetNotificationsAction();
+      const [notificationsRes] = await notificationsRead;
       setAnnouncement(notificationsRes?.data?.[0]?.body ?? null);
 
       setIsLoading(false);

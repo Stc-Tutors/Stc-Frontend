@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { FolderOpen } from "lucide-react";
-import { GetResourcesForMeAction, InitiateResourceUnlockAction } from "@/server/resource";
+import { InitiateResourceUnlockAction } from "@/server/resource";
+import { GetResourcesForMeAction } from "@/reads/resource";
 import { VerifyPaymentAction } from "@/server/payment";
 import { CourseResource } from "@/types/resource";
 import ResourcesTabs from "@/components/resources/ResourcesTabs";

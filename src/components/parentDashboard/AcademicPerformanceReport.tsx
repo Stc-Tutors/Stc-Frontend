@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { GetStudentPerformanceAction } from "@/server/performance";
+import { GetStudentPerformanceAction } from "@/reads/performance";
 import { StudentPerformance } from "@/types/performance";
 
 interface AcademicPerformanceReportProps {

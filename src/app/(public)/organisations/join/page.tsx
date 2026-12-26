@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import OrgJoinForm from "./OrgJoinForm";
-import { GetPublicRevenueShareAction } from "@/server/organization";
+import { GetPublicRevenueShareAction } from "@/reads/organization";
 import { keepWords, ratesFrom } from "@/lib/org-rates";
 
 export const revalidate = 600;

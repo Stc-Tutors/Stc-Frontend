@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { GetServicesAction } from "@/server/service-catalog";
+import { GetServicesAction } from "@/reads/service-catalog";
 import { IService, ServiceCatalogStatus } from "@/types/service-catalog";
 import { useTutorApplication } from "@/contexts/tutor-application-context";
 

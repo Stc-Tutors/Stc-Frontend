@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GetCurriculumNodeAction } from "@/server/curriculum";
+import { GetCurriculumNodeAction } from "@/reads/curriculum";
 
 // Resolves tree item ids to their full path, e.g. "Digital Skills › Bundle Courses
 // › Tech Product Management" - just a name is ambiguous when two items share one

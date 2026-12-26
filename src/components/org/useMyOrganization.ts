@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { GetMyOrganizationAction } from "@/server/organization";
+import { GetMyOrganizationAction } from "@/reads/organization";
 import type { MyOrganization } from "@/types/organization";
 
 export function useMyOrganization() {

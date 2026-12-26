@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import { CalendarDays, Check, Plus } from "lucide-react";
-import { GetCampaignLandingPageAction } from "@/server/campaign-landing-page";
-import { GetClassGroupsAction } from "@/server/class-group";
-import { GetPageSectionsAction } from "@/server/content";
+import { GetCampaignLandingPageAction } from "@/reads/campaign-landing-page";
+import { GetClassGroupsAction } from "@/reads/class-group";
+import { GetPageSectionsAction } from "@/reads/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import { HeadSeoContent, PageSectionKey } from "@/types/content";
 import type { CampaignLandingPage as LandingPageData } from "@/types/campaign-landing-page";
@@ -14,7 +14,7 @@ import { IntakeGate } from "@/components/intake-closed";
 import PromoBanner from "./PromoBanner";
 import { promoExpired } from "@/lib/campaign-promo";
 import { WhatsAppFloat } from "./WhatsAppButtons";
-import { GetPublicOrgPageAction } from "@/server/organization";
+import { GetPublicOrgPageAction } from "@/reads/organization";
 
 type Params = Promise<{ slug: string }>;
 

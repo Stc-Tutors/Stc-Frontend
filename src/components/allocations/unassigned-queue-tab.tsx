@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import UnassignedQueueDetailDialog from "./unassigned-queue-detail-dialog";
-import { ListAllocationEnrollmentsAction } from "@/server/allocation-hub";
+import { ListAllocationEnrollmentsAction } from "@/reads/allocation-hub";
 import { SUBJECT_ENROLLMENT_STATUS_LABELS, SubjectEnrollment, SubjectEnrollmentStatus } from "@/types/allocation-hub";
 
 // Enrollment-first workflow for Super Admin: every paid-but-unassigned

@@ -10,7 +10,8 @@ import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
 import { formatDateTime } from "@/lib/datetime";
 import { formatMinutes } from "@/lib/live-class-format";
-import { GetMyClassReportsAction, SubmitSessionFeedbackAction } from "@/server/session-feedback";
+import { SubmitSessionFeedbackAction } from "@/server/session-feedback";
+import { GetMyClassReportsAction } from "@/reads/session-feedback";
 import { FEEDBACK_TAGS, FEEDBACK_TAG_LABELS, POSITIVE_TAGS, type ClassReport, type FeedbackTag } from "@/types/live-class";
 import RecordingPlayerDialog from "@/components/live-class/RecordingPlayerDialog";
 

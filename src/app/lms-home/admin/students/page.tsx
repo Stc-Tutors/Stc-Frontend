@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ListGroupedStudentsForAdminAction } from "@/server/admin";
+import { ListGroupedStudentsForAdminAction } from "@/reads/admin";
 import { EnrollmentStatus, GroupedStudent, studentAvatarUrl, studentLoginId } from "@/types/student";
 import { useUser } from "@/contexts/user-context";
 import { AdminPermission } from "@/types/admin-permission";

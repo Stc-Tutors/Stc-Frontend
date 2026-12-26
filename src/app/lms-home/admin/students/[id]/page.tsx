@@ -11,9 +11,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { GetEnrollmentAction } from "@/server/enrollment";
-import { GetAcademicSummaryAction, ReactivateStudentAction, UpdateStudentAdminProfileAction } from "@/server/admin";
-import { GetNotificationsAction } from "@/server/notification";
+import { GetEnrollmentAction } from "@/reads/enrollment";
+import { ReactivateStudentAction, UpdateStudentAdminProfileAction } from "@/server/admin";
+import { GetAcademicSummaryAction } from "@/reads/admin";
+import { GetNotificationsAction } from "@/reads/notification";
 import { AcademicSummary, Student, studentAvatarUrl, studentLoginId } from "@/types/student";
 import ScheduleReviewPanel from "@/components/schedule-review-panel";
 import ScheduleEditor from "@/components/schedule-editor";
@@ -33,13 +34,16 @@ export default function AdminStudentDetailPage() {
   const [isSaving, setIsSaving] = useState(false);
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const summaryRead = GetAcademicSummaryAction(id as string);
+    const notifRead = GetNotificationsAction();
     const [res] = await GetEnrollmentAction(id as string);
     setStudent(res?.data ?? null);
 
-    const [summaryRes] = await GetAcademicSummaryAction(id as string);
+    const [summaryRes] = await summaryRead;
     setSummary(summaryRes?.data ?? null);
 
-    const [notifRes] = await GetNotificationsAction();
+    const [notifRes] = await notifRead;
     setAnnouncements((notifRes?.data ?? []).slice(0, 5).map((n) => n.body));
 
     setIsLoading(false);

@@ -19,7 +19,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { GetChildAction, GetChildEnrollmentsAction, UpdateChildProfileAction } from "@/server/child";
+import { UpdateChildProfileAction } from "@/server/child";
+import { GetChildAction, GetChildEnrollmentsAction } from "@/reads/child";
 import { SuspendStudentAction, RemoveStudentAction, ReactivateStudentAction } from "@/server/admin";
 import { Child } from "@/types/child";
 import { ChildEnrollmentsResponse, EnrollmentPayment, EnrollmentStatus, Student } from "@/types/student";
@@ -56,10 +57,12 @@ export default function AdminChildProfilePage() {
   const [removeTarget, setRemoveTarget] = useState<Student | null>(null);
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const enrollRead = GetChildEnrollmentsAction(childId as string);
     const [childRes] = await GetChildAction(childId as string);
     setChild(childRes?.data ?? null);
 
-    const [enrollRes] = await GetChildEnrollmentsAction(childId as string);
+    const [enrollRes] = await enrollRead;
     setEnrollmentData(enrollRes?.data ?? null);
 
     setIsLoading(false);

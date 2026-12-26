@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatDate } from "@/lib/datetime";
 import type { Metadata } from "next";
-import { GetBlogPostsAction } from "@/server/content";
+import { GetBlogPostsAction } from "@/reads/content";
 
 export const metadata: Metadata = {
   title: "Blog",

@@ -16,7 +16,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { UserSearchSelect } from "@/components/user-search-select";
-import { GetTutorTeachingSummaryAction, OffboardTutorAction } from "@/server/allocation-hub";
+import { OffboardTutorAction } from "@/server/allocation-hub";
+import { GetTutorTeachingSummaryAction } from "@/reads/allocation-hub";
 import { BulkActionResult, TutorTeachingSummary } from "@/types/allocation-hub";
 import { UserRole } from "@/types/user";
 

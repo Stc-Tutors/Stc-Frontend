@@ -22,8 +22,10 @@ export default function ParentAnalyticsHeader({ onStudentChange }: ParentAnalyti
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const ownRead = GetEnrollmentsCached();
       const [linkedRes] = await GetLinkedStudentsCached();
-      const [ownRes] = await GetEnrollmentsCached();
+      const [ownRes] = await ownRead;
 
       const byId = new Map<string, Student>();
       [...(linkedRes?.data ?? []), ...(ownRes?.data ?? [])].forEach((s) => byId.set(s.id, s));

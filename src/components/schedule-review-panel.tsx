@@ -8,7 +8,7 @@ import { ApproveScheduleAction } from "@/server/enrollment";
 import { CreateScheduleProposalAction } from "@/server/schedule-proposal";
 import { AllocateTutorAction } from "@/server/course-enrollment";
 import { UserSearchSelect } from "@/components/user-search-select";
-import { GetCoursesAction } from "@/server/course";
+import { GetCoursesAction } from "@/reads/course";
 import { ISchedule, ScheduleReviewStatus, Student } from "@/types/student";
 import { UserRole } from "@/types/user";
 import { Course } from "@/types/course";

@@ -8,11 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2, Send, Pencil } from "lucide-react";
-import {
-  GetTutorApplicationStatusAction,
-  GetTutorApplicationSupportMessagesAction,
-  SendTutorApplicationSupportMessageAction,
-} from "@/server/tutor-application";
+import { SendTutorApplicationSupportMessageAction } from "@/server/tutor-application";
+import { GetTutorApplicationStatusAction, GetTutorApplicationSupportMessagesAction } from "@/reads/tutor-application";
 import { TutorApplicationStatus } from "@/types/tutor-application";
 import { Message } from "@/types/message";
 import { FLAGGABLE_FIELDS_BY_ID } from "@/lib/tutor-application-fields";

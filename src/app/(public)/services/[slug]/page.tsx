@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { notFound, useParams, useRouter } from "next/navigation";
 import ServicePage from "@/components/service-page";
-import { GetServiceBySlugAction } from "@/server/service-catalog";
+import { GetServiceBySlugAction } from "@/reads/service-catalog";
 import { IService, ServiceCatalogStatus } from "@/types/service-catalog";
 import { ServiceContent } from "@/types/content";
 

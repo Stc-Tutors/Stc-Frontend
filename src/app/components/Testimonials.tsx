@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { GetTestimonialsAction } from '@/server/content';
+import { GetTestimonialsAction } from "@/reads/content";
 import { usePageSection } from '@/hooks/use-page-section';
 import { PageSectionKey, Testimonial, TestimonialsIntroContent } from '@/types/content';
 

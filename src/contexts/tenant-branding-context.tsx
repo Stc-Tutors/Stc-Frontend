@@ -2,7 +2,8 @@
 
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
-import { GetTenantAction, type TenantInfo } from "@/server/tenant";
+import { type TenantInfo } from "@/server/tenant";
+import { GetTenantAction } from "@/reads/tenant";
 
 type TenantBrandingContextType = {
   tenant: TenantInfo | null;

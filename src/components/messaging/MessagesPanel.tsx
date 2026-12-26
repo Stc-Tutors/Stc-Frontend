@@ -1,18 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Send, Users } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  GetConversationsAction,
-  GetMessagesAction,
-  GetMyContactsAction,
-  SendMessageAction,
-  StartConversationWithAction,
-  MarkConversationReadAction,
-} from "@/server/message";
+import { SendMessageAction, StartConversationWithAction, MarkConversationReadAction } from "@/server/message";
+import { GetConversationsAction, GetMessagesAction, GetMyContactsAction } from "@/reads/message";
 import { Conversation, ConversationParticipant, Message } from "@/types/message";
+import { peekCached, setCached } from "@/lib/client-cache";
 import { useMessagingSocket } from "@/hooks/use-messaging-socket";
 import { MessageStatusTicks } from "@/components/messaging/MessageStatusTicks";
 import { PresenceDot } from "@/components/messaging/PresenceDot";
@@ -46,6 +41,46 @@ function otherParticipant(conversation: Conversation, myId: string): Conversatio
   );
 }
 
+// What was last on screen, so coming back to Messages (or to a thread) paints at once while the latest loads behind it. In the client
+// cache because that is emptied when the signed-in person changes.
+const CONTACTS_KEY = "messages:contacts";
+const CONVERSATIONS_KEY = "messages:conversations";
+const threadKey = (id: string) => `messages:thread:${id}`;
+
+// Everyone this person can message plus every conversation they are in, newest first. Works with either half missing, so the
+// conversations show as soon as they arrive instead of waiting for the (slower) contact list.
+//
+// A conversation someone else started with this user directly (e.g. a Super Admin messaging a tutor) is always real - they got a
+// notification and a live participant slot - even if the sender isn't someone this user would normally see in their own contact list
+// (see stcbe's MessageService.getMyContacts: SUPER_ADMIN/ALMIGHTY_ADMIN are deliberately excluded from a tutor/parent/student's own
+// contacts). Without adding those here, such a conversation would be visible nowhere and unreplyable, despite the notification.
+function buildRows(contacts: ConversationParticipant[], conversations: Conversation[], myId: string | undefined | null): ContactRow[] {
+  if (!myId) return [];
+  const rows = new Map<string, ContactRow>(
+    contacts.map((contact) => [contact.id, { contact, conversationId: null, lastMessageAt: null, unreadCount: 0 }])
+  );
+  for (const c of conversations) {
+    const other = otherParticipant(c, myId);
+    if (!other) continue;
+    const known = rows.get(other.id);
+    // Newest first from the server, so the first conversation with someone is the one to show for them; a further one (a support
+    // thread, say) keeps a row of its own.
+    const key = known?.conversationId ? c.id : other.id;
+    rows.set(key, {
+      contact: known && !known.conversationId ? { ...known.contact, online: other.online } : other,
+      conversationId: c.id,
+      lastMessageAt: c.lastMessageAt,
+      unreadCount: c.unreadCount ?? 0,
+    });
+  }
+  return Array.from(rows.values()).sort((a, b) => {
+    if (a.lastMessageAt && b.lastMessageAt) return b.lastMessageAt.localeCompare(a.lastMessageAt);
+    if (a.lastMessageAt) return -1;
+    if (b.lastMessageAt) return 1;
+    return `${a.contact.firstName} ${a.contact.lastName}`.localeCompare(`${b.contact.firstName} ${b.contact.lastName}`);
+  });
+}
+
 // Chat-app-style contact list + thread, replacing the old single
 // admin-support-only thread. The resolved contact list (who this person can
 // actually message) is entirely server-side - see stcbe's
@@ -55,12 +90,14 @@ function otherParticipant(conversation: Conversation, myId: string): Conversatio
 // student pair a super admin has explicitly granted direct access to.
 export default function MessagesPanel({ initialConversationId }: { initialConversationId?: string | null }) {
   const { user } = useUser();
-  const [rows, setRows] = useState<ContactRow[]>([]);
+  const [contacts, setContacts] = useState<ConversationParticipant[]>(() => peekCached(CONTACTS_KEY) ?? []);
   // Full conversation objects (not just the ContactRow projection) so a
   // message's sender can be resolved by name/role even in a multi-participant
   // thread (e.g. a support thread with several admins) where "not mine"
   // alone doesn't say which of them actually sent it.
-  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [conversations, setConversations] = useState<Conversation[]>(() => peekCached(CONVERSATIONS_KEY) ?? []);
+  const rows = useMemo(() => buildRows(contacts, conversations, user?.id), [contacts, conversations, user?.id]);
+  // Until both lists have been fetched once - the list itself shows as soon as there is anything in it.
   const [isLoadingContacts, setIsLoadingContacts] = useState(true);
   const [selectedContactId, setSelectedContactId] = useState<string | null>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -93,9 +130,9 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
   const { joinConversation, leaveConversation } = useMessagingSocket({
     onMessageNew: (message) => {
       if (message.conversation !== conversationIdRef.current) {
-        // Not the open thread - just refresh the contact list so unread
+        // Not the open thread - just refresh the conversations so unread
         // ordering/timestamps stay current.
-        loadContacts();
+        loadConversations();
         return;
       }
       setMessages((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]));
@@ -114,66 +151,39 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
     // (e.g. app resumed from the background) may have missed events -
     // refetch whatever's on screen to close that gap.
     onReconnect: () => {
-      loadContacts();
+      loadConversations();
       if (conversationIdRef.current) {
         GetMessagesAction(conversationIdRef.current).then(([res]) => setMessages(res?.data ?? []));
       }
     },
   });
 
+  const loadConversations = async () => {
+    const [res] = await GetConversationsAction();
+    // A failed refresh keeps what is on screen.
+    if (!res?.data) return;
+    setConversations(res.data);
+    setCached(CONVERSATIONS_KEY, res.data);
+  };
+
   const loadContacts = async () => {
-    setIsLoadingContacts(true);
-    const [[contactsRes], [conversationsRes]] = await Promise.all([GetMyContactsAction(), GetConversationsAction()]);
-    const contacts = contactsRes?.data ?? [];
-    const fetchedConversations = conversationsRes?.data ?? [];
-    setConversations(fetchedConversations);
-
-    const merged: ContactRow[] = contacts.map((contact) => {
-      const match = user
-        ? fetchedConversations.find((c) => otherParticipant(c, user.id)?.id === contact.id)
-        : undefined;
-      return {
-        contact,
-        conversationId: match?.id ?? null,
-        lastMessageAt: match?.lastMessageAt ?? null,
-        unreadCount: match?.unreadCount ?? 0,
-      };
-    });
-
-    // A conversation someone else started with this user directly (e.g. a
-    // Super Admin messaging a tutor) is always real - they got a
-    // notification and a live participant slot - even if the sender isn't
-    // someone this user would normally see in their own contact list (see
-    // stcbe's MessageService.getMyContacts: SUPER_ADMIN/ALMIGHTY_ADMIN are
-    // deliberately excluded from a tutor/parent/student's own contacts, so
-    // they don't appear in literally everyone's DM list). Without this, such
-    // a conversation silently vanished from the inbox - visible nowhere,
-    // unreplyable, despite the notification saying otherwise.
-    const coveredConversationIds = new Set(merged.map((r) => r.conversationId).filter((id): id is string => !!id));
-    if (user) {
-      for (const c of fetchedConversations) {
-        if (coveredConversationIds.has(c.id)) continue;
-        const other = otherParticipant(c, user.id);
-        if (!other) continue;
-        merged.push({ contact: other, conversationId: c.id, lastMessageAt: c.lastMessageAt, unreadCount: c.unreadCount ?? 0 });
-      }
-    }
-
-    merged.sort((a, b) => {
-      if (a.lastMessageAt && b.lastMessageAt) return b.lastMessageAt.localeCompare(a.lastMessageAt);
-      if (a.lastMessageAt) return -1;
-      if (b.lastMessageAt) return 1;
-      return `${a.contact.firstName} ${a.contact.lastName}`.localeCompare(`${b.contact.firstName} ${b.contact.lastName}`);
-    });
-
-    setRows(merged);
-    setIsLoadingContacts(false);
+    const [res] = await GetMyContactsAction();
+    if (!res?.data) return;
+    setContacts(res.data);
+    setCached(CONTACTS_KEY, res.data);
   };
 
   useEffect(() => {
-    loadContacts();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    queueMicrotask(() => {
+      Promise.all([loadConversations(), loadContacts()]).then(() => setIsLoadingContacts(false));
+    });
   }, []);
+
+  // Remember the open thread as it changes (new, sent and read messages), for the next time it is opened.
+  useEffect(() => {
+    const settled = messages.filter((m) => !m.id.startsWith(PENDING_PREFIX));
+    if (conversationId && !isLoadingThread && settled.length > 0) setCached(threadKey(conversationId), settled);
+  }, [conversationId, isLoadingThread, messages]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -192,13 +202,15 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
     const requestId = ++openRequestRef.current;
     setSelectedContactId(row.contact.id);
     setError(null);
-    setIsLoadingThread(true);
+    // Seen before: show it right away and bring it up to date behind.
+    const remembered = row.conversationId ? peekCached<Message[]>(threadKey(row.conversationId)) : undefined;
+    setIsLoadingThread(!remembered);
     // Clear any previously-open thread up front - if starting this one
     // fails below, the compose box must not be left pointed at a stale
     // conversation (which would let a message get typed and sent to
     // whoever was previously selected instead of a visible error).
-    setConversationId(null);
-    setMessages([]);
+    setConversationId(remembered ? row.conversationId : null);
+    setMessages(remembered ?? []);
 
     let id = row.conversationId;
     if (!id) {
@@ -212,15 +224,22 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
       id = res.data.id;
     }
 
-    const [msgRes] = await GetMessagesAction(id);
+    const [msgRes, msgError] = await GetMessagesAction(id);
     if (openRequestRef.current !== requestId) return; // superseded by a newer click
     setConversationId(id);
-    setMessages(msgRes?.data ?? []);
+    if (msgRes?.data) {
+      // Keep anything sent or received while this was loading.
+      const known = new Set([...(remembered ?? []), ...msgRes.data].map((m) => m.id));
+      const latest = msgRes.data;
+      setMessages((prev) => [...latest, ...prev.filter((m) => !known.has(m.id))]);
+    } else {
+      setError(msgError ?? "Couldn't load the latest messages. Please try again.");
+    }
     setIsLoadingThread(false);
-    setRows((prev) => prev.map((r) => (r.contact.id === row.contact.id ? { ...r, unreadCount: 0 } : r)));
+    setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, unreadCount: 0 } : c)));
     // Marking read is a side-effect write, not something the thread's
     // display depends on - don't block showing the just-fetched messages on it.
-    MarkConversationReadAction(id).then(() => loadContacts());
+    MarkConversationReadAction(id).then(() => loadConversations());
   };
 
   // Deep-link from a notification (e.g. "New message") straight into the
@@ -273,7 +292,7 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
         prev.some((m) => m.id === sent.id) ? prev.filter((m) => m.id !== tempId) : prev.map((m) => (m.id === tempId ? sent : m))
       );
     }
-    loadContacts();
+    loadConversations();
   };
 
   const selectedContact = rows.find((r) => r.contact.id === selectedContactId)?.contact;
@@ -304,7 +323,7 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
           <h2 className="font-semibold text-gray-900">Messages</h2>
         </div>
         <div className="flex-1 overflow-y-auto">
-          {isLoadingContacts ? (
+          {isLoadingContacts && rows.length === 0 ? (
             <p className="text-sm text-gray-500 p-4">Loading...</p>
           ) : rows.length === 0 ? (
             <p className="text-sm text-gray-500 p-4">No one to message yet.</p>

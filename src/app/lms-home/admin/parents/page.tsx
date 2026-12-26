@@ -19,7 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { GetUsersAction } from "@/server/admin";
+import { GetUsersAction } from "@/reads/admin";
 import { User, UserRole } from "@/types/user";
 import { ExportCsvButton } from "@/components/export-csv-button";
 import { fetchAllPages, formatDate, type CsvColumn } from "@/lib/csv-export";

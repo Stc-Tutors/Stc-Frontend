@@ -8,8 +8,8 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { GetLessonAction } from "@/server/lesson";
-import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/server/enrollment";
+import { GetLessonAction } from "@/reads/lesson";
+import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/reads/enrollment";
 import { ConfirmPresenceAction } from "@/server/attendance";
 import { Lesson } from "@/types/lesson";
 import { Course } from "@/types/course";
@@ -39,11 +39,14 @@ function ClockInPageInner() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const linkedRead = GetLinkedStudentsAction();
+      const ownRead = GetEnrollmentsAction();
       const [lessonRes] = await GetLessonAction(lessonId as string);
       setLesson(lessonRes?.data ?? null);
 
-      const [linkedRes] = await GetLinkedStudentsAction();
-      const [ownRes] = await GetEnrollmentsAction();
+      const [linkedRes] = await linkedRead;
+      const [ownRes] = await ownRead;
       const byId = new Map<string, Student>();
       [...(linkedRes?.data ?? []), ...(ownRes?.data ?? [])].forEach((s) => byId.set(s.id, s));
       const list = Array.from(byId.values());

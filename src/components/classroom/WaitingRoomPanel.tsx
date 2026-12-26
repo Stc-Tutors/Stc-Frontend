@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { Check, Users, X } from "lucide-react";
 import { ToastError } from "@/components/ui/custom/toast";
 import { useLiveClassSocket } from "@/hooks/use-live-class-socket";
-import { AdmitFromWaitingRoomAction, DenyFromWaitingRoomAction, GetWaitingRoomAction } from "@/server/live-class";
+import { AdmitFromWaitingRoomAction, DenyFromWaitingRoomAction } from "@/server/live-class";
+import { GetWaitingRoomAction } from "@/reads/live-class";
 import type { WaitingRoomEntry } from "@/types/live-class";
 
 interface WaitingRoomPanelProps {

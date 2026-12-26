@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { GetExchangeRatesAction, type ExchangeRatesData } from "@/server/exchange-rates";
+import { GetExchangeRatesAction, type ExchangeRatesData } from "@/reads/exchange-rates";
 import { formatMoney } from "@/lib/money";
 import { currencyForCountry, currencyFromLocale, getRememberedResidence, rememberResidence } from "@/lib/display-currency";
 

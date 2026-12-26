@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BookOpen, Users, CheckSquare, FileEdit } from "lucide-react";
-import { GetMyCoursesAction, GetMyCourseStudentsAction } from "@/server/course";
+import { GetMyCoursesAction, GetMyCourseStudentsAction } from "@/reads/course";
 import { CourseStatus } from "@/types/course";
 
 export default function TutorsCard() {
@@ -10,8 +10,10 @@ export default function TutorsCard() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const studentsRead = GetMyCourseStudentsAction();
       const [coursesRes] = await GetMyCoursesAction();
-      const [studentsRes] = await GetMyCourseStudentsAction();
+      const [studentsRes] = await studentsRead;
       // Excludes bookkeeping courses (1:1 tutoring assignments, not real
       // course listings this tutor built - see Course.isBookkeeping) so
       // "Draft Courses" doesn't read as a to-do list of things to publish

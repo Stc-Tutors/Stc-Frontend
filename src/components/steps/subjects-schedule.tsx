@@ -24,12 +24,12 @@ import CurriculumDrilldown,{ CurriculumPath } from "@/components/curriculum-dril
 import RecommendedVideoCourses from "@/components/recommended-video-courses";
 import { CurriculumNode, CurriculumServiceType } from "@/types/curriculum";
 import { ArchitecturalPath, ClassGroupStatus, IClassGroup, IService, ITaxonomyOption, SelectionMode, TaxonomyOptionKind } from "@/types/service-catalog";
-import { GetServicesAction } from "@/server/service-catalog";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
-import { GetCurriculumChildrenAction } from "@/server/curriculum";
-import { GetClassGroupsAction } from "@/server/class-group";
+import { GetServicesAction } from "@/reads/service-catalog";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
+import { GetCurriculumChildrenAction } from "@/reads/curriculum";
+import { GetClassGroupsAction } from "@/reads/class-group";
 import { describeGroupSchedule } from "@/lib/group-schedule";
-import { GetCoursesAction } from "@/server/course";
+import { GetCoursesAction } from "@/reads/course";
 import { Course } from "@/types/course";
 import { OneOnOneDatePicker } from "@/components/ui/one-on-one-date-picker";
 import { useCustomFormFields } from "@/hooks/use-custom-form-fields";

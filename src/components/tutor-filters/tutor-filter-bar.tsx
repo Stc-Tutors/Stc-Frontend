@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
-import { GetTutorFilterOptionsAction, type TutorFilterOptions } from "@/server/tutor-filters";
+import { GetTutorFilterOptionsAction, type TutorFilterOptions } from "@/reads/tutor-filters";
 
 export type TutorSortKey = "newest" | "oldest" | "experience" | "name";
 

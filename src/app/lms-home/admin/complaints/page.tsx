@@ -13,8 +13,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetAllComplaintsAction, AssignComplaintAction, ResolveComplaintAction } from "@/server/complaint";
-import { GetUserByIdAction, GetUsersAction } from "@/server/admin";
+import { AssignComplaintAction, ResolveComplaintAction } from "@/server/complaint";
+import { GetAllComplaintsAction } from "@/reads/complaint";
+import { GetUserByIdAction, GetUsersAction } from "@/reads/admin";
 import { Complaint, ComplaintCategory, ComplaintStatus } from "@/types/complaint";
 import { User, UserRole } from "@/types/user";
 import { useUser } from "@/contexts/user-context";

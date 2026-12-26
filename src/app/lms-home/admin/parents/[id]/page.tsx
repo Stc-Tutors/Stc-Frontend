@@ -5,7 +5,7 @@ import InlineLoader from "@/components/shared/InlineLoader";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { GetUserByIdAction, GetLinkedStudentsForAdminAction, GetParentEnrollmentSummaryAction } from "@/server/admin";
+import { GetUserByIdAction, GetLinkedStudentsForAdminAction, GetParentEnrollmentSummaryAction } from "@/reads/admin";
 import { User } from "@/types/user";
 import { ParentEnrollmentSummary, Student, studentAvatarUrl } from "@/types/student";
 
@@ -19,13 +19,16 @@ export default function AdminParentDetailPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const childrenRead = GetLinkedStudentsForAdminAction(id as string);
+      const summaryRead = GetParentEnrollmentSummaryAction(id as string);
       const [parentRes] = await GetUserByIdAction(id as string);
       setParent(parentRes?.data ?? null);
 
-      const [childrenRes] = await GetLinkedStudentsForAdminAction(id as string);
+      const [childrenRes] = await childrenRead;
       setChildren(childrenRes?.data ?? []);
 
-      const [summaryRes] = await GetParentEnrollmentSummaryAction(id as string);
+      const [summaryRes] = await summaryRead;
       setSummary(summaryRes?.data ?? null);
 
       setIsLoading(false);

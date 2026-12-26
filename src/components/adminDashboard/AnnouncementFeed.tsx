@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GetNotificationsAction } from "@/server/notification";
+import { GetNotificationsAction } from "@/reads/notification";
 import { Notification } from "@/types/notification";
 
 export default function AnnouncementFeed() {

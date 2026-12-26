@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AnalyticsChart from "@/components/studentDashboard/AnalyticsChart";
 import DownloadReport from "@/components/studentDashboard/DownloadReport";
-import { GetStudentAttendanceAction } from "@/server/attendance";
+import { GetStudentAttendanceAction } from "@/reads/attendance";
 import { CourseEnrollmentStatus } from "@/types/course-enrollment";
 import { LessonStatus, Lesson } from "@/types/lesson";
 import { AttendanceStatus, Attendance } from "@/types/attendance";

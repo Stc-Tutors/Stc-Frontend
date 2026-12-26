@@ -1,4 +1,5 @@
-import { FinalizeUploadAction, GetUploadSignatureAction } from "@/server/uploads";
+import { FinalizeUploadAction } from "@/server/uploads";
+import { GetUploadSignatureAction } from "@/reads/uploads";
 
 // Allowed folders - must match stcbe's uploads.controller.ts ALLOWED_FOLDERS.
 export type UploadFolder =

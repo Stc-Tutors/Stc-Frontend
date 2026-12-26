@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { mutateOptimistic, orThrow, unwrap, useCachedQuery } from "@/lib/client-cache";
 import { formatDate } from "@/lib/datetime";
-import { GetMyRecordingConsentsAction, SetRecordingConsentAction } from "@/server/live-class";
+import { SetRecordingConsentAction } from "@/server/live-class";
+import { GetMyRecordingConsentsAction } from "@/reads/live-class";
 import type { ChildConsent } from "@/types/live-class";
 
 // Recording is off by default. A class is only ever recorded when a school

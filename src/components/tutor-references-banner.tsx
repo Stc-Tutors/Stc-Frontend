@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AlertTriangle } from "lucide-react";
-import { GetMyTutorApplicationAction } from "@/server/tutor-application";
+import { GetMyTutorApplicationAction } from "@/reads/tutor-application";
 import { pendingReferences, referenceDaysLeft } from "@/lib/tutor-references";
 
 // Shown to an approved tutor whose referees haven't all replied yet: how long is left before the dashboard locks.

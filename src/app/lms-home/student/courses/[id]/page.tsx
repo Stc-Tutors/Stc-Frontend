@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { GetCourseAction } from "@/server/course";
+import { GetCourseAction } from "@/reads/course";
 import { Course, CourseTutor } from "@/types/course";
 import { ReportDialog } from "@/components/moderation/report-dialog";
 import { ReportedEntityType } from "@/types/moderation";

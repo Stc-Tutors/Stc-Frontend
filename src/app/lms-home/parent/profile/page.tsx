@@ -8,7 +8,7 @@ import ProfileForm from "@/components/profile/ProfileForm";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { GetLinkedStudentsAction } from "@/server/enrollment";
+import { GetLinkedStudentsAction } from "@/reads/enrollment";
 import { groupStudentsByChild, type ChildGroup } from "@/contexts/selected-student-context";
 
 function getInitials(fullName: string) {

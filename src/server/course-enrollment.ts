@@ -49,34 +49,6 @@ export async function AllocateTutorAction(
   return [resData, error];
 }
 
-// A course's enrolled roster - tutor/HOD/admin who manages the course only.
-export async function GetCourseEnrollmentsAction(
-  courseId: string
-): Promise<[ApiResponse<CourseEnrollment[]> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: `/course-enrollments/course/${courseId}`,
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<CourseEnrollment[]>) : null;
-  return [resData, error];
-}
-
-export async function GetStudentCoursesAction(
-  studentId: string
-): Promise<[ApiResponse<CourseEnrollment[]> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: `/course-enrollments/student/${studentId}`,
-    request: {
-      method: "GET",
-      headers: { "Content-Type": "application/json" },
-    },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<CourseEnrollment[]>) : null;
-  return [resData, error];
-}
-
 // Special Course shareable-link registration for a visitor who's already
 // logged in - see stcbe's CourseEnrollmentService.enrollViaShareToken.
 // `studentId` lets a parent with more than one child specify which one;
@@ -126,20 +98,6 @@ export interface ExtensionResult {
   message: string;
   created?: number;
   payment?: { authorization_url: string; access_code: string; reference: string; fullyCoveredByWallet?: boolean };
-}
-
-// What N more weeks of an existing one-on-one service would cost.
-export async function GetExtensionQuoteAction(
-  studentId: string,
-  courseId: string,
-  weeks: number
-): Promise<[ApiResponse<ExtensionQuote> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: `/course-enrollments/extension-quote?studentId=${encodeURIComponent(studentId)}&courseId=${encodeURIComponent(courseId)}&weeks=${weeks}`,
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-  const resData = res ? ((await res.json()) as ApiResponse<ExtensionQuote>) : null;
-  return [resData, error];
 }
 
 // Starts payment for N more weeks - the classes are added once the payment is verified.

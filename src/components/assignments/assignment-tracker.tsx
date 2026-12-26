@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { formatDate, formatDateTime } from "@/lib/datetime";
-import { GetAllAssignmentsForAdminAction, GetAssignmentProgressForAdminAction } from "@/server/assignment";
+import { GetAllAssignmentsForAdminAction, GetAssignmentProgressForAdminAction } from "@/reads/assignment";
 import type { AssignmentProgressDetail, AssignmentWithProgress } from "@/types/assignment";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";

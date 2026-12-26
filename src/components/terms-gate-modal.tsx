@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useUser } from "@/contexts/user-context";
 import { AcceptTermsAction } from "@/server/auth";
-import { GetSiteContentAction } from "@/server/site-content";
+import { GetSiteContentAction } from "@/reads/site-content";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { Loader2 } from "lucide-react";
 import { TERMS_CONTENT_KEY, TERMS_INTRO, TERMS_SECTIONS, legalSectionsToText } from "@/constants/legal-content";

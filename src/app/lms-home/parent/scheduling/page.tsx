@@ -3,16 +3,10 @@
 import { Fragment, useEffect, useState } from "react";
 import { ArrowLeft, CalendarSync } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { GetLinkedStudentsAction } from "@/server/enrollment";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import {
-  GetCourseLessonsAction,
-  RescheduleLessonAction,
-  CancelLessonAction,
-  GetMyPendingRescheduleConfirmationsAction,
-  ConfirmTutorRescheduleAction,
-  GetRescheduleNoticeSettingsAction,
-} from "@/server/lesson";
+import { GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { RescheduleLessonAction, CancelLessonAction, ConfirmTutorRescheduleAction } from "@/server/lesson";
+import { GetCourseLessonsAction, GetMyPendingRescheduleConfirmationsAction, GetRescheduleNoticeSettingsAction } from "@/reads/lesson";
 import { Course } from "@/types/course";
 import { courseTutorName } from "@/lib/tutor-name";
 import { Lesson, LessonStatus, RescheduleRequest } from "@/types/lesson";
@@ -25,10 +19,11 @@ import {
   AvailabilityBlock,
   DEFAULT_FAMILY_NOTICE_HOURS,
 } from "@/lib/schedule-gate";
-import { GetTutorProfileAction } from "@/server/tutor-profile";
+import { GetTutorProfileAction } from "@/reads/tutor-profile";
 import { ChildSwitcherDropdown } from "@/components/child-switcher-dropdown";
 import { useSelectedStudent } from "@/contexts/selected-student-context";
-import { ReportTutorNoShowAction, GetMyTutorNoShowReportsAction } from "@/server/penalty";
+import { ReportTutorNoShowAction } from "@/server/penalty";
+import { GetMyTutorNoShowReportsAction } from "@/reads/penalty";
 import { DEFAULT_NO_SHOW_GRACE_PERIOD_MINUTES } from "@/types/penalty";
 import { ScheduleViewControls, useScheduleView } from "@/components/schedule-view-controls";
 import ScheduleProposalsBanner from "@/components/schedule-proposals-banner";
@@ -88,12 +83,15 @@ export default function ParentSchedulePage() {
   };
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const reportsRead = GetMyTutorNoShowReportsAction();
     const [childrenRes] = await GetLinkedStudentsAction();
     const children = childrenRes?.data ?? [];
     setPendingSchedules(children.filter((c) => c.scheduleReviewStatus === ScheduleReviewStatus.PENDING));
 
     const allRows: Row[] = [];
-    for (const child of children) {
+    // Every child at once.
+    await Promise.all(children.map(async (child) => {
       const [courseEnrollmentsRes] = await GetStudentCoursesAction(child.id);
       const courses = (courseEnrollmentsRes?.data ?? [])
         .map((e) => (typeof e.course === "string" ? null : e.course))
@@ -105,13 +103,13 @@ export default function ParentSchedulePage() {
           allRows.push({ lesson, course: courses[i], childId: child.id, childName: child.fullName })
         );
       });
-    }
+    }));
 
     allRows.sort((a, b) => new Date(a.lesson.scheduledDate).getTime() - new Date(b.lesson.scheduledDate).getTime());
     setRows(allRows);
     setIsLoading(false);
 
-    const [reportsRes] = await GetMyTutorNoShowReportsAction();
+    const [reportsRes] = await reportsRead;
     setReportedLessonIds(new Set((reportsRes?.data ?? []).map((r) => r.lesson)));
   };
 

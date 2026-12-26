@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GetCurriculumChildrenAction } from "@/server/curriculum";
-import { GetServicesAction } from "@/server/service-catalog";
+import { GetCurriculumChildrenAction } from "@/reads/curriculum";
+import { GetServicesAction } from "@/reads/service-catalog";
 import { CurriculumNode, CurriculumNodeType, CurriculumServiceType } from "@/types/curriculum";
 import { ITaxonomyStage, ServiceCatalogStatus } from "@/types/service-catalog";
 

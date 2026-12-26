@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
-import { GetMyTutorApplicationAction } from "@/server/tutor-application";
+import { GetMyTutorApplicationAction } from "@/reads/tutor-application";
 import { TutorApplicationStatus } from "@/types/tutor-application";
 
 // Mirrors tutor-profile-incomplete-banner.tsx's pattern - shown whenever the

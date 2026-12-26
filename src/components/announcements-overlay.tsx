@@ -5,7 +5,7 @@ import { formatDateTime } from "@/lib/datetime";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Megaphone } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { GetAnnouncementsAction } from "@/server/announcement";
+import { GetAnnouncementsAction } from "@/reads/announcement";
 import { Announcement } from "@/types/announcement";
 
 // Every role's own read-only view of broadcasts addressed to them (see

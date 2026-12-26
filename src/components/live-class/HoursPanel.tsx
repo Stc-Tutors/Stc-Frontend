@@ -9,7 +9,7 @@ import { formatMoney } from "@/lib/money";
 import { formatMinutes, percent } from "@/lib/live-class-format";
 import ExtendWeeksDialog from "@/components/live-class/ExtendWeeksDialog";
 import { useUser } from "@/contexts/user-context";
-import { GetMyHoursAction } from "@/server/hours";
+import { GetMyHoursAction } from "@/reads/hours";
 import type { HoursAccountSummary, HoursLessonLine } from "@/types/live-class";
 import { LocalPriceNote } from "@/components/local-price-note";
 

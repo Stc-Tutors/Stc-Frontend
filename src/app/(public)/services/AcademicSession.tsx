@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { GetServicesAction } from "@/server/service-catalog";
-import { GetServicePageBySlugAction } from "@/server/content";
+import { GetServicesAction } from "@/reads/service-catalog";
+import { GetServicePageBySlugAction } from "@/reads/content";
 import { ServiceCatalogStatus } from "@/types/service-catalog";
 
 interface DisplayService {

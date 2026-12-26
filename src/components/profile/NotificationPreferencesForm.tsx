@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetUserAction, UpdateUserAction } from "@/server/user";
+import { UpdateUserAction } from "@/server/user";
+import { GetUserAction } from "@/reads/user";
 
 // Opt-out for stcbe's MessageEmailNotificationJob - the debounced email nudge
 // sent when a message arrives while this user is offline. Defaults on, so

@@ -5,9 +5,9 @@ import {
   BatchUploadTaxonomyOptionsAction,
   CreateTaxonomyOptionAction,
   DeleteTaxonomyOptionAction,
-  GetAdminTaxonomyOptionsAction,
   UpdateTaxonomyOptionAction,
 } from "@/server/taxonomy-option";
+import { GetAdminTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { BatchTaxonomyOption, ITaxonomyOption, TAXONOMY_OPTION_KIND_LABELS, TaxonomyOptionKind } from "@/types/service-catalog";
 import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 

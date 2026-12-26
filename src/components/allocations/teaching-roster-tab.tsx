@@ -2,13 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { GetUsersAction } from "@/server/admin";
-import { GetTutorAllocationAction } from "@/server/tutor-allocation";
-import {
-  AssignTutorToEnrollmentsAction,
-  ListAllocationEnrollmentsAction,
-  ListAssignedForTutorSubjectAction,
-} from "@/server/allocation-hub";
+import { GetUsersAction } from "@/reads/admin";
+import { GetTutorAllocationAction } from "@/reads/tutor-allocation";
+import { AssignTutorToEnrollmentsAction } from "@/server/allocation-hub";
+import { ListAllocationEnrollmentsAction, ListAssignedForTutorSubjectAction } from "@/reads/allocation-hub";
 import { SubjectEnrollment, SubjectEnrollmentStatus } from "@/types/allocation-hub";
 import { TutorAllocation } from "@/types/tutor-allocation";
 import { User, UserRole } from "@/types/user";

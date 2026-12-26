@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { formatDateTime } from "@/lib/datetime";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { GetStudentAttendanceAction } from "@/server/attendance";
+import { GetStudentAttendanceAction } from "@/reads/attendance";
 import { Attendance, AttendanceStatus } from "@/types/attendance";
 
 interface RecentAttendanceProps {

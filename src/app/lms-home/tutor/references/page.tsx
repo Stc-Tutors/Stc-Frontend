@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { formatDate } from "@/lib/datetime";
-import { GetMyTutorApplicationAction, ReplaceMyReferenceAction, ResendMyReferenceAction } from "@/server/tutor-application";
+import { ReplaceMyReferenceAction, ResendMyReferenceAction } from "@/server/tutor-application";
+import { GetMyTutorApplicationAction } from "@/reads/tutor-application";
 import { referenceDaysLeft, referencesLocked } from "@/lib/tutor-references";
 import type { TutorApplication } from "@/types/tutor-application";
 

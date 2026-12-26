@@ -9,7 +9,7 @@ import UnassignedQueueTab from "@/components/allocations/unassigned-queue-tab";
 import ActiveRosterTab from "@/components/allocations/active-roster-tab";
 import OversightRosterTab from "@/components/allocations/oversight-roster-tab";
 import OffboardTutorDialog from "@/components/allocations/offboard-tutor-dialog";
-import { GetAllocationSummaryAction } from "@/server/allocation-hub";
+import { GetAllocationSummaryAction } from "@/reads/allocation-hub";
 import { AllocationHubSummary } from "@/types/allocation-hub";
 import { useUser } from "@/contexts/user-context";
 import { isSuperOrAlmighty } from "@/lib/roles";

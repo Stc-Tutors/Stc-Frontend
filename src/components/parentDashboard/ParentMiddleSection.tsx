@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import ParentCalendar from "./parentCalendar";
 import TodayLectures from "../studentDashboard/TodayLecture";
-import { GetNotificationsAction } from "@/server/notification";
+import { GetNotificationsAction } from "@/reads/notification";
 import { Notification } from "@/types/notification";
 import { groupStudentsByChild, matchesSelectedStudent, useSelectedStudent } from "@/contexts/selected-student-context";
 import { GetEnrollmentsCached, GetLinkedStudentsCached, GetStudentCoursesCached } from "@/lib/cached-reads";
@@ -26,8 +26,11 @@ export default function ParentMiddleSection() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const ownRead = GetEnrollmentsCached();
+      const notificationsRead = GetNotificationsAction();
       const [linkedRes] = await GetLinkedStudentsCached();
-      const [ownRes] = await GetEnrollmentsCached();
+      const [ownRes] = await ownRead;
       const allStudents = [...(linkedRes?.data ?? []), ...(ownRes?.data ?? [])];
       const filtered = isAllSelected ? allStudents : allStudents.filter((s) => matchesSelectedStudent(s, selectedId));
 
@@ -49,7 +52,7 @@ export default function ParentMiddleSection() {
         })
       );
 
-      const [notificationsRes] = await GetNotificationsAction();
+      const [notificationsRes] = await notificationsRead;
       setNotifications((notificationsRes?.data ?? []).slice(0, 3));
 
       setIsLoading(false);

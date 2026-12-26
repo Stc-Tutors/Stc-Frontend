@@ -10,7 +10,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetUserAction, UpdateUserAction } from "@/server/user";
+import { UpdateUserAction } from "@/server/user";
+import { GetUserAction } from "@/reads/user";
 import { useUser } from "@/contexts/user-context";
 import { User, UserRole } from "@/types/user";
 import AvatarUpload from "./AvatarUpload";

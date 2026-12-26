@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
-import { CreateClassGroupAction, DeleteClassGroupAction, GetAdminClassGroupsAction, UpdateClassGroupAction } from "@/server/class-group";
-import { GetAdminServicesAction } from "@/server/service-catalog";
-import { GetCoursesAction } from "@/server/course";
+import { CreateClassGroupAction, DeleteClassGroupAction, UpdateClassGroupAction } from "@/server/class-group";
+import { GetAdminClassGroupsAction } from "@/reads/class-group";
+import { GetAdminServicesAction } from "@/reads/service-catalog";
+import { GetCoursesAction } from "@/reads/course";
 import { CLASS_GROUP_STATUS_LABELS, ClassGroupStatus, IClassGroup, IService } from "@/types/service-catalog";
 import { Course } from "@/types/course";
 import ClassGroupMembersDialog from "@/components/class-group-members-dialog";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { GetPageSectionsAction } from "@/server/content";
+import { GetPageSectionsAction } from "@/reads/content";
 import { PageSectionKey } from "@/types/content";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
 

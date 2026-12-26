@@ -19,7 +19,7 @@ import { formatMoney } from "@/lib/money";
 import type { MockAttempt, MockExamSubjects, MyMockExam, MyMockLearner } from "@/types/exam-mock";
 import { createCheckout } from "@/lib/checkout";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { TaxonomyOptionKind, type ITaxonomyOption } from "@/types/service-catalog";
 
 // The student/parent Mock Exams page (same page for both - the backend scopes everything to the family). Mock exams are switched on per

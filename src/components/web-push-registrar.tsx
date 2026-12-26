@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { BellRing, X } from "lucide-react";
 import { useUser } from "@/contexts/user-context";
-import { GetWebPushKeyAction, RegisterDeviceTokenAction } from "@/server/device-token";
+import { RegisterDeviceTokenAction } from "@/server/device-token";
+import { GetWebPushKeyAction } from "@/reads/device-token";
 
 const DISMISSED_KEY = "stc-web-push-dismissed";
 

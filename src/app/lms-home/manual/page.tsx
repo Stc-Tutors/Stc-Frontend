@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ManualViewer from "@/components/manual/manual-viewer";
-import { GetManualsAction } from "@/server/docs";
+import { GetManualsAction } from "@/reads/docs";
 import { useUser } from "@/contexts/user-context";
 import { lmsDashboardPath } from "@/config/routes";
 import type { ManualSectionDto } from "@/types/manual";

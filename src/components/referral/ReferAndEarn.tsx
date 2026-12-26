@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Copy, Gift, Wallet, Clock, PiggyBank } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
+import { SetReferralBankDetailsAction, RequestReferralWithdrawalAction, TransferReferralToWalletAction } from "@/server/referral";
 import {
   GetMyReferralLinkAction,
   GetMyReferralBalanceAction,
@@ -27,10 +28,7 @@ import {
   GetMyReferralWithdrawalsAction,
   GetReferralSettingsAction,
   ListReferralBanksAction,
-  SetReferralBankDetailsAction,
-  RequestReferralWithdrawalAction,
-  TransferReferralToWalletAction,
-} from "@/server/referral";
+} from "@/reads/referral";
 import {
   ReferralBalance,
   ReferralBank,
@@ -73,12 +71,18 @@ export default function ReferAndEarn() {
   const canUseWallet = user?.role === UserRole.STUDENT || user?.role === UserRole.PARENT;
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const balanceRead = GetMyReferralBalanceAction();
+    const earningsRead = GetMyReferralEarningsAction();
+    const withdrawalsRead = GetMyReferralWithdrawalsAction();
+    const profileRead = GetMyReferralProfileAction();
+    const settingsRead = GetReferralSettingsAction();
     const [linkRes, linkError] = await GetMyReferralLinkAction();
-    const [balanceRes] = await GetMyReferralBalanceAction();
-    const [earningsRes] = await GetMyReferralEarningsAction();
-    const [withdrawalsRes] = await GetMyReferralWithdrawalsAction();
-    const [profileRes] = await GetMyReferralProfileAction();
-    const [settingsRes] = await GetReferralSettingsAction();
+    const [balanceRes] = await balanceRead;
+    const [earningsRes] = await earningsRead;
+    const [withdrawalsRes] = await withdrawalsRead;
+    const [profileRes] = await profileRead;
+    const [settingsRes] = await settingsRead;
     if (linkError) {
       ToastError(`Couldn't load your referral link: ${linkError}`);
     }

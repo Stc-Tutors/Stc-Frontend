@@ -7,10 +7,10 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { UserSearchSelect } from "@/components/user-search-select";
-import { GetEnrollmentAction } from "@/server/enrollment";
+import { GetEnrollmentAction } from "@/reads/enrollment";
 import { LinkEnrollmentAction, UpdateEnrollmentStatusAction } from "@/server/admin";
-import { GetStudentAttendanceAction } from "@/server/attendance";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
+import { GetStudentAttendanceAction } from "@/reads/attendance";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
 import { EnrollmentStatus, Student, studentAvatarUrl } from "@/types/student";
 import { AttendanceStatus } from "@/types/attendance";
 import { UserRole } from "@/types/user";
@@ -38,6 +38,8 @@ export default function AdminEnrollmentDetailPage() {
     setStudentUserId(res?.data?.studentUser ?? "");
 
     if (res?.data) {
+      // Asked for together: these do not depend on one another.
+      const coursesRead = GetStudentCoursesAction(id as string);
       const [attendanceRes] = await GetStudentAttendanceAction(id as string);
       const records = attendanceRes?.data ?? [];
       setAttendanceRate(
@@ -50,7 +52,7 @@ export default function AdminEnrollmentDetailPage() {
           : null
       );
 
-      const [coursesRes] = await GetStudentCoursesAction(id as string);
+      const [coursesRes] = await coursesRead;
       setCourseCount(coursesRes?.data?.length ?? 0);
     }
 

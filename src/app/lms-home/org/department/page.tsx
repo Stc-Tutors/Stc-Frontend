@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Flag, Loader2 } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { ApproveOrgHodSessionAction, FlagOrgHodSessionAction, GetOrgHodProgressAction, GetOrgHodSessionsAction, GetOrgHodTutorsAction } from "@/server/organization";
+import { ApproveOrgHodSessionAction, FlagOrgHodSessionAction } from "@/server/organization";
+import { GetOrgHodProgressAction, GetOrgHodSessionsAction, GetOrgHodTutorsAction } from "@/reads/organization";
 import type { OrgHodProgressRow, OrgHodTutorCard } from "@/types/organization";
 import type { Lesson } from "@/types/lesson";
 

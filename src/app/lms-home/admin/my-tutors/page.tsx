@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { GetUsersAction, ListStudentsForAdminAction } from "@/server/admin";
+import { GetUsersAction, ListStudentsForAdminAction } from "@/reads/admin";
 import { User, UserRole } from "@/types/user";
 import { Student } from "@/types/student";
 
@@ -34,11 +34,13 @@ export default function AdminMyTutorsPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const studentsRead = ListStudentsForAdminAction({ limit: 200 });
       const [tutorsRes] = await GetUsersAction({ role: UserRole.TUTOR });
       const scopedTutors = tutorsRes?.data ?? [];
       setTutors(scopedTutors);
 
-      const [studentsRes] = await ListStudentsForAdminAction({ limit: 200 });
+      const [studentsRes] = await studentsRead;
       setStudents(studentsRes?.data ?? []);
 
       const perTutorResults = await Promise.all(

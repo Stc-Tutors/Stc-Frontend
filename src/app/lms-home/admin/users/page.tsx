@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { CreateUserAction, GetUsersAction } from "@/server/admin";
+import { CreateUserAction } from "@/server/admin";
+import { GetUsersAction } from "@/reads/admin";
 import { User, UserRole } from "@/types/user";
 import { ROLE_LABELS } from "@/lib/roles";
 import { useUser } from "@/contexts/user-context";

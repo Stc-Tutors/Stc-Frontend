@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { GetOrgStatementAction } from "@/server/organization";
+import { GetOrgStatementAction } from "@/reads/organization";
 import type { OrgStatement } from "@/types/organization";
 
 const thisMonth = () => new Date().toISOString().slice(0, 7);

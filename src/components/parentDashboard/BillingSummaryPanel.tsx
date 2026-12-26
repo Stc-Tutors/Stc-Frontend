@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { formatMoney } from "@/lib/money";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { GetMySpendingSummaryAction } from "@/server/payment";
+import { GetMySpendingSummaryAction } from "@/reads/payment";
 import { SpendingSummary } from "@/types/payment";
 import { LocalPriceNote } from "@/components/local-price-note";
 

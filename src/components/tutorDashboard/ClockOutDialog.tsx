@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ClockOutLessonAction, GetClockOutFormFieldsAction, SubmitLateReportAction, type ClockOutField } from "@/server/lesson";
+import { ClockOutLessonAction, SubmitLateReportAction, type ClockOutField } from "@/server/lesson";
+import { GetClockOutFormFieldsAction } from "@/reads/lesson";
 
 // The post-lesson report a tutor fills in. For a class still open it also clocks the tutor out; for a class that has already closed
 // (`lateReport`) it just files the report so the session can be approved and paid. The backend requires the fields an admin has marked

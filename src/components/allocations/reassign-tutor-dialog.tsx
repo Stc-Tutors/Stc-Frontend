@@ -12,7 +12,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { ExplainTutorEligibilityAction, ReassignSubjectTutorAction, SearchEligibleTutorsAction, type TutorEligibilityExplanation } from "@/server/allocation-hub";
+import { ExplainTutorEligibilityAction, ReassignSubjectTutorAction, type TutorEligibilityExplanation } from "@/server/allocation-hub";
+import { SearchEligibleTutorsAction } from "@/reads/allocation-hub";
 import { SubjectEnrollment } from "@/types/allocation-hub";
 import { User } from "@/types/user";
 

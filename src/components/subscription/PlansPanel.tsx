@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
-import { GetPublicPricingPlansAction, SubscribeAction, GetMySubscriptionsAction } from "@/server/subscription";
+import { SubscribeAction } from "@/server/subscription";
+import { GetPublicPricingPlansAction, GetMySubscriptionsAction } from "@/reads/subscription";
 import { PricingPlan } from "@/types/pricing-plan";
 import { Subscription, SubscriptionStatus } from "@/types/subscription";
 import { LocalFirstPrice } from "@/components/local-price-note";
@@ -15,8 +16,10 @@ export default function PlansPanel() {
   const [message, setMessage] = useState<string | null>(null);
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const subsRead = GetMySubscriptionsAction();
     const [plansRes] = await GetPublicPricingPlansAction();
-    const [subsRes] = await GetMySubscriptionsAction();
+    const [subsRes] = await subsRead;
     setPlans(plansRes?.data ?? []);
     setSubscriptions(subsRes?.data ?? []);
     setIsLoading(false);

@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import FileUploadField from "@/components/ui/custom/file-upload-field";
-import { GetAssignmentAction, GetMyAssignmentsAction } from "@/server/assignment";
+import { GetAssignmentAction, GetMyAssignmentsAction } from "@/reads/assignment";
 import { SubmitAssignmentAction } from "@/server/submission";
 import { Assignment } from "@/types/assignment";
 import { Submission } from "@/types/submission";
@@ -31,8 +31,10 @@ export default function AssignmentDetailPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const mineRead = GetMyAssignmentsAction();
       const [assignmentRes, err] = await GetAssignmentAction(assignmentId as string);
-      const [mineRes] = await GetMyAssignmentsAction();
+      const [mineRes] = await mineRead;
 
       if (err || !assignmentRes?.data) {
         setMessage(err || "Assignment not found");

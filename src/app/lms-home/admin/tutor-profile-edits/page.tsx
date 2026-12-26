@@ -5,11 +5,8 @@ import { formatDate } from "@/lib/datetime";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { useUser } from "@/contexts/user-context";
 import { AdminPermission } from "@/types/admin-permission";
-import {
-  ApproveTutorProfileEditAction,
-  ListPendingTutorProfileEditsAction,
-  RejectTutorProfileEditAction,
-} from "@/server/tutor-profile";
+import { ApproveTutorProfileEditAction, RejectTutorProfileEditAction } from "@/server/tutor-profile";
+import { ListPendingTutorProfileEditsAction } from "@/reads/tutor-profile";
 import { TutorProfileEditRequest } from "@/server/tutor-profile";
 
 // Reviewing a diff sight-unseen is the one place an admin most needs a

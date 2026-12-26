@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ApproveTutorChangeRequestAction } from "@/server/admin-review";
-import { ListTutorAllocationsAction } from "@/server/tutor-allocation";
-import { GetTutorsForChangeAction } from "@/server/admin-review";
+import { ListTutorAllocationsAction } from "@/reads/tutor-allocation";
+import { GetTutorsForChangeAction } from "@/reads/admin-review";
 import { TutorChangeRequest } from "@/types/tutor-change-request";
 import { TutorAllocation } from "@/types/tutor-allocation";
 import { User, UserRole } from "@/types/user";

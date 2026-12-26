@@ -1,15 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  CreateServicePricingAction,
-  DeleteServicePricingAction,
-  GetAdminServicePricingAction,
-  UpdateServicePricingAction,
-} from "@/server/service-pricing";
-import { GetCoursesAction } from "@/server/course";
-import { GetServicesAction } from "@/server/service-catalog";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { CreateServicePricingAction, DeleteServicePricingAction, UpdateServicePricingAction } from "@/server/service-pricing";
+import { GetAdminServicePricingAction } from "@/reads/service-pricing";
+import { GetCoursesAction } from "@/reads/course";
+import { GetServicesAction } from "@/reads/service-catalog";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import { formatMoney } from "@/lib/money";
 import { CURRENCIES, CurrencyCode, EnrollmentServiceType, PricePoint, ServicePricing } from "@/types/service-pricing";

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
-import { GetActivePromotionsAction } from "@/server/promotion";
+import { GetActivePromotionsAction } from "@/reads/promotion";
 import { Promotion } from "@/types/promotion";
 
 const SEEN_KEY = "stc-promos-seen";

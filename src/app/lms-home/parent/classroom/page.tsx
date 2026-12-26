@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, LibraryBig } from "lucide-react";
-import { GetLinkedStudentsAction } from "@/server/enrollment";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import { GetCourseLessonsAction } from "@/server/lesson";
+import { GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { GetCourseLessonsAction } from "@/reads/lesson";
 import { Course } from "@/types/course";
 import { Lesson, LessonStatus } from "@/types/lesson";
 import { formatScheduleDateTime } from "@/lib/datetime";
@@ -28,7 +28,8 @@ export default function ParentClassroomPage() {
       const children = childrenRes?.data ?? [];
 
       const allRows: Row[] = [];
-      for (const child of children) {
+      // Every child at once.
+      await Promise.all(children.map(async (child) => {
         const [courseEnrollmentsRes] = await GetStudentCoursesAction(child.id);
         const courses = (courseEnrollmentsRes?.data ?? [])
           .map((e) => (typeof e.course === "string" ? null : e.course))
@@ -38,7 +39,7 @@ export default function ParentClassroomPage() {
         lessonLists.forEach(([res], i) => {
           (res?.data ?? []).forEach((lesson) => allRows.push({ lesson, course: courses[i], childName: child.fullName }));
         });
-      }
+      }));
 
       allRows.sort((a, b) => new Date(a.lesson.scheduledDate).getTime() - new Date(b.lesson.scheduledDate).getTime());
       setRows(allRows);

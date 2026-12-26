@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Users, GraduationCap, Star, Activity, Wallet } from "lucide-react";
 import { formatMoney } from "@/lib/money";
-import { GetAdminOverviewAction, GetTutorPerformanceReportAction } from "@/server/admin";
+import { GetAdminOverviewAction, GetTutorPerformanceReportAction } from "@/reads/admin";
 import { AdminOverview } from "@/types/admin";
 import SchoolPerformanceChart from "@/components/adminDashboard/SchoolPerformanceChart";
 import AdminCalendar from "@/components/adminDashboard/AdminCalendar";
@@ -37,16 +37,17 @@ export default function AdminDashboardPage() {
         return;
       }
       const load = async () => {
-        // Independent requests - fetched together instead of one after the other (the second used to wait for the first).
-        const [[res], [tutorsRes]] = await Promise.all([GetAdminOverviewAction(), GetTutorPerformanceReportAction()]);
+        // Both asked for at once; the headline numbers show as soon as they are in, the rating (a slower report) follows.
+        const tutorsRead = GetTutorPerformanceReportAction();
+        const [res] = await GetAdminOverviewAction();
         setOverview(res?.data ?? null);
+        setIsLoading(false);
 
+        const [tutorsRes] = await tutorsRead;
         const rated = (tutorsRes?.data ?? []).filter((t) => t.totalRatings > 0);
         setPlatformRating(
           rated.length > 0 ? rated.reduce((sum, t) => sum + (t.averageRating ?? 0), 0) / rated.length : null
         );
-
-        setIsLoading(false);
       };
       load();
     });

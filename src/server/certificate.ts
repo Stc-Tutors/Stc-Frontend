@@ -1,7 +1,7 @@
 "use server";
 
 import fetchAPI, { type ApiResponse } from "@/lib/fetch";
-import type { Certificate, CertificateCheck, IssuableCertificateRow } from "@/types/certificate";
+import type { Certificate, CertificateCheck } from "@/types/certificate";
 
 type Result<T> = Promise<[ApiResponse<T> | null, string | null]>;
 
@@ -16,14 +16,6 @@ async function call<T>(url: string, method: "GET" | "POST" | "PATCH" = "GET", bo
   } catch {
     return [null, "Could not read the server response"];
   }
-}
-
-export async function GetMyCertificatesAction(): Result<Certificate[]> {
-  return call<Certificate[]>("/certificates/mine");
-}
-
-export async function GetIssuableCertificatesAction(): Result<IssuableCertificateRow[]> {
-  return call<IssuableCertificateRow[]>("/certificates/issuable");
 }
 
 export async function IssueCertificateAction(courseEnrollmentId: string, completedOn?: string): Result<Certificate> {

@@ -5,9 +5,9 @@ import {
   CloneCurriculumNodeAction,
   CreateCurriculumNodeAction,
   DeleteCurriculumNodeAction,
-  GetCurriculumChildrenAction,
   UpdateCurriculumNodeAction,
 } from "@/server/curriculum";
+import { GetCurriculumChildrenAction } from "@/reads/curriculum";
 import { CurriculumNode, CurriculumNodeType, ExamCourseCombination } from "@/types/curriculum";
 import { ITaxonomyStage } from "@/types/service-catalog";
 

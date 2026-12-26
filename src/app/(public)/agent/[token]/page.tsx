@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate } from "@/lib/datetime";
 import { formatMoney } from "@/lib/money";
-import { GetAgentStatsAction, type AgentStats } from "@/server/agent";
+import { type AgentStats } from "@/server/agent";
+import { GetAgentStatsAction } from "@/reads/agent";
 import CopyLink from "./CopyLink";
 
 // A private link: never cached, never indexed, and no referrer sent onwards (the token is in the address).

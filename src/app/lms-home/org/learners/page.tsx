@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Loader2, Lock } from "lucide-react";
-import { GetOrgLearnersAction } from "@/server/organization";
+import { GetOrgLearnersAction } from "@/reads/organization";
 import type { OrgLearner } from "@/types/organization";
 
 export default function OrgLearnersPage() {

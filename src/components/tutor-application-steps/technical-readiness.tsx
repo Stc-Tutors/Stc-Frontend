@@ -11,7 +11,7 @@ import { X } from "lucide-react";
 import { useTutorApplication } from "@/contexts/tutor-application-context";
 import { useCustomFormFields } from "@/hooks/use-custom-form-fields";
 import DynamicQuestionField from "@/components/forms/dynamic-question-field";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import { InternetSpeedTier, TutorApplicationStep5Payload } from "@/types/tutor-application";
 

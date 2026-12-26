@@ -15,7 +15,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { usePageSection } from "@/hooks/use-page-section";
-import { GetJobOpeningsAction } from "@/server/content";
+import { GetJobOpeningsAction } from "@/reads/content";
 import { CareersIntroContent, JobEmploymentType, JobOpening, PageSectionKey } from "@/types/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import CareerApplicationForm from "./CareerApplicationForm";

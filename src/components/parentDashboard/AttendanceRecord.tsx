@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, XCircle, Clock, MinusCircle } from "lucide-react";
-import { GetStudentAttendanceAction } from "@/server/attendance";
+import { GetStudentAttendanceAction } from "@/reads/attendance";
 import { Attendance, AttendanceStatus } from "@/types/attendance";
 
 interface AttendanceRecordProps {

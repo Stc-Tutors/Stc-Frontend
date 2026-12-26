@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Award, Download, ExternalLink, Loader2 } from "lucide-react";
-import { GetMyCertificatesAction } from "@/server/certificate";
+import { GetMyCertificatesAction } from "@/reads/certificate";
 import type { Certificate } from "@/types/certificate";
 
 const day = (d: string) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });

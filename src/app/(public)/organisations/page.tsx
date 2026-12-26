@@ -18,7 +18,7 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import { GetOrgPlanCatalogueAction, GetPublicRevenueShareAction } from "@/server/organization";
+import { GetOrgPlanCatalogueAction, GetPublicRevenueShareAction } from "@/reads/organization";
 import { keepWords, ratesFrom } from "@/lib/org-rates";
 import { orgBody, orgDisplay } from "@/components/org/fonts";
 import OrgMotion from "@/components/org/OrgMotion";

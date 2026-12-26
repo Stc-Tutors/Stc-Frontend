@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Circle } from "rc-progress";
-import { GetMyCoursesAction } from "@/server/course";
-import { GetNotificationsAction } from "@/server/notification";
+import { GetMyCoursesAction } from "@/reads/course";
+import { GetNotificationsAction } from "@/reads/notification";
 import { LessonStatus } from "@/types/lesson";
 import { GetCourseLessonsCached } from "@/lib/cached-reads";
 
@@ -18,6 +18,8 @@ export default function LessonProgress() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const notificationsRead = GetNotificationsAction();
       const [coursesRes] = await GetMyCoursesAction();
       const courses = coursesRes?.data ?? [];
       setCourseNames(courses.map((c) => c.title).slice(0, 3));
@@ -30,7 +32,7 @@ export default function LessonProgress() {
         );
       }
 
-      const [notificationsRes] = await GetNotificationsAction();
+      const [notificationsRes] = await notificationsRead;
       setAnnouncements((notificationsRes?.data ?? []).slice(0, 5).map((n) => n.body));
 
       setIsLoading(false);

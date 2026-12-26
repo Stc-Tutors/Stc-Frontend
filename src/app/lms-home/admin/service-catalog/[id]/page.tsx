@@ -5,8 +5,9 @@ import InlineLoader from "@/components/shared/InlineLoader";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { GetServiceByIdAction, UpdateServiceAction } from "@/server/service-catalog";
-import { GetCoursesAction } from "@/server/course";
+import { UpdateServiceAction } from "@/server/service-catalog";
+import { GetServiceByIdAction } from "@/reads/service-catalog";
+import { GetCoursesAction } from "@/reads/course";
 import {
   ArchitecturalPath,
   IService,

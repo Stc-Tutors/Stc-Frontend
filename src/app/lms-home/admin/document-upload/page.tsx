@@ -12,11 +12,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  ApproveTutorApplicationAction,
-  GetTutorApplicationsAction,
-  RejectTutorApplicationAction,
-} from "@/server/tutor-application";
+import { ApproveTutorApplicationAction, RejectTutorApplicationAction } from "@/server/tutor-application";
+import { GetTutorApplicationsAction } from "@/reads/tutor-application";
 import { TutorApplication, TutorApplicationApplicant, TutorApplicationStatus } from "@/types/tutor-application";
 import ResourcePreviewDialog from "@/components/resources/ResourcePreviewDialog";
 

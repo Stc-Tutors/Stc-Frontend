@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { GetRecordingCaptionsAction, GetRecordingPlaybackAction } from "@/server/live-class";
+import { GetRecordingCaptionsAction, GetRecordingPlaybackAction } from "@/reads/live-class";
 
 interface RecordingPlayerDialogProps {
   lessonId: string | null;

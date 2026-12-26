@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { formatScheduleDateTime } from "@/lib/datetime";
-import { GetLessonsAdminAction } from "@/server/lesson";
+import { GetLessonsAdminAction } from "@/reads/lesson";
 import { SESSION_REPORT_FIELD_LABELS } from "@/types/lesson";
 import { StudentsCell } from "@/components/group-students-cell";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";

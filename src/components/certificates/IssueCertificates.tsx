@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Award, Download, Loader2, Search } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetIssuableCertificatesAction, IssueCertificateAction } from "@/server/certificate";
+import { IssueCertificateAction } from "@/server/certificate";
+import { GetIssuableCertificatesAction } from "@/reads/certificate";
 import type { IssuableCertificateRow } from "@/types/certificate";
 
 const today = () => new Date().toISOString().slice(0, 10);

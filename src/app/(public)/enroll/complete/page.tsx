@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CheckCircle2, MailCheck } from "lucide-react";
-import { GetUserAction } from "@/server/user";
+import { GetUserAction } from "@/reads/user";
 import { GetMyStudentsAction } from "@/server/bootstrap";
 import { EnrollmentStatus } from "@/types/student";
 import { lmsDashboardPath } from "@/config/routes";

@@ -10,7 +10,8 @@ import { invalidateTags } from "@/lib/client-cache";
 import { formatDate } from "@/lib/datetime";
 import { formatMoney } from "@/lib/money";
 import { VerifyPaymentAction } from "@/server/payment";
-import { ExtendScheduleAction, GetExtensionQuoteAction, type ExtensionQuote } from "@/server/course-enrollment";
+import { ExtendScheduleAction, type ExtensionQuote } from "@/server/course-enrollment";
+import { GetExtensionQuoteAction } from "@/reads/course-enrollment";
 import { LocalFirstPrice } from "@/components/local-price-note";
 import { createCheckout } from "@/lib/checkout";
 

@@ -23,7 +23,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { AcceptTermsAction, EnrollSignupAction } from "@/server/auth";
-import { GetUserAction } from "@/server/user";
+import { GetUserAction } from "@/reads/user";
 import { PASSWORD_MIN_LENGTH, passwordSchema } from "@/lib/password-policy";
 import { ROUTES } from "@/config/routes";
 import { UserRole } from "@/types/user";

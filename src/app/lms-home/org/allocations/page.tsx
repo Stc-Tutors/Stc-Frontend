@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Loader2, UserCheck } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { GetOrgAllocationsAction, GetOrgTutorsAction, OrgAssignTutorAction, SetOrgMeetingLinkAction } from "@/server/organization";
+import { OrgAssignTutorAction, SetOrgMeetingLinkAction } from "@/server/organization";
+import { GetOrgAllocationsAction, GetOrgTutorsAction } from "@/reads/organization";
 import type { OrgAllocationRow, OrgTutorRow } from "@/types/organization";
 import { useMyOrganization } from "@/components/org/useMyOrganization";
 

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import ScheduleReviewPanel from "@/components/schedule-review-panel";
-import { GetPendingScheduleReviewsAction } from "@/server/enrollment";
+import { GetPendingScheduleReviewsAction } from "@/reads/enrollment";
 import { Student } from "@/types/student";
 
 export default function AdminScheduleApprovalsPage() {

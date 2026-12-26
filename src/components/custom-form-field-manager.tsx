@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  CreateCustomFormFieldAction,
-  DeleteCustomFormFieldAction,
-  GetAdminCustomFormFieldsAction,
-  UpdateCustomFormFieldAction,
-} from "@/server/custom-form-field";
-import { GetAdminServicesAction } from "@/server/service-catalog";
+import { CreateCustomFormFieldAction, DeleteCustomFormFieldAction, UpdateCustomFormFieldAction } from "@/server/custom-form-field";
+import { GetAdminCustomFormFieldsAction } from "@/reads/custom-form-field";
+import { GetAdminServicesAction } from "@/reads/service-catalog";
 import {
   CUSTOM_FORM_FIELD_TYPE_LABELS,
   CUSTOM_FORM_STAGE_LABELS,

@@ -7,8 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import ReassignTutorDialog from "./reassign-tutor-dialog";
-import { ListAllocationEnrollmentsAction } from "@/server/allocation-hub";
-import { GetUsersAction } from "@/server/admin";
+import { ListAllocationEnrollmentsAction } from "@/reads/allocation-hub";
+import { GetUsersAction } from "@/reads/admin";
 import { SUBJECT_ENROLLMENT_STATUS_LABELS, SubjectEnrollment, SubjectEnrollmentStatus } from "@/types/allocation-hub";
 import { User, UserRole } from "@/types/user";
 

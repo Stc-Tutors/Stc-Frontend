@@ -16,14 +16,11 @@ import { SearchableCombobox } from "@/components/ui/searchable-combobox";
 import { X } from "lucide-react";
 import AvatarUpload from "@/components/profile/AvatarUpload";
 import { useUser } from "@/contexts/user-context";
-import {
-  GetMyTutorProfileAction,
-  GetMyPendingTutorProfileEditAction,
-  UpdateMyTutorProfileAction,
-  TutorProfileEditRequest,
-} from "@/server/tutor-profile";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
-import { GetUserAction, UpdateUserAction } from "@/server/user";
+import { UpdateMyTutorProfileAction, TutorProfileEditRequest } from "@/server/tutor-profile";
+import { GetMyTutorProfileAction, GetMyPendingTutorProfileEditAction } from "@/reads/tutor-profile";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
+import { UpdateUserAction } from "@/server/user";
+import { GetUserAction } from "@/reads/user";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import { TutorAvailabilitySlot, TutorEducationEntry } from "@/types/tutor-profile";
 import { TeachingExperienceEntry } from "@/types/tutor-application";

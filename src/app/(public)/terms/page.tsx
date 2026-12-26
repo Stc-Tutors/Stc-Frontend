@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/app/components/Footer";
 import LegalDocument from "@/components/legal/LegalDocument";
-import { GetSiteContentAction } from "@/server/site-content";
+import { GetSiteContentAction } from "@/reads/site-content";
 import { LEGAL_LAST_UPDATED, TERMS_CONTENT_KEY, TERMS_INTRO, TERMS_SECTIONS, type LegalSection } from "@/constants/legal-content";
 import { formatDate } from "@/lib/datetime";
 

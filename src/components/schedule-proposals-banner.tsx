@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { GetMyScheduleProposalsAction } from "@/server/schedule-proposal";
+import { GetMyScheduleProposalsAction } from "@/reads/schedule-proposal";
 import { ScheduleProposal } from "@/types/schedule-proposal";
 
 // Class schedules an admin has proposed that are waiting for this family to accept or decline.

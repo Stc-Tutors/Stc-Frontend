@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CalendarDays } from "lucide-react";
-import { GetMyEventsAction } from "@/server/event";
+import { GetMyEventsAction } from "@/reads/event";
 import { EventCategory, PlatformEvent } from "@/types/event";
 
 const CATEGORY_COLORS: Record<EventCategory, string> = {

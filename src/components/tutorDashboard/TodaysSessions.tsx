@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { CalendarClock, Play, Square, ChevronDown, Video } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { GetMyCoursesAction, GetCourseStudentsAction } from "@/server/course";
+import { GetMyCoursesAction, GetCourseStudentsAction } from "@/reads/course";
 import { ClockInLessonAction, AddLessonCommentAction } from "@/server/lesson";
 import ClockOutDialog from "@/components/tutorDashboard/ClockOutDialog";
 import { MarkAttendanceAction } from "@/server/attendance";

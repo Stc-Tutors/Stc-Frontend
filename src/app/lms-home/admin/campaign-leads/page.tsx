@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { CampaignLead, GetCampaignLeadsAction } from "@/server/admin";
+import { CampaignLead } from "@/server/admin";
+import { GetCampaignLeadsAction } from "@/reads/admin";
 
 export default function AdminCampaignLeadsPage() {
   const [leads, setLeads] = useState<CampaignLead[]>([]);

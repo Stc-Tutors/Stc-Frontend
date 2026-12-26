@@ -3,13 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  BatchUploadServicesAction,
-  CreateServiceAction,
-  DeleteServiceAction,
-  GetAdminServicesAction,
-  UpdateServiceAction,
-} from "@/server/service-catalog";
+import { BatchUploadServicesAction, CreateServiceAction, DeleteServiceAction, UpdateServiceAction } from "@/server/service-catalog";
+import { GetAdminServicesAction } from "@/reads/service-catalog";
 import {
   ArchitecturalPath,
   CreateServiceDto,

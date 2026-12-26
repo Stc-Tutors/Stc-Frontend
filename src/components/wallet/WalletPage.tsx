@@ -23,7 +23,8 @@ import { GetMyWalletOverviewAction, TopUpWalletAction, type WalletOverview } fro
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
 import { VerifyPaymentAction } from "@/server/payment";
 import { WALLET_TRANSACTION_REASON_LABELS, WalletTransactionType } from "@/types/wallet";
-import { FilePenaltyAppealAction, GetMyPenaltyChargesAction } from "@/server/penalty";
+import { FilePenaltyAppealAction } from "@/server/penalty";
+import { GetMyPenaltyChargesAction } from "@/reads/penalty";
 import {
   STUDENT_PENALTY_TYPE_LABELS,
   StudentPenaltyAppealStatus,
@@ -32,7 +33,7 @@ import {
 } from "@/types/penalty";
 import { LocalPriceNote } from "@/components/local-price-note";
 import { createCheckout } from "@/lib/checkout";
-import { GetExchangeRatesAction, type ExchangeRatesData } from "@/server/exchange-rates";
+import { GetExchangeRatesAction, type ExchangeRatesData } from "@/reads/exchange-rates";
 import { resolvePayCurrency } from "@/lib/pay-currency";
 import { getRememberedResidence } from "@/lib/display-currency";
 

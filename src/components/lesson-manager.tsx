@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { formatDateTime } from "@/lib/datetime";
-import { CreateLessonAction, GetCourseLessonsAction, UpdateLessonAction } from "@/server/lesson";
+import { CreateLessonAction, UpdateLessonAction } from "@/server/lesson";
+import { GetCourseLessonsAction } from "@/reads/lesson";
 import { Lesson } from "@/types/lesson";
 import GoogleDriveEmbed from "./google-drive-embed";
 

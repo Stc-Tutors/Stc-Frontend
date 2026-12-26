@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import {
   AcceptAssignmentAction,
   AcceptGroupAssignmentAction,
-  GetMyPendingAssignmentsAction,
   RejectAssignmentAction,
   RejectGroupAssignmentAction,
 } from "@/server/allocation-hub";
+import { GetMyPendingAssignmentsAction } from "@/reads/allocation-hub";
 import { TutorPendingAssignment } from "@/types/allocation-hub";
 
 interface OneOnOneEntry {

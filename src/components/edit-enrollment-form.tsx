@@ -10,8 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
 import { useUser } from "@/contexts/user-context";
-import { GetEnrollmentAction, UpdateEnrollmentAction } from "@/server/enrollment";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { UpdateEnrollmentAction } from "@/server/enrollment";
+import { GetEnrollmentAction } from "@/reads/enrollment";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 import { UserRole } from "@/types/user";
 

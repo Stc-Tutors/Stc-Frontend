@@ -8,8 +8,8 @@ import TutorReferencesBanner from "@/components/tutor-references-banner";
 import { referencesLocked } from "@/lib/tutor-references";
 import { DesktopSidebarToggle, useSidebarCollapsed } from "@/components/shared/sidebar-collapse";
 import "keen-slider/keen-slider.min.css";
-import { GetMyTutorProfileAction } from "@/server/tutor-profile";
-import { GetMyTutorApplicationAction } from "@/server/tutor-application";
+import { GetMyTutorProfileAction } from "@/reads/tutor-profile";
+import { GetMyTutorApplicationAction } from "@/reads/tutor-application";
 import { TutorApplicationStatus } from "@/types/tutor-application";
 
 import {

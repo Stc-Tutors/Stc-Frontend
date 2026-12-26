@@ -7,11 +7,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { GetLinkedStudentsAction } from "@/server/enrollment";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import { GetTutorProfileAction } from "@/server/tutor-profile";
-import { GetMySubjectEnrollmentsAction } from "@/server/subject-enrollment";
-import { GetMyTutorChangeRequestsAction, SubmitTutorChangeRequestAction } from "@/server/tutor-change-request";
+import { GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { GetTutorProfileAction } from "@/reads/tutor-profile";
+import { GetMySubjectEnrollmentsAction } from "@/reads/subject-enrollment";
+import { SubmitTutorChangeRequestAction } from "@/server/tutor-change-request";
+import { GetMyTutorChangeRequestsAction } from "@/reads/tutor-change-request";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { Course } from "@/types/course";
 import { TutorProfile, TutorSummary } from "@/types/tutor-profile";
@@ -60,31 +61,44 @@ export default function ParentTutorsPage() {
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const subjectEnrollmentsRead = GetMySubjectEnrollmentsAction();
+    const myRequestsRead = GetMyTutorChangeRequestsAction();
     const [childrenRes] = await GetLinkedStudentsAction();
     const children = childrenRes?.data ?? [];
 
     // Fetched once up front, then matched per assignment below (by student
     // + subject name), rather than one lookup per row.
-    const [subjectEnrollmentsRes] = await GetMySubjectEnrollmentsAction();
+    const [subjectEnrollmentsRes] = await subjectEnrollmentsRead;
     const subjectEnrollments = subjectEnrollmentsRes?.data ?? [];
-    const [myRequestsRes] = await GetMyTutorChangeRequestsAction();
+    const [myRequestsRes] = await myRequestsRead;
     const pendingSubjectEnrollmentIds = new Set(
       (myRequestsRes?.data ?? []).filter((r) => r.status === "PENDING").map((r) => r.subjectEnrollment)
     );
 
     const byTutor = new Map<string, TutorRow>();
 
-    for (const child of children) {
-      const [enrollmentsRes] = await GetStudentCoursesAction(child.id);
-      const courses = (enrollmentsRes?.data ?? [])
-        .map((e) => (typeof e.course === "string" ? null : e.course))
-        .filter((c): c is Course => !!c);
+    // Every child's courses at once, then every tutor's profile at once.
+    const coursesByChild = await Promise.all(
+      children.map(async (child) => {
+        const [enrollmentsRes] = await GetStudentCoursesAction(child.id);
+        return (enrollmentsRes?.data ?? []).map((e) => (typeof e.course === "string" ? null : e.course)).filter((c): c is Course => !!c);
+      })
+    );
+    const tutorIdOf = (course: Course) => (typeof course.tutor === "string" ? course.tutor : course.tutor?.id);
+    const tutorIds = Array.from(new Set(coursesByChild.flat().map(tutorIdOf).filter((id): id is string => !!id)));
+    const profiles = new Map(
+      await Promise.all(tutorIds.map(async (tutorId) => [tutorId, (await GetTutorProfileAction(tutorId))[0]?.data] as const))
+    );
+
+    for (const [i, child] of children.entries()) {
+      const courses = coursesByChild[i];
 
       // Per course, not per tutor - the same tutor can teach this child
       // more than one subject/service, and each is its own assignment
       // line rather than being collapsed into one vague "also teaches X".
       for (const course of courses) {
-        const tutorId = typeof course.tutor === "string" ? course.tutor : course.tutor?.id;
+        const tutorId = tutorIdOf(course);
         if (!tutorId) continue;
 
         const matchingSubjectEnrollment = subjectEnrollments.find(
@@ -107,14 +121,14 @@ export default function ParentTutorsPage() {
           existingRow.assignments.push(assignment);
           continue;
         }
-        const [profileRes] = await GetTutorProfileAction(tutorId);
-        if (!profileRes?.data) continue;
-        const t = profileRes.data.tutor;
+        const profile = profiles.get(tutorId);
+        if (!profile) continue;
+        const t = profile.tutor;
         byTutor.set(tutorId, {
           tutorId,
           name: tutorName(t),
           avatarUrl: typeof t === "string" ? undefined : t.avatarUrl,
-          profile: profileRes.data,
+          profile,
           assignments: [assignment],
         });
       }

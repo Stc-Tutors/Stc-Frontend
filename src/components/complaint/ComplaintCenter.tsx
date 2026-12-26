@@ -18,7 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { FileComplaintAction, GetMyComplaintsAction } from "@/server/complaint";
+import { FileComplaintAction } from "@/server/complaint";
+import { GetMyComplaintsAction } from "@/reads/complaint";
 import { Complaint, ComplaintCategory, ComplaintStatus } from "@/types/complaint";
 
 const CATEGORY_LABELS: Record<ComplaintCategory, string> = {

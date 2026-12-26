@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, LibraryBig } from "lucide-react";
-import { GetMyCoursesAction } from "@/server/course";
-import { GetCourseLessonsAction } from "@/server/lesson";
+import { GetMyCoursesAction } from "@/reads/course";
+import { GetCourseLessonsAction } from "@/reads/lesson";
 import { Course } from "@/types/course";
 import { Lesson, LessonStatus } from "@/types/lesson";
 import { formatScheduleDateTime } from "@/lib/datetime";

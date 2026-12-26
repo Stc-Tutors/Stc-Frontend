@@ -7,7 +7,8 @@ import { invalidateTags } from "@/lib/client-cache";
 import { createCheckout } from "@/lib/checkout";
 import { formatMoney } from "@/lib/money";
 import { VerifyPaymentAction } from "@/server/payment";
-import { GetMyPendingAdditionsAction, PayAdditionAction, type PendingAddition } from "@/server/enrollment-addition";
+import { PayAdditionAction, type PendingAddition } from "@/server/enrollment-addition";
+import { GetMyPendingAdditionsAction } from "@/reads/enrollment-addition";
 
 const REFRESH_TAGS = ["enrollments", "payments", "wallet", "lessons", "hours"];
 

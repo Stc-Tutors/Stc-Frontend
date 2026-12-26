@@ -5,7 +5,7 @@ import InlineLoader from "@/components/shared/InlineLoader";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useUser } from "@/contexts/user-context";
-import { GetScopedTutorsAction } from "@/server/hod";
+import { GetScopedTutorsAction } from "@/reads/hod";
 import { HodBroadcastDialog } from "@/components/hod/HodBroadcastDialog";
 import { HodPermission } from "@/types/hod";
 import { User, UserStatus } from "@/types/user";

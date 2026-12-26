@@ -5,7 +5,8 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToastSuccess } from "@/components/ui/custom/toast";
 import { formatScheduleDateTime } from "@/lib/datetime";
-import { GetReportsDueAction, type ReportDueLesson } from "@/server/lesson";
+import { type ReportDueLesson } from "@/server/lesson";
+import { GetReportsDueAction } from "@/reads/lesson";
 import ClockOutDialog from "@/components/tutorDashboard/ClockOutDialog";
 
 // Classes this tutor has taught whose post-lesson report is still missing. Filing it is what lets the session be approved and paid.

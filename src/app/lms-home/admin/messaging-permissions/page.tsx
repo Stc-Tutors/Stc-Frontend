@@ -16,12 +16,9 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { UserSearchSelect } from "@/components/user-search-select";
-import { GetUserByIdAction } from "@/server/admin";
-import {
-  GetTutorMessagingPermissionsAction,
-  GrantTutorMessagingPermissionAction,
-  RevokeTutorMessagingPermissionAction,
-} from "@/server/tutor-messaging-permission";
+import { GetUserByIdAction } from "@/reads/admin";
+import { GrantTutorMessagingPermissionAction, RevokeTutorMessagingPermissionAction } from "@/server/tutor-messaging-permission";
+import { GetTutorMessagingPermissionsAction } from "@/reads/tutor-messaging-permission";
 import { ITutorMessagingPermission } from "@/types/tutor-messaging-permission";
 import { User, UserRole } from "@/types/user";
 import { useUser } from "@/contexts/user-context";

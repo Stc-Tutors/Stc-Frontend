@@ -5,8 +5,8 @@ import { formatDate } from "@/lib/datetime";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Download } from "lucide-react";
-import { GetEnrollmentsAction } from "@/server/enrollment";
-import { GetStudentAttendanceAction } from "@/server/attendance";
+import { GetEnrollmentsAction } from "@/reads/enrollment";
+import { GetStudentAttendanceAction } from "@/reads/attendance";
 import { downloadCsv, toCsv } from "@/lib/csv-export";
 
 // The printable report is written as raw HTML into a window that shares this site's origin, so anything a person typed

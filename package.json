@@ -2,6 +2,12 @@
   "name": "stc-frontend",
   "version": "0.1.0",
   "private": true,
+  "imports": {
+    "#fetch": {
+      "react-server": "./src/lib/fetch.ts",
+      "default": "./src/lib/read-api.ts"
+    }
+  },
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",

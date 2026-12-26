@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { GetClassLogAction } from "@/server/live-class";
+import { GetClassLogAction } from "@/reads/live-class";
 import type { ClassLog } from "@/types/live-class";
 
 const ROLE_LABEL: Record<string, string> = { TUTOR: "Tutor", LEARNER: "Learner", OBSERVER: "Observer (hidden)", STAFF: "Staff (joined)" };

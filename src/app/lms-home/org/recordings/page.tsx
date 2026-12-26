@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Film, Loader2, Lock } from "lucide-react";
 import RecordingPlayerDialog from "@/components/live-class/RecordingPlayerDialog";
-import { GetMyOrgRecordingsAction } from "@/server/organization";
+import { GetMyOrgRecordingsAction } from "@/reads/organization";
 import type { OrgRecordingRow } from "@/types/organization";
 import { useUser } from "@/contexts/user-context";
 import { isOrgOwner } from "@/components/org/org-access";

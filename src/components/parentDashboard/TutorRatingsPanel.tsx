@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Star } from "lucide-react";
-import { GetTutorRatingSummaryAction } from "@/server/session-feedback";
+import { GetTutorRatingSummaryAction } from "@/reads/session-feedback";
 import { CourseEnrollmentStatus } from "@/types/course-enrollment";
 import { CourseTutor } from "@/types/course";
 import { GetStudentCoursesCached } from "@/lib/cached-reads";

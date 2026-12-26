@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import CurriculumTreeBrowser from "@/components/curriculum-tree-browser";
-import { GetAdminServicesAction } from "@/server/service-catalog";
+import { GetAdminServicesAction } from "@/reads/service-catalog";
 import { IService } from "@/types/service-catalog";
 
 // "Browse any service's tree" entry point for admins who aren't starting

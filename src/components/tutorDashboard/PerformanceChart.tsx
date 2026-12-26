@@ -11,7 +11,7 @@ import {
   Legend,
   CartesianGrid,
 } from "recharts";
-import { GetMyPerformanceAction } from "@/server/lesson";
+import { GetMyPerformanceAction } from "@/reads/lesson";
 import { TutorPerformanceWeek } from "@/types/lesson";
 
 export default function PerformanceChart() {

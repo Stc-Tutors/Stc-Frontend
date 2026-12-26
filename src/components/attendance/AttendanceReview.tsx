@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BulkMarkAttendanceAction, ListUnmarkedAttendanceAction, type AttendanceMark, type UnmarkedClass } from "@/server/attendance-review";
+import { BulkMarkAttendanceAction, type AttendanceMark, type UnmarkedClass } from "@/server/attendance-review";
+import { ListUnmarkedAttendanceAction } from "@/reads/attendance-review";
 
 const OPTIONS: { value: AttendanceMark; label: string }[] = [
   { value: "PRESENT", label: "Present" },

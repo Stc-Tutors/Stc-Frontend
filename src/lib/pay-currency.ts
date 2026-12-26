@@ -1,4 +1,4 @@
-import type { ExchangeRatesData } from "@/server/exchange-rates";
+import type { ExchangeRatesData } from "@/reads/exchange-rates";
 import { currencyForCountry } from "@/lib/display-currency";
 
 // The currency a family is CHARGED in. Mirrors the server (PricingService.resolvePreferredCurrency) so that what the

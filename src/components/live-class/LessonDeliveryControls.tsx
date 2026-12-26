@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import {
-  GetRecordingReadinessAction,
   SetCourseDeliveryModeAction,
   SetCourseRecordingAction,
   SetCourseWaitingRoomAction,
@@ -14,6 +13,7 @@ import {
   SetLessonRecordingAction,
   SetLessonWaitingRoomAction,
 } from "@/server/live-class";
+import { GetRecordingReadinessAction } from "@/reads/live-class";
 import { LessonDeliveryMode, RecordingScope, type LessonRecording, type RecordingReadiness } from "@/types/live-class";
 
 // Only what the controls read/write, so any app's own lesson type fits.

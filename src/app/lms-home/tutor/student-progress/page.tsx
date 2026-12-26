@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Circle } from "rc-progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { GetMyStudentsProgressAction } from "@/server/course";
+import { GetMyStudentsProgressAction } from "@/reads/course";
 import { StudentCourseProgress } from "@/types/student-progress";
 import { SERVICE_TYPE_LABELS } from "@/constants/taxonomy";
 

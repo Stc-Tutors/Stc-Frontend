@@ -12,11 +12,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  ApproveAssignmentAction,
-  GetPendingAssignmentsForAdminAction,
-  RejectAssignmentAction,
-} from "@/server/assignment";
+import { ApproveAssignmentAction, RejectAssignmentAction } from "@/server/assignment";
+import { GetPendingAssignmentsForAdminAction } from "@/reads/assignment";
 import { Assignment, AssignmentCourseRef } from "@/types/assignment";
 import ResourcePreviewDialog from "@/components/resources/ResourcePreviewDialog";
 import { AssignmentTracker } from "@/components/assignments/assignment-tracker";

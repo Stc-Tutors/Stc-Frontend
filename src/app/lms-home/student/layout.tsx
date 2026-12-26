@@ -7,7 +7,7 @@ import DisplayControls from "@/components/shared/display-controls";
 import PromoPopup from "@/components/promo-popup";
 import { DesktopSidebarToggle, useSidebarCollapsed } from "@/components/shared/sidebar-collapse";
 import "keen-slider/keen-slider.min.css";
-import { GetEnrollmentsAction } from "@/server/enrollment";
+import { GetEnrollmentsAction } from "@/reads/enrollment";
 import { SelectedStudentProvider } from "@/contexts/selected-student-context";
 
 import {

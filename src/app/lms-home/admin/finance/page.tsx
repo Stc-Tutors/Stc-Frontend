@@ -5,9 +5,9 @@ import { formatDate } from "@/lib/datetime";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { formatMoney, formatMoneyCompact } from "@/lib/money";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { GetRevenueReportAction, ListStudentsForAdminAction } from "@/server/admin";
-import { ListAllPayoutRequestsAction } from "@/server/payout";
-import { GetUserByIdAction } from "@/server/admin";
+import { GetRevenueReportAction, ListStudentsForAdminAction } from "@/reads/admin";
+import { ListAllPayoutRequestsAction } from "@/reads/payout";
+import { GetUserByIdAction } from "@/reads/admin";
 import { RevenuePoint } from "@/types/admin";
 import { PayoutRequest, PayoutRequestStatus } from "@/types/payout";
 import { EnrollmentStatus, Student } from "@/types/student";
@@ -46,6 +46,8 @@ export default function AdminFinancePage() {
         return;
       }
       const load = async () => {
+        // Asked for together: these do not depend on one another.
+        const studentsRead = ListStudentsForAdminAction({ limit: 100 });
         const [payoutsRes] = await ListAllPayoutRequestsAction(PayoutRequestStatus.PAID);
         const payoutRows = payoutsRes?.data ?? [];
         setPayouts(payoutRows);
@@ -67,7 +69,7 @@ export default function AdminFinancePage() {
           );
         }
 
-        const [studentsRes] = await ListStudentsForAdminAction({ limit: 100 });
+        const [studentsRes] = await studentsRead;
         setPendingStudents(
           (studentsRes?.data ?? []).filter(
             (s) =>

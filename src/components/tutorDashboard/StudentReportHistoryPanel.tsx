@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { formatDate } from "@/lib/datetime";
-import { GetStudentReportHistoryAction, type StudentReportHistory } from "@/server/lesson";
+import { type StudentReportHistory } from "@/server/lesson";
+import { GetStudentReportHistoryAction } from "@/reads/lesson";
 
 // For the tutor teaching a child in this course: every progress report already written about that child in THIS subject, including by
 // tutors before them, so they can see where the child is and what to do next. Reports for the child's other subjects are never shown.

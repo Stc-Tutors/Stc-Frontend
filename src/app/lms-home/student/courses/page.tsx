@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import CourseCard from '../../../../components/studentDashboard/CourseCard';
-import { GetEnrollmentsAction } from '@/server/enrollment';
-import { GetStudentCoursesAction } from '@/server/course-enrollment';
+import { GetEnrollmentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
 import { CourseEnrollmentStatus } from '@/types/course-enrollment';
 import { Course } from '@/types/course';
 

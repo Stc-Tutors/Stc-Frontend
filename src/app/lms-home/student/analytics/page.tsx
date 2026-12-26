@@ -6,10 +6,10 @@ import DownloadReport from "@/components/studentDashboard/DownloadReport";
 import AnalyticsChart from "@/components/studentDashboard/AnalyticsChart";
 import { Card } from "@/components/ui/card";
 import { useRouter } from "next/navigation";
-import { GetStudentPerformanceAction } from "@/server/performance";
+import { GetStudentPerformanceAction } from "@/reads/performance";
 import { StudentPerformance } from "@/types/performance";
-import { GetStudentAttendanceAction } from "@/server/attendance";
-import { GetNotificationsAction } from "@/server/notification";
+import { GetStudentAttendanceAction } from "@/reads/attendance";
+import { GetNotificationsAction } from "@/reads/notification";
 import { CourseEnrollmentStatus } from "@/types/course-enrollment";
 import { LessonStatus } from "@/types/lesson";
 import { AttendanceStatus } from "@/types/attendance";
@@ -36,10 +36,12 @@ export default function AnalyticsPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const notificationsRead = GetNotificationsAction();
       const [enrollmentsRes] = await GetEnrollmentsCached();
       const studentId = enrollmentsRes?.data?.[0]?.id;
 
-      const [notificationsRes] = await GetNotificationsAction();
+      const [notificationsRes] = await notificationsRead;
       setAnnouncements((notificationsRes?.data ?? []).slice(0, 3));
 
       if (!studentId) {

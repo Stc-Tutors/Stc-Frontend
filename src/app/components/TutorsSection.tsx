@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
-import { GetFeaturedTutorsAction } from '@/server/content';
+import { GetFeaturedTutorsAction } from "@/reads/content";
 import { usePageSection } from '@/hooks/use-page-section';
 import { FeaturedTutor, PageSectionKey, TutorsSectionContent } from '@/types/content';
 

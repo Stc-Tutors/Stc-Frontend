@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { toast } from "sonner";
 import { useUser } from "@/contexts/user-context";
-import { GetHodOverviewAction, HodScopeOverview } from "@/server/hod";
+import { HodScopeOverview } from "@/server/hod";
+import { GetHodOverviewAction } from "@/reads/hod";
 import { HodDetailedReportTable } from "@/components/hod/HodDetailedReportTable";
 import { HodPermission } from "@/types/hod";
 

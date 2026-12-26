@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { TaxonomyOptionKind, type ITaxonomyOption } from "@/types/service-catalog";
 
 // The platform's one country list: Taxonomy > Country, managed by STC (admin Taxonomy Options). Registration, profiles,

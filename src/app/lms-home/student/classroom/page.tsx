@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, LibraryBig } from "lucide-react";
-import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/server/enrollment";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
-import { GetCourseLessonsAction } from "@/server/lesson";
-import { GetResourcesByCourseAction, InitiateResourceUnlockAction } from "@/server/resource";
+import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
+import { GetCourseLessonsAction } from "@/reads/lesson";
+import { InitiateResourceUnlockAction } from "@/server/resource";
+import { GetResourcesByCourseAction } from "@/reads/resource";
 import { VerifyPaymentAction } from "@/server/payment";
 import { Course, CourseTutor } from "@/types/course";
 import { Lesson, LessonStatus } from "@/types/lesson";
@@ -39,8 +40,10 @@ export default function ClassroomPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const ownRead = GetEnrollmentsAction();
       const [linkedRes] = await GetLinkedStudentsAction();
-      const [ownRes] = await GetEnrollmentsAction();
+      const [ownRes] = await ownRead;
       const byId = new Map<string, true>();
       [...(linkedRes?.data ?? []), ...(ownRes?.data ?? [])].forEach((s) => byId.set(s.id, true));
 

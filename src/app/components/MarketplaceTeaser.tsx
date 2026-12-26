@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
-import { GetPublicMarketplaceAction } from "@/server/marketplace";
+import { GetPublicMarketplaceAction } from "@/reads/marketplace";
 import { MARKETPLACE_LINK } from "@/lib/org-signup-link";
 
 // Home page invitation to the public Marketplace (/marketplace). Shows a few real courses (no prices - those depend on the

@@ -6,9 +6,9 @@ import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Star } from "lucide-react";
 import { Circle } from "rc-progress";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { GetCourseAction, GetCourseStudentsAction, GetCourseDemographicsAction, GetCourseDailyActivityAction } from "@/server/course";
-import { GetCourseCompletionReportAction } from "@/server/admin";
-import { GetTutorRatingSummaryAction } from "@/server/session-feedback";
+import { GetCourseAction, GetCourseStudentsAction, GetCourseDemographicsAction, GetCourseDailyActivityAction } from "@/reads/course";
+import { GetCourseCompletionReportAction } from "@/reads/admin";
+import { GetTutorRatingSummaryAction } from "@/reads/session-feedback";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Course, CourseDailyActivity, CourseDemographics, CourseTutor } from "@/types/course";
 import { CourseEnrollment } from "@/types/course-enrollment";
@@ -28,8 +28,13 @@ export default function AdminCourseDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   const load = async () => {
+    // Asked for together: these do not depend on one another.
+    const studentsRead = GetCourseStudentsAction(id as string);
+    const demoRead = GetCourseDemographicsAction(id as string);
+    const activityRead = GetCourseDailyActivityAction(id as string, 14);
+    const completionRead = GetCourseCompletionReportAction();
     const [courseRes] = await GetCourseAction(id as string);
-    const [studentsRes] = await GetCourseStudentsAction(id as string);
+    const [studentsRes] = await studentsRead;
     setCourse(courseRes?.data ?? null);
     setEnrollments(studentsRes?.data ?? []);
 
@@ -39,13 +44,13 @@ export default function AdminCourseDetailPage() {
       setRatingSummary(summaryRes?.data ?? null);
     }
 
-    const [demoRes] = await GetCourseDemographicsAction(id as string);
+    const [demoRes] = await demoRead;
     setDemographics(demoRes?.data ?? null);
 
-    const [activityRes] = await GetCourseDailyActivityAction(id as string, 14);
+    const [activityRes] = await activityRead;
     setDailyActivity(activityRes?.data ?? []);
 
-    const [completionRes] = await GetCourseCompletionReportAction();
+    const [completionRes] = await completionRead;
     setCompletionRate(completionRes?.data?.find((c) => c.courseId === id)?.rate ?? 0);
 
     setIsLoading(false);

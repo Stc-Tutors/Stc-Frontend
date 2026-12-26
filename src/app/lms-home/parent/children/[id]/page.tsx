@@ -20,7 +20,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PasswordInput } from "@/components/ui/custom/password-input";
-import { GetChildAction, ResetStudentPasswordAction, UpdateChildProfileAction } from "@/server/child";
+import { ResetStudentPasswordAction, UpdateChildProfileAction } from "@/server/child";
+import { GetChildAction } from "@/reads/child";
 import { Child } from "@/types/child";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 

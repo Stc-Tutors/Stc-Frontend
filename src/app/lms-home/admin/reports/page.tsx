@@ -5,7 +5,13 @@ import InlineLoader from "@/components/shared/InlineLoader";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { RevenueCurrencySelect } from "@/components/adminDashboard/RevenueCurrency";
 import { formatMoney, formatMoneyCompact } from "@/lib/money";
-import { GetRevenueReportAction, GetAdminOverviewAction, GetCourseCompletionReportAction, GetTutorPerformanceReportAction, ListStudentsForAdminAction } from "@/server/admin";
+import {
+  GetRevenueReportAction,
+  GetAdminOverviewAction,
+  GetCourseCompletionReportAction,
+  GetTutorPerformanceReportAction,
+  ListStudentsForAdminAction,
+} from "@/reads/admin";
 import {
   GetAttendanceReportAction,
   GetCategoryPopularityAction,
@@ -13,7 +19,7 @@ import {
   GetRescheduleRateReportAction,
   GetStudentProgressReportAction,
   GetStudentRetentionReportAction,
-} from "@/server/report";
+} from "@/reads/report";
 import {
   AdminOverview,
   AttendanceReport,

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import FileUploadField from "@/components/ui/custom/file-upload-field";
-import { GetStudentCoursesAction } from "@/server/course-enrollment";
+import { GetStudentCoursesAction } from "@/reads/course-enrollment";
 import { CreateAssignmentAction } from "@/server/assignment";
 import { Course } from "@/types/course";
 import { UploadedFile } from "@/lib/cloudinary-upload";

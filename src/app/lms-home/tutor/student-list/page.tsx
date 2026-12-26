@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useRouter, useSearchParams } from "next/navigation";
-import { GetMyCourseStudentsAction } from "@/server/course";
+import { GetMyCourseStudentsAction } from "@/reads/course";
 import { Student, studentAvatarUrl } from "@/types/student";
 
 export default function StudentsPage() {

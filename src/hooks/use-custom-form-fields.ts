@@ -7,7 +7,7 @@
 // anything about what a Super Admin has configured.
 
 import { useEffect, useState } from "react";
-import { GetCustomFormFieldsAction } from "@/server/custom-form-field";
+import { GetCustomFormFieldsAction } from "@/reads/custom-form-field";
 import { CustomFormStage, ICustomFormField } from "@/types/service-catalog";
 
 export function useCustomFormFields(stage: CustomFormStage, serviceType?: string) {

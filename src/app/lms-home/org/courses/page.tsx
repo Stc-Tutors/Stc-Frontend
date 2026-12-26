@@ -8,20 +8,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { CountrySelect } from "@/components/ui/country-select";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import CurriculumDrilldown from "@/components/curriculum-drilldown";
-import { GetServicesAction } from "@/server/service-catalog";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
+import { GetServicesAction } from "@/reads/service-catalog";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
 import { TaxonomyOptionKind, type ITaxonomyOption } from "@/types/service-catalog";
 import {
   ArchiveOrgCourseAction,
   CreateOrgCourseAction,
-  GetOrgCoursesAction,
-  GetMyOrganizationAction,
-  GetOrgPlanCatalogueAction,
-  GetOrgTutorsAction,
   SubmitOrgCourseAction,
   UpdateOrgCourseAction,
   WithdrawOrgCourseRevisionAction,
 } from "@/server/organization";
+import { GetOrgCoursesAction, GetMyOrganizationAction, GetOrgPlanCatalogueAction, GetOrgTutorsAction } from "@/reads/organization";
 import { CURRENCIES } from "@/types/service-pricing";
 import { currencyForCountry } from "@/lib/display-currency";
 import type { CurriculumNode } from "@/types/curriculum";

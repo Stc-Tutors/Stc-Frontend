@@ -15,18 +15,6 @@ export interface PublicSpecialCourse {
   tutor?: { firstName: string; lastName: string };
 }
 
-export async function GetSpecialCourseByTokenAction(
-  token: string
-): Promise<[ApiResponse<PublicSpecialCourse> | null, string | null]> {
-  const [res, error] = await fetchAPI({
-    url: `/public/special-courses/${token}`,
-    request: { method: "GET", headers: { "Content-Type": "application/json" } },
-  });
-
-  const resData = res ? ((await res.json()) as ApiResponse<PublicSpecialCourse>) : null;
-  return [resData, error];
-}
-
 export async function RegisterForSpecialCourseAction(
   token: string,
   data: { firstName: string; lastName: string; email: string; password: string; phone?: string; dateOfBirth: string; ref?: string }

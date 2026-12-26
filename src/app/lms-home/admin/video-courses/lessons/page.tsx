@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { GetCoursesAction } from "@/server/course";
+import { GetCoursesAction } from "@/reads/course";
 import { Course } from "@/types/course";
 import VideoLessonsPanel from "@/components/video-lessons-panel";
 

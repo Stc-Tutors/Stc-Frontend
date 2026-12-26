@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { formatMoney, formatMoneyCompact } from "@/lib/money";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { GetRevenueReportAction } from "@/server/admin";
+import { GetRevenueReportAction } from "@/reads/admin";
 import { RevenuePoint } from "@/types/admin";
 import { RevenueCurrencySelect } from "@/components/adminDashboard/RevenueCurrency";
 

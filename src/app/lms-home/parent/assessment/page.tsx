@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarDays } from "lucide-react";
-import { GetMyAssignmentsAction } from "@/server/assignment";
+import { GetMyAssignmentsAction } from "@/reads/assignment";
 import { MyAssignmentRow } from "@/types/assignment";
 
 export default function ParentAssessmentPage() {

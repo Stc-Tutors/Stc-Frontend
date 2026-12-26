@@ -5,14 +5,14 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { ArrowLeft, Clock, Users, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { GetCoursesAction } from "@/server/course";
+import { GetCoursesAction } from "@/reads/course";
 import { IntakeClosedDialog, useIntakeClosed } from "@/components/intake-closed";
 import { EnrollInCourseAction } from "@/server/course-enrollment";
 import { InitiatePaymentAction, VerifyPaymentAction } from "@/server/payment";
 import { createCheckout } from "@/lib/checkout";
 import { PaymentRequest } from "@/types/payment";
 import { ROUTES } from "@/config/routes";
-import { GetEnrollmentsAction } from "@/server/enrollment";
+import { GetEnrollmentsAction } from "@/reads/enrollment";
 import { Course } from "@/types/course";
 import { LocalFirstPrice } from "@/components/local-price-note";
 
@@ -27,8 +27,10 @@ export default function CoursesPage() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const enrollmentsRead = GetEnrollmentsAction();
       const [coursesRes] = await GetCoursesAction({ status: "PUBLISHED" });
-      const [enrollmentsRes] = await GetEnrollmentsAction();
+      const [enrollmentsRes] = await enrollmentsRead;
       setCourses(coursesRes?.data ?? []);
       setStudentId(enrollmentsRes?.data?.[0]?.id ?? null);
       setIsLoading(false);

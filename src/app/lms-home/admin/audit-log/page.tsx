@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { GetAuditLogsAction } from "@/server/audit-log";
+import { GetAuditLogsAction } from "@/reads/audit-log";
 import { AuditLog, AuditLogActor } from "@/types/audit-log";
 
 const PAGE_SIZE = 20;

@@ -10,7 +10,8 @@ import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
 import { optimistic } from "@/lib/optimistic";
 import { formatDateTime } from "@/lib/datetime";
-import { AddFeedbackNoteAction, GetFeedbackOverviewAction, SetFeedbackHiddenAction } from "@/server/session-feedback";
+import { AddFeedbackNoteAction, SetFeedbackHiddenAction } from "@/server/session-feedback";
+import { GetFeedbackOverviewAction } from "@/reads/session-feedback";
 import { FEEDBACK_TAG_LABELS, POSITIVE_TAGS, type FeedbackOverview, type FeedbackTag, type OverviewFeedbackItem } from "@/types/live-class";
 
 const nameOf = (v: OverviewFeedbackItem["student"], fallback: string) =>

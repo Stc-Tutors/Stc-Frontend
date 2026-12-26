@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { GetUserAction } from "@/server/user";
+import { GetUserAction } from "@/reads/user";
 import { GetMyStudentsAction } from "@/server/bootstrap";
 import { EnrollmentStatus } from "@/types/student";
 import { UserRole } from "@/types/user";

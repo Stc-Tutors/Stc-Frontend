@@ -5,9 +5,10 @@ import { formatDate } from "@/lib/datetime";
 import InlineLoader from "@/components/shared/InlineLoader";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Star } from "lucide-react";
-import { GetUserByIdAction, UpdateUserRoleAction, UpdateUserStatusAction } from "@/server/admin";
-import { GetTutorProfileAction } from "@/server/tutor-profile";
-import { GetTutorRatingSummaryAction } from "@/server/session-feedback";
+import { UpdateUserRoleAction, UpdateUserStatusAction } from "@/server/admin";
+import { GetUserByIdAction } from "@/reads/admin";
+import { GetTutorProfileAction } from "@/reads/tutor-profile";
+import { GetTutorRatingSummaryAction } from "@/reads/session-feedback";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User, UserRole, UserStatus } from "@/types/user";
 import { ROLE_LABELS } from "@/lib/roles";
@@ -29,9 +30,11 @@ export default function AdminUserDetailPage() {
     setUser(fetchedUser);
 
     if (fetchedUser?.role === UserRole.TUTOR) {
+      // Asked for together: these do not depend on one another.
+      const summaryRead = GetTutorRatingSummaryAction(id as string);
       const [profileRes] = await GetTutorProfileAction(id as string);
       setTutorProfile(profileRes?.data ?? null);
-      const [summaryRes] = await GetTutorRatingSummaryAction(id as string);
+      const [summaryRes] = await summaryRead;
       setRatingSummary(summaryRes?.data ?? null);
     }
 

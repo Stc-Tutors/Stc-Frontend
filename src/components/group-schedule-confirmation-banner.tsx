@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { GetMySubjectEnrollmentsAction } from "@/server/subject-enrollment";
+import { GetMySubjectEnrollmentsAction } from "@/reads/subject-enrollment";
 import { ConfirmGroupScheduleAction, DeclineGroupScheduleAction } from "@/server/allocation-hub";
 import { SubjectEnrollment, SubjectEnrollmentStatus } from "@/types/subject-enrollment";
 

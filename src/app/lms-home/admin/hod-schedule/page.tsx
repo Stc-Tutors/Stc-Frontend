@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Eye, ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { GetHodScheduleAction } from "@/server/lesson";
+import { GetHodScheduleAction } from "@/reads/lesson";
 import { Lesson, LessonCourseRef, LessonStatus } from "@/types/lesson";
 import { formatScheduleDateTime } from "@/lib/datetime";
 import { StudentsCell } from "@/components/group-students-cell";

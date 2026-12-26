@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, UserRound } from "lucide-react";
-import { GetOrgDirectoryAction } from "@/server/organization";
+import { GetOrgDirectoryAction } from "@/reads/organization";
 
 export const metadata: Metadata = {
   title: "Tutoring services on STC Tutors",

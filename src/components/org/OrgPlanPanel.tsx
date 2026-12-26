@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { CalendarClock, Check, CreditCard, Loader2, Undo2 } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
-import { CancelScheduledOrgPlanAction, ChooseOrgPlanAction, GetMyOrgPlanAction, PayOrgPlanInvoiceAction } from "@/server/organization";
+import { CancelScheduledOrgPlanAction, ChooseOrgPlanAction, PayOrgPlanInvoiceAction } from "@/server/organization";
+import { GetMyOrgPlanAction } from "@/reads/organization";
 import { VerifyPaymentAction } from "@/server/payment";
 import { createCheckout } from "@/lib/checkout";
 import type { OrgPlanBilling, OrgPlanInvoice, OrgPlanKey, OrgPlanOption, OrgPlanOverview } from "@/types/organization";

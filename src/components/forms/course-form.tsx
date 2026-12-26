@@ -11,10 +11,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import CurriculumDrilldown from "@/components/curriculum-drilldown";
 import GoogleDriveEmbed from "@/components/google-drive-embed";
 import { CurriculumNode } from "@/types/curriculum";
-import { GetServicesAction } from "@/server/service-catalog";
-import { GetCurriculumChildrenAction } from "@/server/curriculum";
-import { GetTaxonomyOptionsAction } from "@/server/taxonomy-option";
-import { CreateCourseAction, GetCourseAction, PublishCourseAction, UpdateCourseAction } from "@/server/course";
+import { GetServicesAction } from "@/reads/service-catalog";
+import { GetCurriculumChildrenAction } from "@/reads/curriculum";
+import { GetTaxonomyOptionsAction } from "@/reads/taxonomy-option";
+import { CreateCourseAction, PublishCourseAction, UpdateCourseAction } from "@/server/course";
+import { GetCourseAction } from "@/reads/course";
 import { CreateCoursePayload } from "@/types/course";
 import { IService, ITaxonomyOption, TaxonomyOptionKind } from "@/types/service-catalog";
 

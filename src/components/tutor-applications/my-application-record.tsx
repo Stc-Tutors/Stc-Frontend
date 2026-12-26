@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import InlineLoader from "@/components/shared/InlineLoader";
-import { GetMyTutorApplicationAction } from "@/server/tutor-application";
+import { GetMyTutorApplicationAction } from "@/reads/tutor-application";
 import { TutorApplication } from "@/types/tutor-application";
 import FullApplicationDetails from "./full-application-details";
 

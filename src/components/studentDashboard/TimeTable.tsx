@@ -37,8 +37,10 @@ export default function Timetable() {
 
   useEffect(() => {
     const load = async () => {
+      // Asked for together: these do not depend on one another.
+      const ownRead = GetEnrollmentsCached();
       const [linkedRes] = await GetLinkedStudentsCached();
-      const [ownRes] = await GetEnrollmentsCached();
+      const [ownRes] = await ownRead;
       const allStudents = [...(linkedRes?.data ?? []), ...(ownRes?.data ?? [])];
       const filtered = isAllSelected ? allStudents : allStudents.filter((s) => matchesSelectedStudent(s, selectedId));
       const byId = new Map<string, true>();
