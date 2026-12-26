@@ -18,6 +18,7 @@ import {
   ICustomFormField,
   IService,
 } from "@/types/service-catalog";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 
 interface FieldForm {
   stage: CustomFormStage;
@@ -166,16 +167,14 @@ export function CustomFormFieldManager({ serviceType, hideHeading }: { serviceTy
   };
 
   const handleToggleActive = async (field: ICustomFormField) => {
-    const [, error] = await UpdateCustomFormFieldAction(field.id, { isActive: !field.isActive });
+    const error = await optimisticPatch(setFields, field, { isActive: !field.isActive }, () => UpdateCustomFormFieldAction(field.id, { isActive: !field.isActive }));
     setMessage(error || (field.isActive ? "Deactivated." : "Activated."));
-    load();
   };
 
   const handleDelete = async (field: ICustomFormField) => {
     if (!confirm(`Delete field "${field.label}"?`)) return;
-    const [, error] = await DeleteCustomFormFieldAction(field.id);
+    const error = await optimisticRemove(fields, setFields, field.id, () => DeleteCustomFormFieldAction(field.id));
     setMessage(error || "Deleted.");
-    load();
   };
 
   const formOpen = !!createStage || !!editingId;

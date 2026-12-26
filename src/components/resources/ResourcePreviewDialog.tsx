@@ -29,7 +29,7 @@ export default function ResourcePreviewDialog({ open, onOpenChange, title, url }
             // eslint-disable-next-line @next/next/no-img-element
             <img src={src} alt={title} className="max-h-full max-w-full object-contain" />
           )}
-          {kind === "video" && <video src={src} controls className="h-full w-full" />}
+          {kind === "video" && <video src={src} controls preload="metadata" className="h-full w-full" />}
           {kind === "audio" && <audio src={src} controls className="w-full max-w-xl" />}
           {kind === "frame" && <iframe src={src} title={title} className="h-full w-full border-0" allow="autoplay" />}
           {kind === "blocked" && <p className="text-sm text-gray-500 px-4 text-center">This link can&apos;t be previewed.</p>}

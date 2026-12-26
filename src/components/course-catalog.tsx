@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { GetCoursesAction, PublishCourseAction, ArchiveCourseAction } from "@/server/course";
 import { DeleteCourseAction } from "@/server/admin";
 import { Course, CourseStatus, CourseTutor } from "@/types/course";
+import { optimisticRemove } from "@/lib/optimistic";
 
 // The course moderation/publishing list. Powers the "All courses" view of
 // the per-service workspace's Curriculum & Courses tab (CurriculumCoursesPanel)
@@ -47,9 +48,8 @@ export function CourseCatalog({ serviceType, hideHeading }: { serviceType?: stri
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this course permanently?")) return;
-    const [, error] = await DeleteCourseAction(id);
+    const error = await optimisticRemove(courses, setCourses, id, () => DeleteCourseAction(id));
     setMessage(error);
-    load();
   };
 
   return (

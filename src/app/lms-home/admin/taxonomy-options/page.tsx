@@ -9,6 +9,7 @@ import {
   UpdateTaxonomyOptionAction,
 } from "@/server/taxonomy-option";
 import { BatchTaxonomyOption, ITaxonomyOption, TAXONOMY_OPTION_KIND_LABELS, TaxonomyOptionKind } from "@/types/service-catalog";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 
 const KIND_TABS: TaxonomyOptionKind[] = [TaxonomyOptionKind.COUNTRY, TaxonomyOptionKind.LANGUAGE, TaxonomyOptionKind.AGE_RANGE];
 
@@ -96,16 +97,14 @@ export default function TaxonomyOptionsPage() {
   };
 
   const handleToggleActive = async (option: ITaxonomyOption) => {
-    const [, error] = await UpdateTaxonomyOptionAction(option.id, { isActive: !option.isActive });
+    const error = await optimisticPatch(setOptions, option, { isActive: !option.isActive }, () => UpdateTaxonomyOptionAction(option.id, { isActive: !option.isActive }));
     setMessage(error || (option.isActive ? "Deactivated." : "Activated."));
-    load();
   };
 
   const handleDelete = async (option: ITaxonomyOption) => {
     if (!confirm(`Delete "${option.label}"?`)) return;
-    const [, error] = await DeleteTaxonomyOptionAction(option.id);
+    const error = await optimisticRemove(options, setOptions, option.id, () => DeleteTaxonomyOptionAction(option.id));
     setMessage(error || "Deleted.");
-    load();
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

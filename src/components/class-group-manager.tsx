@@ -10,6 +10,7 @@ import { Course } from "@/types/course";
 import ClassGroupMembersDialog from "@/components/class-group-members-dialog";
 import { GroupScheduleFields, emptyGroupScheduleForm, groupScheduleFromForm, type GroupScheduleForm } from "@/components/group-schedule-fields";
 import { describeGroupSchedule } from "@/lib/group-schedule";
+import { optimisticRemove } from "@/lib/optimistic";
 
 interface GroupForm {
   serviceType: string;
@@ -180,9 +181,8 @@ export function ClassGroupManager({ serviceType, hideHeading }: { serviceType?: 
 
   const handleDelete = async (group: IClassGroup) => {
     if (!confirm(`Delete class group "${group.label}"?`)) return;
-    const [, error] = await DeleteClassGroupAction(group.id);
+    const error = await optimisticRemove(groups, setGroups, group.id, () => DeleteClassGroupAction(group.id));
     setMessage(error || "Deleted.");
-    load();
   };
 
   const formOpen = showCreate || !!editingId;

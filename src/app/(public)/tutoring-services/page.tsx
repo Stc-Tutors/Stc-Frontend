@@ -53,7 +53,7 @@ export default async function TutoringServicesPage() {
                       {o.logoUrl && (
                         // Organisation logo from our own uploads.
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={o.logoUrl} alt="" className="h-8 w-auto max-w-24 object-contain" />
+                        <img src={o.logoUrl} alt="" loading="lazy" decoding="async" className="h-8 w-auto max-w-24 object-contain" />
                       )}
                       <h2 className="text-lg font-semibold text-stc-ink">{o.name}</h2>
                     </div>

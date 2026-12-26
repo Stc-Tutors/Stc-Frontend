@@ -9,6 +9,7 @@ import { DeleteRecordingAction, ListRecordingsAction } from "@/server/live-class
 import type { RecordingListItem } from "@/types/live-class";
 import RecordingPlayerDialog from "@/components/live-class/RecordingPlayerDialog";
 import ClassLogDialog from "@/components/live-class/ClassLogDialog";
+import { optimisticRemove } from "@/lib/optimistic";
 
 const STATUS_LABEL: Record<string, string> = {
   READY: "Ready",
@@ -40,10 +41,9 @@ export default function AdminRecordingsPage() {
 
   const remove = async (item: RecordingListItem) => {
     if (!window.confirm(`Permanently delete the recording of "${item.courseTitle}"? The video file is removed from storage and cannot be recovered.`)) return;
-    const [, err] = await DeleteRecordingAction(item.id);
+    const err = await optimisticRemove(items, setItems, item.id, () => DeleteRecordingAction(item.id));
     if (err) return ToastError(err);
     ToastSuccess("Recording deleted");
-    load();
   };
 
   return (

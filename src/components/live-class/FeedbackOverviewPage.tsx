@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { unwrap, useCachedQuery } from "@/lib/client-cache";
+import { optimistic } from "@/lib/optimistic";
 import { formatDateTime } from "@/lib/datetime";
 import { AddFeedbackNoteAction, GetFeedbackOverviewAction, SetFeedbackHiddenAction } from "@/server/session-feedback";
 import { FEEDBACK_TAG_LABELS, POSITIVE_TAGS, type FeedbackOverview, type FeedbackTag, type OverviewFeedbackItem } from "@/types/live-class";
@@ -30,15 +31,17 @@ function Stars({ value }: { value: number }) {
 
 function FeedbackRow({ item, onChanged }: { item: OverviewFeedbackItem; onChanged: () => void }) {
   const [noting, setNoting] = useState(false);
+  // What this row shows for "hidden": the server's value until the button is pressed, then the new one straight away.
+  const [hidden, setHidden] = useState(item.hidden);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
 
   const toggleHidden = async () => {
     setBusy(true);
-    const [, err] = await SetFeedbackHiddenAction(item.id, !item.hidden);
+    const err = await optimistic(() => setHidden(!hidden), () => setHidden(hidden), () => SetFeedbackHiddenAction(item.id, !hidden));
     setBusy(false);
     if (err) return ToastError(err);
-    ToastSuccess(item.hidden ? "Review is visible again" : "Review hidden from public view");
+    ToastSuccess(hidden ? "Review is visible again" : "Review hidden from public view");
     onChanged();
   };
 
@@ -55,13 +58,13 @@ function FeedbackRow({ item, onChanged }: { item: OverviewFeedbackItem; onChange
   };
 
   return (
-    <li className={`space-y-2 px-4 py-3 ${item.hidden ? "bg-gray-50" : ""}`}>
+    <li className={`space-y-2 px-4 py-3 ${hidden ? "bg-gray-50" : ""}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <Stars value={item.rating} />
             {item.rating <= 2 && <Badge variant="destructive">Low</Badge>}
-            {item.hidden && <Badge variant="secondary">Hidden</Badge>}
+            {hidden && <Badge variant="secondary">Hidden</Badge>}
           </div>
           <p className="text-sm font-medium">
             {courseTitle(item.course)} <span className="font-normal text-gray-500">· {tutorName(item.tutor)}</span>
@@ -75,8 +78,8 @@ function FeedbackRow({ item, onChanged }: { item: OverviewFeedbackItem; onChange
             <MessageSquarePlus className="mr-1.5 h-4 w-4" /> Note
           </Button>
           <Button size="sm" variant="outline" disabled={busy} onClick={toggleHidden}>
-            {item.hidden ? <Eye className="mr-1.5 h-4 w-4" /> : <EyeOff className="mr-1.5 h-4 w-4" />}
-            {item.hidden ? "Unhide" : "Hide"}
+            {hidden ? <Eye className="mr-1.5 h-4 w-4" /> : <EyeOff className="mr-1.5 h-4 w-4" />}
+            {hidden ? "Unhide" : "Hide"}
           </Button>
         </div>
       </div>
