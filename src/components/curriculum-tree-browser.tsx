@@ -308,10 +308,10 @@ export default function CurriculumTreeBrowser({
                           onChange={(e) => setEditOrder(e.target.value)}
                           className="border border-gray-300 rounded-md px-2 py-1 text-sm w-20"
                         />
-                        <button onClick={() => saveEdit(node.id, isExam)} className="text-sm text-blue-600 hover:underline">
+                        <button onClick={() => saveEdit(node.id, isExam)} className="text-sm text-blue-600 hover:underline whitespace-nowrap">
                           Save
                         </button>
-                        <button onClick={() => setEditingId(null)} className="text-sm text-gray-500 hover:underline">
+                        <button onClick={() => setEditingId(null)} className="text-sm text-gray-500 hover:underline whitespace-nowrap">
                           Cancel
                         </button>
                       </div>
@@ -354,14 +354,14 @@ export default function CurriculumTreeBrowser({
                                     <span>
                                       <span className="font-medium">{c.course}</span>: {c.subjects.join(", ")}
                                     </span>
-                                    <button onClick={() => removeCombination(i)} className="text-red-600 hover:underline">
+                                    <button onClick={() => removeCombination(i)} className="text-red-600 hover:underline whitespace-nowrap">
                                       Remove
                                     </button>
                                   </li>
                                 ))}
                               </ul>
                             )}
-                            <div className="flex gap-1">
+                            <div className="flex flex-wrap gap-1">
                               <input
                                 placeholder="Course (e.g. Medicine)"
                                 value={newComboCourse}
@@ -372,7 +372,7 @@ export default function CurriculumTreeBrowser({
                                 placeholder="Subjects, comma-separated"
                                 value={newComboSubjects}
                                 onChange={(e) => setNewComboSubjects(e.target.value)}
-                                className="border border-gray-300 rounded-md px-2 py-1 text-xs flex-1"
+                                className="border border-gray-300 rounded-md px-2 py-1 text-xs flex-1 basis-40 min-w-0"
                               />
                               <button onClick={addCombination} className="text-xs text-blue-600 px-2 whitespace-nowrap">
                                 Add
@@ -507,7 +507,7 @@ export default function CurriculumTreeBrowser({
           </div>
         )}
 
-        <button onClick={handleCreate} className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800">
+        <button onClick={handleCreate} className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 whitespace-nowrap">
           Add
         </button>
       </div>

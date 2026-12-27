@@ -10,7 +10,7 @@ export default function VideosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-svh bg-gray-50">
       <Head>
         <title>Tutors Dashboard</title>
         <meta name="description" content="Tutors dashboard page" />
@@ -50,13 +50,13 @@ export default function VideosPage() {
               including data types, data structures, and the data analysis process.
             </p>
             <div className="flex flex-wrap gap-3">
-              <button className="flex items-center px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors">
+              <button className="flex items-center px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors whitespace-nowrap">
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
                 Download
               </button>
-              <button className="flex items-center px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors">
+              <button className="flex items-center px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors whitespace-nowrap">
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
                 </svg>
@@ -112,7 +112,7 @@ export default function VideosPage() {
           <div className="flex flex-wrap gap-4 mb-6">
             <button 
               onClick={toggleVideos}
-              className={`flex items-center px-4 py-2 rounded-md ${
+              className={`whitespace-nowrap flex items-center px-4 py-2 rounded-md ${
                 showVideos 
                   ? 'bg-sky-100 text-sky-600' 
                   : 'bg-gray-100 text-gray-700 hover:bg-sky-100 hover:text-sky-600'
@@ -135,18 +135,16 @@ export default function VideosPage() {
                 />
               </svg>
             </button>
-            <button className="px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors">
+            <button className="px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors whitespace-nowrap">
               Resources
             </button>
-            <button className="px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors">
+            <button className="px-4 py-2 bg-gray-100 hover:bg-sky-100 hover:text-sky-600 rounded-md text-gray-700 transition-colors whitespace-nowrap">
               Support
             </button>
           </div>
           
           <div
-            className={`transition-all duration-300 ease-in-out overflow-hidden ${
-              showVideos ? 'max-h-96' : 'max-h-0'
-            }`}
+            className={showVideos ? 'animate-in fade-in slide-in-from-top-2 duration-300 motion-reduce:animate-none' : 'hidden'}
           >
             <ul className="space-y-3 pb-2">
               {Array(8).fill(0).map((_, index) => (

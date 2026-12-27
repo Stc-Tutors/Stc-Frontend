@@ -21,7 +21,7 @@ function RingStat({ label, percent }: { label: string; percent: number }) {
   return (
     <div className="border rounded-lg p-4 flex flex-col items-center gap-2">
       <div className="relative w-20 h-20">
-        <Circle percent={percent} strokeWidth={8} trailWidth={8} strokeColor="#3b82f6" trailColor="#e5e7eb" />
+        <Circle percent={percent} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-1)" trailColor="var(--border)" />
         <div className="absolute inset-0 flex items-center justify-center text-sm font-bold text-gray-800">
           {Math.round(percent)}%
         </div>
@@ -81,7 +81,7 @@ export default function StudentProfilePage() {
             <AvatarImage src={studentAvatarUrl(student.user)} alt={student.fullName} />
             <AvatarFallback>{student.fullName?.[0]}</AvatarFallback>
           </Avatar>
-          <div>
+          <div className="min-w-0">
             <h1 className="font-bold text-2xl mb-2">{student.fullName}</h1>
             <p className="text-gray-500">
               {student.serviceDetails?.selectedSubjects?.join(", ")} student at SC Tutor
@@ -92,7 +92,7 @@ export default function StudentProfilePage() {
           <button
             title="Direct messaging with students isn't available - this opens your admin support thread instead"
             onClick={() => router.push("/lms-home/tutor/messages")}
-            className="bg-blue-500 hover:bg-blue-700 py-2 px-3 text-white rounded cursor-pointer transition"
+            className="bg-blue-500 hover:bg-blue-700 py-2 px-3 text-white rounded cursor-pointer transition whitespace-nowrap"
           >
             Send Message
           </button>
@@ -104,7 +104,7 @@ export default function StudentProfilePage() {
           messaging (see stcbe's profile-access.service.ts). Use Messages to
           reach this family instead. */}
       <section className="bg-white mt-8 sm:ml-8 sm:mr-9 px-4 sm:pl-12 py-5 space-y-5">
-        <div className="flex gap-5">
+        <div className="flex flex-wrap gap-5">
           <div>
             <div className="flex gap-2">
               <IoMdContact className="mt-1" />
@@ -128,7 +128,7 @@ export default function StudentProfilePage() {
           </div>
         </div>
 
-        <div className="flex gap-20">
+        <div className="flex flex-wrap gap-x-20 gap-y-5">
           <div>
             <div className="flex gap-2">
               <GiUpgrade className="mt-1" />
@@ -150,7 +150,7 @@ export default function StudentProfilePage() {
         <h2 className="font-bold text-xl">Learning Profile</h2>
         <p className="text-xs text-gray-500 -mt-3">What this student&apos;s family shared to help you teach effectively.</p>
 
-        <div className="flex gap-5">
+        <div className="flex flex-wrap gap-5">
           <div>
             <div className="flex gap-2">
               <FaBirthdayCake className="mt-1 text-gray-500" />

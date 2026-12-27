@@ -24,13 +24,13 @@ function ViewSwitch({ view, onChange }: { view: "queue" | "all"; onChange: (v: "
     <button
       type="button"
       onClick={() => onChange(value)}
-      className={`rounded-md px-3 py-1.5 text-sm ${view === value ? "bg-gray-900 text-white" : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"}`}
+      className={`whitespace-nowrap rounded-md px-3 py-1.5 text-sm ${view === value ? "bg-gray-900 text-white" : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"}`}
     >
       {label}
     </button>
   );
   return (
-    <div className="mb-4 flex gap-2">
+    <div className="mb-4 flex flex-wrap gap-2">
       {tab("queue", "Awaiting approval")}
       {tab("all", "All assignments")}
     </div>
@@ -124,7 +124,7 @@ function PendingAssignmentsQueue() {
                   {(row.attachmentUrl || row.attachment) && (
                     <button
                       onClick={() => setPreview({ title: row.title, url: row.attachment?.url ?? row.attachmentUrl! })}
-                      className="flex items-center gap-1 text-blue-600 hover:underline text-xs"
+                      className="flex items-center gap-1 text-blue-600 hover:underline text-xs whitespace-nowrap"
                     >
                       <Paperclip className="w-3 h-3" /> View
                     </button>

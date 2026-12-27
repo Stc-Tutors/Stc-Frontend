@@ -34,7 +34,7 @@ export default function ClassLogDialog({ lessonId, title, onClose }: { lessonId:
 
   return (
     <Dialog open={!!lessonId} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-3xl max-h-[85vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-3xl max-h-[85svh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Class log{title ? ` - ${title}` : ""}</DialogTitle>
         </DialogHeader>

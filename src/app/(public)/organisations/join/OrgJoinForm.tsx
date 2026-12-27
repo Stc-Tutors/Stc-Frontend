@@ -40,7 +40,7 @@ function RevenueShareCard({ rates, vat }: { rates: RevenueShareRates; vat: numbe
       <h2 className="text-2xl font-semibold [font-family:var(--font-org-display)]">What you get, and what you keep</h2>
       <p className="mt-2 text-sm text-slate-600">No sign-up fee and nothing to pay upfront. STC keeps a share of each payment, depending on who found the family and the currency they pay in.</p>
 
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid gap-3 min-[420px]:grid-cols-2">
         <div className="rounded-2xl bg-stc-royal p-5 text-white">
           <p className="text-sm text-white/75">Your own families</p>
           <p className="text-4xl font-bold tabular-nums [font-family:var(--font-org-display)]">
@@ -187,7 +187,7 @@ export default function OrgJoinForm({ rates, vat }: { rates: RevenueShareRates; 
           We&apos;ve emailed <strong>{form.email}</strong> a link to verify your address. Once verified you can sign in and start building your page while we review your
           application. We&apos;ll email you as soon as it&apos;s approved.
         </p>
-        <Link href="/auth/login" className="mt-6 inline-flex rounded-full bg-stc-royal px-6 py-3 font-semibold text-white hover:bg-[#151c5a]">
+        <Link href="/auth/login" className="mt-6 inline-flex rounded-full bg-stc-royal px-6 py-3 font-semibold text-white hover:bg-blue-700 whitespace-nowrap">
           Go to sign in
         </Link>
       </div>
@@ -196,12 +196,12 @@ export default function OrgJoinForm({ rates, vat }: { rates: RevenueShareRates; 
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
-      <form onSubmit={submit} noValidate className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:col-span-7">
+      <form onSubmit={submit} noValidate className="min-w-0 space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8 lg:col-span-7">
         <h2 className="text-2xl font-semibold [font-family:var(--font-org-display)]">Apply to join</h2>
 
         <fieldset>
           <legend className="mb-2 text-sm font-medium">I am</legend>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-3 min-[420px]:grid-cols-2">
             {(
               [
                 ["ORGANIZATION", "An organisation", Building2],
@@ -215,7 +215,7 @@ export default function OrgJoinForm({ rates, vat }: { rates: RevenueShareRates; 
                 aria-pressed={kind === value}
                 className={`flex min-h-12 items-center gap-2 rounded-xl border px-4 py-3 text-left font-medium transition-colors duration-150 ${kind === value ? "border-stc-royal bg-stc-royal/5 text-stc-ink" : "border-slate-200 hover:border-slate-300"}`}
               >
-                <Icon className="size-5" aria-hidden="true" /> {label}
+                <Icon className="size-5 shrink-0" aria-hidden="true" /> {label}
               </button>
             ))}
           </div>
@@ -330,7 +330,7 @@ export default function OrgJoinForm({ rates, vat }: { rates: RevenueShareRates; 
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#D97706] px-6 py-3 font-semibold text-[#0f172a] transition-colors duration-200 hover:bg-[#b45309] hover:text-white disabled:opacity-60"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-stc-royal px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover disabled:opacity-60"
         >
           {submitting && <Loader2 className="size-5 animate-spin" aria-hidden="true" />}
           {submitting ? "Sending..." : "Apply to join"}

@@ -39,7 +39,7 @@ export default function AdminFinanceChart() {
             <XAxis dataKey="date" tick={{ fontSize: 10 }} />
             <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => formatMoneyCompact(v, currency)} />
             <Tooltip formatter={(v: number) => [formatMoney(v, currency), "Revenue"]} />
-            <Area type="monotone" dataKey="total" stroke="#22c55e" fill="#bbf7d0" strokeWidth={2} />
+            <Area type="monotone" dataKey="total" stroke="var(--chart-2)" fill="var(--chart-2)" fillOpacity={0.15} strokeWidth={2} />
           </AreaChart>
         </ResponsiveContainer>
       )}

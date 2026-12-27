@@ -28,14 +28,14 @@ const CareersTeaser = () => {
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
               href={content.buttonLink}
-              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-cyan px-7 py-3 font-semibold text-stc-deep transition-colors duration-200 hover:bg-white"
+              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-cyan px-7 py-3 font-semibold text-stc-deep transition-colors duration-200 hover:bg-white whitespace-nowrap"
             >
               {content.buttonText}
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
             </Link>
             <Link
               href={content.secondaryButtonLink}
-              className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-white/10"
+              className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-white/10 whitespace-nowrap"
             >
               {content.secondaryButtonText}
             </Link>

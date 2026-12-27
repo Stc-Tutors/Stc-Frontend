@@ -52,7 +52,7 @@ function ChildrenTab() {
         return (
           <Card
             key={child.key}
-            className={hasProfile ? "cursor-pointer hover:shadow-md transition-shadow" : "opacity-60"}
+            className={hasProfile ? "cursor-pointer hover:shadow-md transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none" : "opacity-60"}
             onClick={() => hasProfile && router.push(`/lms-home/parent/children/${child.key}`)}
           >
             <CardContent className="p-4 flex items-center justify-between gap-4">
@@ -61,7 +61,7 @@ function ChildrenTab() {
                   <AvatarImage src={child.photoUrl || undefined} alt={child.fullName} />
                   <AvatarFallback className="bg-blue-100 text-blue-700">{getInitials(child.fullName)}</AvatarFallback>
                 </Avatar>
-                <div>
+                <div className="min-w-0">
                   <p className="font-medium text-gray-900">{child.fullName}</p>
                   <p className="text-xs text-gray-500">
                     {child.enrollments.length} enrollment{child.enrollments.length === 1 ? "" : "s"}
@@ -84,7 +84,7 @@ export default function ParentProfilePage() {
   const tab = searchParams.get("tab") === "children" ? "children" : "profile";
 
   return (
-    <section className="bg-gray-50 min-h-screen p-6">
+    <section className="bg-gray-50 min-h-svh p-6">
       <button
         onClick={() => router.push("/lms-home/parent/dashboard")}
         className="flex items-center text-gray-700 mb-4 hover:text-blue-500"

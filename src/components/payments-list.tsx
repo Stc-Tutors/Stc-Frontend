@@ -155,7 +155,7 @@ export default function PaymentsList({ variant }: PaymentsListProps) {
                     <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                     <YAxis tick={{ fontSize: 12 }} />
                     <Tooltip formatter={(value: number) => [formatMoney(value, summary.currency), "Spent"]} />
-                    <Bar dataKey="value" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="value" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

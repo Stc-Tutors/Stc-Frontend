@@ -130,7 +130,7 @@ export default function ChildProfilePage() {
   if (loadError || !child) {
     return (
       <div className="max-w-2xl mx-auto p-6 space-y-4">
-        <button onClick={() => router.back()} className="flex items-center text-gray-600 text-sm hover:text-gray-900">
+        <button onClick={() => router.back()} className="flex items-center text-gray-600 text-sm hover:text-gray-900 whitespace-nowrap">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back
         </button>
@@ -141,7 +141,7 @@ export default function ChildProfilePage() {
 
   return (
     <div className="max-w-2xl mx-auto p-6 space-y-6">
-      <button onClick={() => router.back()} className="flex items-center text-gray-600 text-sm hover:text-gray-900">
+      <button onClick={() => router.back()} className="flex items-center text-gray-600 text-sm hover:text-gray-900 whitespace-nowrap">
         <ArrowLeft className="w-4 h-4 mr-2" />
         Back
       </button>
@@ -287,7 +287,7 @@ export default function ChildProfilePage() {
             {child.studentIdCode && (
               <div>
                 <p className="text-gray-500">Student ID</p>
-                <p className="font-medium">{child.studentIdCode}</p>
+                <p className="font-mono font-medium">{child.studentIdCode}</p>
               </div>
             )}
             {child.grade && (

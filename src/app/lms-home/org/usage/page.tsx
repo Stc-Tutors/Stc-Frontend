@@ -63,7 +63,7 @@ export default function OrgUsagePage() {
               <p className="text-sm text-gray-500">Participant-minutes</p>
               <p className="text-3xl font-bold tabular-nums">{data.totals.participantMinutes.toLocaleString()}</p>
             </div>
-            <div className="rounded-2xl bg-[#1800ad] p-5 text-white">
+            <div className="rounded-2xl bg-blue-600 p-5 text-white">
               <p className="text-sm text-white/75">{month === thisMonth() ? "So far this month" : "For the month"}</p>
               <p className="text-3xl font-bold tabular-nums">{data.price ? money(data.price.currency, data.totals.cost ?? 0) : "-"}</p>
               <p className="mt-1 text-xs text-white/75">

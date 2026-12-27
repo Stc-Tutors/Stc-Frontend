@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { ArrowLeft, Clock, Users, BookOpen } from "lucide-react";
+import { ArrowLeft, Clock, Users, BookOpen, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GetCoursesAction } from "@/reads/course";
 import { IntakeClosedDialog, useIntakeClosed } from "@/components/intake-closed";
@@ -187,10 +187,10 @@ export default function CoursesPage() {
       )}
 
       {modal.courseId !== null && (
-        <div className="fixed inset-0 bg-gray bg-opacity-40 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-gray-950/40 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 w-96 max-w-[90vw] shadow-lg text-center">
             <div className="mb-4">
-              <span className="text-4xl">💡</span>
+              <Lightbulb className="mx-auto size-9 text-blue-600" aria-hidden="true" />
             </div>
             <h3 className="text-lg font-bold mb-2">Are You Sure You Want to Enroll in This Course?</h3>
             <p className="text-sm text-gray-600 mb-6">

@@ -51,7 +51,7 @@ export function ScheduleViewControls({
           role="tab"
           aria-selected={view === t.key}
           onClick={() => onChange(t.key)}
-          className={`rounded-full border px-3 py-1 text-xs font-medium ${
+          className={`whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium ${
             view === t.key ? "border-gray-900 bg-gray-900 text-white" : "border-gray-300 text-gray-600 hover:bg-gray-50"
           }`}
         >

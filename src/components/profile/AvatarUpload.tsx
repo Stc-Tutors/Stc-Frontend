@@ -57,13 +57,13 @@ export default function AvatarUpload({ url, name, onChange }: Props) {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Avatar className="h-20 w-20">
           <AvatarImage src={url} alt={name} />
           <AvatarFallback>{name?.[0]}</AvatarFallback>
         </Avatar>
 
-        <div className="flex flex-wrap items-center gap-2 flex-wrap">
+        <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="outline" disabled={isBusy} asChild>
             <label htmlFor="avatar-upload" className="cursor-pointer flex items-center gap-2">
               {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}

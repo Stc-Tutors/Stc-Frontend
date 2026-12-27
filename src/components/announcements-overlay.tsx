@@ -77,7 +77,7 @@ function AnnouncementsOverlayInner() {
           <Megaphone className="size-5 text-gray-600" />
         </button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg max-h-[80vh] flex flex-col">
+      <DialogContent className="sm:max-w-lg max-h-[80svh] flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {active && (
@@ -95,7 +95,7 @@ function AnnouncementsOverlayInner() {
               <p className="text-xs text-gray-500">{formatDateTime(active.createdAt)}</p>
               <p className="text-sm text-gray-800 whitespace-pre-wrap">{active.body}</p>
               {active.link && (
-                <a href={active.link} className="text-sm text-blue-600 hover:underline inline-block">
+                <a href={active.link} className="text-sm text-blue-600 hover:underline inline-block whitespace-nowrap">
                   Learn more →
                 </a>
               )}

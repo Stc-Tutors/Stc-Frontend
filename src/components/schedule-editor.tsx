@@ -124,7 +124,7 @@ export default function ScheduleEditor({ student, onChanged }: { student: Studen
                     <Input placeholder="Subject" value={row.subject} onChange={(e) => update(i, { subject: e.target.value })} />
                   )}
                   {rows.length > 1 && (
-                    <button type="button" onClick={() => setRows((prev) => prev.filter((_, idx) => idx !== i))} className="text-xs text-red-500 shrink-0">
+                    <button type="button" onClick={() => setRows((prev) => prev.filter((_, idx) => idx !== i))} className="text-xs text-red-500 shrink-0 whitespace-nowrap">
                       Remove
                     </button>
                   )}
@@ -135,7 +135,7 @@ export default function ScheduleEditor({ student, onChanged }: { student: Studen
                       key={d}
                       type="button"
                       onClick={() => toggleDay(i, d)}
-                      className={`px-2 py-1 rounded-md text-xs border ${row.days.includes(d) ? "bg-gray-900 text-white border-gray-900" : "border-gray-300 text-gray-600"}`}
+                      className={`whitespace-nowrap px-2 py-1 rounded-md text-xs border ${row.days.includes(d) ? "bg-gray-900 text-white border-gray-900" : "border-gray-300 text-gray-600"}`}
                     >
                       {d}
                     </button>

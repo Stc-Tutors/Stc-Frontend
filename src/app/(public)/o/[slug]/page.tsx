@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { SHARE_IMAGE } from "@/lib/share-image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GetPublicOrgPageAction } from "@/reads/organization";
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: { absolute: title },
     description,
     alternates: { canonical: `/o/${org.slug}` },
-    openGraph: { title, description, type: "website", images: image ? [image] : undefined },
-    twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
+    openGraph: { title, description, type: "website", images: [image || SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [image || SHARE_IMAGE] },
   };
 }
 
@@ -34,7 +35,7 @@ export default async function OrgPage({ params }: { params: Params }) {
   const org = await loadOrg(slug);
   if (!org) notFound();
   return (
-    <main className="min-h-screen">
+    <main className="min-h-svh">
       <OrgStorefront name={org.name} content={org.content} signupHref={`/auth/register?org=${encodeURIComponent(org.slug)}`} />
     </main>
   );

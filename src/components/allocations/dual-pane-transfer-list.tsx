@@ -72,10 +72,10 @@ export default function DualPaneTransferList({
             {leftTitle} <span className="text-gray-500 font-normal">({leftItems.length})</span>
           </h4>
           <div className="flex gap-2 text-xs flex-wrap">
-            <button type="button" onClick={selectAllShown} className="text-blue-600 hover:underline">
+            <button type="button" onClick={selectAllShown} className="text-blue-600 hover:underline whitespace-nowrap">
               Select all shown
             </button>
-            <button type="button" onClick={clearSelection} className="text-gray-500 hover:underline">
+            <button type="button" onClick={clearSelection} className="text-gray-500 hover:underline whitespace-nowrap">
               Clear
             </button>
           </div>

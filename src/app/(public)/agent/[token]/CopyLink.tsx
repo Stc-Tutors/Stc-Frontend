@@ -17,7 +17,7 @@ export default function CopyLink({ url }: { url: string }) {
           // Clipboard blocked: the link is visible to copy by hand.
         }
       }}
-      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stc-border px-4 text-sm font-medium text-stc-accent transition-colors duration-200 hover:border-stc-royal"
+      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stc-border px-4 text-sm font-medium text-stc-accent transition-colors duration-200 hover:border-stc-royal whitespace-nowrap"
     >
       {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
       {copied ? "Copied" : "Copy"}

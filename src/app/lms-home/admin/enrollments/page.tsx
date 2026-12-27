@@ -61,7 +61,7 @@ export default function AdminEnrollmentsPage() {
                 <TableCell>{s.enrollmentStatus}</TableCell>
                 <TableCell className="text-right">
                   <button
-                    className="text-sm text-blue-600 hover:underline"
+                    className="text-sm text-blue-600 hover:underline whitespace-nowrap"
                     onClick={() => router.push(`/lms-home/admin/enrollments/${s.id}`)}
                   >
                     View

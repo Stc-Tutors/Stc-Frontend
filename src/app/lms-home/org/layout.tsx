@@ -49,13 +49,13 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="relative flex h-dvh overflow-hidden bg-gray-50">
-      {open && <div className="fixed inset-0 z-30 bg-black/40 lg:hidden" onClick={() => setOpen(false)} aria-hidden="true" />}
+    <div className="relative flex h-svh overflow-hidden bg-gray-50">
+      {open && <div className="fixed inset-0 z-30 bg-gray-950/40 lg:hidden" onClick={() => setOpen(false)} aria-hidden="true" />}
       <aside
         className={`fixed left-0 top-0 z-40 flex h-full w-64 transform flex-col justify-between overflow-y-auto border-r bg-white shadow-md transition-transform duration-300 lg:static lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div>
-          <div className="flex items-center justify-between border-b p-4">
+          <div className="flex items-center justify-between border-b px-5 py-4">
             <Link href="/">
               <BrandLogo width={120} height={40} className="object-contain" />
             </Link>
@@ -63,25 +63,25 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
               <X className="size-6" />
             </button>
           </div>
-          <nav className="space-y-1 p-4">
+          <nav className="space-y-1 px-2 py-4">
             {links.filter((l) => canOpen(user, l.need)).map(({ label, icon: Icon, href }) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
                 style={pathname === href ? brandActiveStyle(orgBranding) : undefined}
-                className={`flex items-center gap-3 rounded-lg px-4 py-2 transition-colors ${pathname === href ? "bg-blue-100 font-medium text-gray-800" : "text-gray-700 hover:bg-blue-50 hover:text-[#0a7ac2]"}`}
+                className={`flex items-center gap-3 rounded-lg px-2 py-2 transition-colors ${pathname === href ? "bg-blue-100 font-medium text-gray-800" : "text-gray-700 hover:bg-blue-50 hover:text-blue-600"}`}
               >
                 <Icon className="size-5" aria-hidden="true" /> {label}
               </Link>
             ))}
           </nav>
         </div>
-        <div className="space-y-4 border-t p-4">
-          <Link href="/lms-home/manual" className="flex items-center gap-3 text-gray-600 hover:text-[#0a7ac2]">
+        <div className="space-y-1 border-t px-2 py-4">
+          <Link href="/lms-home/manual" className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-600 whitespace-nowrap">
             <BookOpen className="size-5" aria-hidden="true" /> User Manual
           </Link>
-          <LogoutButton className="flex items-center gap-3 text-gray-600 hover:text-[#0a7ac2]">
+          <LogoutButton className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-gray-600 transition-colors hover:bg-blue-50 hover:text-blue-600 whitespace-nowrap">
             <LogOut className="size-5" aria-hidden="true" /> Logout
           </LogoutButton>
         </div>

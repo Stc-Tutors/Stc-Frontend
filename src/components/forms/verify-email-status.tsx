@@ -67,7 +67,7 @@ export default function VerifyEmailStatus() {
         <>
           <CheckCircle2 className="mx-auto h-10 w-10 text-green-500" />
           <p className="text-gray-700">{message}</p>
-          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-sm">
+          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-sm whitespace-nowrap">
             Continue
           </Link>
         </>
@@ -77,7 +77,7 @@ export default function VerifyEmailStatus() {
         <>
           <XCircle className="mx-auto h-10 w-10 text-red-500" />
           <p className="text-gray-700">{message}</p>
-          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-sm">
+          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-sm whitespace-nowrap">
             Back to login
           </Link>
         </>

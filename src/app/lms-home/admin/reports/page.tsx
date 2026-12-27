@@ -110,7 +110,7 @@ export default function AdminReportsPage() {
                 <XAxis dataKey="date" />
                 <YAxis tickFormatter={(v: number) => formatMoneyCompact(v, revenueCurrency)} />
                 <Tooltip formatter={(v: number) => formatMoney(v, revenueCurrency)} />
-                <Line type="monotone" dataKey="total" stroke="#2563eb" strokeWidth={2} />
+                <Line type="monotone" dataKey="total" stroke="var(--chart-1)" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           )}

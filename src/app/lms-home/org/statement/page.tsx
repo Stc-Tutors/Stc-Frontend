@@ -73,7 +73,7 @@ export default function OrgStatementPage() {
                   <td className="px-4 py-3 font-medium">{t.currency}</td>
                   <td className="px-4 py-3 text-right tabular-nums">
                     {t.payments}
-                    {t.stcReferredPayments > 0 && <span className="block text-xs text-gray-500">{t.stcReferredPayments} from STC-referred families</span>}
+                    {t.stcReferredPayments > 0 && <span className="block text-xs text-gray-500 whitespace-nowrap">{t.stcReferredPayments} from STC-referred families</span>}
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{money(t.currency, t.gross)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{money(t.currency, t.stcShare)}</td>
@@ -108,7 +108,7 @@ export default function OrgStatementPage() {
                     <td className="whitespace-nowrap px-4 py-3 text-gray-600">{new Date(p.date).toLocaleDateString()}</td>
                     <td className="px-4 py-3">
                       {p.family}
-                      {p.familySource === "STC" && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-xs text-sky-700">Referred by STC</span>}
+                      {p.familySource === "STC" && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-xs text-sky-700 whitespace-nowrap shrink-0">Referred by STC</span>}
                     </td>
                     <td className="px-4 py-3 text-gray-600">{p.description}</td>
                     <td className="px-4 py-3 text-right tabular-nums">{money(p.currency, p.amount)}</td>

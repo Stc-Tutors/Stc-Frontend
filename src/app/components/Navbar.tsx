@@ -60,7 +60,7 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-[1000] border-b border-stc-border bg-stc-surface/95 backdrop-blur supports-[backdrop-filter]:bg-stc-surface/85">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+      <div className="stc-container flex items-center justify-between py-3">
         {/* Logo that acts as home link */}
         <Link href="/" className="relative z-[1001] flex items-center" aria-label="STC Tutors home">
           {logoUrl ? (
@@ -105,7 +105,7 @@ const Navbar = () => {
               </Link>
               <Link
                 href={header.ctaLink}
-                className="inline-flex min-h-11 items-center rounded-full bg-stc-royal px-5 py-2 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover"
+                className="inline-flex min-h-11 items-center rounded-full bg-stc-royal px-5 py-2 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover whitespace-nowrap"
               >
                 {header.ctaText}
               </Link>
@@ -127,10 +127,10 @@ const Navbar = () => {
         {/* Mobile Menu Overlay */}
         <div
           id="mobile-menu"
-          className={`fixed inset-0 z-[1000] flex h-dvh flex-col justify-center bg-stc-deep px-8 transition-opacity duration-300 md:hidden ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`}
+          className={`fixed inset-0 z-[1000] flex h-lvh flex-col overflow-y-auto bg-stc-deep px-6 pb-16 pt-24 transition-opacity duration-300 md:hidden ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`}
           data-lenis-prevent
         >
-          <ul className="flex flex-col gap-5">
+          <ul className="my-auto flex flex-col gap-5">
             {links.map((link) => (
               <li key={link.path}>
                 <Link
@@ -152,7 +152,7 @@ const Navbar = () => {
                 <li className="pt-4">
                   <button
                     type="button"
-                    className="inline-flex min-h-12 items-center rounded-full bg-stc-cyan px-7 font-semibold text-stc-deep"
+                    className="inline-flex min-h-12 items-center rounded-full bg-stc-cyan px-7 font-semibold text-stc-deep whitespace-nowrap"
                     onClick={() => {
                       setMobileOpen(false);
                       logout();
@@ -172,7 +172,7 @@ const Navbar = () => {
                 <li className="pt-4">
                   <Link
                     href={header.ctaLink}
-                    className="inline-flex min-h-12 items-center rounded-full bg-stc-cyan px-7 font-semibold text-stc-deep"
+                    className="inline-flex min-h-12 items-center rounded-full bg-stc-cyan px-7 font-semibold text-stc-deep whitespace-nowrap"
                     onClick={() => setMobileOpen(false)}
                   >
                     {header.ctaText}

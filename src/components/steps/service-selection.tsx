@@ -149,7 +149,7 @@ export default function ServiceSelection({ onNext, errors, forcedUserType }: Ste
               role="radio"
               aria-checked={isSelected}
               tabIndex={0}
-              className={`cursor-pointer border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+              className={`cursor-pointer border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                 isSelected ? "border-blue-500 bg-blue-50" : color
               }`}
               onClick={() => setSelectedSlug(service.slug)}

@@ -33,7 +33,7 @@ export default function CourseDetailPage() {
   const tutorName = typeof course.tutor === "string" ? "" : `${tutor?.firstName ?? ""} ${tutor?.lastName ?? ""}`.trim();
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 max-w-4xl mx-auto">
+    <div className="min-h-svh bg-gray-50 p-6 max-w-4xl mx-auto">
       <div className="mb-10">
         <h3 className="text-lg font-medium text-gray-700 mb-4">{course.title}</h3>
         {tutorName && (

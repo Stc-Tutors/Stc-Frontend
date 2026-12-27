@@ -21,7 +21,7 @@ export default function ScheduleProposalsBanner({ area }: { area: "parent" | "st
         {proposals.map((p) => (
           <li key={p.id} className="text-sm text-gray-700 flex items-center justify-between gap-3">
             <span>{p.proposedSchedule.map((s) => `${s.subject}: ${s.days.join(", ")} ${s.time}`).join(" | ")}</span>
-            <Link href={`/lms-home/${area}/schedule-proposals/${p.id}`} className="text-blue-600 text-xs font-medium hover:underline shrink-0">
+            <Link href={`/lms-home/${area}/schedule-proposals/${p.id}`} className="text-blue-600 text-xs font-medium hover:underline shrink-0 whitespace-nowrap">
               Review
             </Link>
           </li>

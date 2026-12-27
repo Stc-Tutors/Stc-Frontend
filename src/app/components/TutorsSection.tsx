@@ -83,7 +83,7 @@ const TutorsSection = () => {
             <p className="text-lg leading-relaxed text-stc-muted">{content.body}</p>
             <button
               type="button"
-              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover"
+              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover whitespace-nowrap"
               onClick={() => router.push(content.buttonLink)}
             >
               {content.buttonText}
@@ -94,7 +94,7 @@ const TutorsSection = () => {
 
         {tutors.length > 0 && (
           <div className="relative mt-16">
-            <div className="overflow-hidden">
+            <div className="-mx-2 overflow-hidden">
               <div
                 ref={carouselRef}
                 className="flex transition-transform duration-500 ease-out [--card:100%] motion-reduce:transition-none md:[--card:50%] lg:[--card:33.3333%]"
@@ -151,11 +151,11 @@ const TutorsSection = () => {
                     key={index}
                     type="button"
                     onClick={() => goToSlide(index)}
-                    className="flex size-11 items-center justify-center"
+                    className="flex size-11 items-center"
                     aria-label={`Go to slide ${index + 1}`}
                     aria-current={index === currentIndex}
                   >
-                    <span className={`h-1.5 rounded-full transition-all duration-300 ${index === currentIndex ? "w-8 bg-stc-royal" : "w-3 bg-stc-border"}`} />
+                    <span className={`h-1.5 w-8 origin-left rounded-full transition-transform duration-300 motion-reduce:transition-none ${index === currentIndex ? "bg-stc-royal" : "scale-x-[0.375] bg-stc-border"}`} />
                   </button>
                 ))}
               </div>

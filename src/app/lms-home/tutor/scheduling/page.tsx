@@ -173,7 +173,7 @@ export default function TutorSchedulePage() {
                               : lesson.status === LessonStatus.CANCELLED
                               ? "bg-red-100 text-red-600"
                               : "bg-blue-100 text-blue-700"
-                          }`}
+                          } whitespace-nowrap shrink-0`}
                         >
                           {lesson.status}
                         </span>
@@ -189,14 +189,14 @@ export default function TutorSchedulePage() {
                           />
                         )}
                         <button
-                          className="text-blue-600 hover:underline"
+                          className="text-blue-600 hover:underline whitespace-nowrap"
                           onClick={() => router.push(`/lms-home/tutor/courses/${course.id}`)}
                         >
                           View Course
                         </button>
                         {lesson.status === LessonStatus.SCHEDULED && (
                           <button
-                            className="text-gray-600 hover:underline"
+                            className="text-gray-600 hover:underline whitespace-nowrap"
                             onClick={() => setRescheduleLessonId(rescheduleLessonId === lesson.id ? null : lesson.id)}
                           >
                             Reschedule
@@ -225,7 +225,7 @@ export default function TutorSchedulePage() {
                             <button
                               onClick={() => handleReschedule(lesson.id, lesson.scheduledDate)}
                               disabled={isInsideTutorRescheduleHardFloor(lesson.scheduledDate) || !rescheduleReason.trim()}
-                              className="bg-blue-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-blue-700 disabled:opacity-50"
+                              className="bg-blue-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
                             >
                               Request reschedule
                             </button>

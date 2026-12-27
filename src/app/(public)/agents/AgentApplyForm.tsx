@@ -129,7 +129,7 @@ export default function AgentApplyForm() {
       <button
         type="submit"
         disabled={isSending}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover disabled:opacity-60 sm:w-auto"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover disabled:opacity-60 sm:w-auto whitespace-nowrap"
       >
         {isSending && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
         {isSending ? "Sending..." : "Send my application"}

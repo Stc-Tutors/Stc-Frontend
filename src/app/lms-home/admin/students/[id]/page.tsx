@@ -98,9 +98,9 @@ export default function AdminStudentDetailPage() {
           <AvatarImage src={student.photoUrl || studentAvatarUrl(student.user)} alt={student.fullName} />
           <AvatarFallback>{student.fullName?.[0]}</AvatarFallback>
         </Avatar>
-        <div>
+        <div className="min-w-0">
           <h1 className="text-xl font-bold">{student.fullName}</h1>
-          <p className="text-sm text-gray-500">Student ID: {studentLoginId(student.studentUser) || student.studentIdCode || "—"}</p>
+          <p className="text-sm text-gray-500">Student ID: <span className="font-mono">{studentLoginId(student.studentUser) || student.studentIdCode || "—"}</span></p>
         </div>
         {student.suspensionReason && (
           <div className="ml-auto flex items-center gap-2">
@@ -197,7 +197,7 @@ export default function AdminStudentDetailPage() {
 
       {/* Edit dialog (simple inline panel rather than modal, per-section) */}
       {editSection && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setEditSection(null)}>
+        <div className="fixed inset-0 bg-gray-950/50 flex items-center justify-center z-50" onClick={() => setEditSection(null)}>
           <div className="bg-white rounded-lg p-6 w-full max-w-md space-y-3" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-semibold capitalize">{editSection} details</h3>
             {Object.keys(form).map((key) => (
@@ -230,7 +230,7 @@ function InfoCard({
     <div className="border rounded-lg p-4">
       <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
         <h3 className="font-semibold text-gray-800">{title}</h3>
-        <button onClick={onEdit} className="text-xs text-blue-600 hover:underline">Edit details</button>
+        <button onClick={onEdit} className="text-xs text-blue-600 hover:underline whitespace-nowrap">Edit details</button>
       </div>
       <div className="grid grid-cols-2 gap-3 text-sm">
         {Object.entries(fields).map(([label, value]) => (
@@ -248,7 +248,7 @@ function RingStat({ label, percent }: { label: string; percent: number }) {
   return (
     <div className="border rounded-lg p-4 flex flex-col items-center gap-2">
       <div className="relative w-20 h-20">
-        <Circle percent={percent} strokeWidth={8} trailWidth={8} strokeColor="#3b82f6" trailColor="#e5e7eb" />
+        <Circle percent={percent} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-1)" trailColor="var(--border)" />
         <div className="absolute inset-0 flex items-center justify-center text-sm font-bold text-gray-800">
           {Math.round(percent)}%
         </div>

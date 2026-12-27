@@ -91,7 +91,7 @@ export default function VideoCourseWatchView({ id }: { id: string }) {
 
   return (
     <div className="space-y-4">
-      <Link href={backHref} className="inline-flex items-center gap-1 text-sm text-blue-600 hover:underline">
+      <Link href={backHref} className="inline-flex items-center gap-1 text-sm text-blue-600 hover:underline whitespace-nowrap">
         <ArrowLeft className="w-4 h-4" /> Video courses
       </Link>
 

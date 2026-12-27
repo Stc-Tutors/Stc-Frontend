@@ -128,7 +128,7 @@ function CheckDropdown({ label, options, value, onChange }: { label: string; opt
               )}
             </div>
             {value.length > 0 && (
-              <button type="button" onClick={() => onChange([])} className="mt-2 text-xs text-blue-600 hover:underline">
+              <button type="button" onClick={() => onChange([])} className="mt-2 text-xs text-blue-600 hover:underline whitespace-nowrap">
                 Clear
               </button>
             )}
@@ -187,7 +187,7 @@ export function TutorFilterBar({ value, onChange, showDates, hideSearch, hideSor
             <input value={qDraft} onChange={(e) => setQDraft(e.target.value)} placeholder={searchPlaceholder ?? "Search name or email..."} className="w-full rounded-md border py-2 pl-9 pr-3 text-sm" />
           </div>
         )}
-        <button type="button" onClick={() => setExpanded((e) => !e)} className="flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm">
+        <button type="button" onClick={() => setExpanded((e) => !e)} className="flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm whitespace-nowrap">
           <SlidersHorizontal className="h-4 w-4" />
           Filters{count > 0 ? ` (${count})` : ""}
         </button>
@@ -200,7 +200,7 @@ export function TutorFilterBar({ value, onChange, showDates, hideSearch, hideSor
         </select>
         )}
         {(count > 0 || value.q) && (
-          <button type="button" onClick={() => onChange({ ...emptyTutorFilters(), sort: value.sort })} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800">
+          <button type="button" onClick={() => onChange({ ...emptyTutorFilters(), sort: value.sort })} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800 whitespace-nowrap">
             <X className="h-4 w-4" /> Clear all
           </button>
         )}

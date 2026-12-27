@@ -198,12 +198,12 @@ export default function TutorCourseDetailPage() {
           ) : (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={dailyActivity}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
                 <Tooltip />
-                <Bar dataKey="newEnrollments" name="New enrollments" fill="#38b6ff" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="attendanceMarked" name="Attendance marked" fill="#22c55e" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="newEnrollments" name="New enrollments" fill="var(--chart-1)" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="attendanceMarked" name="Attendance marked" fill="var(--chart-2)" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -212,7 +212,7 @@ export default function TutorCourseDetailPage() {
         <div className="bg-white rounded-2xl shadow p-6 flex flex-col items-center justify-center gap-2">
           <p className="text-sm font-medium text-gray-600">Completion Student Rate</p>
           <div className="relative w-28 h-28">
-            <Circle percent={completionRate} strokeWidth={8} trailWidth={8} strokeColor="#38b6ff" trailColor="#e5e7eb" />
+            <Circle percent={completionRate} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-1)" trailColor="var(--border)" />
             <div className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">
               {completionRate}%
             </div>
@@ -327,13 +327,13 @@ export default function TutorCourseDetailPage() {
                       {a.title}
                     </button>
                     {a.status === AssignmentStatus.PENDING_APPROVAL && (
-                      <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-800">
+                      <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-800 whitespace-nowrap shrink-0">
                         Awaiting admin approval
                       </span>
                     )}
                     {a.status === AssignmentStatus.REJECTED && (
                       <span
-                        className="text-xs px-2 py-0.5 rounded-full font-medium bg-red-100 text-red-700"
+                        className="text-xs px-2 py-0.5 rounded-full font-medium bg-red-100 text-red-700 whitespace-nowrap shrink-0"
                         title={a.rejectionReason}
                       >
                         Rejected

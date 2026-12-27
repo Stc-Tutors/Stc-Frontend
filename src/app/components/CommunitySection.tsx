@@ -43,7 +43,7 @@ const CommunitySection = () => {
           <a
             href={buttonHref}
             {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="group mt-9 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover"
+            className="group mt-9 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover whitespace-nowrap"
           >
             {content.buttonText}
             <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />

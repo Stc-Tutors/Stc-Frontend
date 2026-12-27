@@ -16,7 +16,7 @@ export default function AccessNotice({ pageLabel, superAdminOnly }: { pageLabel:
       </p>
       <Link
         href="/lms-home/admin/dashboard"
-        className="inline-block rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+        className="inline-block rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
       >
         Back to dashboard
       </Link>

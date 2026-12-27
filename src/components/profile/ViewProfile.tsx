@@ -77,7 +77,7 @@ export default function ViewProfile({ userId }: { userId: string }) {
           <AvatarImage src={user.avatarUrl} alt={user.firstName} />
           <AvatarFallback>{user.firstName?.[0]}</AvatarFallback>
         </Avatar>
-        <div>
+        <div className="min-w-0">
           <h1 className="font-bold text-xl">
             {user.firstName} {user.lastName}
           </h1>
@@ -228,7 +228,7 @@ export default function ViewProfile({ userId }: { userId: string }) {
                       <li>
                         <button
                           onClick={() => setPreview({ title: "Government ID", url: tutorProfile.govIdFile!.url })}
-                          className="text-blue-600 hover:underline"
+                          className="text-blue-600 hover:underline whitespace-nowrap"
                         >
                           Government ID
                         </button>
@@ -250,7 +250,7 @@ export default function ViewProfile({ userId }: { userId: string }) {
                           onClick={() =>
                             setPreview({ title: "Supporting Documents", url: tutorProfile.supportingDocumentsFile!.url })
                           }
-                          className="text-blue-600 hover:underline"
+                          className="text-blue-600 hover:underline whitespace-nowrap"
                         >
                           Supporting Documents
                         </button>

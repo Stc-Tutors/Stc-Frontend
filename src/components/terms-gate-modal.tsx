@@ -95,7 +95,7 @@ export default function TermsGateModal() {
   };
 
   return (
-    <div data-terms-gate className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4">
+    <div data-terms-gate className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/80 p-4">
       <div
         ref={dialogRef}
         role="dialog"
@@ -103,7 +103,7 @@ export default function TermsGateModal() {
         aria-labelledby="terms-gate-title"
         aria-describedby="terms-gate-help"
         onKeyDown={handleKeyDown}
-        className="relative w-full max-w-2xl max-h-[85vh] rounded-2xl bg-white shadow-2xl flex flex-col"
+        className="relative w-full max-w-2xl max-h-[85svh] rounded-2xl bg-white shadow-2xl flex flex-col"
       >
         <div className="px-6 py-4 border-b">
           <h2 id="terms-gate-title" ref={headingRef} tabIndex={-1} className="rounded text-xl font-bold text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
@@ -149,7 +149,7 @@ export default function TermsGateModal() {
             type="button"
             onClick={handleAgree}
             disabled={!canAgree || isSubmitting}
-            className="min-h-11 px-6 py-2 rounded-lg bg-blue-700 text-white font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-800 transition flex items-center gap-2"
+            className="min-h-11 px-6 py-2 rounded-lg bg-blue-700 text-white font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-800 transition flex items-center gap-2 whitespace-nowrap"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             I agree - continue

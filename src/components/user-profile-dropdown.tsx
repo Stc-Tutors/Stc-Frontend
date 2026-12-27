@@ -35,7 +35,7 @@ export function UserProfileDropdown() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="flex items-center space-x-3 h-auto p-2">
+        <Button variant="ghost" className="flex items-center space-x-3 h-auto p-2 max-[399px]:px-1.5!">
           <Avatar className="w-8 h-8">
             <AvatarImage src={user?.profilePicture || undefined} alt={`${user.firstName} ${user.lastName}`} />
             <AvatarFallback className="bg-blue-100 text-blue-700">
@@ -55,7 +55,7 @@ export function UserProfileDropdown() {
               )}
             </div>
           </div>
-          <ChevronDown className="w-4 h-4 text-gray-500" />
+          <ChevronDown className="hidden min-[400px]:block w-4 h-4 text-gray-500" />
         </Button>
       </DropdownMenuTrigger>
 

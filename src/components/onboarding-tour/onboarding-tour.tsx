@@ -163,26 +163,26 @@ export default function OnboardingTour() {
       {rect ? (
         <>
           <div
-            className="fixed left-0 right-0 top-0 backdrop-blur-sm bg-black/60 transition-all duration-300"
+            className="fixed left-0 right-0 top-0 backdrop-blur-sm bg-gray-950/60"
             style={{ height: Math.max(0, rect.top - SPOTLIGHT_PADDING) }}
           />
           <div
-            className="fixed left-0 right-0 bottom-0 backdrop-blur-sm bg-black/60 transition-all duration-300"
+            className="fixed left-0 right-0 bottom-0 backdrop-blur-sm bg-gray-950/60"
             style={{ top: rect.bottom + SPOTLIGHT_PADDING }}
           />
           <div
-            className="fixed left-0 top-0 backdrop-blur-sm bg-black/60 transition-all duration-300"
+            className="fixed left-0 top-0 backdrop-blur-sm bg-gray-950/60"
             style={{ top: rect.top - SPOTLIGHT_PADDING, height: rect.height + SPOTLIGHT_PADDING * 2, width: Math.max(0, rect.left - SPOTLIGHT_PADDING) }}
           />
           <div
-            className="fixed right-0 top-0 backdrop-blur-sm bg-black/60 transition-all duration-300"
+            className="fixed right-0 top-0 backdrop-blur-sm bg-gray-950/60"
             style={{ top: rect.top - SPOTLIGHT_PADDING, height: rect.height + SPOTLIGHT_PADDING * 2, left: rect.right + SPOTLIGHT_PADDING }}
           />
           {/* Sits over the spotlighted element itself: keeps it crisp (no blur
               layer over it) while blocking a click from navigating away and
               unmounting the tour mid-walkthrough. */}
           <div
-            className="fixed pointer-events-auto cursor-default rounded-lg ring-4 ring-[#38b6ff] shadow-[0_0_0_4px_rgba(56,182,255,0.25)] transition-all duration-300"
+            className="fixed pointer-events-auto cursor-default rounded-lg ring-4 ring-stc-cyan shadow-[0_0_0_4px_rgb(37_208_255/0.25)]"
             style={{
               top: rect.top - SPOTLIGHT_PADDING,
               left: rect.left - SPOTLIGHT_PADDING,
@@ -193,7 +193,7 @@ export default function OnboardingTour() {
           />
         </>
       ) : (
-        <div className="fixed inset-0 backdrop-blur-sm bg-black/60 transition-all duration-300" />
+        <div className="fixed inset-0 backdrop-blur-sm bg-gray-950/60" />
       )}
 
       <Card className="fixed shadow-2xl py-5 gap-3 max-w-[calc(100vw-1rem)]" style={{ width: CARD_WIDTH, top: pos.top, left: pos.left }}>

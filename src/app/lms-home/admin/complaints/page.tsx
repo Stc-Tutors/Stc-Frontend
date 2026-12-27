@@ -201,11 +201,11 @@ export default function AdminComplaintsPage() {
           <TableBody>
             {complaints.map((c) => (
               <TableRow key={c.id}>
-                <TableCell>{c.subject}{c.prioritySupport && <span className="ml-2 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700" title={c.organizationName ? `Priority support: ${c.organizationName}` : "Priority support"}>Priority</span>}</TableCell>
+                <TableCell>{c.subject}{c.prioritySupport && <span className="ml-2 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 whitespace-nowrap shrink-0" title={c.organizationName ? `Priority support: ${c.organizationName}` : "Priority support"}>Priority</span>}</TableCell>
                 <TableCell>{userNames[c.complainant] ?? "..."}</TableCell>
                 <TableCell>{CATEGORY_LABELS[c.category]}</TableCell>
                 <TableCell>
-                  <span className={`text-xs px-2 py-1 rounded-full font-medium ${STATUS_COLORS[c.status]}`}>
+                  <span className={`text-xs px-2 py-1 rounded-full font-medium ${STATUS_COLORS[c.status]} whitespace-nowrap shrink-0`}>
                     {c.status}
                   </span>
                 </TableCell>

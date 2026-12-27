@@ -56,7 +56,7 @@ export function MultiSelect({ options, value, onChange, placeholder }: Props) {
                       e.stopPropagation();
                       toggle(v);
                     }}
-                    className="cursor-pointer"
+                    className="inline-flex cursor-pointer items-center justify-center"
                   >
                     <X className="h-3 w-3" />
                   </span>

@@ -237,20 +237,20 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
   // wander off into the rest of the dashboard before completing either one.
   const exemptFromGate = pathname === ONBOARDING_PATH || pathname === VETTING_PATH || isGateAllowed(pathname);
   if (!exemptFromGate && gate === "checking") {
-    return <div className="flex h-dvh items-center justify-center bg-gray-50 text-sm text-gray-500">Loading...</div>;
+    return <div className="flex h-svh items-center justify-center bg-gray-50 text-sm text-gray-500">Loading...</div>;
   }
   if (!exemptFromGate && gate === "held") {
     return (
-      <div className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 px-4 py-10 text-center">
+      <div className="mx-auto flex min-h-svh max-w-xl flex-col justify-center gap-4 px-4 py-10 text-center">
         <h1 className="text-xl font-semibold text-gray-900">Your tutor application is not approved yet</h1>
         <p className="text-sm text-gray-600">
           The tutor dashboard opens as soon as an admin approves your application. We will notify you the moment that happens. Until then you can still use your
           profile, notifications and support.
         </p>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600">
-          <Link href="/lms-home/tutor/profile" className="underline">Profile</Link>
-          <Link href="/lms-home/tutor/notification" className="underline">Notifications</Link>
-          <Link href="/lms-home/tutor/complaints" className="underline">Support</Link>
+          <Link href="/lms-home/tutor/profile" className="underline whitespace-nowrap">Profile</Link>
+          <Link href="/lms-home/tutor/notification" className="underline whitespace-nowrap">Notifications</Link>
+          <Link href="/lms-home/tutor/complaints" className="underline whitespace-nowrap">Support</Link>
         </nav>
         <LogoutButton className="mx-auto text-sm text-blue-600 underline">Log out</LogoutButton>
       </div>
@@ -262,22 +262,22 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
       <>
         {children}
         <nav className="mx-auto flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 pb-8 text-sm text-gray-600">
-          <Link href="/lms-home/tutor/profile" className="underline">Profile</Link>
-          <Link href="/lms-home/tutor/notification" className="underline">Notifications</Link>
-          <Link href="/lms-home/tutor/profile-details" className="underline">Change password</Link>
-          <Link href="/lms-home/tutor/complaints" className="underline">Support</Link>
+          <Link href="/lms-home/tutor/profile" className="underline whitespace-nowrap">Profile</Link>
+          <Link href="/lms-home/tutor/notification" className="underline whitespace-nowrap">Notifications</Link>
+          <Link href="/lms-home/tutor/profile-details" className="underline whitespace-nowrap">Change password</Link>
+          <Link href="/lms-home/tutor/complaints" className="underline whitespace-nowrap">Support</Link>
         </nav>
       </>
     );
   }
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-gray-50 relative">
+    <div className="flex h-svh overflow-hidden bg-gray-50 relative">
       {/* Sidebar */}
       {/* Mobile backdrop: tap outside the drawer to close it */}
       {isSidebarOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/40 z-30"
+          className="lg:hidden fixed inset-0 bg-gray-950/40 z-30"
           onClick={() => setIsSidebarOpen(false)}
           aria-hidden="true"
         />
@@ -287,20 +287,21 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
         ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 ${sidebarCollapsed ? "lg:hidden" : "lg:flex"} flex-col justify-between`}
       >
         
-          <div className={`flex items-center justify-between p-4 border-b ${isSidebarOpen ? "pl-[4.5rem]" : ""} lg:pl-4`}>
+          <div className={`flex items-center justify-between px-5 py-4 border-b ${isSidebarOpen ? "pl-[4.5rem]" : ""} lg:pl-5`}>
             <Link href="/">
             <BrandLogo width={120} height={40} className="object-contain" />
             </Link>
 
             <button
             onClick={() => setIsSidebarOpen(false)}
+            aria-label="Close menu"
             className="lg:hidden text-gray-500 hover:text-blue-600 text-3xl font-bold">
                 &times;
                 </button>
                 </div>
 
           {/* Sidebar Navigation (top section) */}
-          <nav className="p-4 space-y-2">
+          <nav className="px-2 py-4 space-y-2">
             {[
               ...sidebarLinks.filter(({ label }) => !["Support", "Notifications"].includes(label)),
               ...visibleHodLinks,
@@ -310,10 +311,10 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
             key={label}
             href={href}
             data-tour={TOUR_TARGETS[label]}
-            className={`flex items-center justify-between px-4 py-2 rounded-lg transition-transform duration-200 ${
+            className={`flex items-center justify-between px-2 py-2 rounded-lg transition-colors duration-200 ${
                 pathname === href
-                ? "bg-blue-100 text-gray-700 hover:text-[#0a7ac2] font-medium -translate-x-1"
-                : "text-gray-700 hover:bg-blue-100 hover:text-[#0a7ac2] hover:translate-x-3"}`}>
+                ? "bg-blue-100 text-gray-700 hover:text-blue-600 font-medium"
+                : "text-gray-700 hover:bg-blue-100 hover:text-blue-600"}`}>
                     <div className="flex items-center gap-3">
                         <Icon className="w-5 h-5" />
                         {label}
@@ -323,8 +324,8 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
                         ))}
                         </nav>
 
-                        <div className="p-4 border-t space-y-6">
-                            <Link href="/lms-home/manual" className="flex items-center gap-3 text-gray-600 hover:text-[#0a7ac2] hover:translate-x-3">
+                        <div className="px-2 py-4 border-t space-y-2">
+                            <Link href="/lms-home/manual" className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-gray-600 transition-colors duration-200 hover:bg-blue-100 hover:text-blue-600 whitespace-nowrap">
                               <BookOpen className="w-5 h-5" />
                               User Manual
                             </Link>
@@ -332,7 +333,7 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
                             {/* Support */}
                             <Link
                             href="/lms-home/tutor/complaints"
-                            className="flex items-center gap-3 text-gray-600 hover:text-[#0a7ac2] hover:translate-x-3">
+                            className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-gray-600 transition-colors duration-200 hover:bg-blue-100 hover:text-blue-600 whitespace-nowrap">
                                 <Headphones className="w-5 h-5" />
                                 Support
                                 </Link>
@@ -340,7 +341,7 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
                                 {/* Notifications */}
                                 <Link
                                 href="/lms-home/tutor/notification"
-                                className="flex items-center gap-3 text-gray-600 hover:text-[#0a7ac2] hover:translate-x-3">
+                                className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-gray-600 transition-colors duration-200 hover:bg-blue-100 hover:text-blue-600 whitespace-nowrap">
                                     <Bell className="w-5 h-5" />
                                     Notifications
 <span className="ml-auto"><NavCount count={unreadTotal} /></span>
@@ -348,7 +349,7 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
                                     
                                     {/* Logout */}
                                     <LogoutButton
-                                    className="flex items-center gap-3 text-gray-600 hover:text-[#0a7ac2] hover:translate-x-3">
+                                    className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-gray-600 transition-colors duration-200 hover:bg-blue-100 hover:text-blue-600 whitespace-nowrap">
                                         <LogOut className="w-5 h-5" />
                                         Logout
                                         </LogoutButton>
@@ -363,7 +364,7 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
           <DesktopSidebarToggle collapsed={sidebarCollapsed} onToggle={toggleSidebarCollapsed} />
           <button
             aria-label={isSidebarOpen ? "Close menu" : "Open menu"}
-            className="lg:hidden relative z-50 mr-2 sm:mr-4 p-2 rounded-md hover:bg-blue-100 transition shrink-0"
+            className="lg:hidden relative z-50 mr-0 min-[400px]:mr-2 sm:mr-4 p-2 rounded-md hover:bg-blue-100 transition shrink-0"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
           >
             <Menu className="w-6 h-6 text-gray-700" />
@@ -384,7 +385,7 @@ export default function LMSLayout({ children }: { children: React.ReactNode }) {
           </form>
 
           {/* Icons */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-0 min-[400px]:gap-1 sm:gap-2 shrink-0">
             <Link
               href="/lms-home/tutor/messages"
               title="Messages"

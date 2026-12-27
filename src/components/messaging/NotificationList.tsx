@@ -77,7 +77,7 @@ export default function NotificationList() {
     <main className="max-w-4xl mx-auto px-4 py-6">
       <div className="flex justify-between flex-wrap gap-2 items-center mb-6">
         <h2 className="text-2xl font-semibold">Notifications</h2>
-        <button className="text-sm text-blue-600 hover:underline" onClick={handleMarkAllRead}>
+        <button className="text-sm text-blue-600 hover:underline whitespace-nowrap" onClick={handleMarkAllRead}>
           Mark all as read
         </button>
       </div>
@@ -124,7 +124,7 @@ export default function NotificationList() {
               }`}
             >
               <div className="flex items-start gap-4">
-                <UserCircle className="text-blue-500" />
+                <UserCircle className="shrink-0 text-blue-500" />
                 <div>
                   <p className="font-semibold text-gray-800">
                     {n.title} <span className="text-gray-600 text-sm">({formatDateTime(n.createdAt)})</span>
@@ -132,7 +132,7 @@ export default function NotificationList() {
                   <p className="text-sm text-gray-600">{n.body}</p>
                 </div>
               </div>
-              <button className="text-blue-600 hover:underline text-sm" onClick={() => handleView(n)}>
+              <button className="text-blue-600 hover:underline text-sm whitespace-nowrap" onClick={() => handleView(n)}>
                 View
               </button>
             </div>

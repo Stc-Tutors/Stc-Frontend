@@ -4,7 +4,7 @@ import { VerifyCertificateAction } from "@/server/certificate";
 import VerifyForm from "../VerifyForm";
 
 export const metadata: Metadata = {
-  title: "Certificate check | STC Tutors",
+  title: "Certificate check",
   robots: { index: false, follow: false },
 };
 
@@ -16,7 +16,7 @@ export default async function VerifyCodePage({ params }: { params: Promise<{ cod
   const cert = res?.success ? res.data : null;
 
   return (
-    <main className="min-h-[70vh] bg-stc-bg px-5 py-20">
+    <main className="min-h-[70svh] bg-stc-bg px-5 py-20">
       <div className="mx-auto max-w-2xl space-y-8">
         {!cert ? (
           <section className="rounded-3xl border border-stc-border bg-white p-8">
@@ -42,7 +42,7 @@ export default async function VerifyCodePage({ params }: { params: Promise<{ cod
             <ShieldAlert className="size-10 text-amber-600" aria-hidden="true" />
             <h1 className="mt-4 text-3xl font-bold text-stc-ink">This certificate was withdrawn</h1>
             <p className="mt-3 text-stc-muted">
-              Certificate {cert.code} for {cert.title} was issued by STC Tutors but withdrawn{cert.withdrawnOn ? ` on ${day(cert.withdrawnOn)}` : ""}. It is no longer valid.
+              Certificate <span className="font-mono">{cert.code}</span> for {cert.title} was issued by STC Tutors but withdrawn{cert.withdrawnOn ? ` on ${day(cert.withdrawnOn)}` : ""}. It is no longer valid.
             </p>
           </section>
         )}

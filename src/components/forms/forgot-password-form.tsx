@@ -70,7 +70,7 @@ export default function ForgotPasswordForm() {
 
       <div className="text-center text-sm mt-4">
         Go back to{" "}
-        <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4">
+        <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 whitespace-nowrap">
           Login
         </Link>
       </div>

@@ -43,10 +43,10 @@ export default function PerformanceChart() {
             <YAxis yAxisId="percent" orientation="right" domain={[0, 100]} tickFormatter={(t) => `${t}%`} tick={{ fontSize: 12 }} />
             <Tooltip />
             <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Line yAxisId="count" type="monotone" dataKey="completed" name="Completed sessions" stroke="#3b82f6" strokeWidth={2} dot={false} />
-            <Line yAxisId="count" type="monotone" dataKey="cancelled" name="Cancelled sessions" stroke="#f97316" strokeWidth={2} dot={false} />
-            <Line yAxisId="count" type="monotone" dataKey="hours" name="Hours taught" stroke="#8b5cf6" strokeWidth={2} dot={false} />
-            <Line yAxisId="percent" type="monotone" dataKey="attendanceRate" name="Attendance %" stroke="#22c55e" strokeWidth={2} dot={false} />
+            <Line yAxisId="count" type="monotone" dataKey="completed" name="Completed sessions" stroke="var(--chart-1)" strokeWidth={2} dot={false} />
+            <Line yAxisId="count" type="monotone" dataKey="cancelled" name="Cancelled sessions" stroke="var(--chart-4)" strokeWidth={2} dot={false} />
+            <Line yAxisId="count" type="monotone" dataKey="hours" name="Hours taught" stroke="var(--chart-3)" strokeWidth={2} dot={false} />
+            <Line yAxisId="percent" type="monotone" dataKey="attendanceRate" name="Attendance %" stroke="var(--chart-2)" strokeWidth={2} dot={false} />
           </LineChart>
         </ResponsiveContainer>
       )}

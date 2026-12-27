@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { StudentsCell } from "@/components/group-students-cell";
 import Link from "next/link";
-import { Check, X, Pencil, Ban, Eye } from "lucide-react";
+import { AlertTriangle, Check, Clock, X, Pencil, Ban, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -262,22 +262,24 @@ export default function AdminSessionsPage() {
                 <div key={r.id} className="border rounded-lg p-4">
                   <div className="flex items-start justify-between gap-4">
                     <div className="text-sm">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${r.type === "CANCEL" ? "bg-red-100 text-red-700" : "bg-blue-100 text-blue-700"}`}>
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${r.type === "CANCEL" ? "bg-red-100 text-red-700" : "bg-blue-100 text-blue-700"} whitespace-nowrap shrink-0`}>
                           {r.type === "CANCEL" ? "Cancellation" : r.type === "TUTOR_RESCHEDULE" ? "Tutor Reschedule" : "Reschedule"}
                         </span>
                         {r.urgent && (
-                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-800">
+                          <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-800">
+                            <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
                             Urgent{urgentNoticeHoursFor(r) != null ? ` · inside ${urgentNoticeHoursFor(r)}h` : ""}
                           </span>
                         )}
                         {r.type === "TUTOR_RESCHEDULE" && r.stage === "AWAITING_PARENT" && (
-                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-purple-100 text-purple-800">
+                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-purple-100 text-purple-800 whitespace-nowrap shrink-0">
                             Awaiting parent confirmation
                           </span>
                         )}
                         {r.lateNotice && (
-                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-orange-100 text-orange-800">
+                          <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium bg-orange-100 text-orange-800">
+                            <Clock className="size-3.5 shrink-0" aria-hidden="true" />
                             Late notice{noticeSettings ? ` · inside ${noticeSettings.tutorNoticeHours}h` : ""} · surcharge
                           </span>
                         )}
@@ -326,7 +328,7 @@ export default function AdminSessionsPage() {
                         onChange={(e) => setSurchargeDraft((prev) => ({ ...prev, [r.id]: e.target.value }))}
                         className="h-7 text-xs w-24"
                       />
-                      <button onClick={() => handleOverrideSurcharge(r.id)} className="text-blue-600 hover:underline">
+                      <button onClick={() => handleOverrideSurcharge(r.id)} className="text-blue-600 hover:underline whitespace-nowrap">
                         Save
                       </button>
                     </div>
@@ -387,13 +389,13 @@ export default function AdminSessionsPage() {
                   <TableCell className="text-gray-500">{courseTutorName(lesson.course)}</TableCell>
                   <TableCell>{formatScheduleDateTime(lesson.scheduledDate)}</TableCell>
                   <TableCell>
-                    <span className={`text-xs px-2 py-1 rounded-full ${lesson.status === LessonStatus.CANCELLED ? "bg-red-100 text-red-700" : "bg-blue-100 text-blue-700"}`}>
+                    <span className={`text-xs px-2 py-1 rounded-full ${lesson.status === LessonStatus.CANCELLED ? "bg-red-100 text-red-700" : "bg-blue-100 text-blue-700"} whitespace-nowrap shrink-0`}>
                       {lesson.status}
                     </span>
                   </TableCell>
                   <TableCell>
                     {hasReport(lesson) ? (
-                      <button onClick={() => setReportTarget(lesson)} className="text-blue-600 hover:underline text-xs">
+                      <button onClick={() => setReportTarget(lesson)} className="text-blue-600 hover:underline text-xs whitespace-nowrap">
                         View report
                       </button>
                     ) : lesson.status === LessonStatus.COMPLETED ? (
@@ -450,7 +452,7 @@ export default function AdminSessionsPage() {
                       {lesson.deliveryMode === "LIVEKIT" && lesson.status === LessonStatus.SCHEDULED && (
                         <Link
                           href={`/lms-home/classroom/live/${lesson.id}`}
-                          className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 whitespace-nowrap"
                         >
                           <Eye className="size-3.5" aria-hidden="true" /> Observe class
                         </Link>
@@ -482,12 +484,12 @@ export default function AdminSessionsPage() {
                 {cancellingLessonId === lesson.id && (
                   <TableRow>
                     <TableCell colSpan={filter === "upcoming" ? 9 : 7} className="bg-red-50">
-                      <div className="flex items-center gap-2 py-1">
+                      <div className="flex flex-wrap items-center gap-2 py-1">
                         <Input
                           value={cancelReason}
                           onChange={(e) => setCancelReason(e.target.value)}
                           placeholder="Reason for cancelling (required - the student/parent and tutor will see this)"
-                          className="h-7 text-xs flex-1"
+                          className="h-7 text-xs flex-1 basis-40 min-w-0"
                         />
                         <Button
                           size="sm"
@@ -517,7 +519,7 @@ export default function AdminSessionsPage() {
       )}
 
       <Dialog open={!!reportTarget} onOpenChange={(open) => !open && setReportTarget(null)}>
-        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-lg max-h-[90svh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{reportTarget ? courseTitle(reportTarget.course) : "Session report"}</DialogTitle>
           </DialogHeader>

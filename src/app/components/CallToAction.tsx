@@ -14,7 +14,7 @@ const CallToAction = () => {
         </div>
         <Link
           href="/enroll"
-          className="group inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-stc-cyan px-8 py-3 font-semibold text-stc-deep transition-colors duration-200 hover:bg-white lg:self-auto"
+          className="group inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-stc-cyan px-8 py-3 font-semibold text-stc-deep transition-colors duration-200 hover:bg-white lg:self-auto whitespace-nowrap"
         >
           Enrol today
           <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />

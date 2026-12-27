@@ -6,7 +6,7 @@ import { GetNotificationsAction } from "@/reads/notification";
 import { Course } from "@/types/course";
 import { GetEnrollmentsCached, GetStudentCoursesCached } from "@/lib/cached-reads";
 
-const LEGEND_COLORS = ["bg-blue-500", "bg-orange-500", "bg-sky-400", "bg-green-500", "bg-purple-500"];
+const LEGEND_COLORS = ["bg-blue-500", "bg-amber-500", "bg-cyan-500", "bg-green-500", "bg-gray-400"];
 
 export default function LessonProgress() {
   const [progress, setProgress] = useState(0);
@@ -64,8 +64,8 @@ export default function LessonProgress() {
             percent={progress}
             strokeWidth={8}
             trailWidth={8}
-            strokeColor="#3b82f6"
-            trailColor="#e5e7eb"
+            strokeColor="var(--chart-1)"
+            trailColor="var(--border)"
           />
           <div className="absolute inset-0 flex items-center justify-center text-2xl font-bold text-gray-800">
             {progress}%

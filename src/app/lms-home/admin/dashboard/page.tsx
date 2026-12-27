@@ -58,7 +58,7 @@ export default function AdminDashboardPage() {
   if (!isAdminViewer) {
     return (
       <div className="space-y-6">
-        <section className="bg-[#0a7ac2] p-6 rounded-lg shadow-sm">
+        <section className="bg-blue-600 p-6 rounded-lg shadow-sm">
           <h2 className="text-xl font-bold text-white">HOD Overview</h2>
           <p className="text-white mt-1">Where to act on your Head of Department responsibilities.</p>
         </section>
@@ -72,12 +72,12 @@ export default function AdminDashboardPage() {
         ) : (
           <div className="flex flex-wrap gap-3">
             {hasHodPermission(HodPermission.VIEW_REPORTS) && (
-              <Link href="/lms-home/admin/hod-reports" className="text-sm text-blue-600 hover:underline">
+              <Link href="/lms-home/admin/hod-reports" className="text-sm text-blue-600 hover:underline whitespace-nowrap">
                 HOD Reports →
               </Link>
             )}
             {hasHodPermission(HodPermission.MANAGE_UNASSIGNED_QUEUE) && (
-              <Link href="/lms-home/admin/hod-unassigned-queue" className="text-sm text-blue-600 hover:underline">
+              <Link href="/lms-home/admin/hod-unassigned-queue" className="text-sm text-blue-600 hover:underline whitespace-nowrap">
                 Unassigned Queue →
               </Link>
             )}
@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <section className="bg-[#0a7ac2] p-6 rounded-lg shadow-sm">
+      <section className="bg-blue-600 p-6 rounded-lg shadow-sm">
         <h2 className="text-xl font-bold text-white">Admin Overview</h2>
         <p className="text-white mt-1">Platform-wide users, courses, enrollments and revenue at a glance.</p>
       </section>

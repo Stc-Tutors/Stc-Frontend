@@ -83,7 +83,7 @@ export default function ParentMiddleSection() {
                 <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                 <YAxis domain={[0, 100]} tickFormatter={(tick) => `${tick}%`} />
                 <Tooltip formatter={(value: number) => [`${value}%`, "Progress"]} />
-                <Bar dataKey="progress" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="progress" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}

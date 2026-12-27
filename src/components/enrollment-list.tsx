@@ -392,7 +392,7 @@ export default function EnrollmentList({ source, basePath }: EnrollmentListProps
             childGroups.map((child) => {
               const loginId = child.enrollments.map((e) => studentLoginId(e.studentUser)).find(Boolean)
               return (
-                <Card key={child.key} className="hover:shadow-lg transition-shadow">
+                <Card key={child.key} className="hover:shadow-lg transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none">
                   <CardContent className="p-6 space-y-4">
                     {/* Child header */}
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -402,7 +402,7 @@ export default function EnrollmentList({ source, basePath }: EnrollmentListProps
                             {getInitials(child.fullName)}
                           </AvatarFallback>
                         </Avatar>
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="font-semibold text-xl text-gray-900">{child.fullName}</h3>
                           {child.enrollments.length > 1 && (
                             <p className="text-sm text-gray-500">{child.enrollments.length} enrollments</p>
@@ -668,7 +668,7 @@ export default function EnrollmentList({ source, basePath }: EnrollmentListProps
           </DialogHeader>
           <div className="flex items-center justify-center gap-2 bg-blue-50 border border-blue-200 rounded-lg py-3 px-4">
             <span className="text-lg font-mono font-semibold text-blue-900">
-              {viewingLoginId?.enrollments.map((e) => studentLoginId(e.studentUser)).find(Boolean)}
+              <span className="font-mono">{viewingLoginId?.enrollments.map((e) => studentLoginId(e.studentUser)).find(Boolean)}</span>
             </span>
             <button
               type="button"

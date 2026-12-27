@@ -75,10 +75,10 @@ function ApplicationCard({ a, onDone }: { a: OrgTutorApplicationRow; onDone: () 
         <div className="space-y-2 border-t pt-3">
           <Textarea rows={2} placeholder="Note to the applicant (required to turn down)" value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} />
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={busy} onClick={() => decide(true)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1c2574] px-4 py-2 text-sm font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => decide(true)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap">
               <CheckCircle2 className="size-4" aria-hidden="true" /> Approve and send to STC
             </button>
-            <button type="button" disabled={busy} onClick={() => decide(false)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => decide(false)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap">
               <XCircle className="size-4" aria-hidden="true" /> Turn down
             </button>
           </div>
@@ -154,12 +154,12 @@ export default function OrgTutorsPage() {
             <Label htmlFor="inv-email">Email</Label>
             <Input id="inv-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
-          <button type="submit" disabled={sending || !email.trim()} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#1c2574] px-5 py-2 text-sm font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50">
+          <button type="submit" disabled={sending || !email.trim()} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap">
             {sending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />} Send invitation
           </button>
           <p className="text-xs text-gray-500">The link works for 14 days and only with this email.</p>
         </form>
-        <div className="md:col-span-7">
+        <div className="min-w-0 md:col-span-7">
           <h2 className="mb-2 font-semibold">Unused invitations ({openInvites.length})</h2>
           {openInvites.length === 0 ? (
             <p className="text-sm text-gray-500">None.</p>
@@ -167,12 +167,15 @@ export default function OrgTutorsPage() {
             <ul className="divide-y text-sm">
               {openInvites.map((i) => (
                 <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <span className="flex items-center gap-2">
-                    <Mail className="size-4 text-gray-400" aria-hidden="true" /> {i.firstName ? `${i.firstName} · ` : ""}
-                    {i.email}
-                    <span className="text-gray-400">until {new Date(i.expiresAt).toLocaleDateString()}</span>
+                  <span className="flex min-w-0 flex-wrap items-center gap-2">
+                    <Mail className="size-4 shrink-0 text-gray-400" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 basis-40 [overflow-wrap:anywhere] sm:flex-none sm:basis-auto">
+                      {i.firstName ? `${i.firstName} · ` : ""}
+                      {i.email}
+                    </span>
+                    <span className="whitespace-nowrap text-gray-500">until {new Date(i.expiresAt).toLocaleDateString()}</span>
                   </span>
-                  <button type="button" onClick={() => revoke(i.id)} className="text-red-600 hover:underline">
+                  <button type="button" onClick={() => revoke(i.id)} className="text-red-600 hover:underline whitespace-nowrap">
                     Revoke
                   </button>
                 </li>

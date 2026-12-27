@@ -235,7 +235,7 @@ Approve anyway?`)) return;
                   <div className="flex gap-2 items-center pt-2 flex-wrap">
                     <button
                       onClick={() => handleApprove(app.id)}
-                      className="bg-green-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-green-700"
+                      className="bg-green-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-green-700 whitespace-nowrap"
                     >
                       Approve
                     </button>
@@ -247,13 +247,13 @@ Approve anyway?`)) return;
                     />
                     <button
                       onClick={() => handleReject(app.id)}
-                      className="border border-red-300 text-red-600 rounded-md px-3 py-1.5 text-xs hover:bg-red-50"
+                      className="border border-red-300 text-red-600 rounded-md px-3 py-1.5 text-xs hover:bg-red-50 whitespace-nowrap"
                     >
                       Reject
                     </button>
                     <button
                       onClick={() => setMoreInfoOpenFor((prev) => (prev === app.id ? null : app.id))}
-                      className="border border-orange-300 text-orange-700 rounded-md px-3 py-1.5 text-xs hover:bg-orange-50"
+                      className="border border-orange-300 text-orange-700 rounded-md px-3 py-1.5 text-xs hover:bg-orange-50 whitespace-nowrap"
                     >
                       Request More Info
                     </button>
@@ -340,7 +340,7 @@ Approve anyway?`)) return;
                         : app.status === TutorApplicationStatus.NEEDS_MORE_INFO
                           ? "bg-orange-100 text-orange-700"
                           : "bg-red-100 text-red-700"
-                    }`}
+                    } whitespace-nowrap shrink-0`}
                   >
                     {app.status}
                   </span>
@@ -351,7 +351,7 @@ Approve anyway?`)) return;
                     <span
                       className={`ml-2 inline-block text-xs px-2 py-1 rounded-full font-medium ${
                         refs.tone === "danger" ? "bg-red-100 text-red-700" : refs.tone === "warn" ? "bg-amber-100 text-amber-800" : "bg-gray-100 text-gray-600"
-                      }`}
+                      } whitespace-nowrap shrink-0`}
                     >
                       {refs.label}
                     </span>

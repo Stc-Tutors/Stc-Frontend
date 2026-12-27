@@ -25,9 +25,9 @@ const DashboardHeader = () => {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative no-underline transition-all text-nowrap duration-300 
-                  ${isActive(link.href) ? 'text-gray-900 font-semibold after:w-full' : 'hover:text-gray-500 after:w-0'} 
-                  after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-gray-400 after:transition-[width] after:duration-300`}
+                className={`relative no-underline transition-colors text-nowrap duration-300 
+                  ${isActive(link.href) ? 'text-gray-900 font-semibold after:scale-x-100' : 'hover:text-gray-500 after:scale-x-0'} 
+                  after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-gray-400 after:transition-transform after:duration-300`}
               >
                 {link.label}
               </Link>

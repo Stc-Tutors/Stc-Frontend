@@ -121,7 +121,7 @@ export default function ParentCalendar() {
               <div
                 key={day}
                 onClick={() => setSelectedDate(date)}
-                className={`relative py-2 rounded-lg cursor-pointer transition-all ${
+                className={`relative py-2 rounded-lg cursor-pointer transition-colors ${
                   isSelected
                     ? "bg-blue-600 text-white font-semibold"
                     : isToday

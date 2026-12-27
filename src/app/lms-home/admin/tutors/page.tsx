@@ -118,7 +118,7 @@ export default function AdminTutorsPage() {
                 <TableCell className="text-sm text-gray-500">{tutor.phone || "—"}</TableCell>
                 <TableCell className="text-sm text-gray-500">{tutor.country || "—"}</TableCell>
                 <TableCell>
-                  <span className="text-xs font-medium px-2 py-1 rounded-full bg-green-100 text-green-700">
+                  <span className="text-xs font-medium px-2 py-1 rounded-full bg-green-100 text-green-700 whitespace-nowrap shrink-0">
                     {tutor.status}
                   </span>
                 </TableCell>

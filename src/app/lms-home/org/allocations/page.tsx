@@ -98,7 +98,7 @@ export default function OrgAllocationsPage() {
                     disabled={r.isGroup || !selfManaged}
                     checked={selected.includes(r.id)}
                     onChange={(e) => setSelected((s) => (e.target.checked ? [...s, r.id] : s.filter((x) => x !== r.id)))}
-                    className="size-4 accent-[#1c2574]"
+                    className="size-4 accent-blue-600"
                   />
                   <span className="flex-1">
                     <strong>{r.student}</strong> · {r.subject}
@@ -111,7 +111,7 @@ export default function OrgAllocationsPage() {
             {!selfManaged ? null : readyTutors.length === 0 ? (
               <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
                 None of your tutors is ready yet (STC still has to finish vetting or set their subjects).{" "}
-                <Link href="/lms-home/org/tutors" className="font-medium underline">
+                <Link href="/lms-home/org/tutors" className="font-medium underline whitespace-nowrap">
                   See your tutors
                 </Link>
               </p>
@@ -132,13 +132,13 @@ export default function OrgAllocationsPage() {
                   type="button"
                   onClick={assign}
                   disabled={busy || !tutorId || selected.length === 0}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#1c2574] px-5 py-2 text-sm font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
                 >
                   {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <UserCheck className="size-4" aria-hidden="true" />}
                   Propose for {selected.length || ""} selected
                 </button>
                 {selectable.length > 0 && selected.length < selectable.length && (
-                  <button type="button" onClick={() => setSelected(selectable.map((r) => r.id))} className="text-sm text-[#0a7ac2] hover:underline">
+                  <button type="button" onClick={() => setSelected(selectable.map((r) => r.id))} className="text-sm text-blue-600 hover:underline whitespace-nowrap">
                     Select all
                   </button>
                 )}
@@ -185,7 +185,7 @@ export default function OrgAllocationsPage() {
                             onChange={(e) => setLinks((l) => ({ ...l, [r.id]: e.target.value }))}
                             className="w-56 rounded-md border px-2 py-1.5"
                           />
-                          <button type="button" onClick={() => void saveLink(r)} className="rounded-full bg-[#1800ad] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#12008a]">
+                          <button type="button" onClick={() => void saveLink(r)} className="rounded-full bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 whitespace-nowrap">
                             Save
                           </button>
                         </span>

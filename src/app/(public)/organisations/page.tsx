@@ -25,7 +25,7 @@ import OrgMotion from "@/components/org/OrgMotion";
 import PlanComparison from "./_components/PlanComparison";
 
 export const metadata: Metadata = {
-  title: "Teach on STC Tutors - for organisations and independent tutors",
+  title: { absolute: "Teach on STC Tutors - for organisations and independent tutors" },
   description:
     "Run your tutoring service on STC Tutors: your own page, courses, tutors, live classes and payments in many currencies. Revenue share with nothing upfront, or a monthly plan.",
 };
@@ -73,7 +73,7 @@ const FAQ = [
 ];
 
 const cta =
-  "group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#D97706] px-6 py-3 font-semibold text-[#0f172a] transition-colors duration-200 hover:bg-[#b45309] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300";
+  "group inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-stc-cyan px-6 py-3 font-semibold text-stc-deep transition-colors duration-200 hover:bg-white";
 
 export default async function OrganisationsPage() {
   const [[catRes], [rsRes]] = await Promise.all([GetOrgPlanCatalogueAction(), GetPublicRevenueShareAction()]);
@@ -83,12 +83,12 @@ export default async function OrganisationsPage() {
   const keep = keepWords(rates);
 
   return (
-    <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-screen bg-[#FAFAF7] text-slate-800 dark:bg-[#0f1115] [font-family:var(--font-org-body)]`}>
+    <OrgMotion className={`${orgDisplay.variable} ${orgBody.variable} min-h-svh bg-stc-bg text-slate-800 [font-family:var(--font-org-body)]`}>
       {/* Hero */}
       <section className="bg-stc-royal text-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 pt-16 md:grid-cols-12 md:pt-24">
+        <div className="stc-container grid gap-10 pb-20 pt-16 md:grid-cols-12 md:pt-24">
           <div className="md:col-span-7" data-reveal>
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-amber-300">For organisations and independent tutors</p>
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-stc-cyan">For organisations and independent tutors</p>
             <h1 className="text-4xl font-bold leading-[1.05] tracking-tight [font-family:var(--font-org-display)] sm:text-5xl md:text-6xl [text-wrap:balance]">
               Teach on STC Tutors, under your own name.
             </h1>
@@ -100,7 +100,7 @@ export default async function OrganisationsPage() {
                 Apply to join
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
               </Link>
-              <a href="#pricing" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white">
+              <a href="#pricing" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white whitespace-nowrap">
                 See pricing
               </a>
             </div>
@@ -125,7 +125,7 @@ export default async function OrganisationsPage() {
       </section>
 
       {/* Who it's for */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-12">
+      <section className="stc-container grid gap-10 py-20 md:grid-cols-12">
         <div className="md:col-span-4" data-reveal>
           <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]">Who it is for</h2>
           <p className="mt-3 text-slate-600">
@@ -147,14 +147,14 @@ export default async function OrganisationsPage() {
 
       {/* What STC provides */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-6xl px-5">
+        <div className="stc-container">
           <h2 className="max-w-2xl text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]" data-reveal>
             Everything you need to teach online, already built
           </h2>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2" data-reveal-stagger>
             {PROVIDES.map(({ icon: Icon, title, body }) => (
               <div key={title} className="flex gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-800">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-stc-cyan-soft text-stc-accent">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -168,7 +168,7 @@ export default async function OrganisationsPage() {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <section className="stc-container py-20">
         <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]" data-reveal>
           How it works
         </h2>
@@ -185,7 +185,7 @@ export default async function OrganisationsPage() {
 
       {/* Pricing */}
       <section id="pricing" className="scroll-mt-20 bg-white py-20">
-        <div className="mx-auto max-w-6xl space-y-14 px-5">
+        <div className="stc-container space-y-14">
           <div className="grid gap-10 md:grid-cols-12" data-reveal>
             <div className="md:col-span-5">
               <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]">Pricing</h2>
@@ -234,7 +234,7 @@ export default async function OrganisationsPage() {
       </section>
 
       {/* Safeguards */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-12">
+      <section className="stc-container grid gap-10 py-20 md:grid-cols-12">
         <div className="md:col-span-5" data-reveal>
           <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]">Quality your families can trust</h2>
           <p className="mt-3 text-slate-600">Every tutor and course on STC meets the same standard, whoever brings them. That protects your students and your reputation.</p>
@@ -251,7 +251,7 @@ export default async function OrganisationsPage() {
 
       {/* FAQ */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-3xl px-5">
+        <div className="stc-container"><div className="max-w-3xl">
           <h2 className="text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]" data-reveal>
             Questions
           </h2>
@@ -268,19 +268,19 @@ export default async function OrganisationsPage() {
               </details>
             ))}
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* Closing call to action */}
       <section className="bg-stc-royal text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-16" data-reveal>
+        <div className="stc-container flex flex-wrap items-center justify-between gap-6 py-16" data-reveal>
           <h2 className="max-w-xl text-3xl font-bold tracking-tight [font-family:var(--font-org-display)]">Ready to run your tutoring service on STC?</h2>
           <div className="flex flex-wrap gap-3">
             <Link href="/organisations/join" className={cta}>
               Apply to join
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:border-white">
+            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:border-white whitespace-nowrap">
               Talk to us first
             </Link>
           </div>

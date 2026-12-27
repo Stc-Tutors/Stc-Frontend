@@ -151,7 +151,7 @@ export default function ResourcesTabs({
             <div className="flex items-center gap-2 flex-wrap">
               <h4 className="font-medium text-gray-800 truncate">{r.title}</h4>
               {statusBadge && (
-                <span className={`text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${statusStyles[r.status]}`}>
+                <span className={`text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${statusStyles[r.status]} whitespace-nowrap`}>
                   {r.status}
                 </span>
               )}

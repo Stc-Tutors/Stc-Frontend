@@ -1,0 +1,323 @@
+/* STC brand tokens - keep this file identical in Stc-Frontend and Stc-SuperAdmin.
+   The stock Tailwind palette is replaced at the source, so every existing gray-*, blue-*, red-*, green-*, amber-* class
+   uses STC colours without touching the pages. Lightness follows Tailwind's own steps, so contrast stays the same or better. */
+@theme {
+  /* Neutrals: one ramp at the brand hue. Every Tailwind grey family points here, so greys can never mix. */
+  --color-gray-50: #f9faff;
+  --color-gray-100: #f2f4fc;
+  --color-gray-200: #e3e6f6;
+  --color-gray-300: #d0d4e8;
+  --color-gray-400: #9a9fba;
+  --color-gray-500: #6a708e;
+  --color-gray-600: #4d5271;
+  --color-gray-700: #393d5f;
+  --color-gray-800: #212546;
+  --color-gray-900: #121336;
+  --color-gray-950: #070624;
+  --color-slate-50: var(--color-gray-50);
+  --color-slate-100: var(--color-gray-100);
+  --color-slate-200: var(--color-gray-200);
+  --color-slate-300: var(--color-gray-300);
+  --color-slate-400: var(--color-gray-400);
+  --color-slate-500: var(--color-gray-500);
+  --color-slate-600: var(--color-gray-600);
+  --color-slate-700: var(--color-gray-700);
+  --color-slate-800: var(--color-gray-800);
+  --color-slate-900: var(--color-gray-900);
+  --color-slate-950: var(--color-gray-950);
+  --color-zinc-50: var(--color-gray-50);
+  --color-zinc-100: var(--color-gray-100);
+  --color-zinc-200: var(--color-gray-200);
+  --color-zinc-300: var(--color-gray-300);
+  --color-zinc-400: var(--color-gray-400);
+  --color-zinc-500: var(--color-gray-500);
+  --color-zinc-600: var(--color-gray-600);
+  --color-zinc-700: var(--color-gray-700);
+  --color-zinc-800: var(--color-gray-800);
+  --color-zinc-900: var(--color-gray-900);
+  --color-zinc-950: var(--color-gray-950);
+  --color-neutral-50: var(--color-gray-50);
+  --color-neutral-100: var(--color-gray-100);
+  --color-neutral-200: var(--color-gray-200);
+  --color-neutral-300: var(--color-gray-300);
+  --color-neutral-400: var(--color-gray-400);
+  --color-neutral-500: var(--color-gray-500);
+  --color-neutral-600: var(--color-gray-600);
+  --color-neutral-700: var(--color-gray-700);
+  --color-neutral-800: var(--color-gray-800);
+  --color-neutral-900: var(--color-gray-900);
+  --color-neutral-950: var(--color-gray-950);
+  --color-stone-50: var(--color-gray-50);
+  --color-stone-100: var(--color-gray-100);
+  --color-stone-200: var(--color-gray-200);
+  --color-stone-300: var(--color-gray-300);
+  --color-stone-400: var(--color-gray-400);
+  --color-stone-500: var(--color-gray-500);
+  --color-stone-600: var(--color-gray-600);
+  --color-stone-700: var(--color-gray-700);
+  --color-stone-800: var(--color-gray-800);
+  --color-stone-900: var(--color-gray-900);
+  --color-stone-950: var(--color-gray-950);
+  /* Brand: STC royal (#1800ad) is 600. Links, primary fills, tints. */
+  --color-blue-50: #f4f6fe;
+  --color-blue-100: #e4ebff;
+  --color-blue-200: #ccd8fe;
+  --color-blue-300: #abbeff;
+  --color-blue-400: #7d96fe;
+  --color-blue-500: #3a40d8;
+  --color-blue-600: #1800ad;
+  --color-blue-700: #13008a;
+  --color-blue-800: #110079;
+  --color-blue-900: #0e0066;
+  --color-blue-950: #07003a;
+  /* Error */
+  --color-red-50: #fdf2f3;
+  --color-red-100: #fde2e4;
+  --color-red-200: #fdcacd;
+  --color-red-300: #fda4ab;
+  --color-red-400: #f66c7f;
+  --color-red-500: #e8395f;
+  --color-red-600: #cd1e4c;
+  --color-red-700: #ac163e;
+  --color-red-800: #8e1332;
+  --color-red-900: #761b2e;
+  --color-red-950: #430b17;
+  --color-rose-50: var(--color-red-50);
+  --color-rose-100: var(--color-red-100);
+  --color-rose-200: var(--color-red-200);
+  --color-rose-300: var(--color-red-300);
+  --color-rose-400: var(--color-red-400);
+  --color-rose-500: var(--color-red-500);
+  --color-rose-600: var(--color-red-600);
+  --color-rose-700: var(--color-red-700);
+  --color-rose-800: var(--color-red-800);
+  --color-rose-900: var(--color-red-900);
+  --color-rose-950: var(--color-red-950);
+  /* Success */
+  --color-green-50: #effcf6;
+  --color-green-100: #d7f9eb;
+  --color-green-200: #b2f4d9;
+  --color-green-300: #7ee9c3;
+  --color-green-400: #49d3a7;
+  --color-green-500: #23b189;
+  --color-green-600: #0a7f60;
+  --color-green-700: #07664d;
+  --color-green-800: #09523d;
+  --color-green-900: #094433;
+  --color-green-950: #03261b;
+  --color-emerald-50: var(--color-green-50);
+  --color-emerald-100: var(--color-green-100);
+  --color-emerald-200: var(--color-green-200);
+  --color-emerald-300: var(--color-green-300);
+  --color-emerald-400: var(--color-green-400);
+  --color-emerald-500: var(--color-green-500);
+  --color-emerald-600: var(--color-green-600);
+  --color-emerald-700: var(--color-green-700);
+  --color-emerald-800: var(--color-green-800);
+  --color-emerald-900: var(--color-green-900);
+  --color-emerald-950: var(--color-green-950);
+  --color-teal-50: var(--color-green-50);
+  --color-teal-100: var(--color-green-100);
+  --color-teal-200: var(--color-green-200);
+  --color-teal-300: var(--color-green-300);
+  --color-teal-400: var(--color-green-400);
+  --color-teal-500: var(--color-green-500);
+  --color-teal-600: var(--color-green-600);
+  --color-teal-700: var(--color-green-700);
+  --color-teal-800: var(--color-green-800);
+  --color-teal-900: var(--color-green-900);
+  --color-teal-950: var(--color-green-950);
+  --color-lime-50: var(--color-green-50);
+  --color-lime-100: var(--color-green-100);
+  --color-lime-200: var(--color-green-200);
+  --color-lime-300: var(--color-green-300);
+  --color-lime-400: var(--color-green-400);
+  --color-lime-500: var(--color-green-500);
+  --color-lime-600: var(--color-green-600);
+  --color-lime-700: var(--color-green-700);
+  --color-lime-800: var(--color-green-800);
+  --color-lime-900: var(--color-green-900);
+  --color-lime-950: var(--color-green-950);
+  /* Warning */
+  --color-amber-50: #fff9f1;
+  --color-amber-100: #fff0d9;
+  --color-amber-200: #ffe0b0;
+  --color-amber-300: #ffcd7d;
+  --color-amber-400: #fdb438;
+  --color-amber-500: #eb9d1d;
+  --color-amber-600: #a76616;
+  --color-amber-700: #905413;
+  --color-amber-800: #734212;
+  --color-amber-900: #5e3613;
+  --color-amber-950: #381c06;
+  --color-yellow-50: var(--color-amber-50);
+  --color-yellow-100: var(--color-amber-100);
+  --color-yellow-200: var(--color-amber-200);
+  --color-yellow-300: var(--color-amber-300);
+  --color-yellow-400: var(--color-amber-400);
+  --color-yellow-500: var(--color-amber-500);
+  --color-yellow-600: var(--color-amber-600);
+  --color-yellow-700: var(--color-amber-700);
+  --color-yellow-800: var(--color-amber-800);
+  --color-yellow-900: var(--color-amber-900);
+  --color-yellow-950: var(--color-amber-950);
+  /* Second warning step (suspended, cancelled soon) */
+  --color-orange-50: #fff7f2;
+  --color-orange-100: #ffebe0;
+  --color-orange-200: #ffd4bb;
+  --color-orange-300: #ffb68a;
+  --color-orange-400: #f9914d;
+  --color-orange-500: #ea7719;
+  --color-orange-600: #b95802;
+  --color-orange-700: #984801;
+  --color-orange-800: #7a3a07;
+  --color-orange-900: #62310d;
+  --color-orange-950: #371802;
+
+  /* Cyan accent, from #25d0ff. Every extra Tailwind hue used as a second accent (sky, purple, pink...) points here,
+     and indigo points at the royal ramp, so the interface only ever shows brand hues plus the status colours. */
+  --color-cyan-50: #effbff;
+  --color-cyan-100: #dbf5ff;
+  --color-cyan-200: #b5ebff;
+  --color-cyan-300: #7adfff;
+  --color-cyan-400: #25d0ff;
+  --color-cyan-500: #088db4;
+  --color-cyan-600: #0a7294;
+  --color-cyan-700: #0a627f;
+  --color-cyan-800: #0d4f67;
+  --color-cyan-900: #103f53;
+  --color-cyan-950: #082a39;
+  --color-sky-50: var(--color-cyan-50);
+  --color-sky-100: var(--color-cyan-100);
+  --color-sky-200: var(--color-cyan-200);
+  --color-sky-300: var(--color-cyan-300);
+  --color-sky-400: var(--color-cyan-400);
+  --color-sky-500: var(--color-cyan-500);
+  --color-sky-600: var(--color-cyan-600);
+  --color-sky-700: var(--color-cyan-700);
+  --color-sky-800: var(--color-cyan-800);
+  --color-sky-900: var(--color-cyan-900);
+  --color-sky-950: var(--color-cyan-950);
+  --color-purple-50: var(--color-cyan-50);
+  --color-purple-100: var(--color-cyan-100);
+  --color-purple-200: var(--color-cyan-200);
+  --color-purple-300: var(--color-cyan-300);
+  --color-purple-400: var(--color-cyan-400);
+  --color-purple-500: var(--color-cyan-500);
+  --color-purple-600: var(--color-cyan-600);
+  --color-purple-700: var(--color-cyan-700);
+  --color-purple-800: var(--color-cyan-800);
+  --color-purple-900: var(--color-cyan-900);
+  --color-purple-950: var(--color-cyan-950);
+  --color-violet-50: var(--color-cyan-50);
+  --color-violet-100: var(--color-cyan-100);
+  --color-violet-200: var(--color-cyan-200);
+  --color-violet-300: var(--color-cyan-300);
+  --color-violet-400: var(--color-cyan-400);
+  --color-violet-500: var(--color-cyan-500);
+  --color-violet-600: var(--color-cyan-600);
+  --color-violet-700: var(--color-cyan-700);
+  --color-violet-800: var(--color-cyan-800);
+  --color-violet-900: var(--color-cyan-900);
+  --color-violet-950: var(--color-cyan-950);
+  --color-fuchsia-50: var(--color-cyan-50);
+  --color-fuchsia-100: var(--color-cyan-100);
+  --color-fuchsia-200: var(--color-cyan-200);
+  --color-fuchsia-300: var(--color-cyan-300);
+  --color-fuchsia-400: var(--color-cyan-400);
+  --color-fuchsia-500: var(--color-cyan-500);
+  --color-fuchsia-600: var(--color-cyan-600);
+  --color-fuchsia-700: var(--color-cyan-700);
+  --color-fuchsia-800: var(--color-cyan-800);
+  --color-fuchsia-900: var(--color-cyan-900);
+  --color-fuchsia-950: var(--color-cyan-950);
+  --color-pink-50: var(--color-cyan-50);
+  --color-pink-100: var(--color-cyan-100);
+  --color-pink-200: var(--color-cyan-200);
+  --color-pink-300: var(--color-cyan-300);
+  --color-pink-400: var(--color-cyan-400);
+  --color-pink-500: var(--color-cyan-500);
+  --color-pink-600: var(--color-cyan-600);
+  --color-pink-700: var(--color-cyan-700);
+  --color-pink-800: var(--color-cyan-800);
+  --color-pink-900: var(--color-cyan-900);
+  --color-pink-950: var(--color-cyan-950);
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-200: var(--color-blue-200);
+  --color-indigo-300: var(--color-blue-300);
+  --color-indigo-400: var(--color-blue-400);
+  --color-indigo-500: var(--color-blue-500);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-indigo-800: var(--color-blue-800);
+  --color-indigo-900: var(--color-blue-900);
+  --color-indigo-950: var(--color-blue-950);
+
+  /* Shadows carry the ink hue instead of plain black. On a coloured surface use shadow-on-royal / shadow-on-cyan (below). */
+  --shadow-2xs: 0 1px rgb(15 16 53 / 0.06);
+  --shadow-xs: 0 1px 2px 0 rgb(15 16 53 / 0.06);
+  --shadow-sm: 0 1px 3px 0 rgb(15 16 53 / 0.1), 0 1px 2px -1px rgb(15 16 53 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(15 16 53 / 0.1), 0 2px 4px -2px rgb(15 16 53 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(15 16 53 / 0.12), 0 4px 6px -4px rgb(15 16 53 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(15 16 53 / 0.12), 0 8px 10px -6px rgb(15 16 53 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(15 16 53 / 0.28);
+}
+
+/* Shadow for something sitting on, or filled with, a brand colour: a darker shade of that same colour. */
+@utility shadow-on-royal {
+  box-shadow: 0 10px 20px -6px rgb(9 0 77 / 0.45), 0 3px 6px -3px rgb(9 0 77 / 0.35);
+}
+@utility shadow-on-cyan {
+  box-shadow: 0 10px 20px -6px rgb(0 98 128 / 0.4), 0 3px 6px -3px rgb(0 98 128 / 0.3);
+}
+
+/* Bottom fade with eased stops: a straight linear mask leaves a visible line where the fade starts and ends. */
+@utility mask-fade-b {
+  --fade: linear-gradient(
+    to bottom,
+    #000 0%, #000 60%, rgb(0 0 0 / 0.987) 63.2%, rgb(0 0 0 / 0.951) 66.2%, rgb(0 0 0 / 0.896) 69%, rgb(0 0 0 / 0.825) 71.8%,
+    rgb(0 0 0 / 0.741) 74.6%, rgb(0 0 0 / 0.648) 77.4%, rgb(0 0 0 / 0.55) 80.2%, rgb(0 0 0 / 0.45) 82.8%, rgb(0 0 0 / 0.352) 85.4%,
+    rgb(0 0 0 / 0.259) 88%, rgb(0 0 0 / 0.175) 90.6%, rgb(0 0 0 / 0.104) 93.2%, rgb(0 0 0 / 0.049) 95.8%, rgb(0 0 0 / 0.013) 98%, transparent 100%
+  );
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+/* Quotes: the opening mark hangs outside the text edge, so every line of the quote starts on the same line. */
+@utility hang-quote {
+  position: relative;
+  &::before {
+    content: "\201C";
+    position: absolute;
+    right: 100%;
+    top: 0;
+  }
+}
+
+/* Codes, IDs and references: 0 and O must never be confused. */
+code, pre, kbd, samp, .font-mono {
+  font-variant-numeric: slashed-zero;
+}
+
+/* ---------- Keyboard focus ----------
+   One visible ring for every interactive control in both apps. Unlayered on purpose: it must win over the "outline-none"
+   utilities on individual controls. --focus-ring is royal on light surfaces and cyan on dark ones, where royal would vanish.
+   It is set on the CHILDREN of a surface, so a royal button on a white card still draws a royal ring on the white. */
+html { --focus-ring: #1800ad; }
+html.dark { --focus-ring: #25d0ff; }
+html:not(.dark) :is(.bg-stc-deep, .bg-stc-royal, .bg-gray-900, .bg-gray-950, .bg-blue-600, .bg-blue-900) > * { --focus-ring: #25d0ff; }
+html:not(.dark) :is(.bg-white, .bg-card, .bg-popover, .bg-background, .bg-gray-50, .bg-gray-100, .bg-stc-surface, .bg-stc-bg) > * { --focus-ring: #1800ad; }
+:is(a, button, input, select, textarea, summary, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="combobox"], [contenteditable="true"], [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea, [contenteditable="true"]):focus-visible {
+  outline-offset: -1px;
+}
+:is([role="tab"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}

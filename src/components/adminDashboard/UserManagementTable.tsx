@@ -83,7 +83,7 @@ export default function UserManagementTable() {
                   <td>{s.grade || "—"}</td>
                   <td>{s.parentName || "—"}</td>
                   <td>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-green-50 text-green-700">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-green-50 text-green-700 whitespace-nowrap shrink-0">
                       {s.suspensionReason ? "Suspended" : s.enrollmentStatus}
                     </span>
                   </td>

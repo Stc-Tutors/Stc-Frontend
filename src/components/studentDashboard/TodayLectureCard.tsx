@@ -124,13 +124,13 @@ export default function TodayLectureCard() {
                         lessonId={lesson.id}
                         scheduledDate={lesson.scheduledDate}
                         durationMinutes={lesson.durationMinutes}
-                        className="text-xs font-medium text-white bg-green-600 hover:bg-green-700 rounded-md px-2 py-1"
+                        className="text-xs font-medium text-white bg-green-600 hover:bg-green-700 rounded-md px-2 py-1 whitespace-nowrap"
                         label="Join"
                       />
                     )}
                     <button
                       onClick={() => router.push(`/lms-home/student/clock-in/${lesson.id}?studentId=${studentId}`)}
-                      className="text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md px-2 py-1"
+                      className="text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md px-2 py-1 whitespace-nowrap"
                     >
                       Clock In
                     </button>
@@ -151,7 +151,7 @@ export default function TodayLectureCard() {
 
       <div className="flex flex-col items-center justify-center gap-2">
         <div className="relative w-[100px] h-[100px]">
-          <Circle percent={progress} strokeWidth={8} trailWidth={8} strokeColor="#3b82f6" trailColor="#e5e7eb" />
+          <Circle percent={progress} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-1)" trailColor="var(--border)" />
           <div className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">
             {progress}%
           </div>

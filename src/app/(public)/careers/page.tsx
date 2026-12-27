@@ -105,7 +105,7 @@ export default function CareersPage() {
     <main>
       {/* Hero */}
       <div className="border-b border-stc-border bg-stc-surface">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 pb-16 pt-16 lg:grid-cols-12 lg:pb-24 lg:pt-24">
+        <div className="stc-container grid gap-8 pb-16 pt-16 lg:grid-cols-12 lg:pb-24 lg:pt-24">
           <div className="lg:col-span-6">
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">Careers</p>
             <h1 className="text-4xl font-bold leading-[1.05] text-stc-ink sm:text-5xl lg:text-6xl">{intro.heading}</h1>
@@ -119,7 +119,7 @@ export default function CareersPage() {
 
       {/* Stats strip - a quick visual read of the platform. */}
       <div className="bg-stc-royal">
-        <div className="max-w-5xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
+        <div className="py-10 stc-container grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-white">
           {STATS.map(({ icon: Icon, value, label }) => (
             <div key={value} className="flex flex-col items-center gap-2">
               <Icon className="size-7 text-stc-cyan" aria-hidden />
@@ -132,7 +132,7 @@ export default function CareersPage() {
 
       {/* Who we are / why join / what we look for - the employer-branding
           content a candidate should see before a bare list of postings. */}
-      <div className="max-w-5xl mx-auto px-6 py-16 space-y-14">
+      <div className="py-16 stc-container space-y-14">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-xl font-semibold text-stc-ink mb-3">{intro.aboutHeading}</h2>
           <p
@@ -170,7 +170,7 @@ export default function CareersPage() {
       </div>
 
       {/* Open positions */}
-      <div className="max-w-5xl mx-auto px-6 pb-16">
+      <div className="pb-16 stc-container">
         <h2 className="text-2xl font-bold text-stc-ink mb-6">Open positions</h2>
 
         {listed === null ? (
@@ -201,14 +201,14 @@ export default function CareersPage() {
                         tutorClosed ? (
                           <button
                             onClick={() => setClosedNotice(tutorClosed)}
-                            className="inline-block bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition text-center"
+                            className="inline-block bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition text-center whitespace-nowrap"
                           >
                             Become a Tutor
                           </button>
                         ) : (
                           <Link
                             href="/auth/apply-tutor"
-                            className="inline-block bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition text-center"
+                            className="inline-block bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition text-center whitespace-nowrap"
                           >
                             Become a Tutor
                           </Link>
@@ -216,7 +216,7 @@ export default function CareersPage() {
                       ) : (
                         <button
                           onClick={() => (careerClosed ? setClosedNotice(careerClosed) : setApplyingTo(opening))}
-                          className="bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition"
+                          className="bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition whitespace-nowrap"
                         >
                           Apply
                         </button>

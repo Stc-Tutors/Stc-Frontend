@@ -56,7 +56,7 @@ export default function AdminParentDetailPage() {
           <AvatarImage src={parent.avatarUrl || parent.profilePicture} alt={parent.firstName} />
           <AvatarFallback>{parent.firstName?.[0]}</AvatarFallback>
         </Avatar>
-        <div>
+        <div className="min-w-0">
           <h1 className="text-xl font-bold">{parent.firstName} {parent.lastName}</h1>
           <p className="text-sm text-gray-500">{parent.email || "Hidden"}</p>
         </div>
@@ -130,7 +130,7 @@ export default function AdminParentDetailPage() {
                   </div>
                   <button
                     onClick={() => router.push(`/lms-home/admin/students/${child.id}`)}
-                    className="text-xs text-blue-600 hover:underline"
+                    className="text-xs text-blue-600 hover:underline whitespace-nowrap"
                   >
                     View student
                   </button>
@@ -142,7 +142,7 @@ export default function AdminParentDetailPage() {
 
         <button
           onClick={() => router.push("/lms-home/admin/messages")}
-          className="text-sm text-blue-600 hover:underline"
+          className="text-sm text-blue-600 hover:underline whitespace-nowrap"
         >
           Send Message
         </button>

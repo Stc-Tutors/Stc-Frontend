@@ -152,10 +152,10 @@ export default function TutorProfileEditsPage() {
                   ))}
                 </div>
 
-                <div className="flex gap-2 items-center pt-2">
+                <div className="flex flex-wrap gap-2 items-center pt-2">
                   <button
                     onClick={() => handleApprove(req.id)}
-                    className="bg-green-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-green-700"
+                    className="bg-green-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-green-700 whitespace-nowrap"
                   >
                     Approve
                   </button>
@@ -163,11 +163,11 @@ export default function TutorProfileEditsPage() {
                     placeholder="Rejection reason (optional)"
                     value={rejectReasons[req.id] ?? ""}
                     onChange={(e) => setRejectReasons((prev) => ({ ...prev, [req.id]: e.target.value }))}
-                    className="border rounded-md px-2 py-1.5 text-xs flex-1"
+                    className="border rounded-md px-2 py-1.5 text-xs flex-1 basis-40 min-w-0"
                   />
                   <button
                     onClick={() => handleReject(req.id)}
-                    className="border border-red-300 text-red-600 rounded-md px-3 py-1.5 text-xs hover:bg-red-50"
+                    className="border border-red-300 text-red-600 rounded-md px-3 py-1.5 text-xs hover:bg-red-50 whitespace-nowrap"
                   >
                     Reject
                   </button>

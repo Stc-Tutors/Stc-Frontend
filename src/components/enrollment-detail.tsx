@@ -165,15 +165,15 @@ export default function EnrollmentDetail({ basePath }: EnrollmentDetailProps) {
           </Button>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center space-x-4">
-              <Avatar className="w-16 h-16">
+            <div className="flex min-w-0 items-center space-x-4">
+              <Avatar className="w-16 h-16 shrink-0">
                 <AvatarFallback className="bg-blue-100 text-blue-700 text-xl font-semibold">
                   {getInitials(student.fullName)}
                 </AvatarFallback>
               </Avatar>
-              <div>
+              <div className="min-w-0">
                 <h1 className="text-3xl font-bold text-gray-900">{student.fullName}</h1>
-                <div className="flex items-center space-x-2 mt-2">
+                <div className="flex flex-wrap items-center gap-2 mt-2">
                   <Badge className={`${getStatusColor(student.enrollmentStatus)} border`}>
                     {student.enrollmentStatus}
                   </Badge>
@@ -295,8 +295,8 @@ export default function EnrollmentDetail({ basePath }: EnrollmentDetailProps) {
                     </div>
                     <div>
                       <span className="text-gray-600">Email:</span>
-                      <p className="font-medium text-gray-900 flex items-center">
-                        <Mail className="w-3 h-3 mr-1" />
+                      <p className="font-medium text-gray-900 flex items-center break-all">
+                        <Mail className="w-3 h-3 mr-1 shrink-0" />
                         {student.parentEmail}
                       </p>
                     </div>

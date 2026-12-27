@@ -15,7 +15,7 @@ import MessagesPanel from "@/components/messaging/MessagesPanel";
 // the staff directory).
 export default function AdminMessagesPage() {
   return (
-    <Suspense fallback={<div className="flex h-[calc(100vh-9rem)] bg-white shadow rounded-lg" />}>
+    <Suspense fallback={<div className="flex h-[calc(100svh-9rem)] bg-white shadow rounded-lg" />}>
       <AdminMessagesPageInner />
     </Suspense>
   );

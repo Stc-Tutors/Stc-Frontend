@@ -7,7 +7,7 @@ export default function AdminNotificationPage() {
   const router = useRouter();
 
   return (
-    <div className="min-h-screen relative">
+    <div className="min-h-svh relative">
       <button
         onClick={() => router.push("/lms-home/admin/dashboard")}
         className="flex items-center text-gray-700 mb-4 hover:text-blue-500"

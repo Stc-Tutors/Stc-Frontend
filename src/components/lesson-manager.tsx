@@ -114,11 +114,11 @@ export default function LessonManager({ courseId }: { courseId: string }) {
                     <span
                       className={`text-xs px-2 py-0.5 rounded-full ${
                         l.recordingUrl ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"
-                      }`}
+                      } whitespace-nowrap shrink-0`}
                     >
                       {l.recordingUrl ? "Recorded" : "No recording"}
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">{l.status}</span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap shrink-0">{l.status}</span>
                   </div>
                 </div>
                 <GoogleDriveEmbed
@@ -178,7 +178,7 @@ export default function LessonManager({ courseId }: { courseId: string }) {
         <button
           onClick={addLesson}
           disabled={isSaving}
-          className="border border-gray-300 rounded-md px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50"
+          className="border border-gray-300 rounded-md px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap"
         >
           {isSaving ? "Saving..." : "Add lesson"}
         </button>

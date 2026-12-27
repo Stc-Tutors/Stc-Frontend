@@ -149,13 +149,13 @@ export default function MyExamsView() {
 
       <p className="border-t pt-4 text-sm text-gray-600">
         Looking for practice tests?{" "}
-        <Link href={`/lms-home/${user?.role === "PARENT" ? "parent" : "student"}/mock-exams`} className="text-blue-600 underline">
+        <Link href={`/lms-home/${user?.role === "PARENT" ? "parent" : "student"}/mock-exams`} className="text-blue-600 underline whitespace-nowrap">
           Open Mock Exams
         </Link>
       </p>
 
       {frame && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex flex-col">
+        <div className="fixed inset-0 z-50 bg-gray-950/70 flex flex-col">
           <div className="flex items-center justify-between flex-wrap gap-2 bg-white px-4 py-2">
             <p className="font-medium truncate">{frame.title}</p>
             <div className="flex gap-2 flex-wrap">

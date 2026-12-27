@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { SHARE_IMAGE } from "@/lib/share-image";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
@@ -61,8 +62,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return {
       title: { absolute: title },
       description,
-      openGraph: { title, description, type: "website", images: image ? [image] : undefined },
-      twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
+      openGraph: { title, description, type: "website", images: [image || SHARE_IMAGE] },
+      twitter: { card: "summary_large_image", title, description, images: [image || SHARE_IMAGE] },
     };
   }
   const page = await loadPage(slug);
@@ -84,8 +85,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: { absolute: title },
     description,
-    openGraph: { title, description, type: "website", images: image ? [image] : undefined },
-    twitter: { card: image ? "summary_large_image" : "summary", title, description, images: image ? [image] : undefined },
+    openGraph: { title, description, type: "website", images: [image || SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [image || SHARE_IMAGE] },
   };
 }
 
@@ -187,7 +188,7 @@ export default async function CampaignLandingPage({ params }: { params: Params }
   const hasStats = !!page.stats && page.stats.length > 0;
 
   return (
-    <main className="min-h-screen bg-stc-bg">
+    <main className="min-h-svh bg-stc-bg">
       <section className="bg-stc-royal text-white">
         <div className={`max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14 grid gap-8 items-center ${page.heroImageUrl ? "md:grid-cols-2" : ""}`}>
           <div>
@@ -260,7 +261,7 @@ export default async function CampaignLandingPage({ params }: { params: Params }
               <div className="grid sm:grid-cols-2 gap-3">
                 {page.testimonials.map((t, i) => (
                   <figure key={i} className="bg-stc-surface border border-stc-border rounded-xl p-4">
-                    <blockquote className="text-sm text-stc-muted">&ldquo;{t.quote}&rdquo;</blockquote>
+                    <blockquote className="hang-quote text-sm text-stc-muted">{t.quote}&rdquo;</blockquote>
                     <figcaption className="mt-3 text-xs font-medium text-stc-ink">
                       {t.name}
                       {t.location && <span className="font-normal text-stc-muted"> · {t.location}</span>}

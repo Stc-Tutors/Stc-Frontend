@@ -151,7 +151,7 @@ export default function ServicePage({
 
   if (status && status !== ServiceCatalogStatus.ACTIVE) {
     return (
-      <main className="flex flex-col items-center justify-center py-24 px-6 text-center min-h-[50vh]">
+      <main className="flex flex-col items-center justify-center py-24 px-6 text-center min-h-[50svh]">
         <h1 className="text-4xl font-bold text-stc-ink mb-3">{content.heroHeading}</h1>
         <p className="text-2xl font-semibold text-stc-accent mb-4">Coming Soon</p>
         <p className="text-stc-muted max-w-md mb-8">
@@ -161,13 +161,13 @@ export default function ServicePage({
         <div className="flex gap-4 flex-wrap">
           <button
             onClick={() => router.back()}
-            className="bg-gray-200 text-stc-ink px-6 py-3 rounded-lg hover:bg-gray-300 transition"
+            className="bg-gray-200 text-stc-ink px-6 py-3 rounded-lg hover:bg-gray-300 transition whitespace-nowrap"
           >
             ← Back
           </button>
           <button
             onClick={() => router.push("/services")}
-            className="bg-stc-royal text-white px-6 py-3 rounded-lg hover:bg-stc-royal-hover transition"
+            className="bg-stc-royal text-white px-6 py-3 rounded-lg hover:bg-stc-royal-hover transition whitespace-nowrap"
           >
             Browse Services
           </button>
@@ -177,7 +177,7 @@ export default function ServicePage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-6 py-12 lg:py-16">
+    <main className="stc-container py-12 lg:py-16">
       {/* Hero */}
       <section className="mb-16 grid items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
@@ -347,7 +347,7 @@ export default function ServicePage({
           <div className="space-y-6">
             {content.testimonials.map((t, i) => (
               <blockquote key={i} className="p-4 border-l-4 border-stc-cyan bg-stc-bg">
-                <p className="italic">&ldquo;{t.quote}&rdquo;</p>
+                <p className="hang-quote italic">{t.quote}&rdquo;</p>
                 <footer className="mt-2 text-right font-semibold">— {t.author}</footer>
               </blockquote>
             ))}
@@ -360,7 +360,7 @@ export default function ServicePage({
 
       {/* Closing CTA banner - visually distinct from the hero, different copy */}
       <section data-reveal className="mb-12">
-        <div className="max-w-2xl mx-auto text-center bg-stc-royal text-white rounded-xl p-8 shadow-lg">
+        <div className="max-w-2xl mx-auto text-center bg-stc-royal text-white rounded-xl p-8 shadow-on-royal">
           <h2 className="text-2xl font-bold mb-3">{content.closingHeading || "Ready to Get Started?"}</h2>
           <p className="mb-6 text-gray-200">
             {content.closingBody || `Join STC Tutors today and take the next step with ${content.heroHeading || "this program"}.`}
@@ -368,7 +368,7 @@ export default function ServicePage({
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 flex-wrap">
             <button
               onClick={() => window.history.back()}
-              className="bg-white/10 text-white px-6 py-3 rounded-lg hover:bg-white/20 transition"
+              className="bg-white/10 text-white px-6 py-3 rounded-lg hover:bg-white/20 transition whitespace-nowrap"
             >
               ← Back
             </button>

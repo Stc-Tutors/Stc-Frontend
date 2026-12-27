@@ -143,7 +143,7 @@ export default function OrgStaffPage() {
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1800ad] px-5 py-2.5 font-semibold text-white transition-colors duration-150 hover:bg-[#12008a] disabled:opacity-60"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white transition-colors duration-150 hover:bg-blue-700 disabled:opacity-60 whitespace-nowrap"
         >
           {sending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
           Send invitation
@@ -167,9 +167,9 @@ export default function OrgStaffPage() {
                       <p className="font-semibold text-gray-900">{name}</p>
                       <p className="text-sm text-gray-500">{s.email}</p>
                     </div>
-                    <div className="flex gap-3 text-sm">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
                       {!draft && (
-                        <button type="button" onClick={() => setEditing((e) => ({ ...e, [s.id]: s.permissions }))} className="font-medium text-[#0a7ac2] hover:underline">
+                        <button type="button" onClick={() => setEditing((e) => ({ ...e, [s.id]: s.permissions }))} className="font-medium text-blue-600 hover:underline whitespace-nowrap">
                           Change access
                         </button>
                       )}
@@ -180,12 +180,12 @@ export default function OrgStaffPage() {
                             setHodFor(s.id);
                             setHodPick(s.hodTutorIds ?? []);
                           }}
-                          className="font-medium text-[#0a7ac2] hover:underline"
+                          className="font-medium text-blue-600 hover:underline whitespace-nowrap"
                         >
                           Head of department
                         </button>
                       )}
-                      <button type="button" onClick={() => void remove(s.id, name)} className="inline-flex items-center gap-1 text-red-600 hover:underline">
+                      <button type="button" onClick={() => void remove(s.id, name)} className="inline-flex items-center gap-1 text-red-600 hover:underline whitespace-nowrap">
                         <UserMinus className="size-4" aria-hidden="true" /> Remove
                       </button>
                     </div>
@@ -194,13 +194,13 @@ export default function OrgStaffPage() {
                     <div className="space-y-3">
                       <PermissionPicker value={draft} onChange={(v) => setEditing((e) => ({ ...e, [s.id]: v }))} idPrefix={s.id} />
                       <div className="flex gap-3 text-sm">
-                        <button type="button" onClick={() => void savePermissions(s.id)} className="rounded-full bg-[#1800ad] px-4 py-1.5 font-semibold text-white hover:bg-[#12008a]">
+                        <button type="button" onClick={() => void savePermissions(s.id)} className="rounded-full bg-blue-600 px-4 py-1.5 font-semibold text-white hover:bg-blue-700 whitespace-nowrap">
                           Save
                         </button>
                         <button
                           type="button"
                           onClick={() => setEditing((e) => withoutKey(e, s.id))}
-                          className="text-gray-600 hover:underline"
+                          className="text-gray-600 hover:underline whitespace-nowrap"
                         >
                           Cancel
                         </button>
@@ -235,10 +235,10 @@ export default function OrgStaffPage() {
                         </div>
                       )}
                       <div className="flex gap-3 text-sm">
-                        <button type="button" onClick={() => void saveHod(s.id)} className="rounded-full bg-[#1800ad] px-4 py-1.5 font-semibold text-white hover:bg-[#12008a]">
+                        <button type="button" onClick={() => void saveHod(s.id)} className="rounded-full bg-blue-600 px-4 py-1.5 font-semibold text-white hover:bg-blue-700 whitespace-nowrap">
                           Save
                         </button>
-                        <button type="button" onClick={() => setHodFor(null)} className="text-gray-600 hover:underline">
+                        <button type="button" onClick={() => setHodFor(null)} className="text-gray-600 hover:underline whitespace-nowrap">
                           Cancel
                         </button>
                       </div>
@@ -257,11 +257,12 @@ export default function OrgStaffPage() {
           <ul className="divide-y rounded-2xl border bg-white">
             {data.invites.map((i) => (
               <li key={i.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
-                <span className="flex items-center gap-2">
-                  <Mail className="size-4 text-gray-400" aria-hidden="true" /> {i.email}
-                  <span className="text-gray-500">· until {new Date(i.expiresAt).toLocaleDateString()}</span>
+                <span className="flex min-w-0 flex-wrap items-center gap-2">
+                  <Mail className="size-4 shrink-0 text-gray-400" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 basis-40 [overflow-wrap:anywhere] sm:flex-none sm:basis-auto">{i.email}</span>
+                  <span className="whitespace-nowrap text-gray-500">· until {new Date(i.expiresAt).toLocaleDateString()}</span>
                 </span>
-                <button type="button" onClick={() => void revoke(i.id)} className="text-red-600 hover:underline">
+                <button type="button" onClick={() => void revoke(i.id)} className="text-red-600 hover:underline whitespace-nowrap">
                   Revoke
                 </button>
               </li>

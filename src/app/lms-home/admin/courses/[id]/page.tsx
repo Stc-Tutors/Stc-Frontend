@@ -93,7 +93,7 @@ export default function AdminCourseDetailPage() {
         )}
         <button
           onClick={() => typeof course.tutor !== "string" && router.push(`/lms-home/profile/${tutor.id}`)}
-          className="text-gray-600 hover:text-blue-600 hover:underline text-sm"
+          className="min-w-0 text-left text-gray-600 hover:text-blue-600 hover:underline text-sm"
         >
           {typeof course.tutor === "string"
             ? course.tutor
@@ -138,8 +138,8 @@ export default function AdminCourseDetailPage() {
                 <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="newEnrollments" name="New enrollments" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="attendanceMarked" name="Attendance marked" fill="#22c55e" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="newEnrollments" name="New enrollments" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="attendanceMarked" name="Attendance marked" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -147,7 +147,7 @@ export default function AdminCourseDetailPage() {
 
         <div className="border rounded-lg p-4 flex flex-col items-center justify-center gap-2">
           <div className="relative w-28 h-28">
-            <Circle percent={completionRate} strokeWidth={8} trailWidth={8} strokeColor="#3b82f6" trailColor="#e5e7eb" />
+            <Circle percent={completionRate} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-1)" trailColor="var(--border)" />
             <div className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">
               {completionRate}%
             </div>

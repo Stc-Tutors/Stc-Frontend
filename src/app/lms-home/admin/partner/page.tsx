@@ -91,7 +91,7 @@ export default function PartnerPage() {
           <p className="text-sm text-gray-500 mt-1">{PARTNER_STATUS_LABEL[contract.effectiveStatus]}</p>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/lms-home/admin/partner/proposals" className="text-sm text-blue-600 underline">
+          <Link href="/lms-home/admin/partner/proposals" className="text-sm text-blue-600 underline whitespace-nowrap">
             My proposals
           </Link>
           <label className="text-sm text-gray-600 flex items-center gap-2">
@@ -165,7 +165,7 @@ export default function PartnerPage() {
                         <span className="text-gray-900 font-medium">{line.actual === null ? "no data yet" : `${line.actual} ${line.unit}`}</span>
                         <span className="text-gray-500">{line.target === null ? "no target" : `target ${line.target}`}</span>
                         {line.met !== null && (
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${line.met ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${line.met ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"} whitespace-nowrap shrink-0`}>
                             {line.met ? "Met" : "Not met"}
                           </span>
                         )}

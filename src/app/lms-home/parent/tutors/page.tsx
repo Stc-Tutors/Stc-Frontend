@@ -188,7 +188,7 @@ export default function ParentTutorsPage() {
                   <AvatarImage src={row.avatarUrl} alt={row.name} />
                   <AvatarFallback className="bg-blue-100 text-blue-700">{row.name[0]}</AvatarFallback>
                 </Avatar>
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-semibold text-gray-900">{row.name}</h2>
                 </div>
               </div>

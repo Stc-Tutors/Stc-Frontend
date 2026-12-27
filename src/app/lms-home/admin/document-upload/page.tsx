@@ -80,7 +80,7 @@ export default function AdminDocumentUploadPage() {
           aria-label="Filter"
           value={filter}
           onChange={(e) => setFilter(e.target.value as TutorApplicationStatus)}
-          className="border rounded-md px-3 py-2 text-sm"
+          className="max-w-full border rounded-md px-3 py-2 text-sm"
         >
           {Object.values(TutorApplicationStatus).map((s) => (
             <option key={s} value={s}>{s}</option>

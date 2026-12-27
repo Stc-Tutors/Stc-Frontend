@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Film, Loader2, Lock } from "lucide-react";
+import { ExternalLink, Film, Loader2, Lock, Play } from "lucide-react";
 import RecordingPlayerDialog from "@/components/live-class/RecordingPlayerDialog";
 import { GetMyOrgRecordingsAction } from "@/reads/organization";
 import type { OrgRecordingRow } from "@/types/organization";
@@ -41,7 +41,7 @@ export default function OrgRecordingsPage() {
             {isOrgOwner(user) && (
               <>
                 {" "}
-                <Link href="/lms-home/org/modules" className="font-medium text-[#0a7ac2] hover:underline">
+                <Link href="/lms-home/org/modules" className="font-medium text-blue-600 hover:underline">
                   Pricing &amp; share
                 </Link>
               </>
@@ -67,11 +67,11 @@ export default function OrgRecordingsPage() {
                 </p>
               </div>
               {r.kind === "IN_APP" ? (
-                <button type="button" onClick={() => setPlaying(r)} className="rounded-full bg-[#1800ad] px-4 py-1.5 font-semibold text-white hover:bg-[#12008a]">
-                  ▶ Watch
+                <button type="button" onClick={() => setPlaying(r)} className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 font-semibold text-white hover:bg-blue-700 whitespace-nowrap">
+                  <Play className="size-4" fill="currentColor" aria-hidden="true" /> Watch
                 </button>
               ) : (
-                <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#0a7ac2] hover:underline">
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline whitespace-nowrap">
                   Open recording <ExternalLink className="size-3.5" aria-hidden="true" />
                 </a>
               )}

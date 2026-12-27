@@ -138,7 +138,7 @@ export function ClassReportsAdmin() {
                   <td className="p-3">{courseTitle(l)}</td>
                   <td className="p-3">
                     {hasReport(l) ? (
-                      <button onClick={() => setOpen(l)} className="text-blue-600 hover:underline">
+                      <button onClick={() => setOpen(l)} className="text-blue-600 hover:underline whitespace-nowrap">
                         View report
                       </button>
                     ) : (
@@ -153,7 +153,7 @@ export function ClassReportsAdmin() {
       </div>
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-lg max-h-[90svh] overflow-y-auto">
           {open && (
             <>
               <DialogHeader>

@@ -71,7 +71,7 @@ export default function PromoPopup() {
   const external = promo.link && /^https?:\/\//.test(promo.link);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={close}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-950/50 p-4" onClick={close}>
       <div
         role="dialog"
         aria-modal="true"
@@ -92,7 +92,7 @@ export default function PromoPopup() {
           <img src={promo.imageUrl} alt="" className="h-44 w-full object-cover" />
         )}
         <div className="space-y-3 p-6">
-          <span className="inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700">Special offer</span>
+          <span className="inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700 whitespace-nowrap shrink-0">Special offer</span>
           <h2 className="text-xl font-bold text-gray-900">{promo.title}</h2>
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-gray-700">{promo.body}</p>
           <div className="flex flex-wrap gap-2 pt-1">
@@ -103,7 +103,7 @@ export default function PromoPopup() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
-                  className="rounded-lg bg-[#0a7ac2] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:opacity-90 whitespace-nowrap"
                 >
                   {promo.ctaLabel || "Learn more"}
                 </a>
@@ -111,12 +111,12 @@ export default function PromoPopup() {
                 <Link
                   href={promo.link}
                   onClick={close}
-                  className="rounded-lg bg-[#0a7ac2] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:opacity-90 whitespace-nowrap"
                 >
                   {promo.ctaLabel || "Learn more"}
                 </Link>
               ))}
-            <button type="button" onClick={close} className="rounded-lg border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+            <button type="button" onClick={close} className="rounded-lg border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap">
               Maybe later
             </button>
           </div>

@@ -25,5 +25,5 @@ export function useOrgBranding(): OrgBranding | null {
 // so a light brand colour (yellow, lime) never makes it unreadable.
 export function brandActiveStyle(branding: OrgBranding | null): CSSProperties | undefined {
   const c = branding?.primaryColor;
-  return c ? { backgroundColor: `${c}24`, boxShadow: `inset 4px 0 0 ${c}` } : undefined;
+  return c ? { backgroundColor: `${c}24`, borderLeftColor: c } : undefined;
 }

@@ -32,7 +32,7 @@ export default function OrgLearnersPage() {
           <Lock className="mt-0.5 size-4 shrink-0 text-gray-500" aria-hidden="true" />
           <p>
             Contact details are partly hidden. Add the <strong>Full student information</strong> module to see them in full.{" "}
-            <Link href="/lms-home/org/modules" className="font-medium text-[#0a7ac2] hover:underline">
+            <Link href="/lms-home/org/modules" className="font-medium text-blue-600 hover:underline whitespace-nowrap">
               Choose modules
             </Link>
           </p>
@@ -57,7 +57,7 @@ export default function OrgLearnersPage() {
                 <tr key={l.id} className="border-t">
                   <td className="px-4 py-3 font-medium">
                     {l.firstName} {l.lastName}
-                    {l.source === "STC" && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-xs font-normal text-sky-700">Referred by STC</span>}
+                    {l.source === "STC" && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-xs font-normal text-sky-700 whitespace-nowrap shrink-0">Referred by STC</span>}
                   </td>
                   <td className="px-4 py-3">{l.role === "PARENT" ? "Parent" : "Student"}</td>
                   <td className="px-4 py-3">{l.email ?? "-"}</td>

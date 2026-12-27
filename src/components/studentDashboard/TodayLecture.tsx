@@ -115,7 +115,7 @@ export default function TodayLectures() {
                   lessonId={lesson.id}
                   scheduledDate={lesson.scheduledDate}
                   durationMinutes={lesson.durationMinutes}
-                  className="text-xs font-medium text-white bg-green-600 hover:bg-green-700 rounded-md px-2 py-1"
+                  className="text-xs font-medium text-white bg-green-600 hover:bg-green-700 rounded-md px-2 py-1 whitespace-nowrap"
                   label="Join"
                 />
               )}

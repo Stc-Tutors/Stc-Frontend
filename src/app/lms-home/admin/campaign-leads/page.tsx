@@ -76,7 +76,7 @@ export default function AdminCampaignLeadsPage() {
                 <TableCell className="text-sm text-gray-600">{l.campaignSlug ?? "Unknown (older signup)"}</TableCell>
                 <TableCell className="text-sm text-gray-600">{new Date(l.signedUpAt).toLocaleString()}</TableCell>
                 <TableCell>
-                  <span className={`text-xs font-medium px-2 py-1 rounded-full ${l.startedPayment ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-700"}`}>
+                  <span className={`text-xs font-medium px-2 py-1 rounded-full ${l.startedPayment ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-700"} whitespace-nowrap shrink-0`}>
                     {l.startedPayment ? "Started payment" : "Signed up only"}
                   </span>
                 </TableCell>

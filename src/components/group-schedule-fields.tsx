@@ -30,7 +30,7 @@ export function GroupScheduleFields({ value, onChange }: { value: GroupScheduleF
             key={d}
             type="button"
             onClick={() => toggleDay(d)}
-            className={`px-2 py-1 rounded-md text-xs border ${value.days.includes(d) ? "bg-gray-900 text-white border-gray-900" : "border-gray-300 text-gray-600"}`}
+            className={`whitespace-nowrap px-2 py-1 rounded-md text-xs border ${value.days.includes(d) ? "bg-gray-900 text-white border-gray-900" : "border-gray-300 text-gray-600"}`}
           >
             {d}
           </button>

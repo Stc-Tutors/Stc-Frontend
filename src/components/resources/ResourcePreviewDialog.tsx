@@ -24,7 +24,7 @@ export default function ResourcePreviewDialog({ open, onOpenChange, title, url }
         <DialogHeader>
           <DialogTitle className="pr-6">{title}</DialogTitle>
         </DialogHeader>
-        <div className="h-[70vh] w-full overflow-hidden rounded-md border bg-gray-50 flex items-center justify-center">
+        <div className="h-[70svh] w-full overflow-hidden rounded-md border bg-gray-50 flex items-center justify-center">
           {kind === "image" && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={src} alt={title} className="max-h-full max-w-full object-contain" />

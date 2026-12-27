@@ -87,7 +87,7 @@ export default function PlansPanel() {
                     </span>
                   )}
                   {plan.resourceAccess && (
-                    <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700">Resource library included</span>
+                    <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 whitespace-nowrap shrink-0">Resource library included</span>
                   )}
                   {!!plan.referralBonusPercent && (
                     <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700">
@@ -95,7 +95,7 @@ export default function PlansPanel() {
                     </span>
                   )}
                   {plan.priorityAllocation && (
-                    <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700">Priority tutor allocation</span>
+                    <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 whitespace-nowrap shrink-0">Priority tutor allocation</span>
                   )}
                 </div>
               )}
@@ -112,7 +112,7 @@ export default function PlansPanel() {
                     ? activeSubscription.plan === plan.id
                     : activeSubscription?.plan?.id === plan.id)
                 }
-                className="bg-blue-600 text-white rounded-md px-4 py-2 text-sm hover:bg-blue-700 disabled:opacity-50"
+                className="bg-blue-600 text-white rounded-md px-4 py-2 text-sm hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
               >
                 {subscribingId === plan.id ? "Starting..." : "Subscribe"}
               </button>

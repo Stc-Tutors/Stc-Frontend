@@ -112,7 +112,7 @@ export default function ManualViewer({ sections, title = "User Manual", intro }:
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200"
+            className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 whitespace-nowrap"
           >
             <Printer className="h-4 w-4" aria-hidden /> Print or save as PDF
           </button>
@@ -170,7 +170,7 @@ export default function ManualViewer({ sections, title = "User Manual", intro }:
       </header>
 
       <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
-        <nav aria-label="Contents" className="mb-6 print:hidden lg:sticky lg:top-4 lg:mb-0 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto">
+        <nav aria-label="Contents" className="mb-6 print:hidden lg:sticky lg:top-4 lg:mb-0 lg:max-h-[calc(100svh-2rem)] lg:self-start lg:overflow-y-auto">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">On this page</p>
           <ul className="space-y-1 border-l border-gray-200 text-sm dark:border-gray-700">
             {toc

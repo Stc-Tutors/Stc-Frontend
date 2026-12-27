@@ -30,7 +30,7 @@ export default function VerifyForm({ initial = "" }: { initial?: string }) {
       />
       <button
         type="submit"
-        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-6 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan"
+        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-6 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan whitespace-nowrap"
       >
         <Search className="size-4" aria-hidden="true" /> Check
       </button>

@@ -125,7 +125,7 @@ function StudentsPageInner() {
                   {!student.taughtSubjects?.length && <span className="text-xs text-gray-500">No subject on record</span>}
                 </div>
                 <p className="text-xs text-gray-500">{student.serviceDetails?.ageLevel}</p>
-                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-600">
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 whitespace-nowrap shrink-0">
                   {student.enrollmentStatus}
                 </span>
               </div>
@@ -135,7 +135,7 @@ function StudentsPageInner() {
           {/* Pagination */}
           <div className="mt-6 flex items-center justify-center gap-2">
             <button
-              className="px-3 py-1.5 rounded border text-sm disabled:opacity-50"
+              className="px-3 py-1.5 rounded border text-sm disabled:opacity-50 whitespace-nowrap"
               onClick={() => goTo(page - 1)}
               disabled={page === 1}
             >
@@ -146,7 +146,7 @@ function StudentsPageInner() {
               <button
                 key={p}
                 onClick={() => goTo(p)}
-                className={`px-3 py-1.5 rounded border text-sm ${
+                className={`whitespace-nowrap px-3 py-1.5 rounded border text-sm ${
                   p === page
                     ? "bg-blue-600 text-white border-blue-600"
                     : "hover:bg-gray-50"
@@ -157,7 +157,7 @@ function StudentsPageInner() {
             ))}
 
             <button
-              className="px-3 py-1.5 rounded border text-sm disabled:opacity-50"
+              className="px-3 py-1.5 rounded border text-sm disabled:opacity-50 whitespace-nowrap"
               onClick={() => goTo(page + 1)}
               disabled={page === totalPages}
             >

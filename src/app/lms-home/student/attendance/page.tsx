@@ -128,8 +128,8 @@ export default function StudentAttendancePage() {
             );
 
       setProgress([
-        { title: "Lessons", strokeColor: "#3b82f6", percent: lessonsPct },
-        { title: "Attendance Record", strokeColor: "#f97316", percent: attendancePct },
+        { title: "Lessons", strokeColor: "var(--chart-1)", percent: lessonsPct },
+        { title: "Attendance Record", strokeColor: "var(--chart-4)", percent: attendancePct },
       ]);
 
       setIsLoading(false);
@@ -189,7 +189,7 @@ export default function StudentAttendancePage() {
               <p className="text-xs text-gray-500 mb-2">This Semester</p>
               <div className="relative w-20 h-20 flex items-center justify-center mb-2">
                 <svg className="w-full h-full transform -rotate-90">
-                  <circle cx="50%" cy="50%" r="36%" stroke="#e5e7eb" strokeWidth="6" fill="transparent" />
+                  <circle cx="50%" cy="50%" r="36%" stroke="var(--border)" strokeWidth="6" fill="transparent" />
                   <circle
                     cx="50%"
                     cy="50%"

@@ -32,7 +32,7 @@ export default function TutorReferencesBanner() {
           {state.days <= 0 ? "today" : `${state.days} day${state.days === 1 ? "" : "s"}`}
         </strong>{" "}
         or your dashboard will be locked.{" "}
-        <Link href="/lms-home/tutor/references" className="font-medium underline">
+        <Link href="/lms-home/tutor/references" className="font-medium underline whitespace-nowrap">
           Check your references
         </Link>
       </span>

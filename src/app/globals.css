@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./brand.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -13,38 +14,39 @@
   --color-primary: #1800ad; /* STC royal (2026-12 brand); white text 12.8:1. Was #0a7ac2. */
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
+  --foreground: #0f1035;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
+  --card-foreground: #0f1035;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
+  --popover-foreground: #0f1035;
   --primary: #1800ad;
   --primary-foreground: #ffffff;
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
+  --secondary: var(--color-gray-100);
+  --secondary-foreground: var(--color-gray-900);
+  --muted: var(--color-gray-100);
+  --muted-foreground: #5b6080;
+  --accent: var(--color-gray-100);
+  --accent-foreground: var(--color-gray-900);
+  --destructive: var(--color-red-600);
+  --border: var(--color-gray-200);
+  --input: var(--color-gray-200);
   --ring: #1800ad;
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --chart-1: #1800ad;
+  --chart-2: #0a7f60;
+  --chart-3: #0b7fa3;
+  --chart-4: #d98b06;
+  --chart-5: #cd1e4c;
+  --sidebar: var(--color-gray-50);
+  --sidebar-foreground: #0f1035;
   --sidebar-primary: #1800ad;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-accent: var(--color-gray-100);
+  --sidebar-accent-foreground: var(--color-gray-900);
+  --sidebar-border: var(--color-gray-200);
   --sidebar-ring: #1800ad;
 
-  --success: 142.1 76.2% 36.3%;
+  --success: var(--color-green-600);
+  --warning: var(--color-amber-600);
 }
 
 @theme inline {
@@ -67,6 +69,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -86,37 +90,40 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* Royal fills lift a little so they stand out from the dark surface (white text still 5.9:1). */
+  --color-blue-600: #4a50e8;
+  --color-blue-700: #3b40d6;
+  --background: #07071c;
+  --foreground: #f9faff;
+  --card: #13142b;
+  --card-foreground: #f9faff;
+  --popover: #13142b;
+  --popover-foreground: #f9faff;
+  --primary: #e3e4ed;
+  --primary-foreground: #13142b;
+  --secondary: #22233c;
+  --secondary-foreground: #f9faff;
+  --muted: #22233c;
+  --muted-foreground: #9c9fb7;
+  --accent: #22233c;
+  --accent-foreground: #f9faff;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --border: rgb(200 205 255 / 14%);
+  --input: rgb(200 205 255 / 20%);
+  --ring: #25d0ff;
+  --chart-1: #8b93ff;
+  --chart-2: #3ccb9f;
+  --chart-3: #25d0ff;
+  --chart-4: #fdb438;
+  --chart-5: #ff7d96;
+  --sidebar: #13142b;
+  --sidebar-foreground: #f9faff;
   --sidebar-primary: #25d0ff;
   --sidebar-primary-foreground: #0e0066;
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-accent: #22233c;
+  --sidebar-accent-foreground: #f9faff;
+  --sidebar-border: rgb(200 205 255 / 14%);
+  --sidebar-ring: #25d0ff;
 }
 
 @layer base {
@@ -135,16 +142,16 @@
 
 .swiper-button-prev {
   left: 45px !important;
-  color: #38b6ff !important;
+  color: var(--stc-cyan) !important;
 }
 
 .swiper-button-next {
   right: 45px !important;
-  color: #38b6ff !important;
+  color: var(--stc-cyan) !important;
 }
 
 .swiper-pagination-bullet-active {
-  background: #38b6ff !important;
+  background: var(--stc-cyan) !important;
 }
 
 @media (max-width: 768px) {
@@ -194,76 +201,95 @@
   [role="button"] {
     min-width: 44px;
   }
+  /* A fixed minimum lets a row squeeze a one-line button narrower than its own label, so labelled buttons keep their label's width. */
+  button.whitespace-nowrap:not([class*="size-"]) {
+    min-width: auto;
+  }
 }
 
 /* ---------- Readability: tiny text was hard to read for anyone with weaker eyesight ---------- */
 .text-xs { font-size: 0.8125rem; line-height: 1.25rem; }          /* 13px, was 12px */
 .text-\[10px\], .text-\[11px\] { font-size: 0.75rem !important; } /* nothing below 12px */
 /* Long names/emails/titles wrap inside their box instead of running under neighbouring text. */
-main, aside, header { overflow-wrap: break-word; }
+body { overflow-wrap: break-word; }
 main :is(h1, h2, h3, p, td, th, li, label, span, a) { min-width: 0; }
 
-/* ---------- Sidebar: separators between tabs + a clear marker for the hovered / current tab ---------- */
+/* ---------- Sidebar: separators between tabs + a clear marker for the hovered / current tab ----------
+   Every row's icon sits on the logo's left edge; the hover/current background sticks out past it on both sides instead of
+   pushing the label sideways. */
 aside nav a, aside > div.border-t a, aside > div.border-t button {
-  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  border-bottom: 1px solid rgb(15 16 53 / 0.07);
   border-left: 4px solid transparent;
   border-radius: 0.5rem;
 }
 aside nav a:hover, aside > div.border-t a:hover, aside > div.border-t button:hover {
-  border-left-color: #38b6ff;
-  background-color: rgb(56 182 255 / 0.10);
+  border-left-color: var(--stc-cyan);
+  background-color: rgb(37 208 255 / 0.12);
 }
-aside nav a:focus-visible, aside > div.border-t a:focus-visible, aside > div.border-t button:focus-visible {
-  outline: 2px solid #38b6ff; outline-offset: 1px;
-}
-aside nav a.bg-blue-100 { border-left-color: #0a1f44; font-weight: 600; } /* current page */
+aside nav a.bg-blue-100 { border-left-color: var(--stc-royal); font-weight: 600; } /* current page */
+
+/* Animated headlines (React Bits SplitText) mask each word: the tight line height cut the tails off g, p and y. */
+.split-parent, .split-parent [class*="-mask"] { padding-bottom: 0.16em; margin-bottom: -0.16em; }
 
 /* ---------- Night mode ----------
    Pages are styled with fixed Tailwind greys (bg-white, text-gray-700 ...), which the token-based .dark theme above cannot reach, so
    the common ones are remapped here. Anything not listed stays as designed. */
-.dark body { background: #0f1115; color: #e6e8ec; }
-.dark .bg-white { background-color: #171a21 !important; }
-.dark .bg-gray-50 { background-color: #12151b !important; }
-.dark .bg-gray-100 { background-color: #0f1115 !important; }
-.dark .bg-gray-200 { background-color: #232834 !important; }
-.dark .bg-blue-50, .dark .bg-blue-100 { background-color: #14263a !important; }
+.dark body { background: #0e0e24; color: #e6e7f0; }
+.dark .bg-white { background-color: #16172e !important; }
+.dark .bg-gray-50 { background-color: #111229 !important; }
+.dark .bg-gray-100 { background-color: #0e0e24 !important; }
+.dark .bg-gray-200 { background-color: #24263e !important; }
+.dark .bg-blue-50, .dark .bg-blue-100 { background-color: #1c1f55 !important; }
 .dark .bg-green-50, .dark .bg-green-100 { background-color: #12261b !important; }
 .dark .bg-red-50, .dark .bg-red-100 { background-color: #2b1618 !important; }
 .dark .bg-yellow-50, .dark .bg-yellow-100, .dark .bg-amber-50, .dark .bg-amber-100, .dark .bg-orange-50 { background-color: #2a2412 !important; }
-.dark .hover\:bg-gray-50:hover, .dark .hover\:bg-gray-100:hover { background-color: #232834 !important; }
-.dark .hover\:bg-blue-100:hover { background-color: #1b3550 !important; }
-.dark .text-black, .dark .text-gray-900, .dark .text-gray-800 { color: #f1f3f6 !important; }
-.dark .text-gray-700, .dark .text-gray-600 { color: #c9ced8 !important; }
-.dark .text-gray-500, .dark .text-gray-400 { color: #a3abb9 !important; }
-.dark .text-slate-900, .dark .text-slate-800 { color: #f1f3f6 !important; }
-.dark .text-slate-700, .dark .text-slate-600 { color: #c9ced8 !important; }
-.dark .text-slate-500, .dark .text-slate-400 { color: #a3abb9 !important; }
-.dark .bg-slate-50 { background-color: #12151b !important; }
-.dark .bg-slate-100 { background-color: #0f1115 !important; }
-.dark .border-slate-200, .dark .border-slate-300, .dark .hover\:border-slate-300:hover { border-color: #2c3340 !important; }
+.dark .hover\:bg-gray-50:hover, .dark .hover\:bg-gray-100:hover { background-color: #24263e !important; }
+.dark .hover\:bg-blue-100:hover { background-color: #272b6b !important; }
+.dark .text-black, .dark .text-gray-900, .dark .text-gray-800 { color: #f1f2fb !important; }
+.dark .text-gray-700, .dark .text-gray-600 { color: #cacce2 !important; }
+.dark .text-gray-500, .dark .text-gray-400 { color: #a6a9be !important; }
+.dark .text-slate-900, .dark .text-slate-800 { color: #f1f2fb !important; }
+.dark .text-slate-700, .dark .text-slate-600 { color: #cacce2 !important; }
+.dark .text-slate-500, .dark .text-slate-400 { color: #a6a9be !important; }
+.dark .bg-slate-50 { background-color: #111229 !important; }
+.dark .bg-slate-100 { background-color: #0e0e24 !important; }
+.dark .border-slate-200, .dark .border-slate-300, .dark .hover\:border-slate-300:hover { border-color: #2e304a !important; }
 /* Phone number field (react-phone-input-2 paints its own white box). */
-.dark .react-tel-input .form-control { background-color: #12151b !important; color: #e6e8ec !important; border-color: #2c3340 !important; }
-.dark .react-tel-input .flag-dropdown { background-color: #1d2230 !important; border-color: #2c3340 !important; }
-.dark .react-tel-input .selected-flag:hover, .dark .react-tel-input .selected-flag:focus, .dark .react-tel-input .flag-dropdown.open .selected-flag { background-color: #232834 !important; }
-.dark .react-tel-input .country-list { background-color: #171a21 !important; color: #e6e8ec; }
-.dark .react-tel-input .country-list .country:hover, .dark .react-tel-input .country-list .country.highlight { background-color: #232834 !important; }
-.dark .react-tel-input .country-list .dial-code { color: #a3abb9 !important; }
+.dark .react-tel-input .form-control { background-color: #111229 !important; color: #e6e7f0 !important; border-color: #2e304a !important; }
+.dark .react-tel-input .flag-dropdown { background-color: #1e2038 !important; border-color: #2e304a !important; }
+.dark .react-tel-input .selected-flag:hover, .dark .react-tel-input .selected-flag:focus, .dark .react-tel-input .flag-dropdown.open .selected-flag { background-color: #24263e !important; }
+.dark .react-tel-input .country-list { background-color: #16172e !important; color: #e6e7f0; }
+.dark .react-tel-input .country-list .country:hover, .dark .react-tel-input .country-list .country.highlight { background-color: #24263e !important; }
+.dark .react-tel-input .country-list .dial-code { color: #a6a9be !important; }
 .dark .border, .dark .border-b, .dark .border-t, .dark .border-r, .dark .border-l,
-.dark .border-gray-100, .dark .border-gray-200, .dark .border-gray-300 { border-color: #2c3340 !important; }
-.dark .divide-y > * + * { border-color: #2c3340 !important; }
-.dark input, .dark select, .dark textarea { background-color: #12151b; color: #e6e8ec; border-color: #2c3340; }
-.dark ::placeholder { color: #7d8697; }
+.dark .border-gray-100, .dark .border-gray-200, .dark .border-gray-300 { border-color: #2e304a !important; }
+.dark .divide-y > * + * { border-color: #2e304a !important; }
+.dark input, .dark select, .dark textarea { background-color: #111229; color: #e6e7f0; border-color: #2e304a; }
+.dark ::placeholder { color: #828498; }
 .dark aside nav a, .dark aside > div.border-t a, .dark aside > div.border-t button { border-bottom-color: rgb(255 255 255 / 0.07); }
-.dark aside nav a.bg-blue-100 { border-left-color: #38b6ff; }
+.dark aside nav a.bg-blue-100 { border-left-color: var(--stc-cyan); }
 .dark img[src$=".svg"]:not([data-keep-colour]) { filter: none; }
 /* Coloured tint cards (stat tiles, badges): deep tinted surface + light text instead of a pastel block. */
-.dark :is([class*="bg-pink-"],[class*="bg-rose-"],[class*="bg-purple-"],[class*="bg-violet-"],[class*="bg-indigo-"],[class*="bg-sky-"],[class*="bg-cyan-"],[class*="bg-teal-"],[class*="bg-emerald-"],[class*="bg-lime-"],[class*="bg-orange-"],[class*="bg-fuchsia-"]):is([class*="-50"],[class*="-100"],[class*="-200"]) { background-color: #1d2230 !important; }
-.dark :is([class*="text-pink-"],[class*="text-rose-"],[class*="text-purple-"],[class*="text-violet-"],[class*="text-indigo-"],[class*="text-blue-"],[class*="text-sky-"],[class*="text-cyan-"],[class*="text-teal-"],[class*="text-emerald-"],[class*="text-green-"],[class*="text-orange-"],[class*="text-amber-"],[class*="text-yellow-"],[class*="text-red-"]):is([class*="-600"],[class*="-700"],[class*="-800"],[class*="-900"]) { filter: brightness(1.55) saturate(0.9); }
+.dark :is([class*="bg-pink-"],[class*="bg-rose-"],[class*="bg-purple-"],[class*="bg-violet-"],[class*="bg-indigo-"],[class*="bg-sky-"],[class*="bg-cyan-"],[class*="bg-teal-"],[class*="bg-emerald-"],[class*="bg-lime-"],[class*="bg-orange-"],[class*="bg-fuchsia-"]):is([class*="-50"],[class*="-100"],[class*="-200"]) { background-color: #1e2038 !important; }
+.dark :is([class*="text-pink-"],[class*="text-rose-"],[class*="text-purple-"],[class*="text-violet-"],[class*="text-indigo-"],[class*="text-sky-"],[class*="text-cyan-"],[class*="text-teal-"],[class*="text-emerald-"],[class*="text-green-"],[class*="text-orange-"],[class*="text-amber-"],[class*="text-yellow-"],[class*="text-red-"]):is([class*="-600"],[class*="-700"],[class*="-800"],[class*="-900"]) { filter: brightness(1.55) saturate(0.9); }
+/* Royal text is unreadable on dark: the brand-coloured text classes go to a light tint of the same hue. */
+.dark :is(.text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900, .text-primary),
+.dark :is(.hover\:text-blue-600, .hover\:text-blue-700, .hover\:text-blue-800):hover { color: #abbeff !important; }
+/* Status text on the dark status tints: the light-mode 600-900 steps are too dim to read there. */
+.dark :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .text-yellow-600, .text-yellow-700, .text-yellow-800, .text-orange-600, .text-orange-700, .text-orange-800) { color: #f6c667 !important; }
+.dark :is(.text-green-600, .text-green-700, .text-green-800, .text-green-900) { color: #6fdcab !important; }
+.dark :is(.text-red-600, .text-red-700, .text-red-800, .text-red-900) { color: #ff9aa9 !important; }
+.dark .bg-amber-200 { background-color: #4a3d14 !important; }
+.dark .hover\:bg-green-200:hover { background-color: #1a3a28 !important; }
 /* The wordmark is dark navy - unreadable on the dark sidebar, so show it in white. */
 .dark aside > div:first-child img { filter: brightness(0) invert(1); }
 
 /* Phone safety net: media never overflows its container, and the page never scrolls sideways. */
-img, video, canvas { max-width: 100%; height: auto; }
+/* In the base layer so a class such as h-8 or h-full still decides an image's height - unlayered, "height: auto" beat every one of
+   them and logos rendered at full size. */
+@layer base {
+  img, video, canvas { max-width: 100%; height: auto; }
+}
 html, body { overflow-x: clip; }
 
 /* Tables keep whole words (a narrow cell used to break "PENDING" into "PENDIN/G" or stack a name letter by letter) and scroll sideways inside their wrapper instead. */
@@ -316,23 +342,22 @@ main table :is(td, th) span.rounded-full { white-space: nowrap; }
   --font-body: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
 }
 .stc-public {
-  font-family: var(--font-body);
+  /* Read the next/font variables here, where they are defined. Through --font-body (declared on :root, where they are not) the
+     whole site silently fell back to the system font. */
+  font-family: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
   color: var(--stc-ink);
   background: var(--stc-bg);
 }
 .stc-public :is(h1, h2, h3, h4) {
-  font-family: var(--font-display);
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
-/* Two-tone focus ring: a dark inner ring shows on light backgrounds, the cyan outer ring on dark ones (cyan alone was
-   about 1.8:1 against white, below the 3:1 a focus indicator needs). */
-.stc-public a:focus-visible,
-.stc-public button:focus-visible,
-.stc-public summary:focus-visible,
-.stc-public [tabindex]:not([tabindex="-1"]):focus-visible {
-  outline: 2px solid var(--stc-cyan);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--stc-deep);
+/* The page container: one left and right edge shared by the nav, every section and the footer. */
+@utility stc-container {
+  width: 100%;
+  max-width: 83rem; /* 80rem of content + the 1.5rem gutters */
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 .stc-skip-link {
   position: absolute;
@@ -348,3 +373,6 @@ main table :is(td, th) span.rounded-full { white-space: nowrap; }
 .stc-skip-link:focus {
   top: 1rem;
 }
+
+/* A table inside a card: its text lines up with the card title, and the row highlight sticks out past the text instead. */
+[data-slot="card-content"] > [data-slot="table-container"] { width: calc(100% + 1rem); margin-inline: -0.5rem; }

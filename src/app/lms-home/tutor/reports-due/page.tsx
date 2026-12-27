@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToastSuccess } from "@/components/ui/custom/toast";
 import { formatScheduleDateTime } from "@/lib/datetime";
@@ -58,7 +58,7 @@ export default function ReportsDuePage() {
               <div>
                 <p className="font-medium text-gray-900">
                   {lesson.course?.title ?? lesson.title}
-                  {lesson.overdue && <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">Overdue</span>}
+                  {lesson.overdue && <span className="ml-2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700"><AlertCircle className="size-3.5" aria-hidden="true" />Overdue</span>}
                 </p>
                 <p className="text-sm text-gray-600">{formatScheduleDateTime(lesson.scheduledDate)}</p>
               </div>

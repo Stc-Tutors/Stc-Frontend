@@ -74,10 +74,10 @@ export default function ScheduleProposalReview({ area }: { area: "parent" | "stu
         <p className="text-sm text-gray-500">This proposal has already been {proposal.status.toLowerCase()}.</p>
       ) : (
         <div className="flex gap-3">
-          <button onClick={handleConfirm} disabled={isSaving} className="bg-blue-600 text-white rounded-md px-4 py-2 text-sm hover:bg-blue-700 disabled:opacity-50">
+          <button onClick={handleConfirm} disabled={isSaving} className="bg-blue-600 text-white rounded-md px-4 py-2 text-sm hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap">
             {isSaving ? "Saving..." : "Accept"}
           </button>
-          <button onClick={handleReject} disabled={isSaving} className="border border-gray-300 rounded-md px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50">
+          <button onClick={handleReject} disabled={isSaving} className="border border-gray-300 rounded-md px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap">
             Decline
           </button>
         </div>

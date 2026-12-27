@@ -70,7 +70,7 @@ export default function VideoCoursesPage() {
                   <TableCell className="text-blue-600 hover:underline">{course.title}</TableCell>
                   <TableCell>{serviceNameBySlug[course.serviceType] ?? course.serviceType}</TableCell>
                   <TableCell>
-                    <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(course.status)}`}>
+                    <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(course.status)} whitespace-nowrap shrink-0`}>
                       {course.status}
                     </span>
                   </TableCell>

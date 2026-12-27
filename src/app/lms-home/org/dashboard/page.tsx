@@ -26,7 +26,7 @@ export default function OrgDashboardPage() {
           <h1 className="text-2xl font-bold text-gray-900">{org.name}</h1>
         </div>
         {org.status === "APPROVED" && Object.keys(org.liveContent ?? {}).length > 0 && (
-          <a href={`/o/${org.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0a7ac2] hover:underline">
+          <a href={`/o/${org.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:underline whitespace-nowrap">
             View your live page <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         )}
@@ -45,7 +45,7 @@ export default function OrgDashboardPage() {
             <div className="rounded-2xl border bg-white p-5">
               <p className="text-sm text-gray-500">Your STC account manager</p>
               <p className="mt-1 text-lg font-semibold text-gray-900">{data.accountManager.name}</p>
-              <Link href="/lms-home/org/messages" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#1800ad] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#12008a]">
+              <Link href="/lms-home/org/messages" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700 whitespace-nowrap">
                 <MessageSquare className="size-4" aria-hidden="true" /> Message
               </Link>
             </div>
@@ -68,14 +68,14 @@ export default function OrgDashboardPage() {
       )}
 
       <div className="grid gap-4 md:grid-cols-3">
-        {seesMoney && <div className="rounded-2xl bg-[#1c2574] p-6 text-white md:col-span-1">
+        {seesMoney && <div className="rounded-2xl bg-blue-600 p-6 text-white md:col-span-1">
           {data.pricing?.model === "FLAT_PLAN" && !org.agreement ? (
             <>
               <p className="text-sm text-white/75">Monthly plan · you keep</p>
               <p className="text-5xl font-bold tabular-nums">100%</p>
               <p className="mt-2 text-sm text-white/75">
                 of what your own families pay, less the payment fee. Families STC refers to you carry STC&apos;s {data.pricing.rates?.stcReferredPercent ?? 30}% share.{" "}
-                <Link href="/lms-home/org/modules" className="underline">
+                <Link href="/lms-home/org/modules" className="underline whitespace-nowrap">
                   Your plan and invoices
                 </Link>
               </p>
@@ -134,8 +134,8 @@ export default function OrgDashboardPage() {
         ]
           .filter((card) => canOpen(user, card.href.endsWith("/page-editor") ? "PAGE" : card.href.endsWith("/statement") ? "STATEMENTS" : "OWNER"))
           .map(({ href, icon: Icon, title, text }) => (
-          <Link key={href} href={href} className="group rounded-2xl border bg-white p-5 transition-shadow hover:shadow-md">
-            <Icon className="mb-3 size-6 text-[#1c2574]" aria-hidden="true" />
+          <Link key={href} href={href} className="group rounded-2xl border bg-white p-5 transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none hover:shadow-md">
+            <Icon className="mb-3 size-6 text-blue-600" aria-hidden="true" />
             <p className="font-semibold text-gray-900">{title}</p>
             <p className="mt-1 text-sm text-gray-600">{text}</p>
           </Link>

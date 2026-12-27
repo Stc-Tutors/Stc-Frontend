@@ -12,7 +12,7 @@ export default async function BlogPage() {
   const posts = res?.data ?? [];
 
   return (
-    <main className="max-w-5xl mx-auto px-6 py-16">
+    <main className="py-16 stc-container">
       <h1 className="text-3xl font-bold text-stc-ink mb-2">Blog</h1>
       <p className="text-stc-muted mb-10">News, tips, and stories from STC Tutors.</p>
 

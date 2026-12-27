@@ -109,7 +109,7 @@ export default function StudentGradingPanel({ studentId }: { studentId: string }
           )}
 
           {row.submission && row.submission.status !== "GRADED" && (
-            <div className="flex gap-2 items-center mt-2">
+            <div className="flex flex-wrap gap-2 items-center mt-2">
               <Input
                 type="number"
                 placeholder={`Score / ${row.assignment.maxScore}`}
@@ -119,6 +119,7 @@ export default function StudentGradingPanel({ studentId }: { studentId: string }
               />
               <Input
                 placeholder="Feedback (optional)"
+                className="flex-1 basis-48"
                 value={feedbacks[row.submission.id] ?? ""}
                 onChange={(e) => setFeedbacks((prev) => ({ ...prev, [row.submission!.id]: e.target.value }))}
               />

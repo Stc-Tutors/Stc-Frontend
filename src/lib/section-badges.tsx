@@ -68,7 +68,7 @@ export function useSectionBadges() {
 export function NavCount({ count }: { count: number }) {
   if (count <= 0) return null;
   return (
-    <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-red-500 text-white text-[11px] font-semibold flex items-center justify-center" aria-label={`${count} unread`}>
+    <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-red-500 text-white text-[11px] font-semibold flex items-center justify-center whitespace-nowrap shrink-0" aria-label={`${count} unread`}>
       {count > 99 ? "99+" : count}
     </span>
   );

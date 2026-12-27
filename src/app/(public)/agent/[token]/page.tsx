@@ -37,7 +37,7 @@ export default async function AgentStatsPage({ params }: { params: Promise<{ tok
       <main className="mx-auto max-w-xl flex-1 px-5 py-24">
         <h1 className="text-3xl font-bold">This link doesn&apos;t work</h1>
         <p className="mt-3 text-stc-muted">{err || "It may have been replaced with a new one."} Contact STC and ask for your agent link to be sent again.</p>
-        <Link href="/contact" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-stc-royal px-6 font-semibold text-white hover:bg-stc-royal-hover">
+        <Link href="/contact" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-stc-royal px-6 font-semibold text-white hover:bg-stc-royal-hover whitespace-nowrap">
           Contact STC
         </Link>
       </main>
@@ -47,7 +47,7 @@ export default async function AgentStatsPage({ params }: { params: Promise<{ tok
   return (
     <main className="flex-1">
       <section className="bg-stc-deep text-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-12 md:py-20">
+        <div className="stc-container grid gap-8 py-14 md:grid-cols-12 md:py-20">
           <div className="md:col-span-7">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-stc-cyan">STC Agent</p>
             <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Hi {stats.name.split(" ")[0]}.</h1>
@@ -101,9 +101,9 @@ export default async function AgentStatsPage({ params }: { params: Promise<{ tok
       </section>
 
       {stats.shareLinks.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 py-14">
+        <section className="stc-container py-14">
           <h2 className="text-2xl font-bold">Your links</h2>
-          <p className="mt-1 text-stc-muted">Share any of these. You can also add ?ref={stats.code} to the end of any STC page address.</p>
+          <p className="mt-1 text-stc-muted">Share any of these. You can also add <span className="font-mono">?ref={stats.code}</span> to the end of any STC page address.</p>
           <ul className="mt-6 divide-y divide-stc-border rounded-2xl border border-stc-border bg-stc-surface">
             {stats.shareLinks.map((l) => (
               <li key={l.url} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
@@ -118,7 +118,7 @@ export default async function AgentStatsPage({ params }: { params: Promise<{ tok
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl px-5 pb-20">
+      <section className="stc-container pb-20">
         <h2 className="text-2xl font-bold">People who used your code</h2>
         {stats.signups.length === 0 ? (
           <p className="mt-3 text-stc-muted">No one yet. When someone signs up with your code or link, they&apos;ll appear here.</p>

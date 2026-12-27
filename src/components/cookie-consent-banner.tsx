@@ -44,7 +44,7 @@ export default function CookieConsentBanner() {
           <p className="mt-1 text-sm leading-relaxed text-stc-muted">
             With your permission, this page uses Meta&apos;s cookies to measure how well our Facebook and Instagram adverts
             work. They stay off unless you accept. Cookies needed for the site to work are always on.{" "}
-            <Link href="/cookies" className="font-medium text-stc-accent underline underline-offset-2">
+            <Link href="/cookies" className="font-medium text-stc-accent underline underline-offset-2 whitespace-nowrap">
               Read our Cookie Policy
             </Link>
           </p>
@@ -54,14 +54,14 @@ export default function CookieConsentBanner() {
         <button
           type="button"
           onClick={() => choose("rejected")}
-          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-surface px-4 text-sm font-semibold text-stc-accent transition-colors hover:bg-stc-cyan-soft"
+          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-surface px-4 text-sm font-semibold text-stc-accent transition-colors hover:bg-stc-cyan-soft whitespace-nowrap"
         >
           Reject marketing cookies
         </button>
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-royal px-4 text-sm font-semibold text-white transition-colors hover:bg-stc-royal-hover"
+          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-royal px-4 text-sm font-semibold text-white transition-colors hover:bg-stc-royal-hover whitespace-nowrap"
         >
           Accept marketing cookies
         </button>

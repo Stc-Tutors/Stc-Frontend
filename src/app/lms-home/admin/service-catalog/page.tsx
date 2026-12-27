@@ -216,11 +216,11 @@ export default function ServiceCatalogPage() {
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="border border-gray-300 rounded-md px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50"
+            className="border border-gray-300 rounded-md px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap"
           >
             {isUploading ? "Uploading..." : "Upload JSON"}
           </button>
-          <button onClick={openCreate} className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800">
+          <button onClick={openCreate} className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 whitespace-nowrap">
             Add service
           </button>
         </div>
@@ -353,11 +353,11 @@ export default function ServiceCatalogPage() {
             <button
               onClick={handleSave}
               disabled={isSaving || !slugIsValid}
-              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50"
+              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50 whitespace-nowrap"
             >
               {isSaving ? "Saving..." : editingId ? "Save changes" : "Create service"}
             </button>
-            <button onClick={cancelForm} className="text-sm text-gray-500 hover:underline px-2">
+            <button onClick={cancelForm} className="text-sm text-gray-500 hover:underline px-2 whitespace-nowrap">
               Cancel
             </button>
           </div>
@@ -402,20 +402,20 @@ export default function ServiceCatalogPage() {
                       )}
                     </td>
                     <td className="p-3">
-                      <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(s.status)}`}>{s.status}</span>
+                      <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(s.status)} whitespace-nowrap shrink-0`}>{s.status}</span>
                     </td>
                     <td className="p-3 text-right whitespace-nowrap">
                       <Link
                         href={`/lms-home/admin/service-catalog/${s.id}`}
-                        className="text-xs text-blue-600 hover:underline mr-3 inline-flex items-center gap-1"
+                        className="text-xs text-blue-600 hover:underline mr-3 inline-flex items-center gap-1 whitespace-nowrap"
                       >
                         Manage
                         <ArrowRight className="size-3" />
                       </Link>
-                      <button onClick={() => openEdit(s)} className="text-xs text-gray-600 hover:underline mr-3">
+                      <button onClick={() => openEdit(s)} className="text-xs text-gray-600 hover:underline mr-3 whitespace-nowrap">
                         Edit
                       </button>
-                      <button onClick={() => handleDelete(s)} className="text-xs text-red-600 hover:underline">
+                      <button onClick={() => handleDelete(s)} className="text-xs text-red-600 hover:underline whitespace-nowrap">
                         Delete
                       </button>
                     </td>

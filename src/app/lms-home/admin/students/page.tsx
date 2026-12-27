@@ -116,7 +116,7 @@ function AdminStudentsPageInner() {
     <div className="bg-white shadow rounded-2xl p-6">
       <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
         <h1 className="text-2xl font-bold">Students</h1>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ExportCsvButton filenameBase="students" columns={EXPORT_COLUMNS} fetchRows={fetchExportRows} />
           {canCreateStudents && (
             <Button onClick={() => router.push("/lms-home/admin/students/new")}>
@@ -162,7 +162,7 @@ function AdminStudentsPageInner() {
                 onClick={() => router.push(`/lms-home/admin/students/child/${child.childId}`)}
               >
                 <TableCell className="text-xs text-gray-500">
-                  {studentLoginId(child.studentUser) || child.studentIdCode || "—"}
+                  <span className="font-mono">{studentLoginId(child.studentUser) || child.studentIdCode || "—"}</span>
                 </TableCell>
                 <TableCell className="flex items-center gap-2">
                   <Avatar className="h-8 w-8">
@@ -171,7 +171,7 @@ function AdminStudentsPageInner() {
                   </Avatar>
                   {child.fullName}
                   {child.suspended && (
-                    <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-red-100 text-red-700">Suspended</span>
+                    <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-red-100 text-red-700 whitespace-nowrap shrink-0">Suspended</span>
                   )}
                 </TableCell>
                 <TableCell>{child.grade || "—"}</TableCell>

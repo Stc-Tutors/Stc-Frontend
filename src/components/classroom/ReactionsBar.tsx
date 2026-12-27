@@ -98,7 +98,7 @@ export default function ReactionsBar() {
             type="button"
             onClick={() => sendReaction(emoji)}
             title={`Send ${emoji}`}
-            className="rounded-full px-1.5 py-1 text-sm hover:bg-gray-100"
+            className="rounded-full px-1.5 py-1 text-sm hover:bg-gray-100 whitespace-nowrap"
           >
             {emoji}
           </button>

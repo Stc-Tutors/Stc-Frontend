@@ -5,6 +5,7 @@ import SmoothMotion from "@/components/public/smooth-motion";
 import { STC_SITE_DESCRIPTION } from "@/lib/motto";
 import { GetPageSectionsAction } from "@/reads/content";
 import { HeadSeoContent, PageSectionKey } from "@/types/content";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 // Marketing-site type: Outfit for headings, Rubik for body (see the .stc-public rules in globals.css).
 const outfit = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-outfit", display: "swap" });
@@ -25,19 +26,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = { ...DEFAULT_HEAD_SEO, ...(match?.data ?? {}) } as HeadSeoContent;
 
   return {
-    title: { default: data.siteTitle, template: `%s | ${data.siteTitle}` },
+    // `absolute`, or the root layout's own template would turn it into "STC Tutors | STC Tutors".
+    title: { absolute: data.siteTitle, template: `%s | ${data.siteTitle}` },
     description: data.description,
-    openGraph: {
-      title: data.siteTitle,
-      description: data.description,
-      images: data.ogImageUrl ? [data.ogImageUrl] : undefined,
-    },
+    // No title/description in these two on purpose: each page's own are used in its link preview.
+    openGraph: { siteName: data.siteTitle, type: "website", images: [data.ogImageUrl || SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", images: [data.ogImageUrl || SHARE_IMAGE] },
   };
 }
 
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
     return (
-        <div className={`${outfit.variable} ${rubik.variable} stc-public flex min-h-screen flex-1 flex-col`}>
+        <div className={`${outfit.variable} ${rubik.variable} stc-public flex min-h-svh flex-1 flex-col`}>
             <a href="#main-content" className="stc-skip-link">
                 Skip to main content
             </a>

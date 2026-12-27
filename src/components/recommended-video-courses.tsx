@@ -68,7 +68,7 @@ export default function RecommendedVideoCourses({ subjectNodeIds }: { subjectNod
                 </p>
                 {canLearn ? (
                   isUnlocked ? (
-                    <Link href={watchHref} className="inline-block mt-1.5 text-xs font-medium text-blue-600 hover:underline">
+                    <Link href={watchHref} className="inline-block mt-1.5 text-xs font-medium text-blue-600 hover:underline whitespace-nowrap">
                       Watch
                     </Link>
                   ) : (

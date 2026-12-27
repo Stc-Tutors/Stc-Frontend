@@ -61,7 +61,7 @@ export default function HomeSlideshow() {
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
-          className="absolute bottom-3 right-3 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-stc-deep/85 px-4 text-sm font-semibold text-white"
+          className="absolute bottom-3 right-3 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-stc-deep/85 px-4 text-sm font-semibold text-white whitespace-nowrap"
         >
           {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
           {playing ? "Pause slideshow" : "Play slideshow"}
@@ -77,7 +77,7 @@ export default function HomeSlideshow() {
         autoplay={reducedMotion ? false : { delay: 5000, pauseOnMouseEnter: true, disableOnInteraction: true }}
         speed={reducedMotion ? 0 : 300}
         loop={slides.length > 1}
-        className="w-full h-[40vh] md:h-[55vh]"
+        className="w-full h-[40svh] md:h-[55svh]"
       >
         {slides.map((slide, i) => (
           <SwiperSlide key={slide.id}>

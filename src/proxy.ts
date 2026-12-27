@@ -181,5 +181,5 @@ export async function proxy(request: Request) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|image|video).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|image|video).*)"],
 };

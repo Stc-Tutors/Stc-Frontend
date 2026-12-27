@@ -146,10 +146,10 @@ export default function AdminChildProfilePage() {
           <AvatarImage src={child.photoUrl} alt={child.fullName} />
           <AvatarFallback>{child.fullName?.[0]}</AvatarFallback>
         </Avatar>
-        <div>
+        <div className="min-w-0">
           <h1 className="text-xl font-bold">{child.fullName}</h1>
           <p className="text-sm text-gray-500">
-            Student ID: {child.studentLoginId || child.studentIdCode || "—"} · {enrollments.length} enrollment
+            Student ID: <span className="font-mono">{child.studentLoginId || child.studentIdCode || "—"}</span> · {enrollments.length} enrollment
             {enrollments.length === 1 ? "" : "s"}
           </p>
         </div>
@@ -232,7 +232,7 @@ export default function AdminChildProfilePage() {
 
       {/* Edit dialog (simple inline panel rather than modal, per-section) */}
       {editSection && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setEditSection(null)}>
+        <div className="fixed inset-0 bg-gray-950/50 flex items-center justify-center z-50" onClick={() => setEditSection(null)}>
           <div className="bg-white rounded-lg p-6 w-full max-w-md space-y-3" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-semibold capitalize">{editSection} details</h3>
             {Object.keys(form).map((key) => (
@@ -317,7 +317,7 @@ function InfoCard({
       <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
         <h3 className="font-semibold text-gray-800">{title}</h3>
         {onEdit && (
-          <button onClick={onEdit} className="text-xs text-blue-600 hover:underline">
+          <button onClick={onEdit} className="text-xs text-blue-600 hover:underline whitespace-nowrap">
             Edit details
           </button>
         )}

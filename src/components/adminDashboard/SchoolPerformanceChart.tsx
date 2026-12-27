@@ -32,7 +32,7 @@ export default function SchoolPerformanceChart() {
             <XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} angle={-15} textAnchor="end" height={50} />
             <YAxis domain={[0, 100]} tickFormatter={(t) => `${t}%`} tick={{ fontSize: 12 }} />
             <Tooltip formatter={(v: number) => [`${v}%`, "Completion rate"]} />
-            <Bar dataKey="rate" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="rate" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       )}

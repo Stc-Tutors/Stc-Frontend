@@ -129,7 +129,7 @@ export default function NotificationBell({ viewAllHref }: { viewAllHref: string 
             <span className="text-sm font-semibold text-gray-900">Notifications</span>
             <button
               onClick={() => void markRead("all", () => orThrow(MarkAllNotificationsReadAction()))}
-              className="text-xs text-blue-600 hover:underline"
+              className="text-xs text-blue-600 hover:underline whitespace-nowrap"
             >
               Mark all read
             </button>
@@ -155,7 +155,7 @@ export default function NotificationBell({ viewAllHref }: { viewAllHref: string 
               setIsOpen(false);
               router.push(viewAllHref);
             }}
-            className="w-full text-center p-2 text-xs text-blue-600 hover:underline border-t border-gray-100"
+            className="w-full text-center p-2 text-xs text-blue-600 hover:underline border-t border-gray-100 whitespace-nowrap"
           >
             View all
           </button>

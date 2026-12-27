@@ -219,13 +219,13 @@ export default function TutorAssignmentsPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   {a.status === AssignmentStatus.PENDING_APPROVAL && (
-                    <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-800">
+                    <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-800 whitespace-nowrap shrink-0">
                       Awaiting admin approval
                     </span>
                   )}
                   {a.status === AssignmentStatus.REJECTED && (
                     <span
-                      className="text-xs px-2 py-0.5 rounded-full font-medium bg-red-100 text-red-700"
+                      className="text-xs px-2 py-0.5 rounded-full font-medium bg-red-100 text-red-700 whitespace-nowrap shrink-0"
                       title={a.rejectionReason}
                     >
                       Rejected

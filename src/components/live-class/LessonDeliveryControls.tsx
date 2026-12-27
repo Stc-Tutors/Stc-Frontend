@@ -147,7 +147,7 @@ export default function LessonDeliveryControls({
           <button
             type="button"
             onClick={openPanel}
-            className={`flex items-center gap-1 rounded-md border px-2 py-1 ${
+            className={`whitespace-nowrap flex items-center gap-1 rounded-md border px-2 py-1 ${
               recording ? "border-red-300 bg-red-50 text-red-700" : "text-gray-600 hover:bg-gray-50"
             }`}
           >
@@ -168,7 +168,7 @@ export default function LessonDeliveryControls({
             onClick={() => setWaitingRoom(!waitingRoom, false)}
             title={waitingRoom ? "Students wait until the tutor admits them" : "Students join straight in"}
             aria-pressed={waitingRoom}
-            className={`flex items-center gap-1 rounded-md border px-2 py-1 ${
+            className={`whitespace-nowrap flex items-center gap-1 rounded-md border px-2 py-1 ${
               waitingRoom ? "border-amber-300 bg-amber-50 text-amber-800" : "text-gray-600 hover:bg-gray-50"
             }`}
           >

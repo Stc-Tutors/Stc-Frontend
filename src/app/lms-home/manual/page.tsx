@@ -28,11 +28,11 @@ export default function ManualPage() {
   }, []);
 
   return (
-    <div className="min-h-dvh bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-svh bg-gray-50 dark:bg-gray-950">
       <div className="border-b bg-white px-4 py-3 dark:border-gray-800 dark:bg-gray-900 print:hidden sm:px-6">
         <Link
           href={user ? lmsDashboardPath(user.role) : "/lms-home"}
-          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-blue-700 dark:text-gray-300"
+          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-blue-700 dark:text-gray-300 whitespace-nowrap"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden /> Back to my dashboard
         </Link>

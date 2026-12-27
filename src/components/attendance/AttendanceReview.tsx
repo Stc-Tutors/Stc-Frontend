@@ -69,7 +69,7 @@ export default function AttendanceReview() {
         <button
           onClick={save}
           disabled={saving || chosen === 0}
-          className="px-4 py-2 rounded-md text-sm font-medium bg-blue-600 text-white disabled:opacity-40"
+          className="px-4 py-2 rounded-md text-sm font-medium bg-blue-600 text-white disabled:opacity-40 whitespace-nowrap"
         >
           {saving ? "Saving..." : `Save ${chosen} mark${chosen === 1 ? "" : "s"}`}
         </button>
@@ -94,7 +94,7 @@ export default function AttendanceReview() {
                   </p>
                 </div>
                 <button
-                  className="text-xs text-blue-600 hover:underline"
+                  className="text-xs text-blue-600 hover:underline whitespace-nowrap"
                   onClick={() =>
                     setPicked((p) => ({
                       ...p,
@@ -124,7 +124,7 @@ export default function AttendanceReview() {
                                 return next;
                               })
                             }
-                            className={`px-2 py-1 rounded text-xs border ${on ? "bg-blue-600 text-white border-blue-600" : "bg-white text-gray-700 border-gray-300"}`}
+                            className={`whitespace-nowrap px-2 py-1 rounded text-xs border ${on ? "bg-blue-600 text-white border-blue-600" : "bg-white text-gray-700 border-gray-300"}`}
                           >
                             {o.label}
                           </button>

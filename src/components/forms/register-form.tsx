@@ -156,7 +156,7 @@ export default function RegisterForm() {
                 <FormLabel>First Name</FormLabel>
                 <FormControl>
                   <Input {...field} type="text" placeholder="Enter your first name"
-                    className="focus:ring-2 focus:[#3b5bdb]" />
+                    className="focus:ring-2" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -324,7 +324,7 @@ export default function RegisterForm() {
           )}
         />
 
-        <Button disabled={form.formState.isSubmitting} type="submit" className="w-full bg-[#3b5bdb] hover:bg-blue-800 text-white transition-colors duration-300">
+        <Button disabled={form.formState.isSubmitting} type="submit" className="w-full bg-blue-600 hover:bg-blue-800 text-white transition-colors duration-300">
           {form.formState.isSubmitting && (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           )}
@@ -334,14 +334,14 @@ export default function RegisterForm() {
       <div className="text-center text-sm mt-4 space-y-1">
         <p>
           Already have an account?{" "}
-          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-stcblue hover:text-blue-800 transition-colors"
+          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-stcblue hover:text-blue-800 transition-colors whitespace-nowrap"
           >
             Log In
           </Link>
         </p>
         <p>
           Want to teach with us?{" "}
-          <Link href="/auth/apply-tutor" className="underline underline-offset-4 text-stcblue hover:text-blue-800 transition-colors">
+          <Link href="/auth/apply-tutor" className="underline underline-offset-4 text-stcblue hover:text-blue-800 transition-colors whitespace-nowrap">
             Apply as a tutor
           </Link>
         </p>

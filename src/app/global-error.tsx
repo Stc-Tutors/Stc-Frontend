@@ -13,22 +13,22 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f9fafb", color: "#111827" }}>
+      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f7f8ff", color: "#0f1035" }}>
         <main
           role="alert"
-          style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, textAlign: "center" }}
+          style={{ minHeight: "100svh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, textAlign: "center" }}
         >
           <div style={{ maxWidth: 420 }}>
             <h1 style={{ fontSize: 20, margin: "0 0 8px" }}>
               {stale ? "A new version is available" : "Something went wrong"}
             </h1>
-            <p style={{ fontSize: 14, color: "#4b5563", margin: "0 0 20px" }}>
+            <p style={{ fontSize: 14, color: "#4a4f6a", margin: "0 0 20px" }}>
               {stale ? "Reload the page to get the latest version." : "We hit an unexpected problem. You can try again."}
             </p>
             <button
               type="button"
               onClick={() => (stale ? window.location.reload() : reset())}
-              style={{ background: "#2563eb", color: "#fff", border: 0, borderRadius: 6, padding: "10px 18px", fontSize: 14, cursor: "pointer" }}
+              style={{ background: "#1800ad", color: "#fff", border: 0, borderRadius: 6, padding: "10px 18px", fontSize: 14, whiteSpace: "nowrap", cursor: "pointer" }}
             >
               {stale ? "Reload" : "Try again"}
             </button>

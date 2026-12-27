@@ -8,7 +8,7 @@ export default function StudentSubscriptionPage() {
   const router = useRouter();
 
   return (
-    <div className="min-h-screen bg-gray-50 px-6 py-4">
+    <div className="min-h-svh bg-gray-50 px-6 py-4">
       <button
         onClick={() => router.push("/lms-home/student/dashboard")}
         className="flex items-center text-gray-700 mb-4 hover:text-blue-500"

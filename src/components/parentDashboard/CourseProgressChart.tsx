@@ -64,7 +64,7 @@ export default function CourseProgressChart({ studentId }: CourseProgressChartPr
               <XAxis type="number" domain={[0, 100]} tickFormatter={(t) => `${t}%`} tick={{ fontSize: 12 }} />
               <YAxis type="category" dataKey="title" width={160} tick={{ fontSize: 12 }} />
               <Tooltip formatter={(value: number) => [`${value}%`, "Progress"]} />
-              <Bar dataKey="progress" fill="#7c3aed" radius={[0, 4, 4, 0]} />
+              <Bar dataKey="progress" fill="var(--chart-3)" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}

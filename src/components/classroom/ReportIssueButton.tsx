@@ -61,7 +61,7 @@ export default function ReportIssueButton({ lessonId, lessonTitle }: ReportIssue
         type="button"
         onClick={() => setOpen(true)}
         title="Report an issue with this class"
-        className="flex items-center gap-1.5 rounded-full border border-gray-300 bg-white/90 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+        className="flex items-center gap-1.5 rounded-full border border-gray-300 bg-white/90 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap"
       >
         <Flag className="h-3.5 w-3.5" />
         Report issue

@@ -80,7 +80,7 @@ function PriceError({ onRetry, pageName }: { onRetry: () => void; pageName: stri
     <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 space-y-1">
       <p>We couldn&apos;t load the price just now.</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <button type="button" onClick={onRetry} className="font-semibold underline">Try again</button>
+        <button type="button" onClick={onRetry} className="font-semibold underline whitespace-nowrap">Try again</button>
         <WhatsAppLink pageName={pageName} label="Ask us on WhatsApp" />
       </div>
     </div>

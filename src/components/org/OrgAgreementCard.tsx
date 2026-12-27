@@ -53,10 +53,10 @@ export default function OrgAgreementCard({ inForceId, modules, onChanged }: { in
           <div key={a.id} className={`space-y-3 rounded-2xl border p-5 ${waiting ? "border-amber-300 bg-amber-50" : "bg-white"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 font-semibold text-gray-900">
-                <FileSignature className="size-5 text-[#1c2574]" aria-hidden="true" />
+                <FileSignature className="size-5 text-blue-600" aria-hidden="true" />
                 {waiting ? "An agreement from STC is waiting for you" : inForce ? "Your agreement with STC" : `Agreement starting ${day(a.startsAt)}`}
               </h2>
-              <span className="text-sm text-gray-500">Ref. {a.reference}</span>
+              <span className="text-sm text-gray-500">Ref. <span className="font-mono">{a.reference}</span></span>
             </div>
             <dl className="grid gap-3 text-sm sm:grid-cols-3">
               <div>
@@ -79,7 +79,7 @@ export default function OrgAgreementCard({ inForceId, modules, onChanged }: { in
             </dl>
             {a.summary && <p className="whitespace-pre-line text-sm text-gray-700">{a.summary}</p>}
             {a.document && (
-              <a href={a.document.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-[#0a7ac2] hover:underline">
+              <a href={a.document.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline">
                 <FileText className="size-4" aria-hidden="true" /> Read the signed agreement (PDF)
               </a>
             )}
@@ -102,20 +102,20 @@ export default function OrgAgreementCard({ inForceId, modules, onChanged }: { in
                       className="w-full rounded-lg border bg-white p-2 text-sm"
                     />
                     <div className="flex flex-wrap gap-2">
-                      <button type="button" onClick={() => respond(a.id, false)} disabled={!!busy} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-300 bg-white px-5 font-medium hover:bg-gray-50 disabled:opacity-50">
+                      <button type="button" onClick={() => respond(a.id, false)} disabled={!!busy} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-300 bg-white px-5 font-medium hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap">
                         {busy === a.id && <Loader2 className="size-4 animate-spin" aria-hidden="true" />} Send and decline
                       </button>
-                      <button type="button" onClick={() => setDeclining(null)} className="min-h-11 px-3 text-sm text-gray-600 hover:underline">
+                      <button type="button" onClick={() => setDeclining(null)} className="min-h-11 px-3 text-sm text-gray-600 hover:underline whitespace-nowrap">
                         Back
                       </button>
                     </div>
                   </div>
                 ) : (
                   <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => respond(a.id, true)} disabled={!!busy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1c2574] px-5 font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50">
+                    <button type="button" onClick={() => respond(a.id, true)} disabled={!!busy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap">
                       {busy === a.id && <Loader2 className="size-4 animate-spin" aria-hidden="true" />} Accept the agreement
                     </button>
-                    <button type="button" onClick={() => setDeclining(a.id)} disabled={!!busy} className="min-h-11 rounded-full border border-gray-300 bg-white px-5 font-medium hover:bg-gray-50 disabled:opacity-50">
+                    <button type="button" onClick={() => setDeclining(a.id)} disabled={!!busy} className="min-h-11 rounded-full border border-gray-300 bg-white px-5 font-medium hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap">
                       Decline
                     </button>
                   </div>

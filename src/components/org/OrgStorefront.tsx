@@ -74,7 +74,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
     <OrgMotion still={preview} className={`${headingFontClass(c.headingFont)} ${orgBody.variable} bg-stc-bg text-stc-ink [font-family:var(--font-org-body)]`}>
       {/* Hero: asymmetric - big type on the left, image bleeding off the right edge */}
       <section className="relative overflow-hidden" style={{ backgroundColor: primary, color: onPrimary }}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-24">
+        <div className="stc-container grid items-center gap-10 py-16 md:grid-cols-12 md:py-24">
           <div className="md:col-span-7" data-reveal>
             {c.logoUrl ? (
               <div className="relative mb-8 h-12 w-40">
@@ -106,7 +106,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
 
       {/* About: offset heading column + body */}
       {(c.aboutHeading || c.aboutBody) && (
-        <section className="mx-auto grid max-w-6xl gap-8 px-5 py-20 md:grid-cols-12">
+        <section className="stc-container grid gap-8 py-20 md:grid-cols-12">
           <h2 className="text-3xl font-semibold leading-tight [font-family:var(--font-org-display)] md:col-span-4 md:text-4xl" style={{ color: primary }} data-reveal>
             {c.aboutHeading || `About ${name}`}
           </h2>
@@ -121,7 +121,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
       {/* Services: numbered editorial list */}
       {c.services && c.services.length > 0 && (
         <section className="border-y border-slate-200 bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-20">
+          <div className="stc-container py-20">
             <h2 className="mb-12 text-3xl font-semibold [font-family:var(--font-org-display)] md:text-4xl" data-reveal>
               What we teach
             </h2>
@@ -142,7 +142,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
 
       {/* Features: bento-style grid, first tile wider */}
       {c.features && c.features.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 py-20">
+        <section className="stc-container py-20">
           <h2 className="mb-10 text-3xl font-semibold [font-family:var(--font-org-display)] md:text-4xl" data-reveal>
             Why families choose us
           </h2>
@@ -150,7 +150,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
             {c.features.map((f, i) => (
               <div
                 key={i}
-                className={`${corners.card} border border-slate-200 bg-white p-6 transition-shadow duration-200 hover:shadow-lg ${i === 0 ? "lg:col-span-2 lg:row-span-2 lg:p-10" : ""}`}
+                className={`${corners.card} border border-slate-200 bg-white p-6 transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none duration-200 hover:shadow-lg ${i === 0 ? "lg:col-span-2 lg:row-span-2 lg:p-10" : ""}`}
               >
                 <Sparkles className={`${i === 0 ? "size-8" : "size-6"} mb-4`} style={{ color: highlight }} aria-hidden="true" />
                 <h3 className={`${i === 0 ? "text-2xl" : "text-lg"} font-semibold [font-family:var(--font-org-display)]`}>{f.title}</h3>
@@ -164,11 +164,11 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
       {/* Testimonials */}
       {c.testimonials && c.testimonials.length > 0 && (
         <section style={{ backgroundColor: primary, color: onPrimary }}>
-          <div className="mx-auto max-w-6xl px-5 py-20">
+          <div className="stc-container py-20">
             <div className="grid gap-6 md:grid-cols-2" data-reveal-stagger>
               {c.testimonials.map((t, i) => (
                 <figure key={i} className={`${corners.card} bg-white/10 p-8 ring-1 ring-white/15 ${i % 2 === 1 ? "md:translate-y-10" : ""}`}>
-                  <Quote className="mb-4 size-7 opacity-70" aria-hidden="true" />
+                  <Quote className="-ml-0.5 mb-4 size-7 opacity-70" aria-hidden="true" />
                   <blockquote className="text-lg leading-relaxed">{t.quote}</blockquote>
                   <figcaption className="mt-6 text-sm">
                     <span className="font-semibold">{t.name}</span>
@@ -183,7 +183,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
 
       {/* FAQ */}
       {c.faqs && c.faqs.length > 0 && (
-        <section className="mx-auto grid max-w-6xl gap-10 px-5 py-24 md:grid-cols-12">
+        <section className="stc-container grid gap-10 py-24 md:grid-cols-12">
           <h2 className="text-3xl font-semibold [font-family:var(--font-org-display)] md:col-span-4 md:text-4xl" data-reveal>
             Questions parents ask
           </h2>
@@ -205,7 +205,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
 
       {/* Closing CTA + contact */}
       <section className="border-t border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-12 md:items-end">
+        <div className="stc-container grid gap-10 py-20 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7" data-reveal>
             <h2 className="text-4xl font-bold leading-tight [font-family:var(--font-org-display)] md:text-5xl [text-wrap:balance]">
               Ready to start with {name}?

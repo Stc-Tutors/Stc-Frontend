@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import ForgotPasswordForm from "@/components/forms/forgot-password-form";
 import AuthCardLayout from "@/components/layout/auth-layout";
+
+export const metadata: Metadata = { title: "Forgot password" };
 
 export default async function ForgotPasswordPage() {
     return (

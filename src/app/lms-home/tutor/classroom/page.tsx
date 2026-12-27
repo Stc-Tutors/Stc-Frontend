@@ -72,7 +72,7 @@ export default function TutorClassroomPage() {
                       <p className="text-sm text-gray-500">{formatScheduleDateTime(lesson.scheduledDate)}</p>
                     </div>
                     <button
-                      className="text-blue-600 hover:underline text-sm"
+                      className="text-blue-600 hover:underline text-sm whitespace-nowrap"
                       onClick={() => router.push(`/lms-home/tutor/courses/${course.id}`)}
                     >
                       View Course

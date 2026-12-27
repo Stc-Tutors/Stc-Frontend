@@ -95,7 +95,7 @@ export default function IssueCertificates({ intro }: { intro?: string }) {
                       {r.certificate ? (
                         <span className="flex flex-wrap items-center gap-3">
                           <span className="font-mono text-xs text-emerald-700">{r.certificate.code}</span>
-                          <a href={`/api/certificates/${r.certificate.id}/pdf`} className="inline-flex items-center gap-1 text-[#0a7ac2] hover:underline">
+                          <a href={`/api/certificates/${r.certificate.id}/pdf`} className="inline-flex items-center gap-1 text-blue-600 hover:underline whitespace-nowrap">
                             <Download className="size-4" aria-hidden="true" /> PDF
                           </a>
                         </span>
@@ -116,7 +116,7 @@ export default function IssueCertificates({ intro }: { intro?: string }) {
                             type="button"
                             onClick={() => void issue(r)}
                             disabled={busy === r.courseEnrollmentId}
-                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#1800ad] px-4 py-1.5 font-semibold text-white transition-colors duration-150 hover:bg-[#12008a] disabled:opacity-60"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 font-semibold text-white transition-colors duration-150 hover:bg-blue-700 disabled:opacity-60 whitespace-nowrap"
                           >
                             {busy === r.courseEnrollmentId ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Award className="size-4" aria-hidden="true" />}
                             Issue

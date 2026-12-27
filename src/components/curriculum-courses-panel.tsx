@@ -95,7 +95,7 @@ export default function CurriculumCoursesPanel({
                   <div key={course.id} className="py-2 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <span className="text-sm text-gray-900">{course.title}</span>
-                      <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(course.status)}`}>
+                      <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(course.status)} whitespace-nowrap shrink-0`}>
                         {course.status}
                       </span>
                     </div>

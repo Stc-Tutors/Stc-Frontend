@@ -22,7 +22,7 @@ export default function ParentAssessmentPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white px-4 sm:px-6 py-4">
+    <div className="min-h-svh bg-white px-4 sm:px-6 py-4">
       <button
         onClick={() => router.push("/lms-home/parent/dashboard")}
         className="flex items-center text-1xl-gray-700 mb-4 cursor-pointer hover:text-blue-500"
@@ -83,7 +83,7 @@ export default function ParentAssessmentPage() {
                   </span>
                 </div>
                 <div className="md:text-right pt-1 md:pt-0">
-                  <button className="text-blue-600 hover:underline font-medium" onClick={() => router.push(`/lms-home/parent/assessment/${assignment.id}`)}>
+                  <button className="text-blue-600 hover:underline font-medium whitespace-nowrap" onClick={() => router.push(`/lms-home/parent/assessment/${assignment.id}`)}>
                     View
                   </button>
                 </div>

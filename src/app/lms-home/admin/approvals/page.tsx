@@ -85,7 +85,7 @@ export default function AdminApprovalsPage() {
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`rounded-md border px-3 py-1.5 text-sm ${
+            className={`whitespace-nowrap rounded-md border px-3 py-1.5 text-sm ${
               active === t.key ? "border-gray-900 bg-gray-900 text-white" : "border-gray-300 text-gray-600"
             }`}
           >
@@ -144,7 +144,7 @@ function TutorChangesTab() {
               <p className="mt-1 text-gray-700 dark:text-gray-300">Reason: {r.reason}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <button onClick={() => setApproving(r)} className="flex items-center gap-1 text-green-700 hover:underline">
+              <button onClick={() => setApproving(r)} className="flex items-center gap-1 text-green-700 hover:underline whitespace-nowrap">
                 <CheckCircle2 className="h-4 w-4" /> Approve
               </button>
               <input
@@ -153,7 +153,7 @@ function TutorChangesTab() {
                 onChange={(e) => setRejectDraft((p) => ({ ...p, [r.id]: e.target.value }))}
                 className="max-w-xs flex-1 rounded-md border border-gray-300 px-2 py-1 text-xs"
               />
-              <button onClick={() => reject(r.id)} className="flex items-center gap-1 text-red-700 hover:underline">
+              <button onClick={() => reject(r.id)} className="flex items-center gap-1 text-red-700 hover:underline whitespace-nowrap">
                 <XCircle className="h-4 w-4" /> Reject
               </button>
             </div>
@@ -355,7 +355,7 @@ function SessionsTab() {
             key={b.value}
             type="button"
             onClick={() => setBucket(b.value)}
-            className={`rounded-md border px-3 py-1.5 text-sm ${bucket === b.value ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-300 text-gray-600"}`}
+            className={`whitespace-nowrap rounded-md border px-3 py-1.5 text-sm ${bucket === b.value ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-300 text-gray-600"}`}
           >
             {b.label}
           </button>
@@ -393,10 +393,10 @@ function SessionsTab() {
                     <span className="text-xs text-gray-400">{r.reviewStatus ?? "-"}</span>
                     {bucket === "ongoing" && (
                       <>
-                        <button onClick={() => approve(r.id)} className="flex items-center gap-1 text-green-700 hover:underline">
+                        <button onClick={() => approve(r.id)} className="flex items-center gap-1 text-green-700 hover:underline whitespace-nowrap">
                           <CheckCircle2 className="h-4 w-4" /> Approve
                         </button>
-                        <button onClick={() => flag(r.id)} className="flex items-center gap-1 text-red-700 hover:underline">
+                        <button onClick={() => flag(r.id)} className="flex items-center gap-1 text-red-700 hover:underline whitespace-nowrap">
                           <Flag className="h-4 w-4" /> Flag
                         </button>
                       </>

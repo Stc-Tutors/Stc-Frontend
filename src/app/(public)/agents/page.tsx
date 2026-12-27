@@ -49,7 +49,7 @@ export default function AgentsPage() {
   return (
     <main className="flex-1">
       <section className="bg-stc-deep text-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 md:grid-cols-12 md:pt-24">
+        <div className="stc-container grid gap-12 pb-20 pt-16 md:grid-cols-12 md:pt-24">
           <div className="md:col-span-7" data-reveal>
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-stc-cyan">STC Agents</p>
             <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl md:text-6xl [text-wrap:balance]">Share STC with people you know. Earn when they start learning.</h1>
@@ -60,12 +60,12 @@ export default function AgentsPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#apply"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-cyan px-6 py-3 font-semibold text-stc-deep transition-colors duration-200 hover:bg-white"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-cyan px-6 py-3 font-semibold text-stc-deep transition-colors duration-200 hover:bg-white whitespace-nowrap"
               >
                 Apply to become an agent
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
               </a>
-              <a href="#how" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white">
+              <a href="#how" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white whitespace-nowrap">
                 How it works
               </a>
             </div>
@@ -100,7 +100,7 @@ export default function AgentsPage() {
         </div>
       </section>
 
-      <section id="how" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-20">
+      <section id="how" className="scroll-mt-20 stc-container py-20">
         <div className="grid gap-10 md:grid-cols-12">
           <h2 className="text-3xl font-bold md:col-span-4 sm:text-4xl" data-reveal>
             How it works
@@ -118,7 +118,7 @@ export default function AgentsPage() {
       </section>
 
       <section className="bg-stc-surface py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-12">
+        <div className="stc-container grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4" data-reveal>
             <h2 className="text-3xl font-bold sm:text-4xl">Questions</h2>
             <ul className="mt-8 space-y-4" data-reveal-stagger>
@@ -148,7 +148,7 @@ export default function AgentsPage() {
         </div>
       </section>
 
-      <section id="apply" className="scroll-mt-20 mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-12">
+      <section id="apply" className="scroll-mt-20 stc-container grid gap-10 py-20 md:grid-cols-12">
         <div className="md:col-span-4" data-reveal>
           <h2 className="text-3xl font-bold sm:text-4xl">Apply</h2>
           <p className="mt-3 text-stc-muted">We read every application. If it&apos;s a fit, you&apos;ll get your code and links by email, usually within a few working days.</p>

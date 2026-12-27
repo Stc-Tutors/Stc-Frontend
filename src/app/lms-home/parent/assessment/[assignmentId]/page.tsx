@@ -46,7 +46,7 @@ export default function ParentAssignmentDetailPage() {
   if (!assignment) return <div className="p-6">{message || "Assignment not found"}</div>;
 
   return (
-    <div className="min-h-screen bg-white px-6 py-4 max-w-2xl mx-auto">
+    <div className="min-h-svh bg-white px-6 py-4 max-w-2xl mx-auto">
       <button
         onClick={() => router.push("/lms-home/parent/assessment")}
         className="flex items-center text-gray-700 mb-4 hover:text-blue-500"

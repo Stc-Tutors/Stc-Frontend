@@ -203,7 +203,7 @@ export function ClassGroupManager({ serviceType, hideHeading }: { serviceType?: 
         ) : (
           <div />
         )}
-        <button onClick={openCreate} className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 shrink-0">
+        <button onClick={openCreate} className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 shrink-0 whitespace-nowrap">
           Add class group
         </button>
       </div>
@@ -306,11 +306,11 @@ export function ClassGroupManager({ serviceType, hideHeading }: { serviceType?: 
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50"
+              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50 whitespace-nowrap"
             >
               {isSaving ? "Saving..." : editingId ? "Save changes" : "Create class group"}
             </button>
-            <button onClick={cancelForm} className="text-sm text-gray-500 hover:underline px-2">
+            <button onClick={cancelForm} className="text-sm text-gray-500 hover:underline px-2 whitespace-nowrap">
               Cancel
             </button>
           </div>
@@ -351,16 +351,16 @@ export function ClassGroupManager({ serviceType, hideHeading }: { serviceType?: 
                   <td className="p-3">{g.startDate ? formatDate(g.startDate) : "—"}</td>
                   <td className="p-3">{describeGroupSchedule(g.schedule) ?? "—"}</td>
                   <td className="p-3">
-                    <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(g.status)}`}>{CLASS_GROUP_STATUS_LABELS[g.status]}</span>
+                    <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(g.status)} whitespace-nowrap shrink-0`}>{CLASS_GROUP_STATUS_LABELS[g.status]}</span>
                   </td>
                   <td className="p-3 text-right whitespace-nowrap">
-                    <button onClick={() => setViewingMembers(g)} className="text-xs text-blue-600 hover:underline mr-3">
+                    <button onClick={() => setViewingMembers(g)} className="text-xs text-blue-600 hover:underline mr-3 whitespace-nowrap">
                       View members
                     </button>
-                    <button onClick={() => openEdit(g)} className="text-xs text-blue-600 hover:underline mr-3">
+                    <button onClick={() => openEdit(g)} className="text-xs text-blue-600 hover:underline mr-3 whitespace-nowrap">
                       Edit
                     </button>
-                    <button onClick={() => handleDelete(g)} className="text-xs text-red-600 hover:underline">
+                    <button onClick={() => handleDelete(g)} className="text-xs text-red-600 hover:underline whitespace-nowrap">
                       Delete
                     </button>
                   </td>

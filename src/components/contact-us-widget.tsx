@@ -96,7 +96,7 @@ export default function ContactUsWidget() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg hover:bg-blue-700"
+        className="flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-on-royal hover:bg-blue-700 whitespace-nowrap"
       >
         <LifeBuoy className="h-4 w-4" /> Need help?
       </button>

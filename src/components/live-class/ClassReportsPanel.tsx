@@ -55,7 +55,7 @@ function TagChips({ selected, onToggle }: { selected: string[]; onToggle?: (tag:
             disabled={!onToggle}
             aria-pressed={on}
             onClick={() => onToggle?.(tag)}
-            className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
+            className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-xs transition-colors ${
               on
                 ? positive
                   ? "border-emerald-300 bg-emerald-50 text-emerald-700"
@@ -159,7 +159,7 @@ export default function ClassReportsPanel() {
               role="tab"
               aria-selected={childFilter === id}
               onClick={() => setChildFilter(id)}
-              className={`rounded-full border px-3 py-1 text-sm ${
+              className={`whitespace-nowrap rounded-full border px-3 py-1 text-sm ${
                 childFilter === id ? "border-blue-500 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-600 hover:bg-gray-50"
               }`}
             >
@@ -177,7 +177,7 @@ export default function ClassReportsPanel() {
       ) : (
         rows.map((report) => (
           <Card key={`${report.lessonId}:${report.studentId}`}>
-            <CardContent className="space-y-3 pt-5">
+            <CardContent className="space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="font-semibold">{report.courseTitle}</p>

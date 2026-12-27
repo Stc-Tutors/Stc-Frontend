@@ -74,7 +74,7 @@ export default function ReferenceFormPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <div className="min-h-svh flex items-center justify-center bg-gray-50 p-4">
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>STC Tutors - Reference Check</CardTitle>

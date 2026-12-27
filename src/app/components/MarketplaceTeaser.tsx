@@ -12,8 +12,8 @@ export default async function MarketplaceTeaser() {
   const picks = data.courses.slice(0, 3);
 
   return (
-    <section aria-labelledby="marketplace-teaser-heading" className="bg-stc-bg px-6 py-20 md:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-12 md:items-end">
+    <section aria-labelledby="marketplace-teaser-heading" className="bg-stc-bg px-6 py-20 lg:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-12 md:items-end">
         <div className="md:col-span-5" data-reveal>
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-stc-accent-text">Marketplace</p>
           <h2 id="marketplace-teaser-heading" className="font-display text-3xl font-bold leading-tight tracking-tight text-stc-ink sm:text-4xl md:text-5xl [text-wrap:balance]">
@@ -25,7 +25,7 @@ export default async function MarketplaceTeaser() {
           </p>
           <Link
             href={MARKETPLACE_LINK.href}
-            className="group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan"
+            className="group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan whitespace-nowrap"
           >
             Browse the Marketplace
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />

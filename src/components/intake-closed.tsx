@@ -37,11 +37,11 @@ export function IntakeClosedDialog({
           <DialogDescription className="pt-2 text-base text-gray-700">{message}</DialogDescription>
         </DialogHeader>
         {onClose ? (
-          <button onClick={onClose} className="w-full bg-[#0a7ac2] text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition">
+          <button onClick={onClose} className="w-full bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition whitespace-nowrap">
             OK
           </button>
         ) : (
-          <Link href={backHref} className="block w-full bg-[#0a7ac2] text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition text-center">
+          <Link href={backHref} className="block w-full bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 transition text-center whitespace-nowrap">
             Back to home
           </Link>
         )}

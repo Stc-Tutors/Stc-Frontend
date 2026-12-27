@@ -32,7 +32,7 @@ function Card({ icon, title, url, version, note }: { icon: React.ReactNode; titl
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-stc-royal px-4 py-3 font-medium text-white hover:bg-stc-royal-hover"
+          className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-stc-royal px-4 py-3 font-medium text-white hover:bg-stc-royal-hover whitespace-nowrap"
         >
           <Download className="h-5 w-5" aria-hidden="true" /> Download
         </a>

@@ -92,7 +92,7 @@ export default function AnalyticsChart() {
         <div className="relative inline-block text-left">
           <button
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className="flex items-center gap-1 border px-3 py-1.5 text-sm rounded-md hover:bg-gray-100"
+            className="flex items-center gap-1 border px-3 py-1.5 text-sm rounded-md hover:bg-gray-100 whitespace-nowrap"
           >
             {MONTHS[selectedMonth]}
             <ChevronDown className="w-4 h-4" />
@@ -126,8 +126,8 @@ export default function AnalyticsChart() {
             <YAxis allowDecimals={false} />
             <Tooltip />
             <Legend />
-            <Bar dataKey="scheduled" name="Scheduled lessons" fill="#f97316" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="completed" name="Completed lessons" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="scheduled" name="Scheduled lessons" fill="var(--chart-4)" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="completed" name="Completed lessons" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       )}

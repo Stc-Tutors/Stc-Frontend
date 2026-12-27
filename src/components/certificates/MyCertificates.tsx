@@ -41,7 +41,7 @@ export default function MyCertificates() {
           {rows.map((c) => (
             <li key={c.id} className="flex flex-col justify-between rounded-2xl border bg-white p-5">
               <div>
-                <Award className="mb-3 size-7 text-[#1800ad]" aria-hidden="true" />
+                <Award className="mb-3 size-7 text-blue-600" aria-hidden="true" />
                 <p className="font-semibold text-gray-900">{c.title}</p>
                 {c.serviceName && c.serviceName !== c.title && <p className="text-sm text-gray-500">{c.serviceName}</p>}
                 <p className="mt-2 text-sm text-gray-700">
@@ -53,11 +53,11 @@ export default function MyCertificates() {
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={`/api/certificates/${c.id}/pdf`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#1800ad] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#12008a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap"
                 >
                   <Download className="size-4" aria-hidden="true" /> Download PDF
                 </a>
-                <Link href={`/verify/${c.code}`} target="_blank" className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-[#0a7ac2] hover:underline">
+                <Link href={`/verify/${c.code}`} target="_blank" className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-blue-600 hover:underline whitespace-nowrap">
                   Verification page <ExternalLink className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>

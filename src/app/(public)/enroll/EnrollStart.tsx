@@ -241,7 +241,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
             Because you&apos;re under 18, we&apos;ve emailed {consentPendingFor} to confirm your account. Once they have, sign in to
             finish enrolling.
           </p>
-          <Link href={ROUTES.AUTH.LOGIN} className="inline-block underline underline-offset-4 text-sm text-stc-accent">
+          <Link href={ROUTES.AUTH.LOGIN} className="inline-block underline underline-offset-4 text-sm text-stc-accent whitespace-nowrap">
             Go to sign in
           </Link>
         </CardContent>
@@ -257,7 +257,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
           Already have one?{" "}
           <Link
             href={service ? `${ROUTES.AUTH.LOGIN}?service=${encodeURIComponent(service)}` : ROUTES.AUTH.LOGIN}
-            className="underline underline-offset-4 text-stc-accent"
+            className="underline underline-offset-4 text-stc-accent whitespace-nowrap"
           >
             Sign in
           </Link>
@@ -462,11 +462,11 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                         Terms &amp; Conditions
                       </Link>
                       ,{" "}
-                      <Link href="/refunds" target="_blank" className="underline underline-offset-4 text-stc-accent">
+                      <Link href="/refunds" target="_blank" className="underline underline-offset-4 text-stc-accent whitespace-nowrap">
                         Refund Policy
                       </Link>{" "}
                       and{" "}
-                      <Link href="/privacy" target="_blank" className="underline underline-offset-4 text-stc-accent">
+                      <Link href="/privacy" target="_blank" className="underline underline-offset-4 text-stc-accent whitespace-nowrap">
                         Privacy Policy
                       </Link>
                     </span>
@@ -488,7 +488,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
               </p>
             )}
 
-            <Button type="submit" disabled={form.formState.isSubmitting} className="w-full sm:w-auto bg-stc-royal hover:bg-[#08629c] text-white">
+            <Button type="submit" disabled={form.formState.isSubmitting} className="w-full sm:w-auto bg-stc-royal hover:bg-blue-700 text-white">
               {form.formState.isSubmitting ? <Loader2 className="mr-2 size-4 animate-spin" aria-hidden /> : null}
               Continue
               <ChevronRight className="ml-1 size-4" aria-hidden />
@@ -546,14 +546,14 @@ function TermsCatchUp({ onAccepted }: { onAccepted: () => void }) {
                   Terms &amp; Conditions
                 </Link>{" "}
                 and{" "}
-                <Link href="/refunds" target="_blank" className="underline underline-offset-4 text-stc-accent">
+                <Link href="/refunds" target="_blank" className="underline underline-offset-4 text-stc-accent whitespace-nowrap">
                   Refund Policy
                 </Link>
               </span>
             </label>
             <Button
               disabled={!agreed || saving}
-              className="bg-stc-royal hover:bg-[#08629c] text-white"
+              className="bg-stc-royal hover:bg-blue-700 text-white"
               onClick={async () => {
                 setSaving(true);
                 const terms = await agreeToTerms();

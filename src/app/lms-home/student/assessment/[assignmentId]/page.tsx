@@ -82,7 +82,7 @@ export default function AssignmentDetailPage() {
   if (!assignment) return <div className="p-6">{message || "Assignment not found"}</div>;
 
   return (
-    <div className="min-h-screen bg-white px-4 sm:px-6 py-4 max-w-2xl mx-auto">
+    <div className="min-h-svh bg-white px-4 sm:px-6 py-4 max-w-2xl mx-auto">
       <button
         onClick={() => router.push("/lms-home/student/assessment")}
         className="flex items-center text-gray-700 mb-4 hover:text-blue-500"
@@ -113,7 +113,7 @@ export default function AssignmentDetailPage() {
           {assignment.attachmentUrl && (
             <button
               onClick={() => setPreview({ title: assignment.title, url: assignment.attachmentUrl! })}
-              className="flex items-center gap-2 text-sm text-blue-600 hover:underline"
+              className="flex items-center gap-2 text-sm text-blue-600 hover:underline whitespace-nowrap"
             >
               <Paperclip className="w-4 h-4" /> View linked document
             </button>

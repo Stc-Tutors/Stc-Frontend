@@ -303,7 +303,7 @@ export default function ReferAndEarn() {
                 )}
 
                 <p className="text-lg font-bold">{formatMoney(balance?.pendingBalance ?? 0)}</p>
-                <p className="text-sm font-light">Available to withdraw</p>
+                <p className="text-sm font-normal">Available to withdraw</p>
 
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
@@ -418,7 +418,7 @@ export default function ReferAndEarn() {
 
 function StatCard({ title, value, icon: Icon, color, note }: { title: string; value: React.ReactNode; icon: React.ElementType; color?: string; note?: React.ReactNode }) {
   return (
-    <Card className="flex items-center p-4 gap-4">
+    <Card className="flex-row items-center p-4 gap-4">
       <div className={`p-3 rounded-lg ${color}`}>
         <Icon className="w-6 h-6" />
       </div>

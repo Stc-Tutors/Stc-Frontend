@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { formatDate, formatDateTime } from "@/lib/datetime";
 import { GetAllAssignmentsForAdminAction, GetAssignmentProgressForAdminAction } from "@/reads/assignment";
@@ -68,7 +69,7 @@ export function AssignmentTracker() {
           }}
         >
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, course or tutor..." className="w-64 rounded-md border border-gray-300 px-3 py-2 text-sm" />
-          <button type="submit" className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50">
+          <button type="submit" className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50 whitespace-nowrap">
             Search
           </button>
         </form>
@@ -123,6 +124,7 @@ export function AssignmentTracker() {
                       {formatDate(a.dueDate)}
                       {overdue && (
                         <Badge variant="destructive" className="ml-2">
+                          <AlertCircle aria-hidden="true" />
                           Overdue
                         </Badge>
                       )}
@@ -159,7 +161,7 @@ export function AssignmentTracker() {
       </div>
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-2xl max-h-[90svh] overflow-y-auto">
           {open && (
             <>
               <DialogHeader>

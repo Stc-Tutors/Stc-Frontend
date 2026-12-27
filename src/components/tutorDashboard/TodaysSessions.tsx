@@ -232,7 +232,7 @@ export default function TodaysSessions() {
                                     <button
                                       key={status}
                                       onClick={() => handleMarkAttendance(row, student.id, status)}
-                                      className="text-xs px-2 py-1 rounded border hover:bg-gray-50"
+                                      className="text-xs px-2 py-1 rounded border hover:bg-gray-50 whitespace-nowrap"
                                     >
                                       {status}
                                     </button>

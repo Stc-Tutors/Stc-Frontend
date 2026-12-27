@@ -195,7 +195,7 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+      <DialogContent className="max-w-lg max-h-[85svh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Apply for {opening.title}</DialogTitle>
         </DialogHeader>
@@ -275,7 +275,7 @@ export default function CareerApplicationForm({ opening, onClose }: { opening: J
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition disabled:opacity-60"
+              className="w-full bg-stc-royal text-white px-6 py-3 rounded-md hover:bg-stc-royal-hover transition disabled:opacity-60 whitespace-nowrap"
             >
               {isSubmitting ? "Submitting..." : "Submit application"}
             </button>

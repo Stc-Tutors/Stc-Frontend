@@ -75,7 +75,7 @@ export default function AttendanceTrendChart({ studentId }: AttendanceTrendChart
               <XAxis dataKey="week" tick={{ fontSize: 12 }} label={{ value: "Week", position: "insideBottom", offset: -5, fontSize: 12 }} />
               <YAxis domain={[0, 100]} tickFormatter={(t) => `${t}%`} tick={{ fontSize: 12 }} />
               <Tooltip formatter={(value: number) => [`${value}%`, "Attendance rate"]} />
-              <Line type="monotone" dataKey="rate" stroke="#059669" strokeWidth={2} dot={{ r: 3 }} />
+              <Line type="monotone" dataKey="rate" stroke="var(--chart-2)" strokeWidth={2} dot={{ r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         )}

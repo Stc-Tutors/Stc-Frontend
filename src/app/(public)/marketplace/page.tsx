@@ -28,7 +28,7 @@ export default async function MarketplacePage() {
   return (
     <>
       <main className="bg-stc-bg">
-        <section aria-labelledby="marketplace-heading" className="mx-auto grid max-w-6xl gap-10 px-6 pb-14 pt-16 md:grid-cols-12 md:px-8 md:pt-24">
+        <section aria-labelledby="marketplace-heading" className="stc-container grid gap-10 pb-14 pt-16 md:grid-cols-12 md:pt-24">
           <div className="md:col-span-8" data-reveal>
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-stc-accent-text">Marketplace</p>
             <h1 id="marketplace-heading" className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-stc-ink sm:text-5xl md:text-7xl [text-wrap:balance]">

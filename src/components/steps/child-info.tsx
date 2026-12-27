@@ -459,7 +459,7 @@ export default function ChildInfoStep({ onNext, errors, forcedUserType }: StepPr
             </dl>
             <p>
               Something changed?{" "}
-              <a href="/lms-home/student/profile" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">
+              <a href="/lms-home/student/profile" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline whitespace-nowrap">
                 Update your profile
               </a>{" "}
               (opens in a new tab, so your enrollment here isn&apos;t lost), then reload this page.

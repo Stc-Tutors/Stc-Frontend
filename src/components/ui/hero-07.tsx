@@ -8,7 +8,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, MotionConfig, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -44,18 +44,18 @@ const mediaItem: Variants = {
 };
 
 export function Hero07({ tagline, title, description, landscapeImage, landscapeAlt = "", primaryCTA, secondaryCTA, aside }: Readonly<Hero07Props>) {
-  const reduce = useReducedMotion();
-  const animate = !reduce;
-
   return (
+    // "user": visitors who ask for less motion get a plain fade. (Skipping the animation for them left the picture, text and
+    // buttons stuck at the invisible first frame the server had already sent.)
+    <MotionConfig reducedMotion="user">
     <section className="relative isolate w-full overflow-hidden bg-stc-bg" data-no-reveal>
       <motion.div
         className="relative w-full overflow-hidden"
         variants={mediaItem}
-        initial={animate ? "hidden" : false}
-        animate={animate ? "visible" : undefined}
+        initial="hidden"
+        animate="visible"
       >
-        <div className="relative h-[34vh] overflow-hidden bg-stc-cyan-soft mask-b-from-75% mask-b-to-100% sm:h-[42vh] lg:h-[50vh]">
+        <div className="relative h-[34svh] overflow-hidden bg-stc-cyan-soft mask-fade-b sm:h-[42svh] lg:h-[50svh]">
           {/* Empty src = saved Site Content still loading: keep the box, no picture yet (no default-then-swap flash). */}
           {landscapeImage && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -74,10 +74,10 @@ export function Hero07({ tagline, title, description, landscapeImage, landscapeA
       </motion.div>
 
       <motion.div
-        className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 pb-20 pt-6 sm:pb-24 lg:grid-cols-12 lg:pb-28"
+        className="relative z-10 stc-container grid grid-cols-1 gap-10 pb-20 pt-6 sm:pb-24 lg:grid-cols-12 lg:pb-28"
         variants={container}
-        initial={animate ? "hidden" : false}
-        animate={animate ? "visible" : undefined}
+        initial="hidden"
+        animate="visible"
       >
         <motion.div variants={item} className="flex flex-col gap-6 lg:col-span-4 lg:col-start-1">
           <p className="max-w-xs text-sm font-medium uppercase leading-relaxed tracking-[0.16em] text-stc-accent sm:text-base text-balance">
@@ -98,7 +98,7 @@ export function Hero07({ tagline, title, description, landscapeImage, landscapeA
               {primaryCTA && (
                 <Link
                   href={primaryCTA.link}
-                  className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover"
+                  className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-7 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover whitespace-nowrap"
                 >
                   {primaryCTA.text}
                   <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
@@ -120,6 +120,7 @@ export function Hero07({ tagline, title, description, landscapeImage, landscapeA
         </div>
       </motion.div>
     </section>
+    </MotionConfig>
   );
 }
 

@@ -108,7 +108,7 @@ export default function AssignmentSubmissionsPage() {
                 <div key={s.id} className="border rounded-lg p-4 space-y-2">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <span className="font-medium text-sm">{studentName(s.student)}</span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">{s.status}</span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 whitespace-nowrap shrink-0">{s.status}</span>
                   </div>
                   {s.content && <p className="text-sm text-gray-700">{s.content}</p>}
                   {s.fileUrl && (
@@ -127,7 +127,7 @@ export default function AssignmentSubmissionsPage() {
                       {s.attachment.fileName}
                     </button>
                   )}
-                  <div className="flex gap-2 items-start pt-2">
+                  <div className="flex flex-wrap gap-2 items-start pt-2">
                     <Input
                       type="number"
                       placeholder="Score"
@@ -137,7 +137,7 @@ export default function AssignmentSubmissionsPage() {
                     />
                     <Textarea
                       placeholder="Feedback (optional)"
-                      className="flex-1"
+                      className="flex-1 basis-48"
                       value={draft.feedback}
                       onChange={(e) => setDrafts({ ...drafts, [s.id]: { ...draft, feedback: e.target.value } })}
                     />

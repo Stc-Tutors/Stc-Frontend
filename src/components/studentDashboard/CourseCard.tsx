@@ -1,4 +1,5 @@
 "use client";
+import { GraduationCap } from "lucide-react";
 import Image from 'next/image';
 import { FaStar } from 'react-icons/fa';
 import { Course, CourseTutor } from '@/types/course';
@@ -35,7 +36,11 @@ const CourseCard = ({ course, onClick }: CourseCardProps) => {
         <span className="text-xs text-blue-600 font-semibold uppercase">{course.category}</span>
         <h2 className="font-medium text-gray-800">{course.title}</h2>
         <div className="flex items-center justify-between flex-wrap gap-2 text-sm text-gray-600">
-          {tutorName && <span>👨‍🏫 {tutorName}</span>}
+          {tutorName && (
+            <span className="inline-flex items-center gap-1.5">
+              <GraduationCap className="size-4 shrink-0 text-blue-600" aria-hidden="true" /> {tutorName}
+            </span>
+          )}
           <span>{course.language}</span>
         </div>
         <div className="text-green-600 text-sm font-medium">

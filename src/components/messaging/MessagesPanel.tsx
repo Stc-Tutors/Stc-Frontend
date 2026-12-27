@@ -314,7 +314,7 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
   };
 
   return (
-    <div className="flex h-[calc(100dvh-8rem)] sm:h-[calc(100dvh-9rem)] bg-white shadow rounded-lg overflow-hidden">
+    <div className="flex h-[calc(100svh-8rem)] sm:h-[calc(100svh-9rem)] bg-white shadow rounded-lg overflow-hidden">
       {/* Contact list */}
       {/* On a phone the list and the thread cannot sit side by side: show one at a time (list first, thread once someone is picked). */}
       <div className={`${selectedContact ? "hidden sm:flex" : "flex"} w-full sm:w-80 border-r flex-col shrink-0`}>
@@ -352,12 +352,12 @@ export default function MessagesPanel({ initialConversationId }: { initialConver
                     <p className={`text-sm truncate ${hasUnread ? "font-semibold text-gray-900" : "font-medium text-gray-900"}`}>
                       {row.contact.firstName} {row.contact.lastName}
                     </p>
-                    <span className="text-[11px] bg-gray-100 text-gray-600 rounded-full px-1.5 py-0.5">
+                    <span className="text-[11px] bg-gray-100 text-gray-600 rounded-full px-1.5 py-0.5 whitespace-nowrap shrink-0">
                       {ROLE_LABELS[row.contact.role] ?? row.contact.role}
                     </span>
                   </div>
                   {hasUnread && (
-                    <span className="shrink-0 bg-red-500 text-white text-[10px] rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1">
+                    <span className="shrink-0 bg-red-500 text-white text-[10px] rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 whitespace-nowrap">
                       {row.unreadCount > 9 ? "9+" : row.unreadCount}
                     </span>
                   )}

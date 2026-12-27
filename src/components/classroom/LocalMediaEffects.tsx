@@ -94,7 +94,7 @@ export function BackgroundBlurToggle() {
       disabled={busy}
       aria-pressed={enabled}
       title={enabled ? "Turn off background blur" : "Blur my background"}
-      className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+      className={`whitespace-nowrap flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
         enabled ? "border-blue-400 bg-blue-50 text-blue-700" : "border-gray-300 bg-white/90 text-gray-700 hover:bg-gray-50"
       }`}
     >

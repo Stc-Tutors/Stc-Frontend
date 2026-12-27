@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { AlertCircle, ArrowLeft, CalendarDays } from "lucide-react";
 import { GetMyAssignmentsAction } from "@/reads/assignment";
 import { MyAssignmentRow } from "@/types/assignment";
 import { currentTime } from "@/lib/clock";
@@ -24,7 +24,7 @@ export default function AssessmentPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white px-4 sm:px-6 py-4">
+    <div className="min-h-svh bg-white px-4 sm:px-6 py-4">
       <button
         onClick={() => router.push("/lms-home/student/dashboard")}
         className="flex items-center text-1xl-gray-700 mb-4 cursor-pointer hover:text-blue-500"
@@ -72,7 +72,7 @@ export default function AssessmentPage() {
                 </div>
                 <div className="md:text-center">
                   <span
-                    className={`px-2 py-1 rounded-full text-xs font-medium ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
                       submission?.status === "GRADED"
                         ? "bg-green-100 text-green-600"
                         : submission
@@ -82,6 +82,7 @@ export default function AssessmentPage() {
                         : "bg-orange-100 text-orange-600"
                     }`}
                   >
+                    {!submission && overdue && <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />}
                     {submission?.status ?? (overdue ? "Overdue - not submitted" : "Not submitted")}
                     {submission?.status === "GRADED" && submission.score !== undefined ? ` (${submission.score}/${assignment.maxScore})` : ""}
                   </span>

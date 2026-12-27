@@ -78,7 +78,7 @@ export default function AdminUserDetailPage() {
           <AvatarImage src={user.avatarUrl || user.profilePicture} alt={user.firstName} />
           <AvatarFallback>{user.firstName?.[0]}</AvatarFallback>
         </Avatar>
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold">
             {user.firstName} {user.lastName}
           </h1>
@@ -167,7 +167,7 @@ export default function AdminUserDetailPage() {
           </div>
           <button
             onClick={() => router.push(`/lms-home/profile/${id}`)}
-            className="text-sm text-blue-600 hover:underline"
+            className="text-sm text-blue-600 hover:underline whitespace-nowrap"
           >
             View full public profile
           </button>

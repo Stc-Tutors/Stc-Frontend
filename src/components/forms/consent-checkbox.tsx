@@ -42,7 +42,7 @@ export default function ConsentCheckbox({
           onChange={(e) => onChange(e.target.checked)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#1800ad]"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-blue-600"
         />
         <label htmlFor={id} className={`text-sm leading-relaxed ${textClass}`}>
           {kind === "terms" ? (

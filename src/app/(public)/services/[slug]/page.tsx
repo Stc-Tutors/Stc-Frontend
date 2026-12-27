@@ -35,7 +35,7 @@ export default function ServiceCatchAllPage() {
 
   if (service.status !== ServiceCatalogStatus.ACTIVE) {
     return (
-      <main className="flex flex-col items-center justify-center py-24 px-6 text-center min-h-[50vh]">
+      <main className="flex flex-col items-center justify-center py-24 px-6 text-center min-h-[50svh]">
         <h1 className="text-4xl font-bold text-stc-ink mb-3">{service.serviceName}</h1>
         <p className="text-2xl font-semibold text-stc-accent mb-4">Coming Soon</p>
         <p className="text-stc-muted max-w-md mb-8">
@@ -45,13 +45,13 @@ export default function ServiceCatchAllPage() {
         <div className="flex gap-4">
           <button
             onClick={() => router.back()}
-            className="bg-gray-200 text-stc-ink px-6 py-3 rounded-lg hover:bg-gray-300 transition"
+            className="bg-gray-200 text-stc-ink px-6 py-3 rounded-lg hover:bg-gray-300 transition whitespace-nowrap"
           >
             ← Back
           </button>
           <button
             onClick={() => router.push("/services")}
-            className="bg-stc-royal text-white px-6 py-3 rounded-lg hover:bg-stc-royal-hover transition"
+            className="bg-stc-royal text-white px-6 py-3 rounded-lg hover:bg-stc-royal-hover transition whitespace-nowrap"
           >
             Browse Services
           </button>

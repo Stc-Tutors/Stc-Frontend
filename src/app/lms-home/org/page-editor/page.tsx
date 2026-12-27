@@ -37,7 +37,7 @@ function BrandingModuleNotice({ owner }: { owner: boolean }) {
         </span>
       </span>
       {owner ? (
-        <Link href="/lms-home/org/modules" className="font-medium underline underline-offset-2 hover:no-underline">
+        <Link href="/lms-home/org/modules" className="font-medium underline underline-offset-2 hover:no-underline whitespace-nowrap">
           Add the module
         </Link>
       ) : (
@@ -85,7 +85,7 @@ function ImageField({ label, value, onChange }: { label: string; value?: string;
           }}
         />
         {value && (
-          <button type="button" onClick={() => onChange(undefined)} className="text-sm text-red-600 hover:underline">
+          <button type="button" onClick={() => onChange(undefined)} className="text-sm text-red-600 hover:underline whitespace-nowrap">
             Remove
           </button>
         )}
@@ -134,7 +134,7 @@ export default function OrgPageEditor() {
         <input id={`f-${k}`} type="color" value={draft[k] || fallback} onChange={(e) => set(k, e.target.value)} className="h-10 w-14 cursor-pointer rounded border" />
         <span className="font-mono text-sm text-gray-600">{draft[k] || fallbackLabel}</span>
         {draft[k] && (
-          <button type="button" onClick={() => set(k, undefined)} className="text-sm text-red-600 hover:underline">
+          <button type="button" onClick={() => set(k, undefined)} className="text-sm text-red-600 hover:underline whitespace-nowrap">
             Reset
           </button>
         )}
@@ -173,12 +173,12 @@ export default function OrgPageEditor() {
                 )}
               </div>
             ))}
-            <button type="button" onClick={() => update(items.filter((_, j) => j !== i))} className="inline-flex items-center gap-1 text-sm text-red-600 hover:underline">
+            <button type="button" onClick={() => update(items.filter((_, j) => j !== i))} className="inline-flex items-center gap-1 text-sm text-red-600 hover:underline whitespace-nowrap">
               <Trash2 className="size-4" aria-hidden="true" /> Remove
             </button>
           </div>
         ))}
-        <button type="button" onClick={() => update([...items, { ...blank }])} className="inline-flex items-center gap-1 text-sm font-medium text-[#0a7ac2] hover:underline">
+        <button type="button" onClick={() => update([...items, { ...blank }])} className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline whitespace-nowrap">
           <Plus className="size-4" aria-hidden="true" /> Add
         </button>
       </fieldset>
@@ -211,7 +211,7 @@ export default function OrgPageEditor() {
           <h1 className="text-2xl font-bold text-gray-900">Your page</h1>
           <p className="text-sm text-gray-600">stctutors.com/o/{data.organization.slug} · every change is reviewed by STC before it goes live.</p>
         </div>
-        <button type="button" onClick={() => setShowPreview((v) => !v)} className="inline-flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm hover:bg-gray-50">
+        <button type="button" onClick={() => setShowPreview((v) => !v)} className="inline-flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm hover:bg-gray-50 whitespace-nowrap">
           <Eye className="size-4" aria-hidden="true" /> {showPreview ? "Back to editing" : "Preview"}
         </button>
       </div>
@@ -222,7 +222,7 @@ export default function OrgPageEditor() {
       {data.pendingContent && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <span>Your changes from {new Date(data.pendingContent.updatedAt).toLocaleString()} are waiting for STC. Sending again replaces them.</span>
-          <button type="button" onClick={withdraw} className="inline-flex items-center gap-1 font-medium hover:underline">
+          <button type="button" onClick={withdraw} className="inline-flex items-center gap-1 font-medium hover:underline whitespace-nowrap">
             <Undo2 className="size-4" aria-hidden="true" /> Withdraw
           </button>
         </div>
@@ -290,7 +290,7 @@ export default function OrgPageEditor() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => set("headingFont", f.key === "MODERN" ? undefined : f.key)}
-                        className={`${f.className} rounded-lg border p-3 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? "border-[#1800ad] bg-[#1800ad]/5" : "hover:bg-gray-50"}`}
+                        className={`${f.className} rounded-lg border p-3 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? "border-blue-600 bg-blue-600/5" : "hover:bg-gray-50"}`}
                       >
                         <span className="block text-lg font-semibold [font-family:var(--font-org-display)]">{f.label}</span>
                         <span className="block text-xs text-gray-600">{f.hint}</span>
@@ -310,9 +310,9 @@ export default function OrgPageEditor() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => set("cornerStyle", o.key === "ROUNDED" ? undefined : o.key)}
-                        className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? "border-[#1800ad] bg-[#1800ad]/5 font-medium" : "hover:bg-gray-50"}`}
+                        className={`whitespace-nowrap flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? "border-blue-600 bg-blue-600/5 font-medium" : "hover:bg-gray-50"}`}
                       >
-                        <span className={`h-5 w-9 ${o.shape} bg-[#1800ad]`} aria-hidden="true" />
+                        <span className={`h-5 w-9 ${o.shape} bg-blue-600`} aria-hidden="true" />
                         {o.label}
                       </button>
                     );
@@ -345,7 +345,7 @@ export default function OrgPageEditor() {
                 type="button"
                 onClick={submit}
                 disabled={saving || changes.length === 0}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1c2574] px-5 py-2.5 font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
               >
                 {saving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
                 Send for approval

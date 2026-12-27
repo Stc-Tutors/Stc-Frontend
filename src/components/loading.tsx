@@ -12,7 +12,7 @@ const Loader = () => {
   const pageName = humanizePath(pathname);
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center gap-4 min-h-[50vh]">
+    <div className="flex-1 flex flex-col items-center justify-center gap-4 min-h-[50svh]">
       <div className="animate-heartbeat">
         <BrandLogo width={120} height={40} className="object-contain" />
       </div>

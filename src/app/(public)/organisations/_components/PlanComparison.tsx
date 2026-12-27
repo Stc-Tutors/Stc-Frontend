@@ -74,9 +74,9 @@ export default function PlanComparison({ initial }: { initial: OrgPlanCatalogue 
               role="radio"
               aria-checked={billing === b}
               onClick={() => setBilling(b)}
-              className={`min-h-10 rounded-full px-4 font-medium transition-colors duration-150 ${billing === b ? "bg-stc-royal text-white" : "text-slate-700 hover:text-slate-900"}`}
+              className={`min-h-10 whitespace-nowrap rounded-full px-4 font-medium transition-colors duration-150 ${billing === b ? "bg-stc-royal text-white" : "text-slate-700 hover:text-slate-900"}`}
             >
-              {b === "MONTHLY" ? "Monthly" : `Yearly - pay ${cat.annualMonths} months`}
+              {b === "MONTHLY" ? "Monthly" : <>Yearly<span className="max-[420px]:sr-only"> - pay {cat.annualMonths} months</span></>}
             </button>
           ))}
         </div>

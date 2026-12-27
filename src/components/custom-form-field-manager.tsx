@@ -285,11 +285,11 @@ export function CustomFormFieldManager({ serviceType, hideHeading }: { serviceTy
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50"
+              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50 whitespace-nowrap"
             >
               {isSaving ? "Saving..." : editingId ? "Save changes" : "Create field"}
             </button>
-            <button onClick={cancelForm} className="text-sm text-gray-500 hover:underline px-2">
+            <button onClick={cancelForm} className="text-sm text-gray-500 hover:underline px-2 whitespace-nowrap">
               Cancel
             </button>
           </div>
@@ -300,7 +300,7 @@ export function CustomFormFieldManager({ serviceType, hideHeading }: { serviceTy
         <div key={stage} className="space-y-2">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h2 className="font-semibold text-gray-900">{CUSTOM_FORM_STAGE_LABELS[stage]}</h2>
-            <button onClick={() => openCreate(stage)} className="text-xs border border-gray-300 rounded-md px-3 py-1.5 hover:bg-gray-50">
+            <button onClick={() => openCreate(stage)} className="text-xs border border-gray-300 rounded-md px-3 py-1.5 hover:bg-gray-50 whitespace-nowrap">
               Add field
             </button>
           </div>
@@ -333,7 +333,7 @@ export function CustomFormFieldManager({ serviceType, hideHeading }: { serviceTy
                       <td className="p-3 text-xs text-gray-500">{f.options && f.options.length > 0 ? f.options.join(", ") : "—"}</td>
                       <td className="p-3">
                         {f.required ? (
-                          <span className="text-xs rounded-full px-2 py-0.5 bg-amber-100 text-amber-700">Required</span>
+                          <span className="text-xs rounded-full px-2 py-0.5 bg-amber-100 text-amber-700 whitespace-nowrap shrink-0">Required</span>
                         ) : (
                           <span className="text-xs text-gray-500">Optional</span>
                         )}
@@ -345,10 +345,10 @@ export function CustomFormFieldManager({ serviceType, hideHeading }: { serviceTy
                         </button>
                       </td>
                       <td className="p-3 text-right whitespace-nowrap">
-                        <button onClick={() => openEdit(f)} className="text-xs text-blue-600 hover:underline mr-3">
+                        <button onClick={() => openEdit(f)} className="text-xs text-blue-600 hover:underline mr-3 whitespace-nowrap">
                           Edit
                         </button>
-                        <button onClick={() => handleDelete(f)} className="text-xs text-red-600 hover:underline">
+                        <button onClick={() => handleDelete(f)} className="text-xs text-red-600 hover:underline whitespace-nowrap">
                           Delete
                         </button>
                       </td>

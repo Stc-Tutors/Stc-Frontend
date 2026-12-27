@@ -105,7 +105,7 @@ export default function AdminSubscriptionsPage() {
                   </TableCell>
                   <TableCell>{describeRef(s.plan, "Deleted plan", (p) => p.name)}</TableCell>
                   <TableCell>
-                    <span className={`text-xs px-2 py-1 rounded-full ${s.status === SubscriptionStatus.PAUSED ? "bg-amber-100 text-amber-700" : "bg-green-100 text-green-700"}`}>
+                    <span className={`text-xs px-2 py-1 rounded-full ${s.status === SubscriptionStatus.PAUSED ? "bg-amber-100 text-amber-700" : "bg-green-100 text-green-700"} whitespace-nowrap shrink-0`}>
                       {s.status}
                     </span>
                   </TableCell>
@@ -139,7 +139,7 @@ export default function AdminSubscriptionsPage() {
                   />
                   <AvatarFallback>{describeRef(target.user, "?", (u) => u.firstName?.[0] ?? "?")}</AvatarFallback>
                 </Avatar>
-                <div>
+                <div className="min-w-0">
                   <p className="font-medium text-sm">
                     {describeRef(target.user, "Deleted user", (u) => `${u.firstName} ${u.lastName}`)}
                   </p>

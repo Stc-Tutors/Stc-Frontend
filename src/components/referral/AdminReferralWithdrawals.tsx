@@ -101,7 +101,7 @@ export default function AdminReferralWithdrawals() {
         <CardHeader>
           <CardTitle>Referral Commission Settings</CardTitle>
         </CardHeader>
-        <CardContent className="flex items-end gap-3">
+        <CardContent className="flex flex-wrap items-end gap-3">
           <div>
             <label className="text-sm text-gray-500 block mb-1">Commission percentage</label>
             <Input

@@ -25,7 +25,7 @@ export default function YouTubeClickToLoad({ embedUrl, title }: { embedUrl: stri
       <button
         type="button"
         onClick={() => setLoaded(true)}
-        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-cyan px-6 font-semibold text-stc-deep transition-colors hover:bg-white"
+        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-cyan px-6 font-semibold text-stc-deep transition-colors hover:bg-white whitespace-nowrap"
       >
         <Play aria-hidden="true" className="size-5" />
         Play video: {title}

@@ -38,13 +38,13 @@ export default async function EnrollCompletePage() {
           </p>
 
           {!enrolled && (
-            <Link href="/enroll" className="inline-block bg-stc-royal hover:bg-[#08629c] text-white text-sm font-medium px-4 py-2 rounded-md">
+            <Link href="/enroll" className="inline-block bg-stc-royal hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-md whitespace-nowrap">
               Continue enrolling
             </Link>
           )}
 
           {verified ? (
-            <Link href={lmsDashboardPath(user.role)} className="block underline underline-offset-4 text-sm text-stc-accent">
+            <Link href={lmsDashboardPath(user.role)} className="block underline underline-offset-4 text-sm text-stc-accent whitespace-nowrap">
               Go to your dashboard
             </Link>
           ) : (

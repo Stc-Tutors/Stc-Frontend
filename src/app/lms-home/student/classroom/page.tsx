@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { formatDate } from "@/lib/datetime";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, LibraryBig } from "lucide-react";
+import { ArrowLeft, Circle, LibraryBig, Play } from "lucide-react";
 import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/reads/enrollment";
 import { GetStudentCoursesAction } from "@/reads/course-enrollment";
 import { GetCourseLessonsAction } from "@/reads/lesson";
@@ -122,7 +122,7 @@ export default function ClassroomPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white px-6 py-4">
+    <div className="min-h-svh bg-white px-6 py-4">
       <div className="max-w-4xl mx-auto">
         {/**************** BACK BUTTON ****************/}
         <button
@@ -184,8 +184,8 @@ export default function ClassroomPage() {
               ) : selectedLesson && hasInAppRecording(selectedLesson) ? (
                 <div className="flex flex-col items-center justify-center gap-3 bg-gray-900 py-16 text-white">
                   <p className="text-sm text-white/80">This class was recorded in STC&apos;s classroom.</p>
-                  <button type="button" onClick={() => setPlayingInApp(selectedLesson.id)} className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100">
-                    ▶ Watch the recording
+                  <button type="button" onClick={() => setPlayingInApp(selectedLesson.id)} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100 whitespace-nowrap">
+                    <Play className="size-4" fill="currentColor" aria-hidden="true" /> Watch the recording
                   </button>
                 </div>
               ) : (
@@ -206,7 +206,7 @@ export default function ClassroomPage() {
                           : selectedLesson.status === LessonStatus.CANCELLED
                           ? "bg-red-100 text-red-600"
                           : "bg-blue-100 text-blue-700"
-                      }`}
+                      } whitespace-nowrap shrink-0`}
                     >
                       {selectedLesson.status}
                     </span>
@@ -218,7 +218,7 @@ export default function ClassroomPage() {
                         lessonId={selectedLesson.id}
                         scheduledDate={selectedLesson.scheduledDate}
                         durationMinutes={selectedLesson.durationMinutes}
-                        className="flex items-center px-4 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-md transition-colors"
+                        className="flex items-center px-4 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-md transition-colors whitespace-nowrap"
                         label="Join Live Class"
                       />
                     )}
@@ -226,7 +226,7 @@ export default function ClassroomPage() {
                       <button
                         key={i}
                         onClick={() => setPreview({ title: `Resource ${i + 1}`, url })}
-                        className="flex items-center px-4 py-2 bg-gray-100 hover:bg-blue-100 hover:text-blue-600 rounded-md text-gray-700 transition-colors"
+                        className="flex items-center px-4 py-2 bg-gray-100 hover:bg-blue-100 hover:text-blue-600 rounded-md text-gray-700 transition-colors whitespace-nowrap"
                       >
                         Resource {i + 1}
                       </button>
@@ -273,7 +273,14 @@ export default function ClassroomPage() {
                         selectedLessonId === lesson.id ? "bg-blue-50 text-blue-600" : ""
                       }`}
                     >
-                      <span>{hasRecording(lesson) ? "▶" : "○"} {lesson.title}</span>
+                      <span className="flex min-w-0 items-center gap-2">
+                        {hasRecording(lesson) ? (
+                          <Play className="size-3.5 shrink-0" fill="currentColor" role="img" aria-label="Has a recording" />
+                        ) : (
+                          <Circle className="size-3.5 shrink-0" aria-hidden="true" />
+                        )}
+                        {lesson.title}
+                      </span>
                       <span className="text-xs text-gray-500">{lesson.durationMinutes}min</span>
                     </li>
                   ))}

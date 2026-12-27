@@ -105,31 +105,31 @@ const Contact = () => {
           >
             {content.phones.map((phone) => (
               <div key={phone} className="flex items-center gap-4">
-                <Phone className="text-stc-accent" />
+                <Phone className="shrink-0 text-stc-accent" />
                 <span className="text-stc-muted">{phone}</span>
               </div>
             ))}
             {content.emails.map((email) => (
               <div key={email} className="flex items-center gap-4">
-                <Mail className="text-stc-accent" />
+                <Mail className="shrink-0 text-stc-accent" />
                 <span className="text-stc-muted">{email}</span>
               </div>
             ))}
             {content.address && (
               <div className="flex items-center gap-4">
-                <MapPin className="text-stc-accent" />
+                <MapPin className="shrink-0 text-stc-accent" />
                 <span className="text-stc-muted">{content.address}</span>
               </div>
             )}
             {content.hours && (
               <div className="flex items-center gap-4">
-                <Clock className="text-stc-accent" />
+                <Clock className="shrink-0 text-stc-accent" />
                 <span className="text-stc-muted">{content.hours}</span>
               </div>
             )}
 
              {/* Social Links */}
-      <div className="flex gap-4 mt-6">
+      <div className="flex gap-8 mt-6">
         {content.socialLinks.map((social) => {
           return (
             <motion.a
@@ -138,7 +138,7 @@ const Contact = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${social.platform} (opens in a new tab)`}
-              className="text-stc-accent hover:text-stc-royal-hover transition-colors p-2 rounded-full hover:bg-stc-cyan-soft"
+              className="text-stc-accent hover:text-stc-royal-hover transition-colors -mx-2 p-2 rounded-full hover:bg-stc-cyan-soft"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -239,7 +239,7 @@ const Contact = () => {
             <button
               type="submit"
               disabled={isSending}
-              className="inline-flex min-h-12 items-center rounded-full bg-stc-royal px-8 py-3 font-semibold text-white transition-colors hover:bg-stc-royal-hover disabled:opacity-60"
+              className="inline-flex min-h-12 items-center rounded-full bg-stc-royal px-8 py-3 font-semibold text-white transition-colors hover:bg-stc-royal-hover disabled:opacity-60 whitespace-nowrap"
             >
               {isSending ? "Sending..." : "Send message"}
             </button>

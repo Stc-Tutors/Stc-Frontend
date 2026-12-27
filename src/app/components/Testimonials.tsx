@@ -62,7 +62,7 @@ const Testimonials = () => {
         </div>
 
         <div className="lg:col-span-7 lg:col-start-6" data-reveal>
-          <Quote className="size-12 text-stc-cyan" aria-hidden />
+          <Quote className="-ml-1 size-12 text-stc-cyan" aria-hidden />
           <AnimatePresence mode="wait">
             {current && (
               <motion.figure

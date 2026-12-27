@@ -1136,7 +1136,7 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
             <button
               type="button"
               onClick={() => setShowTutorNotes(true)}
-              className="text-sm text-[#0a7ac2] underline underline-offset-4"
+              className="text-sm text-blue-600 underline underline-offset-4"
             >
               + Add learning goals or notes for the tutor (optional)
             </button>
@@ -1188,7 +1188,7 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
               className="flex w-full items-center justify-between text-left"
             >
               <CardTitle>Exam Details (optional)</CardTitle>
-              <span className="text-sm font-normal text-[#0a7ac2]">{showExamDetails ? "Hide" : "Add details"}</span>
+              <span className="text-sm font-normal text-blue-600">{showExamDetails ? "Hide" : "Add details"}</span>
             </button>
             {!showExamDetails && (
               <p className="text-sm text-gray-500">Target grade, exam date, school, difficult topics - you can also add these later.</p>

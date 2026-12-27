@@ -387,7 +387,7 @@ export default function LiveKitClassroom({ lessonId, onExit }: LiveKitClassroomP
   const isObserverView = isObserver || connection.context.kind === "visiting";
 
   return (
-    <div className="relative overflow-hidden rounded-lg border border-gray-200 bg-black" data-lk-theme="default" style={{ height: "78dvh" }}>
+    <div className="relative overflow-hidden rounded-lg border border-gray-200 bg-black" data-lk-theme="default" style={{ height: "78svh" }}>
       <LiveKitRoom
         key={connection.token}
         serverUrl={connection.url}
@@ -454,7 +454,7 @@ export default function LiveKitClassroom({ lessonId, onExit }: LiveKitClassroomP
           </span>
         )}
         {connection.context.kind !== "main" && (
-          <span className="flex items-center gap-1.5 rounded-full bg-indigo-600/90 px-3 py-1 text-xs font-medium text-white">
+          <span className="flex items-center gap-1.5 rounded-full bg-indigo-600/90 px-3 py-1 text-xs font-medium text-white whitespace-nowrap shrink-0">
             {connection.context.kind === "visiting" ? "Visiting" : "Breakout"}: {connection.context.label}
           </span>
         )}

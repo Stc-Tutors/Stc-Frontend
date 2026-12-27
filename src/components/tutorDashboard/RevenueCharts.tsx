@@ -45,7 +45,7 @@ export default function RevenueChart() {
             <XAxis dataKey="name" tick={{ fontSize: 12 }} />
             <YAxis tick={{ fontSize: 12 }} />
             <Tooltip formatter={(value: number) => [formatMoney(value), "Paid"]} />
-            <Bar dataKey="value" fill="#22c55e" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="value" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       )}

@@ -60,7 +60,7 @@ function PriceRowsEditor({
   return (
     <div className="space-y-2">
       {rows.map((row, i) => (
-        <div key={i} className="flex items-center gap-2">
+        <div key={i} className="flex flex-wrap items-center gap-2">
           <select
             aria-label="Currency"
             value={row.currency}
@@ -98,7 +98,7 @@ function PriceRowsEditor({
             className="border border-gray-300 rounded-md px-2 py-1.5 text-sm w-28"
           />
           {rows.length > 1 && (
-            <button onClick={() => onChange(rows.filter((_, idx) => idx !== i))} className="text-red-600 text-xs hover:underline">
+            <button onClick={() => onChange(rows.filter((_, idx) => idx !== i))} className="text-red-600 text-xs hover:underline whitespace-nowrap">
               Remove
             </button>
           )}
@@ -351,7 +351,7 @@ export default function ServicePricingPage() {
         <button
           onClick={handleCreate}
           disabled={isSaving}
-          className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50"
+          className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 disabled:opacity-50 whitespace-nowrap"
         >
           {isSaving ? "Saving..." : "Add row"}
         </button>
@@ -396,10 +396,10 @@ export default function ServicePricingPage() {
                       <div className="space-y-2">
                         <PriceRowsEditor rows={editingPrices} onChange={setEditingPrices} flatOnly={!!row.courseId} />
                         <div className="flex gap-2">
-                          <button onClick={saveEditingPrices} className="text-xs font-medium text-blue-600 hover:underline">
+                          <button onClick={saveEditingPrices} className="text-xs font-medium text-blue-600 hover:underline whitespace-nowrap">
                             Save
                           </button>
-                          <button onClick={() => setEditingRowId(null)} className="text-xs text-gray-500 hover:underline">
+                          <button onClick={() => setEditingRowId(null)} className="text-xs text-gray-500 hover:underline whitespace-nowrap">
                             Cancel
                           </button>
                         </div>
@@ -411,7 +411,7 @@ export default function ServicePricingPage() {
                             {formatMoney(p.flatRate ?? p.ratePerHour, p.currency)} {p.flatRate != null ? "(flat)" : row.courseId ? "(/hr - a course needs a flat price, please edit)" : "(/hr)"}
                           </div>
                         ))}
-                        <button onClick={() => startEditingPrices(row)} className="text-xs font-medium text-blue-600 hover:underline">
+                        <button onClick={() => startEditingPrices(row)} className="text-xs font-medium text-blue-600 hover:underline whitespace-nowrap">
                           Edit prices
                         </button>
                       </div>
@@ -423,7 +423,7 @@ export default function ServicePricingPage() {
                     </button>
                   </td>
                   <td className="p-3 text-right">
-                    <button onClick={() => handleDelete(row.id)} className="text-red-600 hover:underline">
+                    <button onClick={() => handleDelete(row.id)} className="text-red-600 hover:underline whitespace-nowrap">
                       Delete
                     </button>
                   </td>

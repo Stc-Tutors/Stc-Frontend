@@ -111,7 +111,7 @@ export default function AdminParentsPage() {
                 <TableCell className="text-sm text-gray-500">{parent.phone || "No phone on file"}</TableCell>
                 <TableCell className="text-sm text-gray-500">{parent.country || "—"}</TableCell>
                 <TableCell>
-                  <span className="text-xs font-medium px-2 py-1 rounded-full bg-green-100 text-green-700">
+                  <span className="text-xs font-medium px-2 py-1 rounded-full bg-green-100 text-green-700 whitespace-nowrap shrink-0">
                     {parent.status}
                   </span>
                 </TableCell>

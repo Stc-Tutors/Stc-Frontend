@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Clock, CalendarX } from "lucide-react";
+import { AlertTriangle, Clock, CalendarX } from "lucide-react";
 import TutorsCard from "@/components/tutorDashboard/TutorsCard";
 import RevenueChart from "@/components/tutorDashboard/RevenueCharts";
 import { GetMyCoursesAction } from "@/reads/course";
@@ -54,9 +54,9 @@ export default function TutorAnalyticsPage() {
             <p className="text-2xl font-semibold text-gray-800 mb-3">{hours.totalHours} hrs total</p>
             <div className="space-y-2">
               {hours.byCourse.map((c) => (
-                <div key={c.courseId} className="flex justify-between flex-wrap gap-2 text-sm">
-                  <span className="text-gray-600">{c.courseTitle}</span>
-                  <span className="font-medium">{c.hours} hrs</span>
+                <div key={c.courseId} className="flex justify-between gap-2 text-sm">
+                  <span className="min-w-0 text-gray-600">{c.courseTitle}</span>
+                  <span className="shrink-0 whitespace-nowrap font-medium">{c.hours} hrs</span>
                 </div>
               ))}
             </div>
@@ -91,7 +91,10 @@ export default function TutorAnalyticsPage() {
               <p className={`text-2xl font-semibold ${sessionStats.cancellationRate > 15 ? "text-red-600" : "text-gray-800"}`}>
                 {sessionStats.cancellationRate}%
               </p>
-              <p className="text-sm text-gray-500">Cancellation rate</p>
+              <p className="flex items-center gap-1 text-sm text-gray-500">
+                {sessionStats.cancellationRate > 15 && <AlertTriangle className="size-3.5 shrink-0 text-red-600" aria-hidden="true" />}
+                {sessionStats.cancellationRate > 15 ? "High cancellation rate" : "Cancellation rate"}
+              </p>
             </div>
           </div>
         )}
@@ -124,7 +127,7 @@ export default function TutorAnalyticsPage() {
                       : course.status === CourseStatus.DRAFT
                       ? "bg-gray-100 text-gray-600"
                       : "bg-red-100 text-red-600"
-                  }`}
+                  } whitespace-nowrap shrink-0`}
                 >
                   {course.status}
                 </span>

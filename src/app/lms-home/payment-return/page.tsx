@@ -62,11 +62,11 @@ function PaymentReturn() {
   }, [params, router]);
 
   return (
-    <div className="min-h-[60vh] flex items-center justify-center p-6">
+    <div className="min-h-[60svh] flex items-center justify-center p-6">
       <div className="max-w-md text-center space-y-4">
         <p className="text-lg font-medium text-gray-900">{message}</p>
         {done && (
-          <button onClick={() => router.replace(target)} className="text-sm text-blue-600 hover:underline">
+          <button onClick={() => router.replace(target)} className="text-sm text-blue-600 hover:underline whitespace-nowrap">
             Continue
           </button>
         )}

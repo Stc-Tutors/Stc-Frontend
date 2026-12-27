@@ -5,7 +5,7 @@ import { ArrowRight, Building2, UserRound } from "lucide-react";
 import { GetOrgDirectoryAction } from "@/reads/organization";
 
 export const metadata: Metadata = {
-  title: "Tutoring services on STC Tutors",
+  title: { absolute: "Tutoring services on STC Tutors" },
   description: "Schools, tuition centres and independent tutors teaching on STC Tutors - vetted tutors, live classes and secure payments.",
 };
 
@@ -17,9 +17,9 @@ export default async function TutoringServicesPage() {
   const [res] = await GetOrgDirectoryAction();
   const orgs = res?.data ?? [];
   return (
-    <main className="min-h-screen bg-stc-bg">
+    <main className="min-h-svh bg-stc-bg">
       <section className="bg-stc-royal text-white">
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 md:pt-24">
+        <div className="stc-container pb-16 pt-16 md:pt-24">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-stc-cyan">Directory</p>
           <h1 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl [text-wrap:balance]">Tutoring services on STC</h1>
           <p className="mt-5 max-w-2xl text-lg text-white/85">
@@ -28,7 +28,7 @@ export default async function TutoringServicesPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="stc-container py-16">
         {orgs.length === 0 ? (
           <p className="rounded-2xl border border-stc-border bg-white p-10 text-center text-stc-muted">No tutoring services are listed yet.</p>
         ) : (
@@ -37,7 +37,7 @@ export default async function TutoringServicesPage() {
               <li key={o.slug}>
                 <Link
                   href={`/o/${o.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stc-border bg-white transition-shadow duration-200 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stc-border bg-white transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none duration-200 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <div className="relative aspect-[16/9] w-full" style={{ backgroundColor: o.primaryColor ?? "#1800ad" }}>
                     {o.imageUrl ? (
@@ -71,7 +71,7 @@ export default async function TutoringServicesPage() {
         )}
         <p className="mt-12 text-sm text-stc-muted">
           Run a tutoring service?{" "}
-          <Link href="/organisations" className="font-semibold text-stc-royal underline-offset-2 hover:underline">
+          <Link href="/organisations" className="font-semibold text-stc-royal underline-offset-2 hover:underline whitespace-nowrap">
             Teach on STC Tutors
           </Link>
         </p>

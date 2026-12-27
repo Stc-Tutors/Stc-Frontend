@@ -130,7 +130,7 @@ export default function PartnerProposalsPage() {
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold text-gray-900">Proposals</h1>
         <p className="text-sm text-gray-500">Proposals are for partners with an active contract.</p>
-        <Link href="/lms-home/admin/partner" className="text-sm text-blue-600 underline">
+        <Link href="/lms-home/admin/partner" className="text-sm text-blue-600 underline whitespace-nowrap">
           Back to Partner
         </Link>
       </div>
@@ -142,7 +142,7 @@ export default function PartnerProposalsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/lms-home/admin/partner" className="text-sm text-blue-600 underline">
+        <Link href="/lms-home/admin/partner" className="text-sm text-blue-600 underline whitespace-nowrap">
           Back to Partner
         </Link>
         <h1 className="text-2xl font-semibold text-gray-900 mt-1">Proposals to STC</h1>
@@ -283,7 +283,7 @@ export default function PartnerProposalsPage() {
           <span>Reasoning *</span>
           <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={4} maxLength={5000} required className={field} />
         </label>
-        <button type="submit" disabled={isSaving} className="bg-[#0a7ac2] text-white px-5 py-2 rounded-md text-sm hover:bg-indigo-700 disabled:opacity-60">
+        <button type="submit" disabled={isSaving} className="bg-blue-600 text-white px-5 py-2 rounded-md text-sm hover:bg-indigo-700 disabled:opacity-60 whitespace-nowrap">
           {isSaving ? "Sending..." : "Send to STC"}
         </button>
       </form>
@@ -297,7 +297,7 @@ export default function PartnerProposalsPage() {
             <div key={p.id} className="bg-white rounded-xl shadow-sm p-4 space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-medium text-gray-900">{p.title}</p>
-                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[p.status]}`}>{STATUS_LABEL[p.status]}</span>
+                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[p.status]} whitespace-nowrap shrink-0`}>{STATUS_LABEL[p.status]}</span>
               </div>
               <p className="text-xs text-gray-500">
                 {PARTNER_PROPOSAL_TYPE_LABEL[p.type]}
@@ -307,7 +307,7 @@ export default function PartnerProposalsPage() {
               <p className="text-sm text-gray-700 whitespace-pre-wrap">{p.details}</p>
               {p.decisionNote && <p className="text-sm text-gray-600">STC: {p.decisionNote}</p>}
               {p.status === "PENDING" && (
-                <button onClick={() => withdraw(p.id)} className="text-xs text-red-600 underline">
+                <button onClick={() => withdraw(p.id)} className="text-xs text-red-600 underline whitespace-nowrap">
                   Withdraw
                 </button>
               )}

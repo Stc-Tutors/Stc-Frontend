@@ -32,14 +32,14 @@ function lmsMarketplace(role: UserRole | undefined, c: Pick<PublicMarketplaceCou
 function CourseCard({ c, priced, featured, onEnrol }: { c: PublicMarketplaceCourse; priced: boolean; featured?: boolean; onEnrol: (c: PublicMarketplaceCourse) => void }) {
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-3xl border border-stc-border bg-stc-surface transition-shadow duration-300 hover:border-stc-royal hover:shadow-lg ${featured ? "md:col-span-2 md:flex-row" : ""}`}
+      className={`group flex flex-col overflow-hidden rounded-3xl border border-stc-border bg-stc-surface transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none duration-300 hover:border-stc-royal hover:shadow-lg ${featured ? "md:col-span-2 md:flex-row" : ""}`}
     >
       <div className={`relative shrink-0 overflow-hidden bg-stc-royal ${featured ? "aspect-[16/10] md:aspect-auto md:w-1/2" : "aspect-[16/9]"}`}>
         {c.coverImageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- covers can come from any upload host, not only the configured image domains
           <img src={c.coverImageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full flex-col justify-end p-6 text-white">
+          <div className="flex h-full flex-col justify-end p-6 pt-14 text-white">
             <BookOpen className="mb-auto size-8 text-stc-cyan" aria-hidden="true" />
             <p className="font-display text-2xl font-semibold leading-tight [text-wrap:balance]">{c.category}</p>
           </div>
@@ -101,7 +101,7 @@ function CourseCard({ c, priced, featured, onEnrol }: { c: PublicMarketplaceCour
           <button
             type="button"
             onClick={() => onEnrol(c)}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-stc-royal px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-stc-royal px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan whitespace-nowrap"
           >
             Enrol
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
@@ -172,13 +172,13 @@ export default function MarketplaceCatalogue({ initial }: { initial: PublicMarke
     );
   }, [data, service, query]);
 
-  if (!data) return <p className="mx-auto max-w-6xl px-6 py-16 text-stc-muted">The Marketplace is not available right now - please try again shortly.</p>;
+  if (!data) return <p className="stc-container py-16 text-stc-muted">The Marketplace is not available right now - please try again shortly.</p>;
 
   const [featured, ...rest] = courses;
   const signedInOther = user && !lmsMarketplace(user.role, { serviceType: "", id: "" });
 
   return (
-    <section aria-labelledby="catalogue-heading" className="mx-auto max-w-6xl px-6 pb-24 md:px-8">
+    <section aria-labelledby="catalogue-heading" className="stc-container pb-24">
       <h2 id="catalogue-heading" className="sr-only">
         Courses
       </h2>
@@ -193,7 +193,7 @@ export default function MarketplaceCatalogue({ initial }: { initial: PublicMarke
                 aria-selected={service === s.slug}
                 type="button"
                 onClick={() => setService(s.slug)}
-                className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors duration-200 ${service === s.slug ? "border-stc-royal bg-stc-royal text-white" : "border-stc-border bg-stc-surface text-stc-ink hover:border-stc-royal"}`}
+                className={`whitespace-nowrap min-h-10 rounded-full border px-4 text-sm font-medium transition-colors duration-200 ${service === s.slug ? "border-stc-royal bg-stc-royal text-white" : "border-stc-border bg-stc-surface text-stc-ink hover:border-stc-royal"}`}
               >
                 {s.name} <span className={service === s.slug ? "text-white/70" : "text-stc-muted"}>{s.count}</span>
               </button>
@@ -251,17 +251,17 @@ export default function MarketplaceCatalogue({ initial }: { initial: PublicMarke
               <Link
                 href={`/enroll?service=${encodeURIComponent(chooser.serviceType)}`}
                 autoFocus
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-stc-royal px-6 font-semibold text-white transition-colors hover:bg-stc-royal-hover"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-stc-royal px-6 font-semibold text-white transition-colors hover:bg-stc-royal-hover whitespace-nowrap"
               >
                 Create an account and enrol <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <Link
                 href={`/auth/login?next=${encodeURIComponent(`/marketplace?enrol=${chooser.id}`)}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-stc-border px-6 font-semibold text-stc-ink transition-colors hover:border-stc-royal"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-stc-border px-6 font-semibold text-stc-ink transition-colors hover:border-stc-royal whitespace-nowrap"
               >
                 I have an account - sign in
               </Link>
-              <button type="button" onClick={() => setChooser(null)} className="min-h-10 text-sm text-stc-muted hover:text-stc-ink">
+              <button type="button" onClick={() => setChooser(null)} className="min-h-10 text-sm text-stc-muted hover:text-stc-ink whitespace-nowrap">
                 Not now
               </button>
             </div>

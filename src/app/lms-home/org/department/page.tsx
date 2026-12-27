@@ -124,7 +124,7 @@ export default function OrgDepartmentPage() {
             aria-selected={tab === t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${tab === t.key ? "border-[#1800ad] text-[#1800ad]" : "border-transparent text-gray-600 hover:text-gray-900"}`}
+            className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${tab === t.key ? "border-blue-600 text-blue-600" : "border-transparent text-gray-600 hover:text-gray-900"}`}
           >
             {t.label}
           </button>
@@ -185,9 +185,9 @@ export default function OrgDepartmentPage() {
                       {l.verification ? ` · ${l.verification.billableMinutes} min verified` : ""}
                     </p>
                   </div>
-                  {l.reviewStatus === "APPROVED" && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">Approved</span>}
+                  {l.reviewStatus === "APPROVED" && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700 whitespace-nowrap shrink-0">Approved</span>}
                   {l.reviewStatus === "FLAGGED" && (
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-800" title={l.flagReason}>
+                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-800 whitespace-nowrap shrink-0" title={l.flagReason}>
                       Flagged
                     </span>
                   )}
@@ -210,11 +210,11 @@ export default function OrgDepartmentPage() {
                       type="button"
                       onClick={() => void approve(l)}
                       disabled={busy === l.id || report.length === 0}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#1800ad] px-4 py-1.5 font-semibold text-white hover:bg-[#12008a] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
                     >
                       <CheckCircle2 className="size-4" aria-hidden="true" /> Approve
                     </button>
-                    <button type="button" onClick={() => void flag(l)} disabled={busy === l.id} className="inline-flex items-center gap-1.5 text-amber-800 hover:underline disabled:opacity-50">
+                    <button type="button" onClick={() => void flag(l)} disabled={busy === l.id} className="inline-flex items-center gap-1.5 text-amber-800 hover:underline disabled:opacity-50 whitespace-nowrap">
                       <Flag className="size-4" aria-hidden="true" /> Flag
                     </button>
                   </div>

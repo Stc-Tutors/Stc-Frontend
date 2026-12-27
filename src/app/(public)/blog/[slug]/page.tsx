@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatDate } from "@/lib/datetime";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SHARE_IMAGE } from "@/lib/share-image";
 import { GetBlogPostBySlugAction } from "@/reads/content";
 
 type Params = Promise<{ slug: string }>;
@@ -18,8 +19,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     openGraph: {
       title: post.seoTitle || post.title,
       description: post.seoDescription || post.excerpt,
-      images: post.coverImageUrl ? [post.coverImageUrl] : undefined,
+      type: "article",
+      siteName: "STC Tutors",
+      images: [post.coverImageUrl || SHARE_IMAGE],
     },
+    twitter: { card: "summary_large_image", images: [post.coverImageUrl || SHARE_IMAGE] },
   };
 }
 

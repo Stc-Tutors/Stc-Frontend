@@ -64,7 +64,7 @@ export default function ResetPasswordForm() {
         <p className="text-red-500">
           This reset link is missing or invalid. Please request a new one.
         </p>
-        <Link href={ROUTES.AUTH.FORGOT_PASSWORD} className="underline underline-offset-4">
+        <Link href={ROUTES.AUTH.FORGOT_PASSWORD} className="underline underline-offset-4 whitespace-nowrap">
           Request a new reset link
         </Link>
       </div>
@@ -112,7 +112,7 @@ export default function ResetPasswordForm() {
 
       <div className="text-center text-sm mt-4">
         Go back to{" "}
-        <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4">
+        <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 whitespace-nowrap">
           Login
         </Link>
       </div>

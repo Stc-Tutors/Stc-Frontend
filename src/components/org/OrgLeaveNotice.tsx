@@ -38,7 +38,7 @@ export default function OrgLeaveNotice({ org, onChanged }: { org: Organization; 
           <p className="text-gray-700">
             You gave notice to leave. Your organisation starts closing on STC on <strong>{day(end)}</strong>: your page goes offline and nothing new can be booked, but classes already booked still go ahead.
           </p>
-          <button type="button" onClick={() => send(false)} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-300 px-5 font-medium hover:bg-gray-50 disabled:opacity-50">
+          <button type="button" onClick={() => send(false)} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-300 px-5 font-medium hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap">
             {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />} Withdraw notice and stay
           </button>
         </>
@@ -54,16 +54,16 @@ export default function OrgLeaveNotice({ org, onChanged }: { org: Organization; 
               </label>
               <textarea id="leave-reason" rows={2} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} className="w-full rounded-lg border p-2" />
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => send(true)} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1c2574] px-5 font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50">
+                <button type="button" onClick={() => send(true)} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-600 px-5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap">
                   {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />} Give notice to leave on {day(end)}
                 </button>
-                <button type="button" onClick={() => setOpen(false)} className="min-h-11 px-3 text-gray-600 hover:underline">
+                <button type="button" onClick={() => setOpen(false)} className="min-h-11 px-3 text-gray-600 hover:underline whitespace-nowrap">
                   Cancel
                 </button>
               </div>
             </div>
           ) : (
-            <button type="button" onClick={() => setOpen(true)} className="min-h-11 rounded-full border border-gray-300 px-5 font-medium hover:bg-gray-50">
+            <button type="button" onClick={() => setOpen(true)} className="min-h-11 rounded-full border border-gray-300 px-5 font-medium hover:bg-gray-50 whitespace-nowrap">
               Give notice to leave
             </button>
           )}

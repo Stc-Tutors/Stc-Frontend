@@ -72,7 +72,7 @@ export default function ClockOutDialog({
 
   return (
     <Dialog open={!!lessonId} onOpenChange={(open) => !open && !isSubmitting && onClose()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{lateReport ? "Post-lesson report" : "Clock out - post-lesson report"}</DialogTitle>
           <DialogDescription>

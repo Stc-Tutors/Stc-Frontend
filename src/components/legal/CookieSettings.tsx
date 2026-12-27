@@ -40,7 +40,7 @@ export default function CookieSettings() {
           type="button"
           onClick={() => choose("rejected")}
           aria-pressed={choice === "rejected"}
-          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-surface px-4 text-sm font-semibold text-stc-accent transition-colors hover:bg-stc-cyan-soft"
+          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-surface px-4 text-sm font-semibold text-stc-accent transition-colors hover:bg-stc-cyan-soft whitespace-nowrap"
         >
           Turn off marketing cookies
         </button>
@@ -48,7 +48,7 @@ export default function CookieSettings() {
           type="button"
           onClick={() => choose("accepted")}
           aria-pressed={choice === "accepted"}
-          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-royal px-4 text-sm font-semibold text-white transition-colors hover:bg-stc-royal-hover"
+          className="min-h-11 rounded-xl border-2 border-stc-royal bg-stc-royal px-4 text-sm font-semibold text-white transition-colors hover:bg-stc-royal-hover whitespace-nowrap"
         >
           Allow marketing cookies
         </button>

@@ -44,7 +44,7 @@ export default function NextClassBanner({ rows, canJoin = true }: { rows: Row[];
           lessonId={next.lesson.id}
           scheduledDate={next.lesson.scheduledDate}
           durationMinutes={next.lesson.durationMinutes}
-          className="flex items-center px-4 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-md transition-colors text-sm font-medium"
+          className="flex items-center px-4 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-md transition-colors text-sm font-medium whitespace-nowrap"
         />
       )}
     </div>

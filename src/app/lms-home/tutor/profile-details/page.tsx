@@ -366,7 +366,7 @@ export default function TutorProfileDetailsPage() {
         <CardContent className="space-y-4">
           {accountMessage && <p className="text-sm text-blue-600">{accountMessage}</p>}
           {/* Pick a file like parents and students do - it used to ask tutors to host a picture and paste its link. */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <AvatarUpload url={avatarUrl || accountUser?.avatarUrl} name={accountUser?.firstName} onChange={handleAvatarChange} />
             <p className="text-sm text-gray-500">{accountUser?.email}</p>
           </div>
@@ -452,7 +452,7 @@ export default function TutorProfileDetailsPage() {
                     {entry.institution ? ` — ${entry.institution}` : ""}
                     {entry.year ? ` (${entry.year})` : ""}
                   </span>
-                  <button onClick={() => removeEducation(i)} className="text-red-600 text-xs hover:underline">
+                  <button onClick={() => removeEducation(i)} className="text-red-600 text-xs hover:underline whitespace-nowrap">
                     Remove
                   </button>
                 </li>
@@ -537,7 +537,7 @@ export default function TutorProfileDetailsPage() {
               <Card key={index} className="p-4 space-y-3">
                 <div className="flex justify-between flex-wrap gap-2 items-center">
                   <h4 className="font-semibold text-sm">Entry {index + 1}</h4>
-                  <button onClick={() => removeExperienceEntry(index)} className="text-red-600 text-xs hover:underline">
+                  <button onClick={() => removeExperienceEntry(index)} className="text-red-600 text-xs hover:underline whitespace-nowrap">
                     Remove
                   </button>
                 </div>

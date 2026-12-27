@@ -83,7 +83,7 @@ export default function FileAccessRow({
         </p>
       </div>
       <div className="flex items-center gap-2 shrink-0">
-        <button onClick={() => setPreviewOpen(true)} className="flex items-center gap-1 text-blue-600 hover:underline text-xs">
+        <button onClick={() => setPreviewOpen(true)} className="flex items-center gap-1 text-blue-600 hover:underline text-xs whitespace-nowrap">
           <Eye className="h-3.5 w-3.5" /> Preview
         </button>
         <a

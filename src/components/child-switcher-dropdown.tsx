@@ -39,7 +39,7 @@ export function ChildSwitcherDropdown() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="flex items-center space-x-2 h-auto p-2">
+        <Button variant="ghost" className="flex items-center space-x-2 h-auto p-2 max-[399px]:px-1.5!">
           <Avatar className="w-7 h-7">
             <AvatarImage src={selectedStudent?.photoUrl || undefined} alt={selectedStudent?.fullName} />
             <AvatarFallback className="bg-blue-100 text-blue-700 text-xs">
@@ -49,7 +49,7 @@ export function ChildSwitcherDropdown() {
           <span className="hidden md:block text-sm font-medium text-gray-900 max-w-[120px] truncate">
             {selectedStudent?.fullName ?? "All Children"}
           </span>
-          <ChevronDown className="w-4 h-4 text-gray-500" />
+          <ChevronDown className="hidden min-[400px]:block w-4 h-4 text-gray-500" />
         </Button>
       </DropdownMenuTrigger>
 

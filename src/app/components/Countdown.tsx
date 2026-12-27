@@ -24,7 +24,7 @@ const Countdown = ({seconds = 5, onComplete} : {seconds?:
         if (!visible) return null;
 
         return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a1f44] bg-opacity-80 text-white text-4xl
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-stc-deep/80 text-white text-4xl
             font-bold">
                 Starting in {timeLeft}...
             </div>

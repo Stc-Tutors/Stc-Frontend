@@ -99,7 +99,7 @@ export default function AdminEnrollmentDetailPage() {
           <AvatarImage src={studentAvatarUrl(student.user)} alt={student.fullName} />
           <AvatarFallback>{student.fullName?.[0]}</AvatarFallback>
         </Avatar>
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold">{student.fullName}</h1>
           <p className="text-gray-500">{student.parentEmail || "Hidden"}</p>
         </div>

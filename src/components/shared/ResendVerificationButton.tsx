@@ -18,7 +18,7 @@ export default function ResendVerificationButton({ email, className }: { email: 
         if (error) ToastError(error);
         else ToastSuccess(res?.message || "Verification email sent");
       }}
-      className={className ?? "inline-flex items-center text-sm font-medium text-[#0a7ac2] underline underline-offset-4 disabled:opacity-60"}
+      className={className ?? "inline-flex items-center text-sm font-medium text-blue-600 underline underline-offset-4 disabled:opacity-60"}
     >
       {sending ? <Loader2 className="mr-2 size-4 animate-spin" aria-hidden /> : null}
       Resend the email

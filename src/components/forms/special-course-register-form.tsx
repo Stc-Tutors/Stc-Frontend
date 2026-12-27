@@ -81,7 +81,7 @@ export default function SpecialCourseRegisterForm({ token }: { token: string }) 
             : "Account created. Check your email for a verification link, then log in to access your course."}
         </p>
         <Link href={ROUTES.AUTH.LOGIN}>
-          <Button className="w-full bg-[#3b5bdb] hover:bg-blue-800 text-white">Go to log in</Button>
+          <Button className="w-full bg-blue-600 hover:bg-blue-800 text-white">Go to log in</Button>
         </Link>
       </div>
     );
@@ -201,7 +201,7 @@ export default function SpecialCourseRegisterForm({ token }: { token: string }) 
         <Button
           disabled={form.formState.isSubmitting}
           type="submit"
-          className="w-full bg-[#3b5bdb] hover:bg-blue-800 text-white transition-colors duration-300"
+          className="w-full bg-blue-600 hover:bg-blue-800 text-white transition-colors duration-300"
         >
           {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Register
@@ -210,7 +210,7 @@ export default function SpecialCourseRegisterForm({ token }: { token: string }) 
       <div className="text-center text-sm mt-4">
         <p>
           Already have an account?{" "}
-          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-stcblue hover:text-blue-800 transition-colors">
+          <Link href={ROUTES.AUTH.LOGIN} className="underline underline-offset-4 text-stcblue hover:text-blue-800 transition-colors whitespace-nowrap">
             Log In
           </Link>
         </p>

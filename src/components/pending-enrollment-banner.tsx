@@ -28,7 +28,7 @@ export default function PendingEnrollmentBanner({ basePath, source }: { basePath
       {pending.map((s) => (
         <p key={s.id} className="text-sm text-amber-700">
           <strong>{s.fullName}</strong>{" "}
-          <span className="inline-block px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-xs font-medium align-middle">
+          <span className="inline-block px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-xs font-medium align-middle whitespace-nowrap shrink-0">
             Pending Verification
           </span>{" "}
           - an admin added this profile on your behalf.{" "}

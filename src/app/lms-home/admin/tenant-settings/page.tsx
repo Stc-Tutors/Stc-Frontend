@@ -116,7 +116,7 @@ export default function TenantSettingsPage() {
             </p>
             <button
               onClick={handleSaveDomain}
-              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800"
+              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 whitespace-nowrap"
             >
               Save domain
             </button>
@@ -158,7 +158,7 @@ export default function TenantSettingsPage() {
             </div>
             <button
               onClick={handleSaveBranding}
-              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800"
+              className="bg-gray-900 text-white rounded-md px-4 py-2 text-sm hover:bg-gray-800 whitespace-nowrap"
             >
               Save branding
             </button>

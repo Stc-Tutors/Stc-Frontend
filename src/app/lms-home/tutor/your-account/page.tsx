@@ -62,7 +62,7 @@ export default function YourAccountPage() {
         <CardContent className="space-y-2 text-sm text-gray-700">
           <p>You tutor with an organisation on STC, and that organisation pays you directly. STC payouts, rates and bank details don&apos;t apply to you.</p>
           <p>
-            Your hours are recorded under <a href="/lms-home/tutor/hours" className="font-medium text-[#0a7ac2] hover:underline">My Hours</a> - use them to agree your pay with your organisation.
+            Your hours are recorded under <a href="/lms-home/tutor/hours" className="font-medium text-blue-600 hover:underline whitespace-nowrap">My Hours</a> - use them to agree your pay with your organisation.
           </p>
         </CardContent>
       </Card>
@@ -344,7 +344,7 @@ function StcPayAccount() {
                 )}
 
                 <p className="text-lg font-bold">{formatMoney(pendingAmount)}</p>
-                <p className="text-sm font-light">Pending payout requests</p>
+                <p className="text-sm font-normal">Pending payout requests</p>
 
                 {balance && balance.nextWithdrawalAvailableAt ? (
                   <p className="text-xs text-amber-700">
@@ -431,7 +431,7 @@ function StcPayAccount() {
 /* ------------------- Reusable Stat Card ------------------- */
 function StatCard({ title, value, icon: Icon, color, note }: { title: string; value: React.ReactNode; icon: React.ElementType; color?: string; note?: React.ReactNode }) {
   return (
-    <Card className="flex items-center p-4 gap-4">
+    <Card className="flex-row items-center p-4 gap-4">
       <div className={`p-3 rounded-lg ${color}`}>
         <Icon className="w-6 h-6" />
       </div>

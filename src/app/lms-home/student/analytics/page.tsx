@@ -91,10 +91,10 @@ export default function AnalyticsPage() {
       const assignmentCompletionPct = !perf || perf.assignments.set === 0 ? 0 : Math.min(100, Math.round((perf.assignments.submitted / perf.assignments.set) * 100));
 
       setProgress([
-        { title: "Lessons", color: "text-blue-500", strokeColor: "#3b82f6", percent: lessonsPct, emptyNote: allLessons.length === 0 ? "No lessons scheduled yet" : undefined },
-        { title: "Attendance Record", color: "text-orange-500", strokeColor: "#f97316", percent: attendancePct, emptyNote: attendance.length === 0 ? "No classes marked yet" : undefined },
-        { title: "Test Performance", color: "text-purple-500", strokeColor: "#a855f7", percent: testPerformancePct, emptyNote: !perf || perf.tests.taken === 0 ? "No exams taken yet" : undefined },
-        { title: "Assignment Completion", color: "text-green-500", strokeColor: "#22c55e", percent: assignmentCompletionPct, emptyNote: !perf || perf.assignments.set === 0 ? "No assignments set yet" : undefined },
+        { title: "Lessons", color: "text-blue-500", strokeColor: "var(--chart-1)", percent: lessonsPct, emptyNote: allLessons.length === 0 ? "No lessons scheduled yet" : undefined },
+        { title: "Attendance Record", color: "text-orange-500", strokeColor: "var(--chart-4)", percent: attendancePct, emptyNote: attendance.length === 0 ? "No classes marked yet" : undefined },
+        { title: "Test Performance", color: "text-purple-500", strokeColor: "var(--chart-3)", percent: testPerformancePct, emptyNote: !perf || perf.tests.taken === 0 ? "No exams taken yet" : undefined },
+        { title: "Assignment Completion", color: "text-green-500", strokeColor: "var(--chart-2)", percent: assignmentCompletionPct, emptyNote: !perf || perf.assignments.set === 0 ? "No assignments set yet" : undefined },
       ]);
 
       setIsLoading(false);
@@ -160,7 +160,7 @@ export default function AnalyticsPage() {
             <h3 className="font-semibold text-gray-800">Announcement</h3>
             <button
               onClick={() => router.push("/lms-home/student/notification")}
-              className="text-sm text-blue-600 hover:underline"
+              className="text-sm text-blue-600 hover:underline whitespace-nowrap"
             >
               View all
             </button>
@@ -207,7 +207,7 @@ export default function AnalyticsPage() {
                   cx="50%"
                   cy="50%"
                   r="36%"
-                  stroke="#e5e7eb"
+                  stroke="var(--border)"
                   strokeWidth="6"
                   fill="transparent"
                 />
@@ -247,7 +247,7 @@ export default function AnalyticsPage() {
             {performance.recent.map((item, i) => (
               <div key={`${item.kind}-${item.title}-${i}`} className="flex justify-between flex-wrap gap-2 py-2 text-sm">
                 <span className="text-gray-700">
-                  <span className={`mr-2 text-[10px] font-semibold px-1.5 py-0.5 rounded ${item.kind === "TEST" ? "bg-amber-100 text-amber-700" : "bg-blue-100 text-blue-700"}`}>
+                  <span className={`mr-2 text-[10px] font-semibold px-1.5 py-0.5 rounded ${item.kind === "TEST" ? "bg-amber-100 text-amber-700" : "bg-blue-100 text-blue-700"} whitespace-nowrap shrink-0`}>
                     {item.kind === "TEST" ? "EXAM" : "ASSIGNMENT"}
                   </span>
                   {item.title}

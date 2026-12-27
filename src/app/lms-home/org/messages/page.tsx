@@ -7,7 +7,7 @@ import MessagesPanel from "@/components/messaging/MessagesPanel";
 // Messages for the organisation owner and staff with Messages access: their families, learners, tutors and each other.
 export default function OrgMessagesPage() {
   return (
-    <Suspense fallback={<div className="min-h-[50vh]" />}>
+    <Suspense fallback={<div className="min-h-[50svh]" />}>
       <OrgMessagesInner />
     </Suspense>
   );

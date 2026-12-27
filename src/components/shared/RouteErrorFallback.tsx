@@ -34,7 +34,7 @@ export default function RouteErrorFallback({
   }, [error, label]);
 
   return (
-    <div role="alert" className="flex flex-col items-center justify-center gap-4 p-6 sm:p-10 text-center min-h-[50vh]">
+    <div role="alert" className="flex flex-col items-center justify-center gap-4 p-6 sm:p-10 text-center min-h-[50svh]">
       <AlertTriangle className="w-10 h-10 text-amber-500" aria-hidden />
       <div>
         <p className="font-medium text-gray-900">

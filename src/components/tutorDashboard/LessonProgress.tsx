@@ -7,7 +7,7 @@ import { GetNotificationsAction } from "@/reads/notification";
 import { LessonStatus } from "@/types/lesson";
 import { GetCourseLessonsCached } from "@/lib/cached-reads";
 
-const LEGEND_COLORS = ["bg-blue-500", "bg-orange-500", "bg-sky-400", "bg-green-500", "bg-purple-500"];
+const LEGEND_COLORS = ["bg-blue-500", "bg-amber-500", "bg-cyan-500", "bg-green-500", "bg-gray-400"];
 
 export default function LessonProgress() {
   const [progress, setProgress] = useState(0);
@@ -53,7 +53,7 @@ export default function LessonProgress() {
       {/* Donut Progress */}
       <div className="flex justify-center items-center">
         <div className="relative w-[120px] h-[120px]">
-          <Circle percent={progress} strokeWidth={8} trailWidth={8} strokeColor="#3b82f6" trailColor="#e5e7eb" />
+          <Circle percent={progress} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-1)" trailColor="var(--border)" />
           <div className="absolute inset-0 flex items-center justify-center text-2xl font-bold text-gray-800">
             {progress}%
           </div>

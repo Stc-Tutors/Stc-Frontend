@@ -77,7 +77,7 @@ export default function GuardianConsentForm({ token, signedIn }: { token: string
       <div className="text-center space-y-4">
         <CheckCircle2 className="mx-auto h-10 w-10 text-green-500" />
         <p className="text-gray-700">{message}</p>
-        <Link href="/lms-home" className="underline underline-offset-4 text-sm">
+        <Link href="/lms-home" className="underline underline-offset-4 text-sm whitespace-nowrap">
           Go to my dashboard
         </Link>
       </div>

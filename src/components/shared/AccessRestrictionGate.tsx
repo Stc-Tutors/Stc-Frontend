@@ -47,7 +47,7 @@ export default function AccessRestrictionGate({
   // say so and offer a retry instead of showing an empty page.
   if (!user && sessionError) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-gray-100 px-6 text-center">
+      <div className="flex min-h-svh flex-col items-center justify-center bg-gray-100 px-6 text-center">
         <BrandLogo width={120} height={40} className="object-contain mb-8" />
         <div className="bg-white rounded-2xl shadow p-8 max-w-md space-y-4">
           <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
@@ -58,7 +58,7 @@ export default function AccessRestrictionGate({
           <button
             type="button"
             onClick={retrySession}
-            className="inline-block bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-800"
+            className="inline-block bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-800 whitespace-nowrap"
           >
             Try again
           </button>
@@ -69,7 +69,7 @@ export default function AccessRestrictionGate({
 
   if (isLoading && !gaveUp) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-gray-100" role="status" aria-label="Loading">
+      <div className="flex min-h-svh items-center justify-center bg-gray-100" role="status" aria-label="Loading">
         <div className="size-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -79,10 +79,10 @@ export default function AccessRestrictionGate({
   // everything here except enrolling and paying (see stcbe's unverified-lock.ts), so say what to do instead of showing empty pages.
   if (user && user.email && user.emailVerified === false) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-gray-100 px-6 text-center">
+      <div className="flex min-h-svh flex-col items-center justify-center bg-gray-100 px-6 text-center">
         <BrandLogo width={120} height={40} className="object-contain mb-8" />
         <div className="bg-white rounded-2xl shadow p-8 max-w-md space-y-4">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-blue-50 text-[#0a7ac2]">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
             <MailCheck className="size-6" />
           </div>
           <h1 className="text-lg font-bold text-gray-900">Verify your email to open your dashboard</h1>
@@ -93,12 +93,12 @@ export default function AccessRestrictionGate({
             <button
               type="button"
               onClick={retrySession}
-              className="inline-block bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-800"
+              className="inline-block bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-800 whitespace-nowrap"
             >
               I&apos;ve verified it
             </button>
             <ResendVerificationButton email={user.email} />
-            <Link href="/enroll" className="text-sm text-gray-600 underline underline-offset-4">
+            <Link href="/enroll" className="text-sm text-gray-600 underline underline-offset-4 whitespace-nowrap">
               Continue enrolling
             </Link>
             <LogoutButton className="text-xs text-gray-500 underline underline-offset-4">Log out</LogoutButton>
@@ -112,7 +112,7 @@ export default function AccessRestrictionGate({
 
   if (blocked) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-gray-100 px-6 text-center">
+      <div className="flex min-h-svh flex-col items-center justify-center bg-gray-100 px-6 text-center">
         <BrandLogo width={120} height={40} className="object-contain mb-8" />
         <div className="bg-white rounded-2xl shadow p-8 max-w-md space-y-4">
           <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-red-50 text-red-500">
@@ -126,7 +126,7 @@ export default function AccessRestrictionGate({
             {restrictions?.reason ? ` Reason: ${restrictions.reason}` : ""}
           </p>
           <p className="text-xs text-gray-500">Please contact support or your account admin to resolve this.</p>
-          <LogoutButton className="inline-block bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-800">
+          <LogoutButton className="inline-block bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-800 whitespace-nowrap">
             Logout
           </LogoutButton>
         </div>

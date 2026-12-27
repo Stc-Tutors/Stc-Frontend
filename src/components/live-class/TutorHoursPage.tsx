@@ -18,7 +18,7 @@ const REVIEW_BADGE: Record<string, { label: string; variant: "success" | "second
 function Tile({ icon: Icon, label, minutes, tone }: { icon: typeof Clock; label: string; minutes: number; tone: string }) {
   return (
     <Card>
-      <CardContent className="flex items-center gap-3 pt-5">
+      <CardContent className="flex items-center gap-3">
         <span className={`rounded-full p-2 ${tone}`}>
           <Icon className="h-5 w-5" />
         </span>

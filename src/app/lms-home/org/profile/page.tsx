@@ -4,7 +4,7 @@ import ProfileForm from "@/components/profile/ProfileForm";
 
 export default function OrgProfilePage() {
   return (
-    <section className="min-h-screen p-0">
+    <section className="min-h-svh p-0">
       <ProfileForm />
     </section>
   );

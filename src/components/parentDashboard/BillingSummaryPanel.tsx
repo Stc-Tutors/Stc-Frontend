@@ -72,7 +72,7 @@ export default function BillingSummaryPanel({ studentId }: BillingSummaryPanelPr
                   <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                   <YAxis tick={{ fontSize: 12 }} />
                   <Tooltip formatter={(value: number) => [formatMoney(value, summary.currency), "Spent"]} />
-                  <Bar dataKey="total" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="total" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}

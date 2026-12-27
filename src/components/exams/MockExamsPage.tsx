@@ -362,7 +362,7 @@ export default function MockExamsPage() {
                                     <button
                                       key={t.id}
                                       type="button"
-                                      className="text-xs rounded-full border px-2 py-1 hover:bg-gray-50 disabled:opacity-50"
+                                      className="text-xs rounded-full border px-2 py-1 hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap"
                                       disabled={busy === `top:${t.id}`}
                                       onClick={() => start({ examId: e.id, subjectId: s.id, topicId: t.id }, `top:${t.id}`)}
                                     >

@@ -62,11 +62,11 @@ const CTA = () => {
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
             <Image src={content.imageUrl} alt="" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
           </div>
-          <div className="absolute -right-3 top-8 flex size-14 items-center justify-center rounded-2xl bg-stc-cyan text-stc-deep shadow-lg sm:-right-6">
+          <div className="absolute -right-3 top-8 flex size-14 items-center justify-center rounded-2xl bg-stc-cyan text-stc-deep shadow-on-cyan sm:-right-6">
             <Trophy className="size-6" aria-hidden />
           </div>
           {(content.overallGrade || content.grades.length > 0) && (
-          <div className="absolute -bottom-6 left-4 min-w-44 rounded-2xl bg-stc-royal p-5 text-white shadow-xl sm:-left-6">
+          <div className="absolute -bottom-6 left-4 min-w-44 rounded-2xl bg-stc-royal p-5 text-white shadow-on-royal sm:-left-6">
             {content.overallGrade && <p className="font-display text-4xl font-bold text-stc-cyan">{content.overallGrade}</p>}
             <ul className="mt-2 space-y-1 text-sm">
               {content.grades.map((grade) => (
@@ -105,7 +105,7 @@ const CTA = () => {
               <button
                 type="submit"
                 disabled={isSending}
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-8 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover disabled:opacity-60"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-8 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover disabled:opacity-60 whitespace-nowrap"
               >
                 {isSending ? "Sending..." : content.submitText}
                 <Send className="size-4" aria-hidden />

@@ -166,7 +166,7 @@ function ServiceWorkspacePageInner() {
   if (!service) {
     return (
       <div className="max-w-3xl space-y-4">
-        <Link href="/lms-home/admin/service-catalog" className="flex items-center text-gray-600 text-sm hover:text-gray-900 w-fit">
+        <Link href="/lms-home/admin/service-catalog" className="flex items-center text-gray-600 text-sm hover:text-gray-900 w-fit whitespace-nowrap">
           <ArrowLeft className="size-4 mr-2" />
           Back to Service Catalog
         </Link>
@@ -177,7 +177,7 @@ function ServiceWorkspacePageInner() {
 
   return (
     <div className="space-y-6">
-      <Link href="/lms-home/admin/service-catalog" className="flex items-center text-gray-600 text-sm hover:text-gray-900 w-fit">
+      <Link href="/lms-home/admin/service-catalog" className="flex items-center text-gray-600 text-sm hover:text-gray-900 w-fit whitespace-nowrap">
         <ArrowLeft className="size-4 mr-2" />
         Back to Service Catalog
       </Link>
@@ -185,7 +185,7 @@ function ServiceWorkspacePageInner() {
       <div>
         <div className="flex items-center gap-3 flex-wrap">
           <h1 className="text-2xl font-semibold text-gray-900">{service.serviceName}</h1>
-          <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(service.status)}`}>{service.status}</span>
+          <span className={`text-xs rounded-full px-2 py-0.5 ${statusBadgeClass(service.status)} whitespace-nowrap shrink-0`}>{service.status}</span>
         </div>
         <p className="text-gray-500 text-sm mt-1">
           <span className="font-mono text-xs">{service.slug}</span> · {service.architecturalPath}
@@ -350,7 +350,7 @@ function ServiceWorkspacePageInner() {
             <p className="text-sm text-gray-500 border border-dashed border-gray-200 rounded-md px-3 py-3">
               Flow requirements, the flow tree and how many courses/subjects a student can pick now live together on
               the{" "}
-              <button type="button" className="text-blue-600 underline" onClick={() => setTab("flow-tree")}>
+              <button type="button" className="text-blue-600 underline whitespace-nowrap" onClick={() => setTab("flow-tree")}>
                 Flow Tree
               </button>{" "}
               tab, so changing one shows its effect on the others.

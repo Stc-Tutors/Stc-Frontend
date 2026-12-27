@@ -62,14 +62,14 @@ export default function Home() {
           <h2 className="text-2xl font-bold">My Courses</h2>
 
           <Link href="/lms-home/student/courses/list">
-          <button className="bg-blue-600 text-white hover:text-gray-800 px-4 py-2 rounded cursor-pointer">
+          <button className="bg-blue-600 text-white hover:bg-blue-700 px-4 py-2 rounded cursor-pointer whitespace-nowrap">
             Browse Courses
             </button>
             </Link>
         </div>
 
         {/* Tabs */}
-        <div className="flex space-x-6 mb-4">
+        <div className="mb-4 flex gap-x-6 gap-y-2 flex-wrap [&>span]:whitespace-nowrap">
           <span className="pb-1 text-blue-600 border-b-2 border-blue-600">
             Enrolled courses ({counts.enrolled})
           </span>

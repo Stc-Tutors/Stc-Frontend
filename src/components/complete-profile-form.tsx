@@ -221,12 +221,12 @@ export default function CompleteProfileForm({ studentId, dashboardPath }: { stud
             <div className="pt-2 border-t flex items-center gap-2">
               {requiresPayment ? (
                 <>
-                  <span className="inline-block px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-medium">Payment required</span>
+                  <span className="inline-block px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-medium whitespace-nowrap shrink-0">Payment required</span>
                   <span>Confirming will take you to payment to complete this registration.</span>
                 </>
               ) : (
                 <>
-                  <span className="inline-block px-1.5 py-0.5 rounded bg-green-100 text-green-800 text-xs font-medium">Payment waived</span>
+                  <span className="inline-block px-1.5 py-0.5 rounded bg-green-100 text-green-800 text-xs font-medium whitespace-nowrap shrink-0">Payment waived</span>
                   <span>Confirming activates it immediately, no payment needed.</span>
                 </>
               )}

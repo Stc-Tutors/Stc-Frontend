@@ -98,10 +98,10 @@ export default function OrgModulesPage() {
       ) : data.agreement ? (
         <div className="space-y-2 rounded-2xl border bg-white p-6">
           <p className="flex items-center gap-2 font-semibold text-gray-900">
-            <Lock className="size-5 text-[#1c2574]" aria-hidden="true" /> Your modules are set by your agreement with STC
+            <Lock className="size-5 text-blue-600" aria-hidden="true" /> Your modules are set by your agreement with STC
           </p>
           <p className="text-sm text-gray-600">
-            Agreement {data.agreement.reference}: STC&apos;s share is {data.agreement.stcSharePercent}% (you keep {Math.round((100 - data.agreement.stcSharePercent) * 100) / 100}%)
+            Agreement <span className="font-mono">{data.agreement.reference}</span>: STC&apos;s share is {data.agreement.stcSharePercent}% (you keep {Math.round((100 - data.agreement.stcSharePercent) * 100) / 100}%)
             {data.agreement.endsAt ? ` until ${new Date(data.agreement.endsAt).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}` : ""}.
           </p>
           <p className="text-sm text-gray-600">
@@ -114,7 +114,7 @@ export default function OrgModulesPage() {
       {pendingModules && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <span>A change is waiting for STC: share {org.stcSharePercent}% → {String((pendingModules.proposed as { stcSharePercent?: number }).stcSharePercent)}%. Sending again replaces it.</span>
-          <button type="button" onClick={withdraw} className="inline-flex items-center gap-1 font-medium hover:underline">
+          <button type="button" onClick={withdraw} className="inline-flex items-center gap-1 font-medium hover:underline whitespace-nowrap">
             <Undo2 className="size-4" aria-hidden="true" /> Withdraw
           </button>
         </div>
@@ -135,14 +135,14 @@ export default function OrgModulesPage() {
           {options.map((m) => {
             const on = picked.includes(m.key);
             return (
-              <label key={m.key} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border bg-white p-4 transition-colors ${on ? "border-[#1c2574] ring-1 ring-[#1c2574]" : "hover:border-gray-300"}`}>
-                <input type="checkbox" checked={on} onChange={() => toggle(m.key)} className="mt-1 size-4 accent-[#1c2574]" />
+              <label key={m.key} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border bg-white p-4 transition-colors ${on ? "border-blue-600 ring-1 ring-blue-600" : "hover:border-gray-300"}`}>
+                <input type="checkbox" checked={on} onChange={() => toggle(m.key)} className="mt-1 size-4 accent-blue-600" />
                 <span className="flex-1">
                   <span className="flex items-center justify-between gap-3 font-medium">
                     <span>
                       {m.label}
-                      {active.includes(m.key) && <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">You have this</span>}
-                      {!m.enabled && <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">No longer offered</span>}
+                      {active.includes(m.key) && <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700 whitespace-nowrap shrink-0">You have this</span>}
+                      {!m.enabled && <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600 whitespace-nowrap shrink-0">No longer offered</span>}
                     </span>
                     <span className="text-sm tabular-nums text-gray-500">+{m.percent}%</span>
                   </span>
@@ -162,7 +162,7 @@ export default function OrgModulesPage() {
                 <p className="text-2xl font-bold tabular-nums">{100 - org.stcSharePercent}%</p>
               </div>
               <ArrowRight className="size-5 text-gray-400" aria-hidden="true" />
-              <div className="flex-1 rounded-xl bg-[#1c2574] p-3 text-center text-white">
+              <div className="flex-1 rounded-xl bg-blue-600 p-3 text-center text-white">
                 <p className="text-xs text-white/75">With these modules</p>
                 <p className="text-2xl font-bold tabular-nums">{share.orgSharePercent}%</p>
               </div>
@@ -185,7 +185,7 @@ export default function OrgModulesPage() {
               type="button"
               onClick={submit}
               disabled={saving || unchanged}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#1c2574] px-5 py-2.5 font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
             >
               {saving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
               Send for approval

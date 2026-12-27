@@ -67,7 +67,7 @@ export default function LiveClassroomPage() {
     !!lesson && !!joinWindow && now >= joinWindow.opensAt - OBSERVER_LEAD_MS && now <= joinWindow.endsAt + REJOIN_GRACE_MS;
 
   return (
-    <div className="min-h-screen bg-white px-6 py-4">
+    <div className="min-h-svh bg-white px-6 py-4">
       <div className={isInApp ? "max-w-6xl mx-auto" : "max-w-4xl mx-auto"}>
         <button
           onClick={() => router.back()}

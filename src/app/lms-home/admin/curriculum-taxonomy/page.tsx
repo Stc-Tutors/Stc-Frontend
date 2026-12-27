@@ -52,7 +52,7 @@ export default function CurriculumTaxonomyPage() {
       ) : services.length === 0 ? (
         <p className="text-sm text-gray-500">
           No service has a taxonomy tree configured yet - add one from a service&apos;s{" "}
-          <Link href="/lms-home/admin/service-catalog" className="text-blue-600 hover:underline">
+          <Link href="/lms-home/admin/service-catalog" className="text-blue-600 hover:underline whitespace-nowrap">
             Service Catalog
           </Link>{" "}
           workspace.

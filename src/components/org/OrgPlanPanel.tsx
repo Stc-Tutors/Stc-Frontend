@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CalendarClock, Check, CreditCard, Loader2, Undo2 } from "lucide-react";
+import { AlertCircle, CalendarClock, Check, CreditCard, Loader2, Undo2 } from "lucide-react";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
 import { CancelScheduledOrgPlanAction, ChooseOrgPlanAction, PayOrgPlanInvoiceAction } from "@/server/organization";
 import { GetMyOrgPlanAction } from "@/reads/organization";
@@ -9,6 +9,8 @@ import { VerifyPaymentAction } from "@/server/payment";
 import { createCheckout } from "@/lib/checkout";
 import type { OrgPlanBilling, OrgPlanInvoice, OrgPlanKey, OrgPlanOption, OrgPlanOverview } from "@/types/organization";
 
+// Counted from the end of the due day, so an invoice is never called late on the day it is due.
+const pastDue = (iso?: string) => !!iso && new Date(iso).setHours(23, 59, 59, 999) < Date.now();
 const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "");
 const money = (currency: string, n: number) => {
   try {
@@ -122,7 +124,7 @@ export default function OrgPlanPanel({ onChanged }: { onChanged?: () => void }) 
               <p className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
                 On {day(sub.periodEnd)} you move to{" "}
                 {sub.scheduledChange.to === "REVENUE_SHARE" ? "revenue share" : `${cat.plans.find((p) => p.key === sub.scheduledChange!.to)?.label ?? sub.scheduledChange.to}${sub.scheduledChange.billing ? ` (${sub.scheduledChange.billing.toLowerCase()})` : ""}`}.
-                <button type="button" onClick={cancelChange} disabled={!!busy} className="inline-flex items-center gap-1 font-medium underline">
+                <button type="button" onClick={cancelChange} disabled={!!busy} className="inline-flex items-center gap-1 font-medium underline whitespace-nowrap">
                   <Undo2 className="size-3.5" aria-hidden="true" /> Cancel the change
                 </button>
               </p>
@@ -158,13 +160,19 @@ export default function OrgPlanPanel({ onChanged }: { onChanged?: () => void }) 
           {unpaid.map((i) => (
             <div key={i.id} className="flex flex-wrap items-center justify-between gap-3 text-sm">
               <span>
-                {KIND[i.kind]} · {i.number} · <strong>{money(i.currency, i.total)}</strong> (incl. {money(i.currency, i.vat)} VAT) · due {day(i.dueAt)}
+                {KIND[i.kind]} · <span className="font-mono">{i.number}</span> · <strong>{money(i.currency, i.total)}</strong> (incl. {money(i.currency, i.vat)} VAT) · due {day(i.dueAt)}
+                {pastDue(i.dueAt) && (
+                  <span className="ml-2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
+                    <AlertCircle className="size-3.5" aria-hidden="true" />
+                    Past due
+                  </span>
+                )}
               </span>
               <button
                 type="button"
                 onClick={() => pay(i)}
                 disabled={!!busy}
-                className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#1c2574] px-4 text-sm font-medium text-white disabled:opacity-60"
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-medium text-white disabled:opacity-60 whitespace-nowrap"
               >
                 {busy === i.id ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <CreditCard className="size-4" aria-hidden="true" />} Pay now
               </button>
@@ -190,7 +198,7 @@ export default function OrgPlanPanel({ onChanged }: { onChanged?: () => void }) 
                 role="radio"
                 aria-checked={billing === b}
                 onClick={() => setBilling(b)}
-                className={`min-h-9 rounded-md px-3 ${billing === b ? "bg-[#1c2574] text-white" : "text-gray-700"}`}
+                className={`min-h-9 rounded-md px-3 ${billing === b ? "bg-blue-600 text-white" : "text-gray-700"}`}
               >
                 {b === "MONTHLY" ? "Monthly" : `Annual (pay ${cat.annualMonths} months)`}
               </button>
@@ -203,7 +211,7 @@ export default function OrgPlanPanel({ onChanged }: { onChanged?: () => void }) 
             const act = actionFor(p);
             const mine = sub?.plan === p.key;
             return (
-              <div key={p.key} className={`flex flex-col rounded-xl border p-4 ${mine ? "border-[#1c2574] ring-1 ring-[#1c2574]" : ""}`}>
+              <div key={p.key} className={`flex flex-col rounded-xl border p-4 ${mine ? "border-blue-600 ring-1 ring-blue-600" : ""}`}>
                 <p className="font-semibold text-gray-900">{p.label}</p>
                 <p className="text-xs text-gray-500">{p.bestFor}</p>
                 <p className="mt-2 text-xl font-bold tabular-nums text-gray-900">
@@ -230,7 +238,7 @@ export default function OrgPlanPanel({ onChanged }: { onChanged?: () => void }) 
                   type="button"
                   onClick={() => choose(p.key)}
                   disabled={act.disabled || !!busy}
-                  className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#1c2574] px-3 text-sm font-medium text-[#1c2574] hover:bg-[#1c2574]/5 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400"
+                  className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-600 px-3 text-sm font-medium text-blue-600 hover:bg-blue-600/5 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 whitespace-nowrap"
                 >
                   {busy === p.key && <Loader2 className="size-4 animate-spin" aria-hidden="true" />} {act.label}
                 </button>
@@ -245,7 +253,7 @@ export default function OrgPlanPanel({ onChanged }: { onChanged?: () => void }) 
               type="button"
               onClick={() => choose("REVENUE_SHARE")}
               disabled={!!busy || sub?.scheduledChange?.to === "REVENUE_SHARE"}
-              className="inline-flex min-h-10 items-center rounded-lg border px-3 font-medium text-gray-800 hover:bg-gray-50 disabled:opacity-50"
+              className="inline-flex min-h-10 items-center rounded-lg border px-3 font-medium text-gray-800 hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap"
             >
               {sub ? `Move to revenue share on ${day(sub.periodEnd)}` : "Move to revenue share"}
             </button>
@@ -270,7 +278,7 @@ export default function OrgPlanPanel({ onChanged }: { onChanged?: () => void }) 
                 .filter((i) => i.status !== "PENDING")
                 .map((i) => (
                   <tr key={i.id} className="border-t">
-                    <td className="px-4 py-2">{i.number}</td>
+                    <td className="px-4 py-2 font-mono">{i.number}</td>
                     <td className="px-4 py-2 text-gray-600">{i.lines.map((l) => l.label).join("; ")}</td>
                     <td className="px-4 py-2 text-right tabular-nums">{money(i.currency, i.total)}</td>
                     <td className="px-4 py-2">{i.status === "PAID" ? `Paid ${day(i.paidAt)}` : `Cancelled${i.voidReason ? `: ${i.voidReason}` : ""}`}</td>

@@ -201,7 +201,7 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
       <div className="text-center space-y-4">
         <p className="text-sm text-gray-700">You&apos;re enrolled. Head to your dashboard to get started.</p>
         <Link href={ROUTES.DASHBOARD.HOME}>
-          <Button className="w-full bg-[#3b5bdb] hover:bg-blue-800 text-white">Go to dashboard</Button>
+          <Button className="w-full bg-blue-600 hover:bg-blue-800 text-white">Go to dashboard</Button>
         </Link>
       </div>
     );
@@ -243,7 +243,7 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
       <Button
         onClick={handleEnroll}
         disabled={isEnrolling || (user.role === UserRole.PARENT && linkedStudents.length > 1 && !selectedStudentId)}
-        className="w-full bg-[#3b5bdb] hover:bg-blue-800 text-white"
+        className="w-full bg-blue-600 hover:bg-blue-800 text-white"
       >
         {isEnrolling ? "Please wait..." : "Enroll now"}
       </Button>

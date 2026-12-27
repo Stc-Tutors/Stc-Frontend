@@ -223,7 +223,7 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
                 {subjects.length > 0 && (
                   <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Subject">
                     {subjects.map((s) => (
-                      <label key={s.id} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${f.taxonomyNodeId === s.id ? "border-[#1c2574] bg-[#1c2574] text-white" : "hover:bg-gray-50"}`}>
+                      <label key={s.id} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${f.taxonomyNodeId === s.id ? "border-blue-600 bg-blue-600 text-white" : "hover:bg-gray-50"}`}>
                         <input type="radio" className="sr-only" name="subject" checked={f.taxonomyNodeId === s.id} onChange={() => setF((prev) => ({ ...prev, taxonomyNodeId: s.id, subjectLabel: s.name }))} />
                         {s.name}
                       </label>
@@ -233,7 +233,7 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
                 {f.taxonomyNodeId && (
                   <p className="flex items-center gap-2 text-sm text-gray-700">
                     Subject: <span className="font-medium">{f.subjectLabel || "chosen"}</span>
-                    <button type="button" className="text-xs text-red-600 hover:underline" onClick={() => setF((prev) => ({ ...prev, taxonomyNodeId: null, subjectLabel: "" }))}>
+                    <button type="button" className="text-xs text-red-600 hover:underline whitespace-nowrap" onClick={() => setF((prev) => ({ ...prev, taxonomyNodeId: null, subjectLabel: "" }))}>
                       Clear
                     </button>
                   </p>
@@ -303,7 +303,7 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
             </button>
           </div>
         ))}
-        <button type="button" className="text-sm font-medium text-[#0a7ac2] hover:underline" onClick={() => set("countryPrices", [...f.countryPrices, { country: "", currency: "USD", amount: "" }])}>
+        <button type="button" className="text-sm font-medium text-blue-600 hover:underline" onClick={() => set("countryPrices", [...f.countryPrices, { country: "", currency: "USD", amount: "" }])}>
           + Add a country price
         </button>
       </fieldset>
@@ -377,11 +377,11 @@ function CourseForm({ course, services, tutors, defaultCurrency, onClose, onSave
       </section>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={busy} onClick={save} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1c2574] px-5 py-2 text-sm font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50">
+        <button type="button" disabled={busy} onClick={save} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap">
           {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
           {live ? "Send changes to STC" : course ? "Save" : "Save as draft"}
         </button>
-        <button type="button" onClick={onClose} className="min-h-10 rounded-full border px-5 py-2 text-sm font-semibold hover:bg-gray-50">
+        <button type="button" onClick={onClose} className="min-h-10 rounded-full border px-5 py-2 text-sm font-semibold hover:bg-gray-50 whitespace-nowrap">
           Cancel
         </button>
       </div>
@@ -414,7 +414,7 @@ function CourseCard({ c, onEdit, onChanged }: { c: OrgCourse; onEdit: () => void
             {extra > 0 && ` + ${extra} country price${extra === 1 ? "" : "s"}`} · {tutorName(c.tutor) || "No tutor yet"}
           </p>
         </div>
-        <span className={`rounded-full px-2.5 py-0.5 text-xs ${status.tone}`}>{status.label}</span>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs ${status.tone} whitespace-nowrap shrink-0`}>{status.label}</span>
       </div>
       {c.status === "DRAFT" && c.rejectionReason && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">STC sent it back: {c.rejectionReason}</p>}
       {c.pendingRevision && (
@@ -424,16 +424,16 @@ function CourseCard({ c, onEdit, onChanged }: { c: OrgCourse; onEdit: () => void
       )}
       {c.status !== "ARCHIVED" && (
         <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={busy} onClick={onEdit} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50">
+          <button type="button" disabled={busy} onClick={onEdit} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap">
             <Pencil className="size-4" aria-hidden="true" /> Edit
           </button>
           {c.status === "DRAFT" && (
-            <button type="button" disabled={busy} onClick={() => run(() => SubmitOrgCourseAction(c.id))} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#1c2574] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#151c5a] disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => run(() => SubmitOrgCourseAction(c.id))} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap">
               <Send className="size-4" aria-hidden="true" /> Send to STC for review
             </button>
           )}
           {c.pendingRevision && (
-            <button type="button" disabled={busy} onClick={() => run(() => WithdrawOrgCourseRevisionAction(c.id))} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => run(() => WithdrawOrgCourseRevisionAction(c.id))} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold hover:bg-gray-50 disabled:opacity-50 whitespace-nowrap">
               <Undo2 className="size-4" aria-hidden="true" /> Withdraw changes
             </button>
           )}
@@ -441,7 +441,7 @@ function CourseCard({ c, onEdit, onChanged }: { c: OrgCourse; onEdit: () => void
             type="button"
             disabled={busy}
             onClick={() => run(() => ArchiveOrgCourseAction(c.id), `Archive "${c.title}"? Families can no longer buy it. Learners already enrolled keep their classes.`)}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold text-gray-600 hover:bg-gray-100 disabled:opacity-50 whitespace-nowrap"
           >
             <Archive className="size-4" aria-hidden="true" /> Archive
           </button>
@@ -493,7 +493,7 @@ export default function OrgCoursesPage() {
           </p>
         </div>
         {editing === null && (
-          <button type="button" onClick={() => setEditing("new")} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1c2574] px-5 py-2 text-sm font-semibold text-white hover:bg-[#151c5a]">
+          <button type="button" onClick={() => setEditing("new")} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 whitespace-nowrap">
             <Plus className="size-4" aria-hidden="true" /> New course
           </button>
         )}

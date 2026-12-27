@@ -38,6 +38,9 @@ academic2.jpg, Exam2.jpg, history.jpg, skill-adult.png, tech kids.png, header.sv
 logo_black.png, logo_white.png, STC logo main.png, STC logo main-transparent.png,
 Mr Dayo.jpg, Wura.jpg, Tosin.jpg (team photos, used with the team members' agreement).
 
+stc-share.jpg is the link preview image: the STC logo and motto next to home/online-class-international.jpg
+(licence in `home/CREDITS.md`).
+
 ## Partner logos
 
 apps&scripts.jpg: Apps & Scripts logo, shown in the partners strip. Keep only while the

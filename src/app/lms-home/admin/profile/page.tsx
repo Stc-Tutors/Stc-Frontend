@@ -8,7 +8,7 @@ export default function AdminProfilePage() {
   const router = useRouter();
 
   return (
-    <section className="min-h-screen p-0">
+    <section className="min-h-svh p-0">
       <button
         onClick={() => router.push("/lms-home/admin/dashboard")}
         className="flex items-center text-gray-700 mb-4 hover:text-blue-500"

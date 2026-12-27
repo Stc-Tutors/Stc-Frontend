@@ -94,14 +94,14 @@ function FeedbackRow({ item, onChanged }: { item: OverviewFeedbackItem; onChange
                 POSITIVE_TAGS.includes(tag as FeedbackTag)
                   ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                   : "border-amber-200 bg-amber-50 text-amber-800"
-              }`}
+              } whitespace-nowrap shrink-0`}
             >
               {FEEDBACK_TAG_LABELS[tag as FeedbackTag] ?? tag}
             </span>
           ))}
         </div>
       )}
-      {item.comment && <p className="text-sm text-gray-700">&ldquo;{item.comment}&rdquo;</p>}
+      {item.comment && <p className="hang-quote ml-2 text-sm text-gray-700">{item.comment}&rdquo;</p>}
 
       {(item.internalNotes ?? []).length > 0 && (
         <div className="space-y-1 rounded-md border-l-2 border-blue-300 bg-blue-50 px-3 py-2">
@@ -161,20 +161,20 @@ export default function FeedbackOverviewPage() {
         <>
           <div className="grid gap-3 sm:grid-cols-3">
             <Card>
-              <CardContent className="pt-5">
+              <CardContent>
                 <p className="text-xs text-gray-500">Average rating</p>
                 <p className="text-2xl font-bold">{stats.total ? stats.averageRating.toFixed(2) : "—"}</p>
                 <p className="text-xs text-gray-500">{stats.total} review{stats.total === 1 ? "" : "s"}</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="pt-5">
+              <CardContent>
                 <p className="text-xs text-gray-500">Low ratings (1–2 stars)</p>
                 <p className={`text-2xl font-bold ${stats.lowCount > 0 ? "text-red-600" : ""}`}>{stats.lowCount}</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="space-y-1 pt-5">
+              <CardContent className="space-y-1">
                 {(["5", "4", "3", "2", "1"] as const).map((star) => (
                   <div key={star} className="flex items-center gap-2 text-xs">
                     <span className="w-3 text-gray-500">{star}</span>

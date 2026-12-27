@@ -57,7 +57,7 @@ export default function StaffInviteForm({ token }: { token: string }) {
         <CheckCircle2 className="mx-auto size-12 text-emerald-600" aria-hidden="true" />
         <h2 className="mt-4 text-2xl font-semibold text-stc-ink">Your account is ready</h2>
         <p className="mt-2 text-stc-muted">Sign in with {invite?.email} and the password you just chose.</p>
-        <Link href="/auth/login" className="mt-6 inline-flex rounded-full bg-stc-royal px-6 py-3 font-semibold text-white hover:bg-stc-royal-hover">
+        <Link href="/auth/login" className="mt-6 inline-flex rounded-full bg-stc-royal px-6 py-3 font-semibold text-white hover:bg-stc-royal-hover whitespace-nowrap">
           Go to sign in
         </Link>
       </div>
@@ -111,7 +111,7 @@ export default function StaffInviteForm({ token }: { token: string }) {
           {problem}
         </p>
       )}
-      <button type="submit" disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white hover:bg-stc-royal-hover disabled:opacity-60">
+      <button type="submit" disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white hover:bg-stc-royal-hover disabled:opacity-60 whitespace-nowrap">
         {busy && <Loader2 className="size-5 animate-spin" aria-hidden="true" />}
         Create my account
       </button>

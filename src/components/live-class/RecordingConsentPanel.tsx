@@ -74,7 +74,7 @@ export default function RecordingConsentPanel() {
       ) : (
         (data ?? []).map((child) => (
           <Card key={child.studentId}>
-            <CardContent className="flex flex-wrap items-center justify-between gap-3 pt-5">
+            <CardContent className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-medium">{child.fullName}</p>
                 <p className={`text-xs font-medium ${child.granted ? "text-green-700" : "text-amber-700"}`}>

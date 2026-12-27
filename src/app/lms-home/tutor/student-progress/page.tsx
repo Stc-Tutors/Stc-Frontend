@@ -145,14 +145,14 @@ export default function StudentProgressPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white rounded-2xl shadow p-6 flex flex-col items-center gap-2">
           <div className="relative w-[100px] h-[100px]">
-            <Circle percent={aggregate} strokeWidth={8} trailWidth={8} strokeColor="#3b82f6" trailColor="#e5e7eb" />
+            <Circle percent={aggregate} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-1)" trailColor="var(--border)" />
             <div className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">{aggregate}%</div>
           </div>
           <p className="text-xs text-gray-500 text-center">Average overall progress</p>
         </div>
         <div className="bg-white rounded-2xl shadow p-6 flex flex-col items-center gap-2">
           <div className="relative w-[100px] h-[100px]">
-            <Circle percent={avgAttendance ?? 0} strokeWidth={8} trailWidth={8} strokeColor="#10b981" trailColor="#e5e7eb" />
+            <Circle percent={avgAttendance ?? 0} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-2)" trailColor="var(--border)" />
             <div className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">
               {avgAttendance ?? "-"}{avgAttendance != null && "%"}
             </div>
@@ -161,7 +161,7 @@ export default function StudentProgressPage() {
         </div>
         <div className="bg-white rounded-2xl shadow p-6 flex flex-col items-center gap-2">
           <div className="relative w-[100px] h-[100px]">
-            <Circle percent={avgScore ?? 0} strokeWidth={8} trailWidth={8} strokeColor="#f59e0b" trailColor="#e5e7eb" />
+            <Circle percent={avgScore ?? 0} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-4)" trailColor="var(--border)" />
             <div className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">
               {avgScore ?? "-"}{avgScore != null && "%"}
             </div>
@@ -170,7 +170,7 @@ export default function StudentProgressPage() {
         </div>
         <div className="bg-white rounded-2xl shadow p-6 flex flex-col items-center gap-2">
           <div className="relative w-[100px] h-[100px]">
-            <Circle percent={avgCourseProgress ?? 0} strokeWidth={8} trailWidth={8} strokeColor="#8b5cf6" trailColor="#e5e7eb" />
+            <Circle percent={avgCourseProgress ?? 0} strokeWidth={8} trailWidth={8} strokeColor="var(--chart-3)" trailColor="var(--border)" />
             <div className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-800">
               {avgCourseProgress ?? "-"}{avgCourseProgress != null && "%"}
             </div>
@@ -239,7 +239,7 @@ export default function StudentProgressPage() {
           {totalPages > 1 && (
             <div className="flex items-center justify-center gap-2">
               <button
-                className="px-3 py-1.5 rounded border text-sm disabled:opacity-50"
+                className="px-3 py-1.5 rounded border text-sm disabled:opacity-50 whitespace-nowrap"
                 onClick={() => goTo(page - 1)}
                 disabled={page === 1}
               >
@@ -249,7 +249,7 @@ export default function StudentProgressPage() {
                 <button
                   key={p}
                   onClick={() => goTo(p)}
-                  className={`px-3 py-1.5 rounded border text-sm ${
+                  className={`whitespace-nowrap px-3 py-1.5 rounded border text-sm ${
                     p === page ? "bg-blue-600 text-white border-blue-600" : "hover:bg-gray-50"
                   }`}
                 >
@@ -257,7 +257,7 @@ export default function StudentProgressPage() {
                 </button>
               ))}
               <button
-                className="px-3 py-1.5 rounded border text-sm disabled:opacity-50"
+                className="px-3 py-1.5 rounded border text-sm disabled:opacity-50 whitespace-nowrap"
                 onClick={() => goTo(page + 1)}
                 disabled={page === totalPages}
               >

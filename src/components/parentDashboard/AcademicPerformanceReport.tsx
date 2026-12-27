@@ -68,7 +68,7 @@ export default function AcademicPerformanceReport({ studentId }: AcademicPerform
                     <span
                       className={`mr-2 text-[10px] font-semibold px-1.5 py-0.5 rounded ${
                         item.kind === "TEST" ? "bg-amber-100 text-amber-700" : "bg-blue-100 text-blue-700"
-                      }`}
+                      } whitespace-nowrap shrink-0`}
                     >
                       {item.kind === "TEST" ? "EXAM" : "ASSIGNMENT"}
                     </span>

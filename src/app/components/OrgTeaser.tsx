@@ -40,8 +40,8 @@ const OrgTeaser = () => {
   );
 
   return (
-    <section ref={root} aria-labelledby="org-teaser-heading" className="bg-stc-surface px-6 py-20 md:px-8">
-      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-12 md:items-center">
+    <section ref={root} aria-labelledby="org-teaser-heading" className="bg-stc-surface px-6 py-20">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-12 md:items-center">
         <div className="md:col-span-6" data-org-reveal>
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-stc-accent">For organisations and independent tutors</p>
           <h2 id="org-teaser-heading" className="text-3xl font-bold leading-tight tracking-tight text-stc-ink sm:text-4xl md:text-5xl [text-wrap:balance]">
@@ -53,12 +53,12 @@ const OrgTeaser = () => {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={ORG_SIGNUP_LINK.href}
-              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan"
+              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-stc-royal px-6 py-3 font-semibold text-white transition-colors duration-200 hover:bg-stc-royal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stc-cyan whitespace-nowrap"
             >
               See how it works
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-stc-border px-6 py-3 font-semibold text-stc-ink transition-colors duration-200 hover:border-stc-royal">
+            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-stc-border px-6 py-3 font-semibold text-stc-ink transition-colors duration-200 hover:border-stc-royal whitespace-nowrap">
               Talk to us first
             </Link>
           </div>
@@ -66,7 +66,7 @@ const OrgTeaser = () => {
 
         <ol className="space-y-4 md:col-span-6 md:pl-8">
           {STEPS.map(({ icon: Icon, title, body }) => (
-            <li key={title} data-org-step className="flex gap-4 rounded-xl border border-stc-border bg-stc-bg p-5 transition-shadow duration-200 hover:shadow-md">
+            <li key={title} data-org-step className="flex gap-4 rounded-xl border border-stc-border bg-stc-bg p-5 transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none duration-200 hover:shadow-md">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-stc-cyan-soft text-stc-accent">
                 <Icon className="size-5" aria-hidden="true" />
               </span>

@@ -161,11 +161,11 @@ export default function WalletPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {isLoading ? (
-          <Card className="flex items-center p-4 gap-4">
+          <Card className="flex-row items-center p-4 gap-4">
             <p className="text-sm text-gray-500">Loading...</p>
           </Card>
         ) : error && !data ? (
-          <Card className="flex items-center justify-between p-4 gap-4">
+          <Card className="flex-row flex-wrap items-center justify-between p-4 gap-4">
             <p className="text-sm text-red-600">We couldn&apos;t load your balance. This is not a zero balance.</p>
             <Button variant="outline" size="sm" onClick={() => refresh()}>Retry</Button>
           </Card>
@@ -399,7 +399,7 @@ function PenaltyChargesSection() {
 
 function StatCard({ title, value, note }: { title: string; value: string; note?: React.ReactNode }) {
   return (
-    <Card className="flex items-center p-4 gap-4">
+    <Card className="flex-row items-center p-4 gap-4">
       <div className="p-3 rounded-lg bg-emerald-100 text-emerald-600">
         <WalletIcon className="w-6 h-6" />
       </div>

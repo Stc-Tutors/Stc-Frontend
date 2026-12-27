@@ -261,13 +261,13 @@ export default function SchedulePage() {
                     />
                     <button
                       onClick={() => handleConfirmTutorReschedule(c.id, false, confirmationRejectReason)}
-                      className="bg-red-600 text-white rounded-md px-3 py-1 text-xs hover:bg-red-700"
+                      className="bg-red-600 text-white rounded-md px-3 py-1 text-xs hover:bg-red-700 whitespace-nowrap"
                     >
                       Confirm reject
                     </button>
                     <button
                       onClick={() => setRejectingConfirmationId(null)}
-                      className="text-xs text-gray-500 hover:underline"
+                      className="text-xs text-gray-500 hover:underline whitespace-nowrap"
                     >
                       Back
                     </button>
@@ -276,13 +276,13 @@ export default function SchedulePage() {
                   <div className="flex gap-2 mt-2">
                     <button
                       onClick={() => handleConfirmTutorReschedule(c.id, true)}
-                      className="bg-green-600 text-white rounded-md px-3 py-1 text-xs hover:bg-green-700"
+                      className="bg-green-600 text-white rounded-md px-3 py-1 text-xs hover:bg-green-700 whitespace-nowrap"
                     >
                       Confirm new time
                     </button>
                     <button
                       onClick={() => setRejectingConfirmationId(c.id)}
-                      className="border border-red-300 text-red-600 rounded-md px-3 py-1 text-xs hover:bg-red-50"
+                      className="border border-red-300 text-red-600 rounded-md px-3 py-1 text-xs hover:bg-red-50 whitespace-nowrap"
                     >
                       Reject
                     </button>
@@ -338,7 +338,7 @@ export default function SchedulePage() {
                               : lesson.status === LessonStatus.CANCELLED
                               ? "bg-red-100 text-red-600"
                               : "bg-blue-100 text-blue-700"
-                          }`}
+                          } whitespace-nowrap shrink-0`}
                         >
                           {lesson.status}
                         </span>
@@ -354,7 +354,7 @@ export default function SchedulePage() {
                           />
                         )}
                         <button
-                          className="text-blue-600 hover:underline"
+                          className="text-blue-600 hover:underline whitespace-nowrap"
                           onClick={() => router.push(`/lms-home/student/courses/${course.id}`)}
                         >
                           View Course
@@ -362,13 +362,13 @@ export default function SchedulePage() {
                         {lesson.status === LessonStatus.SCHEDULED && (
                           <>
                             <button
-                              className="text-gray-600 hover:underline"
+                              className="text-gray-600 hover:underline whitespace-nowrap"
                               onClick={() => openReschedule(lesson, course)}
                             >
                               Reschedule
                             </button>
                             <button
-                              className="text-red-600 hover:underline"
+                              className="text-red-600 hover:underline whitespace-nowrap"
                               onClick={() => {
                                 setRescheduleLessonId(null);
                                 setCancelLessonId(cancelLessonId === lesson.id ? null : lesson.id);
@@ -383,7 +383,7 @@ export default function SchedulePage() {
                             <span className="text-gray-500 text-xs">Reported - under review</span>
                           ) : (
                             <button
-                              className="text-amber-600 hover:underline"
+                              className="text-amber-600 hover:underline whitespace-nowrap"
                               onClick={() => handleReportTutorNoShow(lesson.id)}
                             >
                               Report tutor no-show
@@ -411,7 +411,7 @@ export default function SchedulePage() {
                             <button
                               onClick={() => handleRequestReschedule(lesson.id, lesson.scheduledDate, lesson.durationMinutes)}
                               disabled={!rescheduleReason.trim()}
-                              className="bg-blue-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-blue-700 disabled:opacity-50"
+                              className="bg-blue-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
                             >
                               Submit request
                             </button>
@@ -441,7 +441,7 @@ export default function SchedulePage() {
                             <button
                               onClick={() => handleCancel(lesson.id, lesson.scheduledDate)}
                               disabled={!cancelReason.trim()}
-                              className="bg-red-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-red-700 disabled:opacity-50"
+                              className="bg-red-600 text-white rounded-md px-3 py-1.5 text-xs hover:bg-red-700 disabled:opacity-50 whitespace-nowrap"
                             >
                               Confirm cancellation
                             </button>

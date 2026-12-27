@@ -82,7 +82,7 @@ export default function TutorOnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6">
+    <div className="min-h-svh flex items-center justify-center bg-gray-50 p-6">
       <div className="w-full max-w-lg bg-white rounded-2xl shadow p-8 space-y-6">
         <div className="flex justify-center">
           <BrandLogo width={140} height={48} className="object-contain" />

@@ -27,7 +27,7 @@ export default function TeamMember({
   const [broken, setBroken] = useState(false);
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
   return (
-    <div className="group rounded-3xl border border-stc-border bg-stc-bg p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-stc-royal motion-reduce:transition-none">
+    <div className="group rounded-3xl border border-stc-border bg-stc-bg p-8 text-center transition-[translate] duration-300 hover:-translate-y-1 hover:border-stc-royal motion-reduce:transition-none">
       {/* Avatar with hover effect */}
       <div className="size-28 mx-auto mb-4 rounded-full overflow-hidden border-2 border-white group-hover:border-stc-cyan transition-colors duration-300 relative">
         {imageUrl && !broken ? (

@@ -246,7 +246,7 @@ function AccessTab({ notify }: { notify: Notify }) {
       {link && (
         <p className="text-sm rounded-md bg-amber-50 border border-amber-300 p-2">
           Sign-in link for {link.name}:{" "}
-          <a className="text-blue-700 underline" href={link.url} target="_blank" rel="noopener noreferrer">
+          <a className="text-blue-700 underline whitespace-nowrap" href={link.url} target="_blank" rel="noopener noreferrer">
             Open once
           </a>
         </p>
