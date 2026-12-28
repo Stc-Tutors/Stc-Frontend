@@ -80,9 +80,11 @@ export function Hero07({ tagline, title, description, landscapeImage, landscapeA
         animate="visible"
       >
         <motion.div variants={item} className="flex flex-col gap-6 lg:col-span-4 lg:col-start-1">
-          <p className="max-w-xs text-sm font-medium uppercase leading-relaxed tracking-[0.16em] text-stc-accent sm:text-base text-balance">
-            {tagline}
-          </p>
+          {tagline && (
+            <p className="max-w-xs text-sm font-medium uppercase leading-relaxed tracking-[0.16em] text-stc-accent sm:text-base text-balance">
+              {tagline}
+            </p>
+          )}
           {aside}
         </motion.div>
 

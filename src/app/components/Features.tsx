@@ -4,6 +4,7 @@ import { FeaturesContent, PageSectionKey } from '@/types/content';
 import { SiteIcon } from '@/lib/site-icon';
 
 const DEFAULT_FEATURES: FeaturesContent = {
+  eyebrow: "How it works",
   title: "Want to know how?",
   subtitle: "Get started in three simple steps",
   steps: [
@@ -32,7 +33,7 @@ const Features = () => {
     <section className="relative overflow-hidden bg-stc-royal px-6 py-24 text-white lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4" data-reveal>
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">How it works</p>
+          {content.eyebrow && <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.eyebrow}</p>}
           <h2 className="text-4xl font-bold leading-[1.08] sm:text-5xl">{content.title}</h2>
           <p className="mt-5 max-w-sm text-lg leading-relaxed text-white/80">{content.subtitle}</p>
         </div>

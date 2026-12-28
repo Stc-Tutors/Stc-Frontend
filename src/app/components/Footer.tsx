@@ -43,6 +43,9 @@ const DEFAULT_FOOTER: FooterContent = {
   termsText: "Terms & Conditions",
   privacyText: "Privacy Policy",
   poweredByText: "Powered by STATCOMM TC LIMITED",
+  tagline: STC_MOTTO_LEAD,
+  taglineHighlight: STC_MOTTO_TAIL,
+  registerLink: "/enroll",
 };
 
 export default function Footer() {
@@ -58,9 +61,13 @@ export default function Footer() {
         <div className="grid gap-6 border-b border-white/15 pb-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <Image src="/image/logo_white.png" alt="STC Tutors" width={147} height={26} className="h-7 w-auto" />
-            <p className="mt-4 font-display text-2xl font-bold leading-tight sm:text-3xl">
-              {STC_MOTTO_LEAD} - <span className="text-stc-cyan">{STC_MOTTO_TAIL}.</span>
-            </p>
+            {(content.tagline || content.taglineHighlight) && (
+              <p className="mt-4 font-display text-2xl font-bold leading-tight sm:text-3xl">
+                {content.tagline}
+                {content.tagline && content.taglineHighlight && " - "}
+                {content.taglineHighlight && <span className="text-stc-cyan">{content.taglineHighlight}.</span>}
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             {user ? (
@@ -74,7 +81,7 @@ export default function Footer() {
               </>
             ) : (
               <>
-                <Link href="/enroll" className={`${pill} bg-stc-cyan text-stc-deep hover:bg-white`}>
+                <Link href={content.registerLink || "/enroll"} className={`${pill} bg-stc-cyan text-stc-deep hover:bg-white`}>
                   {content.registerText}
                 </Link>
                 <Link href={content.loginLink} className={`${pill} border border-white/30 hover:bg-white/10`}>
@@ -89,7 +96,7 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-stc-cyan">{content.companyHeading}</h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">
-              {withAgentLink(withPinnedSiteLinks(content.companyLinks, (l) => l), (l) => l).map((item) => (
+              {(content.linksComplete ? content.companyLinks : withAgentLink(withPinnedSiteLinks(content.companyLinks, (l) => l), (l) => l)).map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-white/80 transition-colors hover:text-white">
                     {item.label}

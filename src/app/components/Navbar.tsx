@@ -37,7 +37,7 @@ const Navbar = () => {
   const logoUrl = tenant?.branding?.logoUrl;
   const header = usePageSection(PageSectionKey.HEADER, DEFAULT_HEADER);
 
-  const links = withPinnedSiteLinks(header.navLinks, (l) => l).map((link) => ({ path: link.href, label: link.label }));
+  const links = (header.linksComplete ? header.navLinks : withPinnedSiteLinks(header.navLinks, (l) => l)).map((link) => ({ path: link.href, label: link.label }));
 
   // Disable scrolling when mobile menu is open
   useEffect(() => {

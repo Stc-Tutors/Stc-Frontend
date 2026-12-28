@@ -7,6 +7,7 @@ import { sanitizeRichText } from '@/lib/sanitize-html';
 import { SiteIcon } from '@/lib/site-icon';
 
 const DEFAULT_SERVICES_INTRO: ServicesIntroContent = {
+  eyebrow: "Our services",
   heading: "We are Your Complete Learning Solution to Education, Skills & Development",
   body: "We combine academic tutoring, professional development, tech training, and personal growth programs to help you achieve your goals.",
   imageUrl: "/image/images2.jpg",
@@ -25,7 +26,7 @@ const ServicesSection = () => {
     <section className="bg-stc-surface px-6 pb-20 pt-16 lg:pb-28 lg:pt-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">Our services</p>
+          {content.eyebrow && <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-stc-accent">{content.eyebrow}</p>}
           <h1 className="text-4xl font-bold leading-[1.05] text-stc-ink sm:text-5xl lg:text-6xl">{content.heading}</h1>
           <div className="mt-6 max-w-xl text-lg leading-relaxed text-stc-muted" dangerouslySetInnerHTML={{ __html: sanitizeRichText(content.body) }} />
           <ul className="mt-9 grid gap-3 sm:grid-cols-2" data-reveal-stagger>

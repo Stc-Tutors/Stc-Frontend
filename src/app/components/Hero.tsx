@@ -1,10 +1,10 @@
 "use client";
-import { BookOpenCheck, Briefcase, GraduationCap, Laptop } from "lucide-react";
 import { usePageSectionStatus } from "@/hooks/use-page-section";
 import { HeroContent, PageSectionKey } from "@/types/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import { Hero07 } from "@/components/ui/hero-07";
 import SplitText from "@/components/SplitText";
+import { SiteIcon } from "@/lib/site-icon";
 import { STC_MOTTO } from "@/lib/motto";
 
 const DEFAULT_HERO: HeroContent = {
@@ -17,14 +17,14 @@ const DEFAULT_HERO: HeroContent = {
   primaryButtonLink: "/enroll",
   secondaryButtonText: "Login",
   secondaryButtonLink: "/auth/login",
+  tagline: STC_MOTTO,
+  offers: [
+    { icon: "graduation", text: "Academic tutoring" },
+    { icon: "book", text: "Exam preparation" },
+    { icon: "laptop", text: "Tech training" },
+    { icon: "briefcase", text: "Career support" },
+  ],
 };
-
-const OFFERS = [
-  { icon: GraduationCap, label: "Academic tutoring" },
-  { icon: BookOpenCheck, label: "Exam preparation" },
-  { icon: Laptop, label: "Tech training" },
-  { icon: Briefcase, label: "Career support" },
-];
 
 // Words rise out of a mask on load (React Bits SplitText, GSAP SplitText underneath); each part of the
 // CMS headline starts a beat after the one before.
@@ -46,7 +46,7 @@ const Hero = () => {
 
   return (
     <Hero07
-      tagline={STC_MOTTO}
+      tagline={content.tagline ?? ""}
       landscapeImage={ready ? content.imageUrl : ""}
       landscapeAlt="Learners in a tutoring session"
       title={
@@ -61,12 +61,12 @@ const Hero = () => {
       secondaryCTA={content.secondaryButtonText ? { text: content.secondaryButtonText, link: content.secondaryButtonLink } : undefined}
       aside={
         <ul className="grid grid-cols-2 gap-2 sm:max-w-sm lg:grid-cols-1">
-          {OFFERS.map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-3 text-sm font-medium text-stc-ink">
+          {(content.offers ?? []).map(({ icon, text }) => (
+            <li key={text} className="flex items-center gap-3 text-sm font-medium text-stc-ink">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stc-cyan-soft text-stc-accent">
-                <Icon className="size-4" aria-hidden />
+                <SiteIcon value={icon} size={16} />
               </span>
-              {label}
+              {text}
             </li>
           ))}
         </ul>

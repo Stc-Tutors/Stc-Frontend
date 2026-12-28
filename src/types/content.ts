@@ -19,6 +19,8 @@ export enum PageSectionKey {
   SUPPORT_CONTACTS = "SUPPORT_CONTACTS",
   TUTORS_SECTION = "TUTORS_SECTION",
   TESTIMONIALS_INTRO = "TESTIMONIALS_INTRO",
+  MARKETPLACE_TEASER = "MARKETPLACE_TEASER",
+  ORG_TEASER = "ORG_TEASER",
   FAQ_HOME = "FAQ_HOME",
   FAQ_SERVICES = "FAQ_SERVICES",
   FAQ_CONTACT = "FAQ_CONTACT",
@@ -46,6 +48,9 @@ export interface HeroContent {
   primaryButtonLink: string;
   secondaryButtonText: string;
   secondaryButtonLink: string;
+  // The small line beside the headline, and the short list under it.
+  tagline?: string;
+  offers?: ServicesIntroFeature[];
 }
 
 export interface FooterLink {
@@ -64,6 +69,9 @@ export interface FooterSocialLink {
 // (Navbar.tsx), not from platform-owned marketing content.
 export interface HeaderContent {
   navLinks: FooterLink[];
+  // True once an admin has saved a list that already showed the links the site adds by itself (Marketplace, For Organisations):
+  // from then on the menu is exactly what was saved, so removing one of them really removes it.
+  linksComplete?: boolean;
   ctaText: string;
   ctaLink: string;
   loginText: string;
@@ -80,6 +88,12 @@ export interface FooterContent {
   copyrightName: string;
   socialLinks: FooterSocialLink[];
   companyLinks: FooterLink[];
+  // See HeaderContent.linksComplete.
+  linksComplete?: boolean;
+  // The large closing line: tagline, then the coloured part.
+  tagline?: string;
+  taglineHighlight?: string;
+  registerLink?: string;
   partners: FooterPartner[];
   loginText: string;
   loginLink: string;
@@ -111,6 +125,7 @@ export interface FeaturesContent {
   title: string;
   subtitle: string;
   steps: FeatureStep[];
+  eyebrow?: string;
 }
 
 export interface CTAGrade {
@@ -172,6 +187,36 @@ export interface TestimonialsIntroContent {
   subtitle: string;
 }
 
+// The homepage invitation to the Marketplace. {courses} and {services} in the text become the live numbers.
+export interface MarketplaceTeaserContent {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  buttonText: string;
+  // Turns the whole section off.
+  hidden?: boolean;
+}
+
+export interface OrgTeaserStep {
+  icon: string;
+  title: string;
+  body: string;
+}
+
+// The homepage invitation to organisations and independent tutors.
+export interface OrgTeaserContent {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  buttonText: string;
+  buttonLink: string;
+  secondaryButtonText: string;
+  secondaryButtonLink: string;
+  steps: OrgTeaserStep[];
+  // Turns the whole section off.
+  hidden?: boolean;
+}
+
 export interface CommunityContent {
   eyebrow: string;
   title: string;
@@ -222,6 +267,7 @@ export interface ServicesIntroContent {
   body: string;
   imageUrl: string;
   features: ServicesIntroFeature[];
+  eyebrow?: string;
 }
 
 export interface ContactSocialLink {
