@@ -22,9 +22,9 @@ const DEFAULT_ORG_TEASER: OrgTeaserContent = {
   secondaryButtonText: "Talk to us first",
   secondaryButtonLink: "/contact",
   steps: [
-    { icon: "globe", title: "Your own page", body: "Families find you at your own address: stctutors.com/o/your-name." },
-    { icon: "users", title: "Your tutors, your families", body: "Bring your own tutors. STC vets them and runs scheduling, classes and payments." },
-    { icon: "certificate", title: "Keep what you earn", body: "Keep the larger share of what your families pay, with nothing upfront - or a fixed monthly plan where STC takes no share of your own families' payments." },
+    { icon: "outline-page", title: "Your own page", body: "Families find you at your own address: stctutors.com/o/your-name." },
+    { icon: "outline-users", title: "Your tutors, your families", body: "Bring your own tutors. STC vets them and runs scheduling, classes and payments." },
+    { icon: "outline-badge", title: "Keep what you earn", body: "Keep the larger share of what your families pay, with nothing upfront - or a fixed monthly plan where STC takes no share of your own families' payments." },
   ],
 };
 
@@ -82,7 +82,7 @@ const OrgTeaser = () => {
         <ol className="space-y-4 md:col-span-6 md:pl-8">
           {content.steps.map(({ icon, title, body }) => (
             <li key={title} data-org-step className="flex gap-4 rounded-xl border border-stc-border bg-stc-bg p-5 transition-[translate] hover:-translate-y-0.5 motion-reduce:transition-none duration-200 hover:shadow-md">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-stc-cyan-soft text-stc-accent">
+              <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-stc-cyan-soft text-stc-accent">
                 <SiteIcon value={icon} size={20} />
               </span>
               <div>

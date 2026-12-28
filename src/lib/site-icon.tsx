@@ -61,13 +61,14 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import { BadgeCheck, BookOpenCheck, Briefcase, GraduationCap, Laptop, LayoutTemplate, Users } from "lucide-react";
 
 type IconComponent = ComponentType<{ size?: number | string; className?: string; style?: CSSProperties }>;
 
 export interface SiteIconEntry {
   label: string;
   Icon: IconComponent;
-  group: "Social" | "Contact" | "General";
+  group: "Social" | "Contact" | "General" | "Outline";
 }
 
 // The icons an admin can choose from in Site Content. The id is what gets stored, so never rename one that may already be saved.
@@ -133,6 +134,13 @@ export const SITE_ICONS: Record<string, SiteIconEntry> = {
   bell: { label: "Notification", Icon: FaBell, group: "General" },
   wallet: { label: "Payments", Icon: FaWallet, group: "General" },
   question: { label: "Help", Icon: FaQuestionCircle, group: "General" },
+  "outline-laptop": { label: "Laptop (outline)", Icon: Laptop, group: "Outline" },
+  "outline-graduation": { label: "Graduation cap (outline)", Icon: GraduationCap, group: "Outline" },
+  "outline-book": { label: "Book (outline)", Icon: BookOpenCheck, group: "Outline" },
+  "outline-briefcase": { label: "Career (outline)", Icon: Briefcase, group: "Outline" },
+  "outline-page": { label: "Web page (outline)", Icon: LayoutTemplate, group: "Outline" },
+  "outline-users": { label: "People (outline)", Icon: Users, group: "Outline" },
+  "outline-badge": { label: "Badge (outline)", Icon: BadgeCheck, group: "Outline" },
 };
 
 const IMAGE_VALUE = /^(https?:\/\/|\/)/i;

@@ -19,10 +19,10 @@ const DEFAULT_HERO: HeroContent = {
   secondaryButtonLink: "/auth/login",
   tagline: STC_MOTTO,
   offers: [
-    { icon: "graduation", text: "Academic tutoring" },
-    { icon: "book", text: "Exam preparation" },
-    { icon: "laptop", text: "Tech training" },
-    { icon: "briefcase", text: "Career support" },
+    { icon: "outline-graduation", text: "Academic tutoring" },
+    { icon: "outline-book", text: "Exam preparation" },
+    { icon: "outline-laptop", text: "Tech training" },
+    { icon: "outline-briefcase", text: "Career support" },
   ],
 };
 
@@ -63,7 +63,7 @@ const Hero = () => {
         <ul className="grid grid-cols-2 gap-2 sm:max-w-sm lg:grid-cols-1">
           {(content.offers ?? []).map(({ icon, text }) => (
             <li key={text} className="flex items-center gap-3 text-sm font-medium text-stc-ink">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stc-cyan-soft text-stc-accent">
+              <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stc-cyan-soft text-stc-accent">
                 <SiteIcon value={icon} size={16} />
               </span>
               {text}
