@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { notFound, useParams, useRouter } from "next/navigation";
 import ServicePage from "@/components/service-page";
 import { GetServiceBySlugAction } from "@/reads/service-catalog";
-import { IService, ServiceCatalogStatus } from "@/types/service-catalog";
+import { ServiceCatalogStatus } from "@/types/service-catalog";
 import { ServiceContent } from "@/types/content";
+import { type CatalogService, useSiteContentSnapshot } from "@/contexts/site-content-context";
 
 // Catch-all for any real Service Catalog slug that doesn't have its own
 // dedicated page folder under src/app/(public)/services/ - Next.js always
@@ -17,7 +18,8 @@ import { ServiceContent } from "@/types/content";
 export default function ServiceCatchAllPage() {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
-  const [service, setService] = useState<IService | null | undefined>(undefined);
+  const saved = useSiteContentSnapshot().services?.find((s) => s.slug === slug);
+  const [service, setService] = useState<CatalogService | null | undefined>(saved);
 
   useEffect(() => {
     GetServiceBySlugAction(slug).then(([res, error]) => {

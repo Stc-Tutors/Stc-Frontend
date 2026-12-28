@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import TeamMember from "./TeamMember";
 import { GetTeamMembersAction } from "@/reads/content";
+import { useSiteContentSnapshot } from "@/contexts/site-content-context";
 import { TeamMember as TeamMemberData } from "@/types/content";
 
 const DEFAULT_TEAM: TeamMemberData[] = [
@@ -56,7 +57,8 @@ const DEFAULT_TEAM: TeamMemberData[] = [
 ];
 
 export default function TeamSection() {
-  const [team, setTeam] = useState<TeamMemberData[]>(DEFAULT_TEAM);
+  const saved = useSiteContentSnapshot().team;
+  const [team, setTeam] = useState<TeamMemberData[]>(saved?.length ? saved : DEFAULT_TEAM);
 
   useEffect(() => {
     GetTeamMembersAction().then(([res]) => {

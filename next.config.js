@@ -136,6 +136,8 @@ const nextConfig = {
       { source: "/auths/register/:path*", destination: "/auth/register", permanent: true },
       { source: "/auths/:path*", destination: "/auth/login", permanent: true },
       { source: "/dashboard", destination: "/lms-home", permanent: false },
+      // The catalog's own name for this service; the services list links here, the full page lives at tech-training.
+      { source: "/services/tech-bootcamp", destination: "/services/tech-training", permanent: false },
       // The old Google Form sign-up pages: sign-up now happens on our own enrolment page.
       { source: "/services/tech-training/register-form", destination: "/enroll?service=tech-bootcamp", permanent: true },
       {

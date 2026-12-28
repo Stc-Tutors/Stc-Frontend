@@ -34,6 +34,21 @@ function describeErrorDetails(details: unknown): string {
   return reasons.length > 4 ? shown + "; ..." : shown;
 }
 
+// Tells the API which white-label tenant's domain the visitor is on (signed, so it can trust it). {} outside a request.
+export async function tenantHostHeaders(): Promise<Record<string, string>> {
+  try {
+    const host = (await headers()).get("host");
+    if (!host) return {};
+    const secret = process.env.JWT_SECRET;
+    return {
+      "X-Tenant-Host": host,
+      ...(secret ? { "X-Tenant-Host-Sig": createHmac("sha256", secret).update("tenant-host:" + host).digest("hex") } : {}),
+    };
+  } catch {
+    return {};
+  }
+}
+
 export default async function fetchAPI<T>({
   baseUrl = process.env.NEXT_PUBLIC_API_URL,
   url,
@@ -55,16 +70,8 @@ export default async function fetchAPI<T>({
     // since headers() throws outside a request-scoped context (e.g.
     // build-time static generation), in which case there's no real visitor
     // to resolve anyway - falls back to the platform's default tenant.
-    try {
-      const incomingHost = (await headers()).get("host");
-      if (incomingHost && !requestHeaders.has("X-Tenant-Host")) {
-        requestHeaders.set("X-Tenant-Host", incomingHost);
-        if (incomingHost && !requestHeaders.has("X-Tenant-Host-Sig") && process.env.JWT_SECRET) {
-          requestHeaders.set("X-Tenant-Host-Sig", createHmac("sha256", process.env.JWT_SECRET).update("tenant-host:" + incomingHost).digest("hex"));
-        }
-      }
-    } catch {
-      // No request-scoped headers available - proceed without the hint.
+    if (!requestHeaders.has("X-Tenant-Host")) {
+      for (const [name, value] of Object.entries(await tenantHostHeaders())) requestHeaders.set(name, value);
     }
 
 

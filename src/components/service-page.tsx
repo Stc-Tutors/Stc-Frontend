@@ -14,6 +14,7 @@ import { ServiceContent } from "@/types/content";
 import { sanitizeRichText } from "@/lib/sanitize-html";
 import { SiteIcon } from "@/lib/site-icon";
 import { FaqBlock } from "@/components/faq-section";
+import { useSiteContentSnapshot } from "@/contexts/site-content-context";
 
 // Hero/closing CTA, swapped in when `content.ctaHref` is set - for
 // sales-motion services (e.g. B2B) where RegisterCTA's individual-student
@@ -96,9 +97,9 @@ export function mergeWithDefaults(defaults: ServiceContent, fetched: Partial<Ser
 // over `defaults` (that page's hardcoded starting copy) so a partially
 // customized record can't blank out sections the admin never touched.
 // `serviceType` is the value RegisterCTA sends to the enrollment flow -
-// usually the same as `slug`, but not always (e.g. tech-training's real
-// serviceType is "tech-bootcamp"), so it's a separate prop rather than
-// assumed.
+// usually the same as `slug`, so it's optional. `slug` is always the Service
+// Catalog's own slug, which is what the content manager saves under - not
+// necessarily the page address (/services/tech-training is "tech-bootcamp").
 //
 // Section order and optionality are fixed by design: Hero, Overview, Steps,
 // and the two CTAs always render. Video, Key Features, Courses, Benefits,
@@ -119,7 +120,8 @@ export default function ServicePage({
   // itself (see mergeWithDefaults, exported for that purpose).
   content?: ServiceContent;
 }) {
-  const [content, setContent] = useState<ServiceContent>(providedContent ?? defaults);
+  const savedPage = useSiteContentSnapshot().servicePages?.find((p) => p.slug === slug);
+  const [content, setContent] = useState<ServiceContent>(providedContent ?? (savedPage ? mergeWithDefaults(defaults, savedPage) : defaults));
   const router = useRouter();
   // undefined = not checked yet, null = check skipped (providedContent) or
   // the lookup failed - either way, don't gate rendering on it.

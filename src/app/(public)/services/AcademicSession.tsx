@@ -7,6 +7,8 @@ import { ArrowRight } from "lucide-react";
 import { GetServicesAction } from "@/reads/service-catalog";
 import { GetServicePageBySlugAction } from "@/reads/content";
 import { ServiceCatalogStatus } from "@/types/service-catalog";
+import type { ServicePage } from "@/types/content";
+import { type CatalogService, useSiteContentSnapshot } from "@/contexts/site-content-context";
 
 interface DisplayService {
   slug: string;
@@ -17,7 +19,7 @@ interface DisplayService {
 
 const FALLBACK_IMAGE = "/image/tutoring.jpg";
 
-// Shown until the real Service Catalog loads. Once it does, every Active
+// Only shown when the Service Catalog cannot be reached. Otherwise every Active
 // service gets a card automatically - no more maintaining this list by hand
 // and no more a service existing in the catalog with nowhere to click
 // through to it from the services listing page.
@@ -34,8 +36,22 @@ const DEFAULT_SERVICES: DisplayService[] = [
   { slug: "self-development", title: "Self-Development", description: "Shape your career path with leadership, productivity, and mindset development.", image: "/image/self development.jpg" },
 ];
 
+function toDisplayService(s: CatalogService, page?: ServicePage | null): DisplayService {
+  return {
+    slug: s.slug,
+    title: s.serviceName,
+    description: page?.heroSubtitle || s.description || page?.overview || "",
+    image: page?.heroImageUrl || FALLBACK_IMAGE,
+  };
+}
+
 const AcademicSession = () => {
-  const [services, setServices] = useState<DisplayService[]>(DEFAULT_SERVICES);
+  const saved = useSiteContentSnapshot();
+  const [services, setServices] = useState<DisplayService[]>(() =>
+    saved.services?.length
+      ? saved.services.map((s) => toDisplayService(s, saved.servicePages?.find((p) => p.slug === s.slug)))
+      : DEFAULT_SERVICES
+  );
 
   useEffect(() => {
     GetServicesAction(ServiceCatalogStatus.ACTIVE).then(async ([res]) => {
@@ -45,13 +61,7 @@ const AcademicSession = () => {
       const withContent = await Promise.all(
         catalog.map(async (s) => {
           const [pageRes] = await GetServicePageBySlugAction(s.slug);
-          const page = pageRes?.data;
-          return {
-            slug: s.slug,
-            title: s.serviceName,
-            description: page?.heroSubtitle || s.description || page?.overview || "",
-            image: page?.heroImageUrl || FALLBACK_IMAGE,
-          };
+          return toDisplayService(s, pageRes?.data);
         })
       );
       setServices(withContent);

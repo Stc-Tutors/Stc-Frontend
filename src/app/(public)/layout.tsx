@@ -3,7 +3,8 @@ import { Outfit, Rubik } from "next/font/google";
 import Navbar from "../components/Navbar";
 import SmoothMotion from "@/components/public/smooth-motion";
 import { STC_SITE_DESCRIPTION } from "@/lib/motto";
-import { GetPageSectionsAction } from "@/reads/content";
+import { SiteContentProvider } from "@/contexts/site-content-context";
+import { getSiteContentSnapshot } from "@/lib/site-content-snapshot";
 import { HeadSeoContent, PageSectionKey } from "@/types/content";
 import { SHARE_IMAGE } from "@/lib/share-image";
 
@@ -21,8 +22,8 @@ const DEFAULT_HEAD_SEO: HeadSeoContent = {
 // instead of this admin-managed one, since "site title/description" here
 // specifically means the marketing site.
 export async function generateMetadata(): Promise<Metadata> {
-  const [res] = await GetPageSectionsAction();
-  const match = res?.data?.find((s) => s.sectionKey === PageSectionKey.HEAD_SEO);
+  const { sections } = await getSiteContentSnapshot();
+  const match = sections?.find((s) => s.sectionKey === PageSectionKey.HEAD_SEO);
   const data = { ...DEFAULT_HEAD_SEO, ...(match?.data ?? {}) } as HeadSeoContent;
 
   return {
@@ -35,8 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function HomeLayout({ children }: { children: React.ReactNode }) {
+export default async function HomeLayout({ children }: { children: React.ReactNode }) {
+    const snapshot = await getSiteContentSnapshot();
     return (
+        <SiteContentProvider value={snapshot}>
         <div className={`${outfit.variable} ${rubik.variable} stc-public flex min-h-svh flex-1 flex-col`}>
             <a href="#main-content" className="stc-skip-link">
                 Skip to main content
@@ -47,5 +50,6 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
                 {children}
             </div>
         </div>
+        </SiteContentProvider>
     );
 }

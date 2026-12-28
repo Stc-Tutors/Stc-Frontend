@@ -37,5 +37,6 @@ const DEFAULTS: ServiceContent = {
 };
 
 export default function TechTraining() {
-  return <ServicePage slug="tech-training" serviceType="tech-bootcamp" defaults={DEFAULTS} />;
+  // The catalog (and so the content manager) knows this service as "tech-bootcamp".
+  return <ServicePage slug="tech-bootcamp" defaults={DEFAULTS} />;
 }
