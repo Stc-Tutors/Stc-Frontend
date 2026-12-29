@@ -286,7 +286,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                           aria-checked={selected}
                           onClick={() => field.onChange(value)}
                           className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stc-cyan ${
-                            selected ? "border-stc-royal bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                            selected ? "border-stc-royal bg-blue-50" : "border-gray-200 hover:border-stc-royal"
                           }`}
                         >
                           <Icon className={`size-5 shrink-0 ${selected ? "text-stc-accent" : "text-gray-500"}`} aria-hidden />
@@ -442,7 +442,7 @@ function AccountStep({ referralCode, onDone }: { referralCode?: string; onDone: 
                 )}
               />
             ) : (
-              <button type="button" onClick={() => setShowReferral(true)} className="text-sm text-stc-accent underline underline-offset-4">
+              <button type="button" onClick={() => setShowReferral(true)} className="text-sm text-stc-accent underline underline-offset-4 hover:no-underline">
                 Have a referral code?
               </button>
             )}

@@ -8,6 +8,7 @@ import { GetServicesAction } from "@/reads/service-catalog";
 import { GetServicePageBySlugAction } from "@/reads/content";
 import { ServiceCatalogStatus } from "@/types/service-catalog";
 import type { ServicePage } from "@/types/content";
+import { defaultServiceImages } from "@/lib/service-images";
 import { type CatalogService, useSiteContentSnapshot } from "@/contexts/site-content-context";
 
 interface DisplayService {
@@ -16,8 +17,6 @@ interface DisplayService {
   description: string;
   image: string;
 }
-
-const FALLBACK_IMAGE = "/image/tutoring.jpg";
 
 // Only shown when the Service Catalog cannot be reached. Otherwise every Active
 // service gets a card automatically - no more maintaining this list by hand
@@ -36,32 +35,33 @@ const DEFAULT_SERVICES: DisplayService[] = [
   { slug: "self-development", title: "Self-Development", description: "Shape your career path with leadership, productivity, and mindset development.", image: "/image/self development.jpg" },
 ];
 
-function toDisplayService(s: CatalogService, page?: ServicePage | null): DisplayService {
+function toDisplayService(s: CatalogService, defaultImage: string, page?: ServicePage | null): DisplayService {
   return {
     slug: s.slug,
     title: s.serviceName,
     description: page?.heroSubtitle || s.description || page?.overview || "",
-    image: page?.heroImageUrl || FALLBACK_IMAGE,
+    image: page?.heroImageUrl || defaultImage,
   };
 }
 
 const AcademicSession = () => {
   const saved = useSiteContentSnapshot();
-  const [services, setServices] = useState<DisplayService[]>(() =>
-    saved.services?.length
-      ? saved.services.map((s) => toDisplayService(s, saved.servicePages?.find((p) => p.slug === s.slug)))
-      : DEFAULT_SERVICES
-  );
+  const [services, setServices] = useState<DisplayService[]>(() => {
+    if (!saved.services?.length) return DEFAULT_SERVICES;
+    const images = defaultServiceImages(saved.services.map((s) => s.slug));
+    return saved.services.map((s) => toDisplayService(s, images[s.slug], saved.servicePages?.find((p) => p.slug === s.slug)));
+  });
 
   useEffect(() => {
     GetServicesAction(ServiceCatalogStatus.ACTIVE).then(async ([res]) => {
       const catalog = res?.data ?? [];
       if (catalog.length === 0) return;
+      const images = defaultServiceImages(catalog.map((s) => s.slug));
 
       const withContent = await Promise.all(
         catalog.map(async (s) => {
           const [pageRes] = await GetServicePageBySlugAction(s.slug);
-          return toDisplayService(s, pageRes?.data);
+          return toDisplayService(s, images[s.slug], pageRes?.data);
         })
       );
       setServices(withContent);
@@ -79,13 +79,13 @@ const AcademicSession = () => {
               <p className="mt-4 text-lg leading-relaxed text-stc-muted">{service.description}</p>
               <Link
                 href={`/services/${service.slug}`}
-                className="group mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-stc-accent transition-colors hover:text-stc-royal-hover"
+                className="group mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border border-stc-accent px-6 py-3 font-semibold text-stc-accent transition-colors duration-200 hover:border-stc-royal hover:bg-stc-royal hover:text-white"
               >
                 Learn more <span className="sr-only">about {service.title}</span>
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
               </Link>
             </div>
-            <div className={`relative aspect-[16/10] overflow-hidden rounded-3xl lg:col-span-6 ${index % 2 === 0 ? "lg:col-start-7" : "lg:order-1"}`}>
+            <div className={`relative aspect-[3/2] overflow-hidden rounded-3xl lg:col-span-6 ${index % 2 === 0 ? "lg:col-start-7" : "lg:order-1"}`}>
               <Image src={service.image} alt="" fill className="object-cover transition-transform duration-700 hover:scale-105 motion-reduce:transition-none" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
           </article>

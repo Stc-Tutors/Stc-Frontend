@@ -40,7 +40,7 @@ function CtaButton({ label, href, large, accent, corner }: { label: string; href
     );
   }
   return (
-    <Link href={href} className={`group ${cls} transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`} style={style}>
+    <Link href={href} className={`group ${cls} transition duration-200 hover:shadow-lg hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`} style={style}>
       {label}
       <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
     </Link>
@@ -190,7 +190,7 @@ export default function OrgStorefront({ name, content: c, signupHref, preview }:
           <div className="space-y-3 md:col-span-8" data-reveal-stagger>
             {c.faqs.map((f, i) => (
               <details key={i} className={`group ${corners.card} border border-slate-200 bg-white p-5 open:shadow-sm`}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                <summary className="hover:underline underline-offset-4 flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {f.question}
                   <span className="text-xl leading-none transition-transform duration-200 group-open:rotate-45" style={{ color: highlight }} aria-hidden="true">
                     +

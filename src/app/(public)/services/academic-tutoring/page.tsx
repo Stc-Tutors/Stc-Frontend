@@ -4,7 +4,7 @@ import ServicePage from "@/components/service-page";
 import { ServiceContent } from "@/types/content";
 
 const DEFAULTS: ServiceContent = {
-  heroImageUrl: "/image/academic2.jpg",
+  heroImageUrl: "/image/tutoring.jpg",
   heroHeading: "Academic Tutoring",
   heroSubtitle: "Personalized Support to Unlock Every Student's Potential",
   overview:

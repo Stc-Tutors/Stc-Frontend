@@ -6,6 +6,7 @@ import ServicePage from "@/components/service-page";
 import { GetServiceBySlugAction } from "@/reads/service-catalog";
 import { ServiceCatalogStatus } from "@/types/service-catalog";
 import { ServiceContent } from "@/types/content";
+import { defaultServiceImages } from "@/lib/service-images";
 import { type CatalogService, useSiteContentSnapshot } from "@/contexts/site-content-context";
 
 // Catch-all for any real Service Catalog slug that doesn't have its own
@@ -18,7 +19,8 @@ import { type CatalogService, useSiteContentSnapshot } from "@/contexts/site-con
 export default function ServiceCatchAllPage() {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
-  const saved = useSiteContentSnapshot().services?.find((s) => s.slug === slug);
+  const catalog = useSiteContentSnapshot().services;
+  const saved = catalog?.find((s) => s.slug === slug);
   const [service, setService] = useState<CatalogService | null | undefined>(saved);
 
   useEffect(() => {
@@ -63,6 +65,8 @@ export default function ServiceCatchAllPage() {
   }
 
   const defaults: ServiceContent = {
+    // The same picture its card has on /services.
+    heroImageUrl: defaultServiceImages(catalog?.map((s) => s.slug) ?? [slug])[slug],
     heroHeading: service.serviceName,
     overview: service.description,
     keyFeatures: [],

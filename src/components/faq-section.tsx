@@ -32,7 +32,7 @@ export function FaqBlock({ heading, intro, items, className }: { heading: string
         <div className="divide-y divide-stc-border border-y border-stc-border lg:col-span-7 lg:col-start-6" data-reveal>
           {shown.map((item, i) => (
             <details key={i} className="group py-2">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-medium text-stc-ink [&::-webkit-details-marker]:hidden">
+              <summary className="transition-colors duration-200 hover:text-stc-accent flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-medium text-stc-ink [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stc-cyan-soft text-stc-accent transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">
                   <Plus className="size-4" />

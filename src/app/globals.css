@@ -306,7 +306,7 @@ main table :is(td, th) span.rounded-full { white-space: nowrap; }
    fills, as a fill under dark text, or as decoration. Headings Outfit, body Rubik (loaded in (public)/layout.tsx). */
 :root {
   --stc-royal: #1800ad;          /* fills, buttons, headings on light - white text 12.8:1 */
-  --stc-royal-hover: #13008a;
+  --stc-royal-hover: #3a40d8;    /* clearly lighter than royal, so a hovered button visibly changes - white text 7:1 */
   --stc-deep: #0e0066;           /* dark bands, footer */
   --stc-cyan: #25d0ff;           /* accent on royal/deep - 7:1 */
   --stc-cyan-soft: #e6f9ff;

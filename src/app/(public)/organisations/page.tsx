@@ -100,7 +100,7 @@ export default async function OrganisationsPage() {
                 Apply to join
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
               </Link>
-              <a href="#pricing" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white whitespace-nowrap">
+              <a href="#pricing" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/15 whitespace-nowrap">
                 See pricing
               </a>
             </div>
@@ -258,7 +258,7 @@ export default async function OrganisationsPage() {
           <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200" data-reveal-stagger>
             {FAQ.map((f) => (
               <details key={f.q} className="group py-4">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                <summary className="transition-colors duration-200 hover:text-stc-accent flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {f.q}
                   <span className="text-xl text-slate-400 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
                     +
@@ -280,7 +280,7 @@ export default async function OrganisationsPage() {
               Apply to join
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:border-white whitespace-nowrap">
+            <Link href="/contact" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/15 whitespace-nowrap">
               Talk to us first
             </Link>
           </div>

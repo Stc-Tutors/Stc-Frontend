@@ -8,7 +8,7 @@ import { ServiceContent } from "@/types/content";
 // was dropped rather than shoehorned in. Add a dedicated Skills list type
 // later if that section needs to come back.
 const DEFAULTS: ServiceContent = {
-  heroImageUrl: "/image/tech kids.png",
+  heroImageUrl: "/image/tech.jpg",
   heroHeading: "Tech Training for Kids",
   heroSubtitle: "Future-ready tech skills for kids, one virtual lesson at a time.",
   overview:

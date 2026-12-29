@@ -54,7 +54,7 @@ export default function MarketplaceTeaserView({ picks, courseCount, serviceCount
             <li key={c.id}>
               <Link
                 href={MARKETPLACE_LINK.href}
-                className={`group flex items-center gap-5 rounded-3xl border p-5 transition-colors duration-200 ${i === 0 ? "border-stc-royal bg-stc-royal text-white" : "border-stc-border bg-stc-surface text-stc-ink hover:border-stc-royal"}`}
+                className={`group flex items-center gap-5 rounded-3xl border p-5 transition-colors duration-200 ${i === 0 ? "border-stc-royal bg-stc-royal text-white hover:border-stc-royal-hover hover:bg-stc-royal-hover" : "border-stc-border bg-stc-surface text-stc-ink hover:border-stc-royal"}`}
               >
                 <span className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${i === 0 ? "bg-white/15 text-stc-cyan" : "bg-stc-cyan-soft text-stc-royal"}`}>
                   <BookOpen className="size-5" aria-hidden="true" />

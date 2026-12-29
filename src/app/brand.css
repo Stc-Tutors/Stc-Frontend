@@ -321,3 +321,16 @@ html:not(.dark) :is(.bg-white, .bg-card, .bg-popover, .bg-background, .bg-gray-5
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
+
+/* ---------- Mouse feedback ----------
+   Tailwind 4 leaves the arrow cursor on buttons; anything clickable shows the hand. In the base layer, so cursor-* classes still win. */
+@layer base {
+  :is(button, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], summary, select):not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+/* One step darker is invisible on fills this dark, so filled buttons lighten on hover instead. */
+@media (hover: hover) {
+  :is(.hover\:bg-blue-700, .hover\:bg-blue-800):hover { background-color: var(--color-blue-500); }
+  .hover\:bg-gray-800:hover { background-color: var(--color-gray-700); }
+}

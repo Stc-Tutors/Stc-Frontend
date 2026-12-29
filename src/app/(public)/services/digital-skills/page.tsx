@@ -12,7 +12,7 @@ import { ServiceContent } from "@/types/content";
 // scannable feature/benefit grid. Course content maps directly onto
 // `courses`: one entry for the single-course list, one per bundle.
 const DEFAULTS: ServiceContent = {
-  heroImageUrl: "/image/skill-adult.png",
+  heroImageUrl: "/image/adult-learners.jpg",
   heroHeading: "Digital Skills Training Program",
   heroSubtitle: "Learn the Skills That Help you Earn, Grow, and Stay Relevant in the Digital Age.",
   overview:

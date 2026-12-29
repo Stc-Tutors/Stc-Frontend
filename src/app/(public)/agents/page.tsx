@@ -65,7 +65,7 @@ export default function AgentsPage() {
                 Apply to become an agent
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
               </a>
-              <a href="#how" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white whitespace-nowrap">
+              <a href="#how" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/15 whitespace-nowrap">
                 How it works
               </a>
             </div>
@@ -135,7 +135,7 @@ export default function AgentsPage() {
           <div className="divide-y divide-stc-border md:col-span-8" data-reveal-stagger>
             {FAQ.map((f) => (
               <details key={f.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
+                <summary className="transition-colors duration-200 hover:text-stc-accent flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
                   {f.q}
                   <span className="text-2xl leading-none text-stc-accent transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
                     +

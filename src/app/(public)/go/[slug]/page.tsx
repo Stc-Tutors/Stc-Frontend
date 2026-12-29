@@ -278,7 +278,7 @@ export default async function CampaignLandingPage({ params }: { params: Params }
               <div className="divide-y divide-stc-border border border-stc-border rounded-lg bg-white">
                 {page.faqs.map((faq, i) => (
                   <details key={i} className="group p-4">
-                    <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-medium text-stc-ink">
+                    <summary className="transition-colors duration-200 hover:text-stc-accent cursor-pointer list-none flex items-center justify-between gap-2 font-medium text-stc-ink">
                       {faq.question}
                       <Plus className="size-4 shrink-0 text-stc-accent group-open:rotate-45 transition-transform" aria-hidden="true" />
                     </summary>

@@ -14,18 +14,18 @@ The Pexels page for each photo (it names the photographer) is linked below.
 |---|---|---|
 | about.jpg | https://www.pexels.com/photo/5212345/ | About page, history section |
 | adult education.jpg | https://www.pexels.com/photo/7983555/ | Adult Education card and page |
-| adult-learners.jpg | https://www.pexels.com/photo/6914343/ | Digital Skills card |
+| adult-learners.jpg | https://www.pexels.com/photo/6914343/ | Digital Skills card and page |
 | b2b-lms.jpg | https://www.pexels.com/photo/7792864/ | Organisations / white-label LMS page |
 | career.jpg | https://www.pexels.com/photo/5922678/ | Career Coaching card and page |
 | community3.jpg | https://www.pexels.com/photo/7550303/ | Home page community section |
 | community5.jpg | https://www.pexels.com/photo/8199562/ | Home page community section |
-| culture.jpg | https://www.pexels.com/photo/6281880/ | Language and Culture card and page |
-| exam prep.jpg | https://www.pexels.com/photo/4050315/ | Exam Preparation card |
+| culture.jpg | https://www.pexels.com/photo/6281880/ | Language and Culture card and page (cropped to 3:2) |
+| exam prep.jpg | https://www.pexels.com/photo/4050315/ | Exam Preparation card and page |
 | images2.jpg | https://www.pexels.com/photo/5940841/ | Services page intro |
 | music.jpg | https://www.pexels.com/photo/7079146/ | Music Training card and page |
 | self development.jpg | https://www.pexels.com/photo/4492194/ | Self-Development card and page |
 | skills.jpg | https://www.pexels.com/photo/7495605/ | Soft Skill card and page |
-| tech.jpg | https://www.pexels.com/photo/7869230/ | Tech Training card |
+| tech.jpg | https://www.pexels.com/photo/7869230/ | Tech Training card and page |
 | tutor3.jpg | https://www.pexels.com/photo/5905701/ | Home page community section |
 | tutor4.jpg | https://www.pexels.com/photo/8617763/ | Home page community section |
 | tutoring.jpg | https://www.pexels.com/photo/5905709/ | Academic Tutoring card, fallback card image |

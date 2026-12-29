@@ -194,7 +194,7 @@ export default function ServicePage({
           )}
         </div>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-stc-cyan-soft lg:col-span-6 lg:col-start-7">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-stc-cyan-soft lg:col-span-6 lg:col-start-7">
           {content.heroImageUrl && (
             <Image src={content.heroImageUrl} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           )}
@@ -378,13 +378,13 @@ export default function ServicePage({
               <LinkCTA
                 href={content.ctaHref}
                 label={content.secondaryCtaLabel || "Get in Touch"}
-                className="bg-white text-stc-ink hover:bg-stc-bg"
+                className="bg-white text-stc-ink hover:bg-stc-cyan"
               />
             ) : (
               <RegisterCTA
                 serviceType={ctaServiceType}
                 label={content.secondaryCtaLabel || "Enroll Now"}
-                className="bg-white text-stc-ink hover:bg-stc-bg"
+                className="bg-white text-stc-ink hover:bg-stc-cyan"
               />
             )}
           </div>
