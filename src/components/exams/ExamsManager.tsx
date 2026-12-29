@@ -24,11 +24,20 @@ export default function ExamsManager({ basePath }: { basePath: string }) {
   const [exams, setExams] = useState<Exam[]>([]);
   const [configured, setConfigured] = useState(true);
   const [isStaff, setIsStaff] = useState(false);
+  const [canPublish, setCanPublish] = useState(false);
+  const [switchedOff, setSwitchedOff] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [creating, setCreating] = useState(false);
 
   const load = useCallback(async () => {
     const [[statusRes, statusError], [listRes, error]] = await Promise.all([GetExamStatusAction(), GetExamsAction()]);
+    // A Super Admin has not given this tutor exams: say so, rather than show a refused list.
+    if (statusRes?.data?.canSetExams === false) {
+      setSwitchedOff(true);
+      setIsLoading(false);
+      return;
+    }
+    setCanPublish(statusRes?.data?.canPublish ?? false);
     // Only call it "not connected" when the backend actually said so - a failed status call (permissions, backend down) is not that.
     setConfigured(statusRes?.data ? statusRes.data.configured : true);
     setIsStaff(statusRes?.data?.isStaff ?? false);
@@ -64,6 +73,18 @@ export default function ExamsManager({ basePath }: { basePath: string }) {
     router.push(`${basePath}/${res.data.id}`);
   };
 
+  if (switchedOff) {
+    return (
+      <div className="bg-white shadow rounded-2xl p-6 space-y-2">
+        <h1 className="text-2xl font-bold">Exams</h1>
+        <p className="text-sm text-gray-600">Setting exams is not switched on for your account. If you need it, please ask through Support.</p>
+        <Link href="/lms-home/tutor/complaints" className="inline-block text-sm text-blue-600 underline">
+          Open Support
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white shadow rounded-2xl p-6 space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
@@ -79,7 +100,11 @@ export default function ExamsManager({ basePath }: { basePath: string }) {
       </div>
       <p className="text-sm text-gray-500">
         Proctored tests run on STC Exams. Create one, add its questions and choose who sits it.
-        {isStaff ? " Exams written by tutors and heads of department appear here for approval." : " An admin approves your exam before learners can see it."}
+        {isStaff
+          ? " Exams written by tutors and heads of department appear here for approval."
+          : canPublish
+            ? " Your exam stays a draft until you publish it to your learners."
+            : " An admin approves your exam before learners can see it."}
       </p>
 
       {!configured && (

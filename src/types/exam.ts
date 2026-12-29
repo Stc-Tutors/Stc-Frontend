@@ -138,6 +138,10 @@ export interface ExamStatus {
   configured: boolean;
   canApprove: boolean;
   isStaff: boolean;
+  // Set per tutor by a Super Admin: false = exams are switched off for them.
+  canSetExams?: boolean;
+  // May publish without an admin's approval (staff, and tutors a Super Admin trusts with it).
+  canPublish?: boolean;
 }
 
 export interface ExamCourseOption {

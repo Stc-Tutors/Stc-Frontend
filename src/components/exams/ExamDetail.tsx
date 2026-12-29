@@ -239,8 +239,9 @@ export default function ExamDetail({ basePath }: { basePath: string }) {
         <div className="flex flex-wrap items-center justify-between gap-3 mt-1">
           <h1 className="text-2xl font-bold">{exam.title}</h1>
           <div className="flex gap-2 flex-wrap">
-            {perms.isStaff && (
-              <Button variant="outline" onClick={togglePublished} disabled={busy || notOnStc || awaiting}>
+            {(perms.isStaff || perms.canPublish) && (
+              // A trusted tutor's draft goes to STC Exams when they publish it, so theirs need not be there yet.
+              <Button variant="outline" onClick={togglePublished} disabled={busy || (perms.isStaff && (notOnStc || awaiting))}>
                 {exam.published ? "Unpublish" : "Publish to learners"}
               </Button>
             )}
@@ -287,7 +288,11 @@ export default function ExamDetail({ basePath }: { basePath: string }) {
               </div>
             </>
           ) : (
-            <p>Waiting for an admin to approve this exam. Learners cannot see it until then.</p>
+            <p>
+              {perms.canPublish
+                ? "Learners cannot see this exam yet. Publish it when it is ready, or wait for an admin if you were told it needs one."
+                : "Waiting for an admin to approve this exam. Learners cannot see it until then."}
+            </p>
           )}
         </div>
       )}
@@ -334,7 +339,7 @@ export default function ExamDetail({ basePath }: { basePath: string }) {
         <section className={box}>
           <h2 className="font-semibold">Questions ({questions.length})</h2>
           {exam.remoteId == null && (
-            <p className="text-xs text-blue-700">Held here until the exam is approved; then they are sent to STC Exams automatically.</p>
+            <p className="text-xs text-blue-700">Held here until the exam is {perms.canPublish && !perms.isStaff ? "published" : "approved"}; then they are sent to STC Exams automatically.</p>
           )}
           <p className="text-xs text-gray-500">
             Once on STC Exams, questions wait for an STC Exams admin to approve them before real learners see them.

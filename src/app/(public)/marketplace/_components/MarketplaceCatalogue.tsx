@@ -20,9 +20,11 @@ const money = (amount: number, currency: string) => {
   }
 };
 
-// Where "Enrol" takes someone: a signed-in family to their own Marketplace with the course picked; anyone else to the one-page
-// sign-up for that service, or to sign in and come back here (the page then forwards them).
+// Where "Enrol" takes someone. A signed-in family buying a course under a service: their own Marketplace with it picked. Everyone
+// else: the course's own page, one form and then payment. Only a course with no page of its own (no price set on it) still offers
+// the service sign-up, or signing in and coming back here (the page then forwards them).
 function lmsMarketplace(role: UserRole | undefined, c: Pick<PublicMarketplaceCourse, "serviceType" | "id">): string | null {
+  if (c.serviceType === "special") return null;
   const q = `?service=${encodeURIComponent(c.serviceType)}&course=${encodeURIComponent(c.id)}`;
   if (role === UserRole.PARENT) return `/lms-home/parent/marketplace${q}`;
   if (role === UserRole.STUDENT) return `/lms-home/student/marketplace${q}`;
@@ -147,7 +149,7 @@ export default function MarketplaceCatalogue({ initial }: { initial: PublicMarke
     if (!user || !data) return;
     const id = new URLSearchParams(window.location.search).get("enrol");
     const course = id ? data.courses.find((c) => c.id === id) : undefined;
-    const to = course && !course.registerPath ? lmsMarketplace(user.role, course) : null;
+    const to = course ? lmsMarketplace(user.role, course) : null;
     if (to) router.replace(to);
   }, [user, data, router]);
 
@@ -159,12 +161,12 @@ export default function MarketplaceCatalogue({ initial }: { initial: PublicMarke
   }, [chooser]);
 
   const enrol = (c: PublicMarketplaceCourse) => {
-    // Special Course: its own sign-up page, for everyone - told which country the price on this card was for.
+    const to = user ? lmsMarketplace(user.role, c) : null;
+    if (to) return router.push(to);
+    // The course page is told which country the price on this card was for.
     const shownFor = country || data?.country;
     if (c.registerPath) return router.push(shownFor ? `${c.registerPath}?country=${encodeURIComponent(shownFor)}` : c.registerPath);
-    const to = user ? lmsMarketplace(user.role, c) : null;
-    if (to) router.push(to);
-    else setChooser(c);
+    setChooser(c);
   };
 
   const courses = useMemo(() => {

@@ -27,8 +27,8 @@ import { rememberResidence } from "@/lib/display-currency";
 import { formatMoney } from "@/lib/money";
 import { resolveCoursePrice } from "@/lib/course-price";
 
-// Public landing page for a Special Course's shareable registration link
-// (see Stc-SuperAdmin's special-course-form.tsx, which generates it). A
+// One course's own page: sign up and pay in one go. The link is a Special Course's share link (see Stc-SuperAdmin's
+// special-course-form.tsx, which generates it) or the id of any priced Marketplace course (see stcbe's course-link.ts). A
 // brand-new visitor gets the registration form; someone who already has an
 // account gets a direct "enroll now" flow instead of hitting a dead end
 // (the register endpoint 400s on a duplicate email) - see

@@ -7,7 +7,7 @@ export interface PublicMarketplaceCourse {
   category: string;
   serviceType: string;
   serviceName: string;
-  // Special Courses: their own public sign-up page (Enrol opens it).
+  // The course's own sign-up-and-pay page. Missing only when the course has no price of its own.
   registerPath?: string;
   coverImageUrl?: string;
   language?: string;
