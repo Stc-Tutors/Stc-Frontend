@@ -12,6 +12,7 @@ import { SearchableCombobox } from "@/components/ui/searchable-combobox";
 import { Button } from "@/components/ui/button";
 import { AcceptTermsAction, RegisterForCampaignAction } from "@/server/auth";
 import { useUser } from "@/contexts/user-context";
+import { resolveCoursePrice, withCountryPrice } from "@/lib/course-price";
 import ConsentCheckbox from "@/components/forms/consent-checkbox";
 import { EnrollAction } from "@/server/enrollment";
 import { EnrollViaCampaignPageAction } from "@/server/course-enrollment";
@@ -208,10 +209,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
   const serviceType = page.serviceType ?? "";
   // A Special Course can have its own price for the visitor's country; otherwise the default applies.
   const specialPrice = page.specialCourse
-    ? (() => {
-        const match = page.specialCourse.countryPrices?.find((p) => p.country.toLowerCase() === form.countryOfResidence.toLowerCase());
-        return match ? { amount: match.amount, currency: match.currency } : { amount: page.specialCourse.price, currency: page.specialCourse.currency };
-      })()
+    ? resolveCoursePrice(page.specialCourse, form.countryOfResidence)
     : null;
   const hidden = new Set(page.hiddenFields ?? []);
   const isUnder16 = isStudent && form.studentAgeBand === "PARENT_ONLY";
@@ -689,7 +687,7 @@ export default function CampaignSignupForm({ page, cohortName }: { page: Campaig
       if (needsCourseChoice) {
         setStep("Loading courses...");
         const [coursesRes, coursesError] = await GetCoursesAction({ serviceType });
-        const courses = coursesRes?.data ?? [];
+        const courses = (coursesRes?.data ?? []).map((c) => withCountryPrice(c, form.countryOfResidence));
         if (coursesError || courses.length === 0) {
           setError(coursesError || "No courses are available for this program right now - please contact us.");
           return;

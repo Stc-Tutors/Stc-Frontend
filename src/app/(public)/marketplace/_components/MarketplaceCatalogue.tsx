@@ -159,7 +159,9 @@ export default function MarketplaceCatalogue({ initial }: { initial: PublicMarke
   }, [chooser]);
 
   const enrol = (c: PublicMarketplaceCourse) => {
-    if (c.registerPath) return router.push(c.registerPath); // Special Course: its own sign-up page, for everyone
+    // Special Course: its own sign-up page, for everyone - told which country the price on this card was for.
+    const shownFor = country || data?.country;
+    if (c.registerPath) return router.push(shownFor ? `${c.registerPath}?country=${encodeURIComponent(shownFor)}` : c.registerPath);
     const to = user ? lmsMarketplace(user.role, c) : null;
     if (to) router.push(to);
     else setChooser(c);

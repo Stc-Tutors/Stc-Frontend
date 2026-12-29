@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChildSwitcherDropdown } from "@/components/child-switcher-dropdown";
-import { useSelectedStudent } from "@/contexts/selected-student-context";
+import { defaultEnrollmentForChild, useSelectedStudent } from "@/contexts/selected-student-context";
 import { useUser } from "@/contexts/user-context";
 import { UserRole } from "@/types/user";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
@@ -26,8 +26,11 @@ import { EnrollInCourseAction } from "@/server/course-enrollment";
 import { InitiatePaymentAction, VerifyPaymentAction } from "@/server/payment";
 import { RedeemPaymentBypassTokenAction } from "@/server/enrollment";
 import PaymentConsentModal from "@/components/payment-consent-modal";
-import { LocalPriceNote, LocalFirstPrice } from "@/components/local-price-note";
+import { LocalFirstPrice } from "@/components/local-price-note";
+import { CoursePrice, useBuyerCountry } from "@/components/course-price";
+import { resolveCoursePrice } from "@/lib/course-price";
 import { createCheckout } from "@/lib/checkout";
+import { formatMoney } from "@/lib/money";
 
 // Lets a parent (or a self-registered student, who is effectively their own
 // parent - see stcbe's isParentRegisteredChild) add a new course/service to
@@ -45,7 +48,10 @@ import { createCheckout } from "@/lib/checkout";
 export default function MarketplacePage() {
   const router = useRouter();
   const { user } = useUser();
-  const { students, selectedStudent, isLoading: studentsLoading } = useSelectedStudent();
+  const { students, children: childGroups, selectedStudent: pickedStudent, setSelectedId, isLoading: studentsLoading } = useSelectedStudent();
+  // With one learner on the account there is nobody to choose between: buy for them. (Nothing picked used to leave the pay
+  // button greyed out, for good for a student buying for themselves, who has no picker.)
+  const selectedStudent = pickedStudent ?? (childGroups.length === 1 ? defaultEnrollmentForChild(childGroups[0]) : null);
 
   // A self-registered adult student has no parent and is browsing the
   // Marketplace for themselves, not a "child" - only cosmetic (copy/empty
@@ -70,6 +76,7 @@ export default function MarketplacePage() {
   const enrollClosed = useIntakeClosed(["ENROLLMENT"]);
   const [closedNotice, setClosedNotice] = useState<string | null>(null);
 
+  const buyerCountry = useBuyerCountry(selectedStudent?.countryOfResidence);
   const selectedService = services.find((s) => s.slug === selectedSlug) ?? null;
   const selectedCourse = courses.find((c) => c.id === selectedCourseId) ?? null;
 
@@ -147,8 +154,10 @@ export default function MarketplacePage() {
     });
   }, [selectedCourse, selectedService]);
 
-  const displayAmount = quote?.amount ?? selectedCourse?.price ?? 0;
-  const displayCurrency = quote?.currency ?? selectedCourse?.currency ?? "NGN";
+  // No pricing row for the course: its own price for where this child lives, exactly what checkout charges.
+  const listed = selectedCourse ? resolveCoursePrice(selectedCourse, buyerCountry) : null;
+  const displayAmount = quote?.amount ?? listed?.amount ?? 0;
+  const displayCurrency = quote?.currency ?? listed?.currency ?? "NGN";
 
   const paymentsPath = isSelfRegisteredStudent ? "/lms-home/student/payments" : "/lms-home/parent/payments";
 
@@ -190,6 +199,8 @@ export default function MarketplacePage() {
           currency: displayCurrency,
           description: `${selectedService.serviceName}: ${selectedCourse.title}`,
           serviceType: selectedService.slug,
+          // Only used when the student record has no country of its own.
+          country: buyerCountry || undefined,
           metadata: { courseId: selectedCourse.id },
         });
 
@@ -395,7 +406,7 @@ export default function MarketplacePage() {
                     </div>
                   </div>
                   <p className="font-semibold text-green-700 whitespace-nowrap">
-                    <LocalFirstPrice amount={course.price ?? 0} currency={course.currency}>{course.currency ?? "NGN"} {course.price?.toLocaleString()}</LocalFirstPrice>
+                    <CoursePrice course={course} country={buyerCountry} />
                   </p>
                 </label>
               ))}
@@ -413,7 +424,18 @@ export default function MarketplacePage() {
             <div className="flex items-center justify-between flex-wrap gap-2 border rounded-lg p-4 bg-gray-50">
               <div>
                 <p className="text-sm text-gray-500">Enrolling</p>
-                <p className="font-medium text-gray-900">{selectedStudent?.fullName}</p>
+                {selectedStudent ? (
+                  <p className="font-medium text-gray-900">{selectedStudent.fullName}</p>
+                ) : (
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-medium text-gray-900">Who is this for?</span>
+                    {childGroups.map((g) => (
+                      <Button key={g.key} type="button" size="sm" variant="outline" onClick={() => setSelectedId(g.key)}>
+                        {g.fullName}
+                      </Button>
+                    ))}
+                  </div>
+                )}
                 <p className="text-sm text-gray-500 mt-2">{selectedCourse.title}</p>
               </div>
               <div className="text-right">
@@ -427,10 +449,14 @@ export default function MarketplacePage() {
                   </div>
                 ) : (
                   <p className="text-xl font-bold text-gray-900">
-                    <LocalFirstPrice amount={displayAmount} currency={displayCurrency}>{displayCurrency} {displayAmount.toLocaleString()}</LocalFirstPrice>
+                    {quote || !selectedCourse ? (
+                      <LocalFirstPrice amount={displayAmount} currency={displayCurrency} country={selectedStudent?.countryOfResidence}>{formatMoney(displayAmount, displayCurrency)}</LocalFirstPrice>
+                    ) : (
+                      <CoursePrice course={selectedCourse} country={buyerCountry} />
+                    )}
                   </p>
                 )}
-                {quoteError && <p className="text-xs text-amber-700 mt-1 max-w-xs">{quoteError}</p>}
+                {quoteError && selectedCourse.price == null && <p className="text-xs text-amber-700 mt-1 max-w-xs">{quoteError}</p>}
               </div>
             </div>
 
@@ -448,7 +474,7 @@ export default function MarketplacePage() {
 
             <Button
               onClick={() => (displayAmount > 0 && !bypassCode.trim() ? setShowPaymentConsent(true) : handleConfirm())}
-              disabled={isSubmitting || quoteLoading || !selectedStudent}
+              disabled={isSubmitting || quoteLoading || !selectedStudent || buyerCountry === undefined}
               className="w-full md:w-auto"
             >
               {isSubmitting

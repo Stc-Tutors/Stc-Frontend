@@ -3,7 +3,8 @@ import { GraduationCap } from "lucide-react";
 import Image from 'next/image';
 import { FaStar } from 'react-icons/fa';
 import { Course, CourseTutor } from '@/types/course';
-import { LocalFirstPrice } from "@/components/local-price-note";
+import { CoursePrice, useBuyerCountry } from "@/components/course-price";
+import { useSelectedStudent } from "@/contexts/selected-student-context";
 
 interface CourseCardProps {
   course: Course;
@@ -11,6 +12,8 @@ interface CourseCardProps {
 }
 
 const CourseCard = ({ course, onClick }: CourseCardProps) => {
+  const { selectedStudent, students } = useSelectedStudent();
+  const country = useBuyerCountry((selectedStudent ?? students[0])?.countryOfResidence);
   const tutor = course.tutor as CourseTutor;
   const tutorName = typeof course.tutor === "string" ? "" : `${tutor?.firstName ?? ""} ${tutor?.lastName ?? ""}`.trim();
 
@@ -44,7 +47,7 @@ const CourseCard = ({ course, onClick }: CourseCardProps) => {
           <span>{course.language}</span>
         </div>
         <div className="text-green-600 text-sm font-medium">
-          <LocalFirstPrice amount={Number(course.price)} currency={course.currency}>{course.currency} {course.price}</LocalFirstPrice>
+          <CoursePrice course={course} country={country} />
         </div>
       </div>
     </div>

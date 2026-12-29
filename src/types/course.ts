@@ -46,6 +46,8 @@ export interface Course {
   tutor: string | CourseTutor;
   price: number;
   currency: string;
+  // The course's own price for particular countries; anyone else pays `price`. See lib/course-price.ts.
+  countryPrices?: { country: string; currency: string; amount: number }[];
   capacity?: number;
   coverImageUrl?: string;
   schedule: ICourseScheduleSlot[];

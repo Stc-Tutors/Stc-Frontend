@@ -9,7 +9,7 @@ import { currencyForCountry, currencyFromLocale, getRememberedResidence, remembe
 // from the currency it is charged in - the amount actually charged never changes.
 
 let ratesPromise: Promise<ExchangeRatesData | null> | null = null;
-function loadRates(): Promise<ExchangeRatesData | null> {
+export function loadRates(): Promise<ExchangeRatesData | null> {
   if (!ratesPromise) {
     ratesPromise = GetExchangeRatesAction()
       .then(([res]) => (res?.data && Object.keys(res.data.rates ?? {}).length > 0 ? res.data : null))
@@ -31,12 +31,12 @@ interface Estimate {
 // The currency to show this visitor, and the rate from the currency the price is charged in.
 // null when there is nothing to show (they live where the price is already in their money, or
 // we can't tell, or the rates are unavailable).
-function useLocalEstimate(currency?: string | null, country?: string | null): Estimate | null {
+function useLocalEstimate(currency?: string | null, country?: string | null, guessed = false): Estimate | null {
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   const chargeCode = (currency || "NGN").toUpperCase();
 
   useEffect(() => {
-    if (country) rememberResidence(country);
+    if (country && !guessed) rememberResidence(country);
     const residence = country || getRememberedResidence();
     let cancelled = false;
     loadRates().then((data) => {
@@ -57,7 +57,7 @@ function useLocalEstimate(currency?: string | null, country?: string | null): Es
     return () => {
       cancelled = true;
     };
-  }, [country, chargeCode]);
+  }, [country, chargeCode, guessed]);
 
   return estimate;
 }
@@ -107,6 +107,8 @@ interface LocalFirstPriceProps {
   amount: number;
   currency?: string | null;
   country?: string | null;
+  // `country` is only a guess: use it, but don't remember it as where they said they live.
+  countryGuessed?: boolean;
   // Spell out that their bank converts the charge (for the main price on a page).
   explain?: boolean;
   // The price exactly as it would normally be shown, in the currency it is charged in.
@@ -117,8 +119,8 @@ interface LocalFirstPriceProps {
 // styling of the element this sits in), and the amount actually charged is stated plainly just
 // beneath it - never hidden, because that is what appears at checkout and on their bank statement.
 // Where there is nothing to convert, it renders the price as it normally is.
-export function LocalFirstPrice({ amount, currency, country, explain, children }: LocalFirstPriceProps) {
-  const estimate = useLocalEstimate(currency, country);
+export function LocalFirstPrice({ amount, currency, country, countryGuessed, explain, children }: LocalFirstPriceProps) {
+  const estimate = useLocalEstimate(currency, country, countryGuessed);
   if (!estimate || !(amount > 0)) return <>{children}</>;
 
   return (

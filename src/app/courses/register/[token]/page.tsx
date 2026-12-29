@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useParams, useSearchParams } from "next/navigation";
 import AuthLayout from "@/components/layout/auth-layout";
 import SpecialCourseRegisterForm from "@/components/forms/special-course-register-form";
 import { PublicSpecialCourse } from "@/server/special-course";
@@ -13,7 +13,7 @@ import { createCheckout } from "@/lib/checkout";
 import { Input } from "@/components/ui/input";
 import { PaymentRequest } from "@/types/payment";
 import PaymentConsentModal from "@/components/payment-consent-modal";
-import { GetLinkedStudentsAction } from "@/reads/enrollment";
+import { GetEnrollmentsAction, GetLinkedStudentsAction } from "@/reads/enrollment";
 import { GetUserAction } from "@/reads/user";
 import { Button } from "@/components/ui/button";
 import { ToastError, ToastSuccess } from "@/components/ui/custom/toast";
@@ -22,7 +22,10 @@ import { UserRole, User } from "@/types/user";
 import { Student } from "@/types/student";
 import Link from "next/link";
 import { IntakeGate } from "@/components/intake-closed";
-import { LocalFirstPrice } from "@/components/local-price-note";
+import { CoursePrice, useBuyerCountry } from "@/components/course-price";
+import { rememberResidence } from "@/lib/display-currency";
+import { formatMoney } from "@/lib/money";
+import { resolveCoursePrice } from "@/lib/course-price";
 
 // Public landing page for a Special Course's shareable registration link
 // (see Stc-SuperAdmin's special-course-form.tsx, which generates it). A
@@ -36,6 +39,17 @@ export default function SpecialCourseRegisterPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+  // The country the price is for: the student's own record, else the one picked in the form, else the one the Marketplace card was
+  // priced for (?country=), else where they seem to be. Checkout uses the same order, so the figure here is the one charged.
+  const cardCountry = useSearchParams().get("country");
+  const [pickedCountry, setPickedCountry] = useState<string | null>(null);
+  const [studentCountry, setStudentCountry] = useState<string | null>(null);
+  // What the server says it will charge, once enrolment has started.
+  const [justSignedUp, setJustSignedUp] = useState(false);
+  const [exactPrice, setExactPrice] = useState<{ amount: number; currency: string } | null>(null);
+  const fallbackCountry = useBuyerCountry(pickedCountry || cardCountry);
+  const country = studentCountry || fallbackCountry;
 
   useEffect(() => {
     Promise.all([GetSpecialCourseByTokenAction(token as string), GetUserAction()]).then(([[res, err], [userRes]]) => {
@@ -58,15 +72,25 @@ export default function SpecialCourseRegisterPage() {
     );
   }
 
+  // Just signed up on this page: go straight on to payment, no second "Enroll now".
+  const continueSignedIn = async () => {
+    const [me] = await GetUserAction();
+    if (!me?.data) {
+      ToastError("Your account is ready, but we couldn't sign you in - please log in to pay.");
+      return;
+    }
+    setJustSignedUp(true);
+    setCurrentUser(me.data);
+  };
+
+  const priceNow = country === undefined ? null : resolveCoursePrice(course, country);
   const canEnroll = currentUser?.role === UserRole.STUDENT || currentUser?.role === UserRole.PARENT;
 
   return (
-    <AuthLayout title={course.title} subtitle={`${course.category} · ${course.currency} ${course.price}`}>
+    <AuthLayout title={course.title} subtitle={course.category}>
       <div className="space-y-6">
         <p className="text-2xl font-bold text-gray-900">
-          <LocalFirstPrice amount={Number(course.price)} currency={course.currency} explain>
-            {course.currency} {course.price}
-          </LocalFirstPrice>
+          {exactPrice ? formatMoney(exactPrice.amount, exactPrice.currency) : <CoursePrice course={course} country={country} explain />}
         </p>
         <div className="text-sm text-gray-600 space-y-1">
           <p>{course.description}</p>
@@ -80,7 +104,15 @@ export default function SpecialCourseRegisterPage() {
         {currentUser ? (
           canEnroll ? (
             <IntakeGate targets={["ENROLLMENT"]} backHref="/">
-              <ExistingUserEnroll token={token as string} user={currentUser} />
+              <ExistingUserEnroll
+                token={token as string}
+                user={currentUser}
+                country={country || undefined}
+                autoStart={justSignedUp}
+                toPay={!!priceNow && priceNow.amount > 0}
+                onStudentCountry={setStudentCountry}
+                onExactPrice={setExactPrice}
+              />
             </IntakeGate>
           ) : (
             <p className="text-sm text-gray-500 text-center">
@@ -90,7 +122,16 @@ export default function SpecialCourseRegisterPage() {
           )
         ) : (
           <IntakeGate targets={["PARENT_SIGNUP", "ENROLLMENT"]} backHref="/">
-            <SpecialCourseRegisterForm token={token as string} />
+            <SpecialCourseRegisterForm
+              token={token as string}
+              country={fallbackCountry}
+              submitLabel={priceNow && priceNow.amount > 0 ? "Continue to payment" : "Register"}
+              onSignedIn={continueSignedIn}
+              onCountryChange={(c) => {
+                setPickedCountry(c);
+                rememberResidence(c);
+              }}
+            />
           </IntakeGate>
         )}
       </div>
@@ -98,7 +139,19 @@ export default function SpecialCourseRegisterPage() {
   );
 }
 
-function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
+interface ExistingUserEnrollProps {
+  token: string;
+  user: User;
+  country?: string;
+  // They pressed "Continue to payment" on the sign-up form a moment ago: carry on without another click.
+  autoStart?: boolean;
+  // There is something to pay (only changes the button wording).
+  toPay?: boolean;
+  onStudentCountry: (country: string | null) => void;
+  onExactPrice: (price: { amount: number; currency: string } | null) => void;
+}
+
+function ExistingUserEnroll({ token, user, country, autoStart, toPay, onStudentCountry, onExactPrice }: ExistingUserEnrollProps) {
   const [linkedStudents, setLinkedStudents] = useState<Student[]>([]);
   const [selectedStudentId, setSelectedStudentId] = useState("");
   const [isLoadingStudents, setIsLoadingStudents] = useState(user.role === UserRole.PARENT);
@@ -118,12 +171,25 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
     });
   }, [user.role]);
 
-  const dashboardPath = user.role === UserRole.STUDENT ? ROUTES.LMS.STUDENT.PAYMENT_HISTORY : ROUTES.LMS.PARENT.PAYMENT_HISTORY;
+  // A student's own record says where they live (a parent's children are loaded above).
+  const [ownCountry, setOwnCountry] = useState<string | null>(null);
+  useEffect(() => {
+    if (user.role !== UserRole.STUDENT) return;
+    GetEnrollmentsAction().then(([res]) => setOwnCountry(res?.data?.length === 1 ? res.data[0].countryOfResidence ?? null : null));
+  }, [user.role]);
+  const studentCountry = user.role === UserRole.PARENT ? linkedStudents.find((s) => s.id === selectedStudentId)?.countryOfResidence ?? null : ownCountry;
+  useEffect(() => {
+    onStudentCountry(studentCountry);
+    onExactPrice(null);
+  }, [studentCountry, selectedStudentId, onStudentCountry, onExactPrice]);
+
+  // Until their email is verified the dashboard stays closed, so they land on the page that says so.
+  const dashboardPath = user.emailVerified === false ? "/enroll/complete?for=course" : user.role === UserRole.STUDENT ? ROUTES.LMS.STUDENT.PAYMENT_HISTORY : ROUTES.LMS.PARENT.PAYMENT_HISTORY;
 
   // Free (or already paid) courses enrol straight away; a priced one goes to payment first - the verified payment enrols them.
   const handleEnroll = async () => {
     setIsEnrolling(true);
-    const [prep, prepError] = await PrepareViaShareTokenAction(token, selectedStudentId || undefined);
+    const [prep, prepError] = await PrepareViaShareTokenAction(token, selectedStudentId || undefined, country);
     if (prepError || !prep?.data) {
       setIsEnrolling(false);
       ToastError(prepError || "Could not start your registration.");
@@ -136,6 +202,7 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
       return;
     }
     if (prep.data.requiresPayment) {
+      onExactPrice({ amount: prep.data.amount, currency: prep.data.currency });
       if (couponCode.trim()) {
         const [, couponError] = await ValidateCouponAction(couponCode.trim(), prep.data.amount);
         if (couponError) {
@@ -158,6 +225,15 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
     setEnrolled(true);
   };
 
+  const started = useRef(false);
+  useEffect(() => {
+    if (!autoStart || started.current) return;
+    started.current = true;
+    void handleEnroll();
+    // Once, on arrival from the sign-up form.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart]);
+
   const handleAgreeToPay = async () => {
     if (!pending) return;
     setIsPaying(true);
@@ -166,6 +242,7 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
         student: pending.studentId,
         amount: pending.amount,
         currency: pending.currency,
+        country,
         description: pending.courseTitle,
         couponCode: couponCode.trim() || undefined,
         // The server prices this from the course itself - the amount above is never trusted.
@@ -200,8 +277,8 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
     return (
       <div className="text-center space-y-4">
         <p className="text-sm text-gray-700">You&apos;re enrolled. Head to your dashboard to get started.</p>
-        <Link href={ROUTES.DASHBOARD.HOME}>
-          <Button className="w-full bg-blue-600 hover:bg-blue-800 text-white">Go to dashboard</Button>
+        <Link href={user.emailVerified === false ? dashboardPath : ROUTES.DASHBOARD.HOME}>
+          <Button className="w-full bg-blue-600 hover:bg-blue-800 text-white">{user.emailVerified === false ? "Continue" : "Go to dashboard"}</Button>
         </Link>
       </div>
     );
@@ -245,7 +322,7 @@ function ExistingUserEnroll({ token, user }: { token: string; user: User }) {
         disabled={isEnrolling || (user.role === UserRole.PARENT && linkedStudents.length > 1 && !selectedStudentId)}
         className="w-full bg-blue-600 hover:bg-blue-800 text-white"
       >
-        {isEnrolling ? "Please wait..." : "Enroll now"}
+        {isEnrolling ? "Please wait..." : toPay ? "Continue to payment" : "Enroll now"}
       </Button>
       <PaymentConsentModal open={!!pending} onAgree={handleAgreeToPay} onOpenChange={(o) => !o && setPending(null)} isSubmitting={isPaying} />
     </div>

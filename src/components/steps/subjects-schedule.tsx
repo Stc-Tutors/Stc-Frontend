@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useEnrollment, type Schedule, type ExamPreparationDetails, type SubjectPerformance, type ClassFormat, type ServiceDetails } from "@/contexts/enrollment-context";
 import {
   Card,
@@ -19,6 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { LocalFirstPrice } from "@/components/local-price-note";
+import { withCountryPrice } from "@/lib/course-price";
 import { formatMoney } from "@/lib/money";
 import CurriculumDrilldown,{ CurriculumPath } from "@/components/curriculum-drilldown";
 import RecommendedVideoCourses from "@/components/recommended-video-courses";
@@ -211,7 +212,10 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
   };
 
   // --- Path C (Course Module) ---
-  const [courses, setCourses] = useState<Course[]>([]);
+  const [listedCourses, setCourses] = useState<Course[]>([]);
+  // Priced for where the child lives: a course can have its own price for that country (the totals below add these up).
+  const residence = enrollmentData.childInfo?.countryOfResidence;
+  const courses = useMemo(() => listedCourses.map((c) => withCountryPrice(c, residence)), [listedCourses, residence]);
   const [isLoadingCourses, setIsLoadingCourses] = useState(false);
   // True only once the course list for the CURRENT pick has actually loaded -
   // "no courses" is only a real answer after that, not while a fetch is still
@@ -905,7 +909,7 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
                                   </div>
                                 </div>
                                 <p className="font-semibold text-green-700 whitespace-nowrap">
-                                  <LocalFirstPrice amount={course.price ?? 0} currency={course.currency} country={enrollmentData.childInfo?.countryOfResidence}>{course.currency ?? "NGN"} {course.price?.toLocaleString()}</LocalFirstPrice>
+                                  <LocalFirstPrice amount={course.price ?? 0} currency={course.currency} country={enrollmentData.childInfo?.countryOfResidence}>{formatMoney(course.price ?? 0, course.currency)}</LocalFirstPrice>
                                 </p>
                               </label>
                             ))}
@@ -972,7 +976,7 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
                 <p className="text-sm text-gray-600">
                   Fee:{" "}
                   <span className="font-semibold text-green-700">
-                    <LocalFirstPrice amount={filteredCourses[0].price ?? 0} currency={filteredCourses[0].currency} country={enrollmentData.childInfo?.countryOfResidence}>{filteredCourses[0].currency ?? "NGN"} {filteredCourses[0].price?.toLocaleString()}</LocalFirstPrice>
+                    <LocalFirstPrice amount={filteredCourses[0].price ?? 0} currency={filteredCourses[0].currency} country={enrollmentData.childInfo?.countryOfResidence}>{formatMoney(filteredCourses[0].price ?? 0, filteredCourses[0].currency)}</LocalFirstPrice>
                   </span>
                 </p>
               )}
@@ -1001,7 +1005,7 @@ export default function SubjectsSchedule({ onNext, errors, forcedUserType }: Ste
                       </div>
                     </div>
                     <p className="font-semibold text-green-700 whitespace-nowrap">
-                      <LocalFirstPrice amount={course.price ?? 0} currency={course.currency} country={enrollmentData.childInfo?.countryOfResidence}>{course.currency ?? "NGN"} {course.price?.toLocaleString()}</LocalFirstPrice>
+                      <LocalFirstPrice amount={course.price ?? 0} currency={course.currency} country={enrollmentData.childInfo?.countryOfResidence}>{formatMoney(course.price ?? 0, course.currency)}</LocalFirstPrice>
                     </p>
                   </label>
                 ))}

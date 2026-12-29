@@ -158,11 +158,13 @@ export async function EnrollViaCampaignPageAction(
 // Step before paying for a Special Course from its share link: who is being enrolled and what it costs.
 export async function PrepareViaShareTokenAction(
   token: string,
-  studentId?: string
+  studentId?: string,
+  // Used for the price only when the student record has no country of its own.
+  country?: string
 ): Promise<[ApiResponse<CampaignPageEnrollResult> | null, string | null]> {
   const [res, error] = await fetchAPI({
     url: `/course-enrollments/via-link/${token}/prepare`,
-    request: { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(studentId ? { studentId } : {}) },
+    request: { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ studentId, country }) },
   });
 
   const resData = res ? ((await res.json()) as ApiResponse<CampaignPageEnrollResult>) : null;

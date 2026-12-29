@@ -14,12 +14,14 @@ import { PaymentRequest } from "@/types/payment";
 import { ROUTES } from "@/config/routes";
 import { GetEnrollmentsAction } from "@/reads/enrollment";
 import { Course } from "@/types/course";
-import { LocalFirstPrice } from "@/components/local-price-note";
+import { CoursePrice, useBuyerCountry } from "@/components/course-price";
+import { resolveCoursePrice } from "@/lib/course-price";
 
 export default function CoursesPage() {
   const router = useRouter();
   const [courses, setCourses] = useState<Course[]>([]);
   const [studentId, setStudentId] = useState<string | null>(null);
+  const [residence, setResidence] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [enrolling, setEnrolling] = useState<string | null>(null);
   const [modal, setModal] = useState<{ courseId: string | null }>({ courseId: null });
@@ -33,11 +35,13 @@ export default function CoursesPage() {
       const [enrollmentsRes] = await enrollmentsRead;
       setCourses(coursesRes?.data ?? []);
       setStudentId(enrollmentsRes?.data?.[0]?.id ?? null);
+      setResidence(enrollmentsRes?.data?.[0]?.countryOfResidence ?? null);
       setIsLoading(false);
     };
     load();
   }, []);
 
+  const country = useBuyerCountry(residence);
   const enrollClosed = useIntakeClosed(["ENROLLMENT"]);
   const [closedNotice, setClosedNotice] = useState<string | null>(null);
 
@@ -53,14 +57,16 @@ export default function CoursesPage() {
       return;
     }
     const course = courses.find((c) => c.id === modal.courseId);
+    const price = course ? resolveCoursePrice(course, country) : null;
     setEnrolling(modal.courseId);
 
     // A priced course is paid for first - the verified payment is what adds it (the server refuses a bare enrol).
-    if (course && Number(course.price) > 0) {
+    if (course && price && price.amount > 0) {
       const [payRes, payError] = await InitiatePaymentAction({
         student: studentId,
-        amount: Number(course.price),
-        currency: course.currency,
+        amount: price.amount,
+        currency: price.currency,
+        country: country || undefined,
         description: course.title,
         serviceType: course.serviceType,
         // The server prices this from the course itself - the amount above is never trusted.
@@ -161,7 +167,7 @@ export default function CoursesPage() {
 
                 <div className="mt-auto flex items-center justify-between flex-wrap gap-2">
                   <span className="text-sm font-medium text-gray-700">
-                    <LocalFirstPrice amount={Number(course.price)} currency={course.currency}>{course.currency} {course.price}</LocalFirstPrice>
+                    <CoursePrice course={course} country={country} />
                   </span>
 
                   <div className="flex gap-2 flex-wrap">

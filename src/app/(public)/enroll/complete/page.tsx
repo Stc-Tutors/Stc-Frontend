@@ -13,7 +13,9 @@ export const metadata: Metadata = { title: "Enrolment" };
 // Where the /enroll page sends a family after paying (or leaving the wizard).
 // An unverified family can't open the LMS yet, so this says what's done and
 // what's left: verify the email, then the dashboard opens.
-export default async function EnrollCompletePage() {
+export default async function EnrollCompletePage({ searchParams }: { searchParams: Promise<{ for?: string | string[] }> }) {
+  // Came from paying for one course on its own link: there is no tutor to match or class time to agree.
+  const forCourse = (await searchParams).for === "course";
   const [res] = await GetUserAction();
   const user = res?.data;
   if (!user) redirect("/enroll");
@@ -30,10 +32,12 @@ export default async function EnrollCompletePage() {
       <div className="max-w-xl mx-auto px-4">
         <div className="bg-white rounded-2xl border shadow-sm p-8 space-y-5">
           <CheckCircle2 className="size-10 text-green-600" aria-hidden />
-          <h1 className="text-2xl font-bold text-gray-900">{enrolled ? "You're enrolled" : "Your progress is saved"}</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{enrolled ? (forCourse ? "You're all set" : "You're enrolled") : "Your progress is saved"}</h1>
           <p className="text-gray-700">
             {enrolled
-              ? "Thank you - we've received your enrolment. We'll match a tutor and confirm the class times with you."
+              ? forCourse
+                ? "Thank you. Your course opens in your dashboard as soon as your payment is confirmed, which is usually straight away."
+                : "Thank you - we've received your enrolment. We'll match a tutor and confirm the class times with you."
               : "Everything you've entered so far is saved. You can finish and pay whenever you're ready."}
           </p>
 

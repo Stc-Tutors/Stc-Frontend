@@ -5,10 +5,13 @@ import { GetCourseAction } from "@/reads/course";
 import { Course, CourseTutor } from "@/types/course";
 import { ReportDialog } from "@/components/moderation/report-dialog";
 import { ReportedEntityType } from "@/types/moderation";
-import { LocalFirstPrice } from "@/components/local-price-note";
+import { CoursePrice, useBuyerCountry } from "@/components/course-price";
+import { useSelectedStudent } from "@/contexts/selected-student-context";
 
 export default function CourseDetailPage() {
   const { id } = useParams();
+  const { selectedStudent, students } = useSelectedStudent();
+  const country = useBuyerCountry((selectedStudent ?? students[0])?.countryOfResidence);
   const [course, setCourse] = useState<Course | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +55,7 @@ export default function CourseDetailPage() {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">About this course</h3>
           <p className="text-gray-600 mb-4">{course.description}</p>
           <p className="text-sm font-medium text-gray-700">
-            Price: <LocalFirstPrice amount={Number(course.price)} currency={course.currency}>{course.currency} {course.price}</LocalFirstPrice>
+            Price: <CoursePrice course={course} country={country} />
             {course.capacity ? ` · Capacity: ${course.capacity}` : ""}
           </p>
 
