@@ -329,6 +329,32 @@ html:not(.dark) :is(.bg-white, .bg-card, .bg-popover, .bg-background, .bg-gray-5
     cursor: pointer;
   }
 }
+/* Anything clickable that has no hover style of its own still reacts, and every button gives slightly when pressed. New buttons
+   get this without doing anything. In the base layer, so any opacity/scale class on a control still wins.
+   data-no-feedback opts out (invisible click-away layers behind dialogs). */
+@layer base {
+  @media (hover: hover) {
+    :is(button, [role="button"], summary, a[class*="rounded"][class*="bg-"], a[class*="rounded"][class*="border"]):not([class*="hover:"], [class*="cursor-default"], [class*="inset-0"], [data-no-feedback], [aria-selected="true"], [aria-pressed="true"], [data-state="active"], [data-state="checked"], :disabled, [aria-disabled="true"]):hover {
+      opacity: 0.75;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(button, [role="button"], a[data-slot="button"], a[class*="rounded"][class*="bg-"]):not([class*="cursor-default"], [class*="inset-0"], [data-no-feedback], :disabled, [aria-disabled="true"]):active {
+      scale: 0.97;
+    }
+  }
+}
+/* A light hover one shade off white cannot be seen on most screens. Clickable controls get a clear brand tint instead; table rows and
+   plain panels keep the quiet one. (Dark mode has its own hover colours.) */
+@media (hover: hover) {
+  html:not(.dark) :is(button, a, label, summary, [role="button"], [role="tab"]):is(.hover\:bg-gray-50, .hover\:bg-gray-100, .hover\:bg-blue-50, .hover\:bg-accent):not(:disabled):hover {
+    background-color: var(--color-blue-100);
+  }
+  html:not(.dark) :is(button, a, label, [role="button"]).hover\:bg-red-50:not(:disabled):hover { background-color: var(--color-red-100); }
+  html:not(.dark) :is(button, a, label, [role="button"]).hover\:bg-orange-50:not(:disabled):hover { background-color: var(--color-orange-100); }
+  /* Drop-down boxes: the edge lights up. An error's red edge stays. */
+  :is(select, [role="combobox"]:not(input)):not(:disabled, [aria-invalid="true"], [class*="border-red"]):hover { border-color: var(--color-blue-400); }
+}
 /* One step darker is invisible on fills this dark, so filled buttons lighten on hover instead. */
 @media (hover: hover) {
   :is(.hover\:bg-blue-700, .hover\:bg-blue-800):hover { background-color: var(--color-blue-500); }

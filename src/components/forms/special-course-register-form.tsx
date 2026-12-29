@@ -26,22 +26,29 @@ const formSchema = z
     email: z.string().email({ message: "Invalid email address" }),
     phone: z.string().optional(),
     countryOfResidence: z.string().min(1, { message: "Choose the country you live in" }),
+    // A parent buying for a child, or an adult buying for themselves.
+    buyingFor: z.enum(["CHILD", "SELF"]),
+    childFullName: z.string().optional(),
+    // The learner's: the child's, or their own.
     dateOfBirth: z.string().min(1, { message: "Date of birth is required" }),
     password: passwordSchema,
     confirmPassword: z.string().min(1, { message: "Confirm password is required" }),
     acceptTerms: z.boolean().refine((v) => v, { message: "Please tick the box to agree before registering" }),
   })
-  .superRefine(({ confirmPassword, password, dateOfBirth }, ctx) => {
-    // This link makes an account with no parent behind it, so it is for adults only (the server enforces the same).
+  .superRefine(({ confirmPassword, password, dateOfBirth, buyingFor, childFullName }, ctx) => {
+    if (buyingFor === "CHILD" && !childFullName?.trim()) {
+      ctx.addIssue({ code: "custom", message: "Your child's full name is required", path: ["childFullName"] });
+    }
+    // An account for yourself has no parent behind it, so it is for adults only (the server enforces the same).
     const dob = new Date(dateOfBirth);
     if (!Number.isNaN(dob.getTime())) {
       const now = new Date();
       let age = now.getFullYear() - dob.getFullYear();
       if (now.getMonth() < dob.getMonth() || (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) age -= 1;
-      if (age < 18) {
+      if (buyingFor === "SELF" && age < 18) {
         ctx.addIssue({
           code: "custom",
-          message: "This link is for students aged 18 and over. If you are under 18, ask a parent or guardian to register and enrol you.",
+          message: "If you are under 18, ask a parent or guardian to sign up here and choose \"My child\".",
           path: ["dateOfBirth"],
         });
       }
@@ -71,7 +78,7 @@ export default function SpecialCourseRegisterForm({ token, country, onCountryCha
   const loginHref = () => `${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(`/courses/register/${token}${country ? `?country=${encodeURIComponent(country)}` : ""}`)}`;
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { firstName: "", lastName: "", email: "", phone: "", countryOfResidence: "", dateOfBirth: "", password: "", confirmPassword: "", acceptTerms: false },
+    defaultValues: { firstName: "", lastName: "", email: "", phone: "", countryOfResidence: "", buyingFor: "CHILD", childFullName: "", dateOfBirth: "", password: "", confirmPassword: "", acceptTerms: false },
   });
 
   useEffect(() => {
@@ -86,7 +93,8 @@ export default function SpecialCourseRegisterForm({ token, country, onCountryCha
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     // acceptTerms is only the visible tick-box: the agreement itself is recorded below, once the new account is signed in.
-    const { confirmPassword: _confirmPassword, acceptTerms: _acceptTerms, ...payload } = data;
+    const { confirmPassword: _confirmPassword, acceptTerms: _acceptTerms, buyingFor, childFullName, dateOfBirth, ...account } = data;
+    const payload = buyingFor === "CHILD" ? { ...account, childFullName: childFullName?.trim(), childDateOfBirth: dateOfBirth } : { ...account, dateOfBirth };
     // A referral or STC Agent code from this link (?ref=TUNDE) or one remembered from an earlier shared link.
     const ref = new URLSearchParams(window.location.search).get("ref")?.trim() || getRememberedRef();
     const [res, error] = await RegisterForSpecialCourseAction(token, { ...payload, ...(ref ? { ref } : {}) });
@@ -108,6 +116,9 @@ export default function SpecialCourseRegisterForm({ token, country, onCountryCha
     }
   };
 
+  // eslint-disable-next-line react-hooks/incompatible-library -- the labels follow the choice as it is made
+  const forChild = form.watch("buyingFor") === "CHILD";
+
   if (registered) {
     return (
       <div className="text-center space-y-4">
@@ -125,14 +136,78 @@ export default function SpecialCourseRegisterForm({ token, country, onCountryCha
 
   return (
     <Form {...form}>
-      <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form method="post" noValidate onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <div className="flex flex-col gap-2">
+          <FormField
+            control={form.control}
+            name="buyingFor"
+            render={({ field }) => (
+              <fieldset className="mb-2">
+                <legend className="mb-2 text-sm font-medium">Who is this course for?</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {([["CHILD", "My child"], ["SELF", "Me (18 or over)"]] as const).map(([value, label]) => (
+                    <label
+                      key={value}
+                      className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-center text-sm font-medium transition-colors has-focus-visible:ring-2 has-focus-visible:ring-blue-600 ${
+                        field.value === value ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-300 bg-white text-gray-700 hover:border-blue-600 hover:bg-gray-100"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name={field.name}
+                        className="sr-only"
+                        checked={field.value === value}
+                        onChange={() => {
+                          field.onChange(value);
+                          // The birth date typed so far was the other person's.
+                          form.setValue("dateOfBirth", "");
+                          form.clearErrors(["dateOfBirth", "childFullName"]);
+                        }}
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+          />
+
+          {forChild && (
+            <FormField
+              control={form.control}
+              name="childFullName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Child&apos;s full name</FormLabel>
+                  <FormControl>
+                    <Input {...field} type="text" autoComplete="off" placeholder="Enter your child's full name" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          )}
+
+          <FormField
+            control={form.control}
+            name="dateOfBirth"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{forChild ? "Child's date of birth" : "Date of birth"}</FormLabel>
+                <FormControl>
+                  <Input {...field} type="date" max={new Date().toISOString().slice(0, 10)} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
           <FormField
             control={form.control}
             name="firstName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>First Name</FormLabel>
+                <FormLabel>{forChild ? "Your first name" : "First name"}</FormLabel>
                 <FormControl>
                   <Input {...field} type="text" placeholder="Enter your first name" />
                 </FormControl>
@@ -146,7 +221,7 @@ export default function SpecialCourseRegisterForm({ token, country, onCountryCha
             name="lastName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Last Name</FormLabel>
+                <FormLabel>{forChild ? "Your last name" : "Last name"}</FormLabel>
                 <FormControl>
                   <Input {...field} type="text" placeholder="Enter your last name" />
                 </FormControl>
@@ -160,23 +235,9 @@ export default function SpecialCourseRegisterForm({ token, country, onCountryCha
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{forChild ? "Your email" : "Email"}</FormLabel>
                 <FormControl>
                   <Input {...field} type="email" placeholder="Enter your email" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="dateOfBirth"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Date of birth</FormLabel>
-                <FormControl>
-                  <Input {...field} type="date" max={new Date().toISOString().slice(0, 10)} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

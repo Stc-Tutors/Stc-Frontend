@@ -20,7 +20,7 @@ export interface PublicSpecialCourse {
 
 export async function RegisterForSpecialCourseAction(
   token: string,
-  data: { firstName: string; lastName: string; email: string; password: string; phone?: string; dateOfBirth: string; countryOfResidence?: string; ref?: string }
+  data: { firstName: string; lastName: string; email: string; password: string; phone?: string; dateOfBirth?: string; childFullName?: string; childDateOfBirth?: string; countryOfResidence?: string; ref?: string }
 ): Promise<[ApiResponse<{ userId: string; requiresPayment?: boolean; signedIn?: boolean }> | null, string | null]> {
   const [res, error] = await fetchAPI({
     url: `/public/special-courses/${token}/register`,

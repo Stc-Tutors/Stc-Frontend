@@ -291,7 +291,10 @@ function ExistingUserEnroll({ token, user, country, autoStart, toPay, onStudentC
   if (user.role === UserRole.PARENT && linkedStudents.length === 0) {
     return (
       <p className="text-sm text-gray-500 text-center">
-        Add a child to your account first, then come back to this link to enroll them.
+        <Link href={ROUTES.LMS.PARENT.ADD_CHILD} className="font-semibold text-blue-600 underline hover:text-blue-800">
+          Add your child
+        </Link>{" "}
+        to your account first, then come back to this link to enroll them.
       </p>
     );
   }
